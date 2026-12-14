@@ -1335,9 +1335,16 @@ void App::drawGameList() {
         hunt_panel_ = false;  // the panel of the exercises first (#212)
     } else if (escape && db_search_open_) {
         db_search_open_ = false;  // the panel first, then the list
-    } else if (ui::iconButton("db_back", ui::Icon::Back, TR("Databases")) || escape) {
+    } else if (const bool from_dossier =
+                   dossier_ && db_only_ && !dossier_list_said_.empty() && db_only_said_ == dossier_list_said_;
+               ui::iconButton("db_back", ui::Icon::Back, from_dossier ? TR("Dossier") : TR("Databases")) || escape) {
         db_list_ = false;
         db_only_.reset();
+        if (from_dossier) {  // games a player's dossier opened: back to it (#174)
+            dossier_->shown = true;
+            page_           = dossier_->over;
+        }
+        dossier_list_said_.clear();
         return;
     }
     ImGui::SameLine();

@@ -1343,7 +1343,7 @@ bool App::applyChessFocusWord(const std::string& w) {
     });
     words.on({"dossier=*", "dossier-lichess=*"}, [&] {
         // dossier=NAME[@TAB]: the dossier of NAME (as the databases write it) over the Databases page (#90), at
-        // its tab (overview, openings, rating, lichess); dossier-lichess=ACCOUNT[@TAB]: theirs from the Lichess
+        // its tab (overview, openings, rating, style, lichess); dossier-lichess=ACCOUNT[@TAB]: theirs from the Lichess
         // page's "Prepare a game against", its Lichess source ticked (with lichess-api= before it).
         const bool online = w[7] == '-';
         auto spec         = w.substr(w.find('=') + 1);
@@ -1357,7 +1357,8 @@ bool App::applyChessFocusWord(const std::string& w) {
         subject.name = spec;
         if (online) subject.lichess = spec;
         openDossier(std::move(subject), online);
-        if (dossier_) dossier_->tab = tab == "openings" ? 1 : tab == "rating" ? 2 : tab == "lichess" ? 3 : 0;
+        if (dossier_)
+            dossier_->tab = tab == "openings" ? 1 : tab == "rating" ? 2 : tab == "style" ? 3 : tab == "lichess" ? 4 : 0;
     });
     words.on({"tournaments", "tournaments=*", "crosstable=*"}, [&] {
         // tournaments[=DATABASE]: the tournaments of the first database, or of the one of that name (#92);

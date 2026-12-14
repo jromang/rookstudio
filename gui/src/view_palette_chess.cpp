@@ -946,6 +946,8 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         add(TR("Copy the diagram"), "Ctrl+Shift+C", [this] { copyDiagram(); });
     }
     if (dossier_ && dossier_->shown && dossier_->report && dossier_->report->board.games > 0) {
+        // Their style (#174): the dossier's fourth tab.
+        add(trf("The style of {}", dossier_->subject.name), "Alt+4", [this] { dossier_->tab = 3; });
         add(trf("Print the dossier of {}…", dossier_->subject.name), TR("Dossier"),
             [this] { openDossierExport(false); });
         add(trf("The dossier of {} as an HTML page…", dossier_->subject.name), TR("Dossier"),

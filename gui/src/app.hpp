@@ -52,6 +52,7 @@
 #include <study/repertoire_tree.hpp>
 #include <study/score_sheet.hpp>
 #include <study/search.hpp>
+#include <study/style.hpp>
 #include <study/themes.hpp>
 #include <study/training.hpp>
 #include <tour/polyglot.hpp>
@@ -3123,6 +3124,15 @@ class App {
         std::array<char, 40> lichess_name{};
         std::string said;     // the choice just kept, and Ctrl+Z
         uint64_t synced = 0;  // the Lichess sync it was last made after
+        // Their style (#174, mockup M32, Style; view_dossier_style.cpp): made in the background once the dossier is,
+        // from its games and a sample of its databases' games (study/style.hpp); none while it is made, or cancelled.
+        std::optional<study::DossierStyle> style;
+        std::string style_error;  // why it could not be made
+        bool style_cancelled = false;
+        // A line's games in several databases: which one's list they go to (a menu at the cursor).
+        std::vector<uint32_t> pick_games;
+        std::string pick_said;
+        bool pick_open = false;
     };
     std::optional<DossierState> dossier_;
     void openDossier(study::DossierSubject subject, bool lichess = false);
@@ -3132,12 +3142,28 @@ class App {
     void drawDossierOverview();
     void drawDossierOpenings();
     void drawDossierRating();
+    void drawDossierStyle();
     void drawDossierOnline();
+    // Their style made in the background from the dossier just made; the sample of its databases' games kept for the
+    // next dossier of the same databases (their folders and generations), as the tournaments' lists are.
+    struct DossierStyleState : study::JobProgress {};
+    Job<study::DossierStyle, DossierStyleState> dossier_style_job_{jobs_};
+    struct StyleSampleKept {
+        std::vector<std::pair<std::filesystem::path, uint64_t>> of;
+        std::shared_ptr<const study::StyleSample> sample;
+    };
+    std::optional<StyleSampleKept> style_sample_;
+    std::vector<std::pair<std::filesystem::path, uint64_t>> style_sample_of_;  // what the job running samples
+    void startDossierStyle();
+    // Games of the dossier (in its games) in the list of their database, or of the one chosen among theirs.
+    void dossierGamesInList(const std::vector<uint32_t>& games, std::string said);
     void drawDossierGaps(const std::vector<DossierGap>& gaps, const char* how);
     void openDossierGame(std::size_t index);                                  // on the Board, the dossier as its list
     void openDossierLine(const std::vector<std::string>& moves, bool white);  // the Tree tab on their games
-    // Those of its games in the list of their database (`source`, in the dossier's sources), said "Only {said}".
+    // Those of its games in the list of their database (`source`, in the dossier's sources), said "Only {said}"; Esc
+    // on that list goes back to the dossier.
     void dossierInList(std::size_t source, std::vector<study::GameId> ids, std::string said);
+    std::string dossier_list_said_;  // what the list the dossier opened says: while it shows them, Esc goes back
     // A name of the game list or of a game's preview: its dossier, the table's player when it is one.
     void openDossierOf(const study::Snapshot& snapshot, uint32_t name_id);
     int tree_dossier_request_ = -1;  // a dossier's line opened: the Tree tab on their games with White (0), Black (1)

@@ -830,7 +830,7 @@ GameId Tree::idAt(uint64_t j) const {
     return id;
 }
 
-std::optional<Tree::Record> Tree::record(uint64_t key) const {
+std::optional<std::pair<const uint8_t*, const uint8_t*>> Tree::recordBytes(uint64_t key) const {
     uint64_t lo = 0, hi = positions_;
     while (lo < hi) {
         const uint64_t mid = lo + (hi - lo) / 2;
@@ -855,7 +855,30 @@ std::optional<Tree::Record> Tree::record(uint64_t key) const {
         }
         const uint64_t length = getVarint(p, end);
         if (length == 0 || length > static_cast<uint64_t>(end - p)) damagedRecord();  // its flags at least
-        end = p + length;
+        return std::pair{p, p + length};
+    } catch (const StoreError&) {
+        damaged();
+    }
+}
+
+uint64_t Tree::gamesThrough(const Snapshot& snapshot, uint64_t key) const {
+    if (stale(snapshot)) return 0;
+    const auto bytes = recordBytes(key);
+    if (!bytes) return 0;
+    try {
+        const uint8_t* p = bytes->first + 1;  // past its flags
+        return getVarint(p, bytes->second);
+    } catch (const StoreError&) {
+        damaged();
+    }
+}
+
+std::optional<Tree::Record> Tree::record(uint64_t key) const {
+    const auto bytes = recordBytes(key);
+    if (!bytes) return std::nullopt;
+    try {
+        const uint8_t* p   = bytes->first;
+        const uint8_t* end = bytes->second;
         Record r;
         const uint8_t flags = *p++;
         r.wide              = (flags & RECORD_WIDE) != 0;

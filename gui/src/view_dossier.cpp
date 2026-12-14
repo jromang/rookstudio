@@ -1,7 +1,8 @@
 // A player's dossier (#90, mockup M13, board 3), in place of the page it was opened from (Esc goes back): who they are
-// (FIDE's list, when matched), what it is made of (the user's databases, Lichess when ticked), then four tabs: an
-// overview (six cards, their last games), their openings with each colour and the gaps of the user's repertoires,
-// their rating year by year, structures and reviewed games, and with Lichess what they play online beside the board.
+// (FIDE's list, when matched), what it is made of (the user's databases, Lichess when ticked), then its tabs (Alt+1 to
+// Alt+5): an overview (six cards, their last games), their openings with each colour and the gaps of the user's
+// repertoires, their rating year by year, structures and reviewed games, their style (#174, view_dossier_style.cpp),
+// and with Lichess what they play online beside the board.
 // Made again in the background at each opening (dossier.hpp); its games open on the Board page with the dossier as
 // their list, its lines with the Tree tab on their games alone.
 
@@ -146,6 +147,7 @@ void App::openDossier(study::DossierSubject subject, bool lichess) {
         *dossier_->cancel = true;
         dossier_->job.wait();  // stopped within a tenth of a second
     }
+    dossier_style_job_.drop();  // the style of the one before: cancelled, never waited for
     // Shown in a view that holds the Databases page: from a view of the engines, the first one that does.
     if (!viewHolds(Page::Databases)) page_ = Page::Databases;
     DossierState d;
@@ -244,6 +246,21 @@ void App::pollDossier() {
         if (!report.namesakes.empty() && d.namesake >= static_cast<int>(report.namesakes.size())) d.namesake = 0;
         d.listed.reset();
         d.report = std::move(report);
+        startDossierStyle();  // their style, from these games (#174)
+    }
+    // Their style made.
+    if (dossier_style_job_.ready()) {
+        try {
+            auto style = dossier_style_job_.take();
+            if (style.cancelled) {
+                d.style_cancelled = true;
+            } else {
+                if (style.sample_used) style_sample_ = StyleSampleKept{style_sample_of_, style.sample_used};
+                d.style = std::move(style);
+            }
+        } catch (const std::exception& e) {
+            d.style_error = loggedStoreError(trf("Their style could not be made: {}.", storeErrorText(e)), e);
+        }
     }
     // The Lichess source: the dossier made again once their games came.
     if (d.lichess && prep_ && lower(prep_->opponent) == lower(d.subject.lichess) && !prep_->sync.valid() &&
@@ -307,6 +324,7 @@ void App::dossierInList(std::size_t source, std::vector<study::GameId> ids, std:
         db_row_         = 0;
         db_search_open_ = false;
         dossier_->shown = false;
+        dossier_list_said_ = db_only_said_;
         return;
     }
 }
@@ -755,18 +773,23 @@ void App::drawDossier() {
             trn("{} game: hints, not trends", "{} games: hints, not trends", b.games, ui::exactCount(b.games)).c_str());
     }
 
-    // The tabs (Ctrl+Page Down, Ctrl+Page Up).
-    const char* tabs[] = {TR("Overview"), TR("Openings"), TR("Rating and structures"), "Lichess"};
-    const int count    = d.lichess ? 4 : 3;
+    // The tabs (Ctrl+Page Down, Ctrl+Page Up, Alt+1 to Alt+5). #175 puts "Their moves" before Lichess (Alt+5).
+    constexpr int LICHESS_TAB = 4;
+    const char* tabs[] = {TR("Overview"), TR("Openings"), TR("Rating and structures"), TR("Their style"), "Lichess"};
+    const int count    = d.lichess ? LICHESS_TAB + 1 : LICHESS_TAB;
     if (!typing && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_PageDown)) d.tab = (d.tab + 1) % count;
     if (!typing && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_PageUp)) d.tab = (d.tab + count - 1) % count;
-    if (b.games == 0) d.tab = 3;  // only the online part has something
+    for (int k = 0; k < count && !typing; ++k)
+        if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | static_cast<ImGuiKey>(ImGuiKey_1 + k))) d.tab = k;
+    if (b.games == 0) d.tab = LICHESS_TAB;  // only the online part has something
     d.tab = std::clamp(d.tab, 0, count - 1);
     if (ImGui::BeginTabBar("##dossier_tabs")) {
         const int asked = d.tab_shown != d.tab ? d.tab : -1;
         for (int i = 0; i < count; ++i) {
-            if (b.games == 0 && i < 3) continue;
-            if (ImGui::BeginTabItem(tabs[i], nullptr, asked == i ? ImGuiTabItemFlags_SetSelected : 0)) {
+            if (b.games == 0 && i < LICHESS_TAB) continue;
+            const bool open = ImGui::BeginTabItem(tabs[i], nullptr, asked == i ? ImGuiTabItemFlags_SetSelected : 0);
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("Alt+%d", i + 1);
+            if (open) {
                 if (asked < 0) d.tab = i;
                 ImGui::EndTabItem();
             }
@@ -784,6 +807,9 @@ void App::drawDossier() {
             break;
         case 2:
             drawDossierRating();
+            break;
+        case 3:
+            drawDossierStyle();
             break;
         default:
             drawDossierOnline();

@@ -97,6 +97,9 @@ class Tree {
     // The games that reach a position (its Polyglot key) in their first plies(): none when fewer than two do. The
     // snapshot holds the tree's games (a later one of the same database does).
     [[nodiscard]] std::optional<TreeAnswer> at(const Snapshot& snapshot, uint64_t key) const;
+    // How many they are, their moves not read: 0 when fewer than two (a player's style, #174, asks it of every position
+    // of thousands of games).
+    [[nodiscard]] uint64_t gamesThrough(const Snapshot& snapshot, uint64_t key) const;
     // Those games, in the order of their moves.
     [[nodiscard]] std::vector<TreeGame> gamesAt(const Snapshot& snapshot, uint64_t key) const;
     // The same games, each given to `visit` with the ply it reaches the position at, without their moves read nor all
@@ -133,6 +136,8 @@ class Tree {
         std::optional<TreeAnswer> numbers;  // popular positions'
     };
     [[nodiscard]] std::optional<Record> record(uint64_t key) const;
+    // A position's record's bytes, from its flags: none when the position is not kept.
+    [[nodiscard]] std::optional<std::pair<const uint8_t*, const uint8_t*>> recordBytes(uint64_t key) const;
     // The id order.bin keeps at `j`: one of the games the tree covers, else the tree is damaged.
     [[nodiscard]] GameId idAt(uint64_t j) const;
     [[noreturn]] void damaged() const;

@@ -243,6 +243,8 @@ inline constexpr const char* WritingText        = "writing-a-text";
 // Batch 10 (M32, Teams, #164): a team event's and a knockout's crosstables. Added to allTopics() by the guide's commit.
 inline constexpr const char* TeamEvents         = "team-events";
 inline constexpr const char* Knockouts          = "knockouts";
+// Batch 10 (M32, Style, #174): a player's style in their dossier. Added to allTopics() by the guide's commit.
+inline constexpr const char* DossierStyle       = "a-players-style";
 inline constexpr const char* OpeningReport      = "the-opening-report";
 inline constexpr const char* Export             = "exporting-and-printing";
 inline constexpr const char* Tiebreaks          = "tie-breaks-performance-and-rating-change";

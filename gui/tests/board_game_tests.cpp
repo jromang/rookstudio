@@ -932,6 +932,29 @@ TEST_CASE("board game: Move now stops a long search, its move played, its time c
     fs::remove_all(dir);
 }
 
+TEST_CASE("board game: a bestmove later than the takeback wait cannot answer the next search (#260)") {
+    const std::atomic<bool> stop{false};
+    bool interrupt = false;
+    EnginePlayer player(engine("Slow"), stop, [&] { return interrupt; });
+    // This mover finishes its search before reading stop. Interrupt as soon as it reports its PV.
+    setVar("FCG_MOCK_MOVE_MS", "2300");
+    std::string error;
+    const bool started = player.start(false, error);
+    setVar("FCG_MOCK_MOVE_MS", nullptr);
+    REQUIRE_MESSAGE(started, error);
+    REQUIRE(player.newGame());
+    const auto cancelled = player.go("position startpos moves e2e4", "go wtime 60000 btime 60000", 6s,
+                                     [&](const std::string&) { interrupt = true; });
+    REQUIRE(interrupt);
+    CHECK_FALSE(cancelled);
+    interrupt       = false;
+    const auto next = player.go("position startpos", "go wtime 60000 btime 60000", 6s, [](const std::string&) {});
+    REQUIRE(next);
+    REQUIRE(next->size() >= 4);
+    // White to move again. A late move of Black would start on rank seven or eight.
+    CHECK((next->at(1) == '1' || next->at(1) == '2'));
+}
+
 TEST_CASE("board game: pondering, go ponder on the reply it expects, ponderhit when it comes, stop otherwise") {
     const ScratchDir dir("fcg-board-game-ponder");
     const auto log = dir / "engine.log";

@@ -404,7 +404,9 @@ bool sameEngine(const EngineEntry& a, const EngineEntry& b) {
 }
 
 std::string engineSearchText(const EngineEntry& entry) {
-    return entry.id_name + '\n' + entry.id_author + '\n' + entry.cmd + '\n' + entry.notes;
+    auto text = entry.id_name + '\n' + entry.id_author + '\n' + entry.cmd + '\n' + entry.notes;
+    for (const auto& group : entry.groups) text += '\n' + group;
+    return text;
 }
 
 bool engineMatches(const EngineEntry& entry, const std::string& needle) {

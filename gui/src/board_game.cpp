@@ -433,6 +433,7 @@ EnginePlayer::~EnginePlayer() { quit(); }
 bool EnginePlayer::start(bool chess960, std::string& error,
                          const std::vector<std::pair<std::string, std::string>>& more) {
     std::string why;
+    pending_move_ = pondering_ = false;
     if (!process_.start(engineLaunch(entry_), why)) {
         error = trf("Cannot start {}: {}", entry_.name, toUtf8(why));
         return false;
@@ -467,7 +468,16 @@ bool EnginePlayer::start(bool chess960, std::string& error,
     return true;
 }
 
+// A bestmove has no search id. If stop timed out, give the old reply one last
+// chance before reusing the process. A readyok cannot substitute for it (#260).
+bool EnginePlayer::drainSearch() {
+    if (!pending_move_) return true;
+    pending_move_ = !waitFor("bestmove", Clock::now() + std::chrono::seconds(2), [](const std::string&) {});
+    return !pending_move_;
+}
+
 bool EnginePlayer::newGame() {
+    if (!drainSearch()) return false;
     (void)process_.send("ucinewgame");
     return ready(std::chrono::seconds(60));
 }
@@ -476,6 +486,10 @@ std::optional<std::string> EnginePlayer::go(const std::string& position, const s
                                             std::chrono::milliseconds budget,
                                             const std::function<void(const std::string&)>& info, bool stop_late) {
     if (pondering_) stopPonder();
+    if (!drainSearch()) {
+        quit();
+        return std::nullopt;
+    }
     (void)process_.send(position);
     (void)process_.send(go);
     return search(budget, info, stop_late);
@@ -483,6 +497,10 @@ std::optional<std::string> EnginePlayer::go(const std::string& position, const s
 
 void EnginePlayer::ponder(const std::string& position, const std::string& go) {
     if (pondering_) stopPonder();
+    if (!drainSearch()) {
+        quit();
+        return;
+    }
     (void)process_.send(position);
     (void)process_.send(go);
     pondering_ = true;
@@ -503,7 +521,8 @@ void EnginePlayer::stopPonder() {
     if (!process_.running()) return;
     // Its move, on a reply that did not come, thrown away with its lines.
     (void)process_.send("stop");
-    (void)waitFor("bestmove", Clock::now() + std::chrono::seconds(2), [](const std::string&) {});
+    pending_move_ = true;
+    (void)drainSearch();
 }
 
 std::optional<std::string> EnginePlayer::search(std::chrono::milliseconds budget,
@@ -516,12 +535,15 @@ std::optional<std::string> EnginePlayer::search(std::chrono::milliseconds budget
     // Interrupted while it searched: stopped and its bestmove read, ready for the next search. Late, with
     // `stop_late`: stopped, and its move taken if it comes soon.
     const bool interrupted = interrupt_ && interrupt_();
-    if (interrupted && !stop_ && process_.running()) {
+    if (!stop_ && process_.running()) {
         (void)process_.send("stop");
-        (void)waitFor("bestmove", Clock::now() + std::chrono::seconds(2), [](const std::string&) {});
-    } else if (stop_late && !stop_ && process_.running()) {
-        (void)process_.send("stop");
-        if (waitFor("bestmove", Clock::now() + std::chrono::seconds(1), each, &move)) return move;
+        pending_move_ = true;
+        if (interrupted) {
+            (void)drainSearch();
+        } else if (stop_late && waitFor("bestmove", Clock::now() + std::chrono::seconds(1), each, &move)) {
+            pending_move_ = false;
+            return move;
+        }
     }
     return std::nullopt;
 }

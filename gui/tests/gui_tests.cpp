@@ -1146,6 +1146,35 @@ TEST_CASE("the 960 Chess960 starting positions: 518 is the usual one, all differ
     CHECK(seen.size() == 960);
 }
 
+TEST_CASE("engine lists: a group finds the personalities sharing one program (#258, #259)") {
+    const ScratchDir dir("personalities");
+    std::ofstream(dir / "rodent") << "x";
+    auto entries = nlohmann::json::array();
+    for (int i = 0; i < 154; ++i) {
+        entries.push_back({{"name", "Personality " + std::to_string(i)},
+                           {"cmd", "rodent"},
+                           {"args", "--uci"},
+                           {"options", nlohmann::json::array({{"Personality", std::to_string(i)}})},
+                           {"groups", {"All players", i % 2 ? "Club" : "Masters", "All players", ""}},
+                           {"elo", 1500 + i}});
+    }
+    std::ofstream(dir / "engines.json") << entries;
+    const auto result = importEngineList(dir / "engines.json");
+    REQUIRE(result.engines.size() == 154);
+    const auto& last = result.engines.back();
+    CHECK(last.elo == 1653);
+    CHECK(last.args == "--uci");
+    REQUIRE(last.options.size() == 1);
+    CHECK(last.options.front().first == "Personality");
+    CHECK(last.options.front().second == "153");
+    CHECK(last.groups == std::vector<std::string>{"All players", "Club"});
+    CHECK(engineMatches(last, "club"));
+    CHECK_FALSE(engineMatches(last, "Masters"));
+    CHECK(engineMatches(last, "personality 153"));
+    CHECK(std::count_if(result.engines.begin(), result.engines.end(),
+                        [](const auto& e) { return engineMatches(e, "MASTERS"); }) == 77);
+}
+
 TEST_CASE("engine lists of ChessGUI, cutechess and Arena are imported") {
     const ScratchDir dir("import");
     fs::create_directories(dir / "engines" / "fruit");

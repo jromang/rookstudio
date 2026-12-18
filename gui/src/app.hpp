@@ -3024,6 +3024,7 @@ class App {
     // analysis's own; else analysisColour's.
     [[nodiscard]] ImU32 reviewColour(std::size_t index, const std::string& engine) const;
     bool side_menu_open_    = false;                     // "+ An engine" opens at the next frame (Ctrl+K)
+    char side_search_[128]{};
     int side_menu_pick_     = 0;                         // the engine Enter adds, among those the menu offers
     int side_engine_menu_   = -1;                        // that engine's menu opens at the next frame (Ctrl+K)
     bool side_threads_open_ = false;                     // the analysis's threads open at the next frame (Ctrl+K)
@@ -6303,6 +6304,7 @@ class App {
     std::future<std::vector<std::pair<std::string, tour::FileFingerprint>>> fingerprints_;  // by program
     bool refresh_programs_again_ = false;  // asked while the CRCs were read
     std::string engine_search_;
+    bool engine_by_elo_ = false;
     std::string engine_group_;  // shown group, empty = all
     int engine_status_ = 0;     // shown: 0 all, 1 works, 2 failed or changed, 3 not checked, 4 missing, 5 WinBoard
     std::set<std::string> engine_marked_;    // several engines chosen (Ctrl or Shift click), by name

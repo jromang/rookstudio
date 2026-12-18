@@ -72,6 +72,16 @@ void collectJson(const nlohmann::json& node, const fs::path& base, ImportResult&
         e.name              = jsonText(node["name"]);
         const auto protocol = node.contains("protocol") ? jsonText(node["protocol"]) : "uci";
         e.protocol          = isWinboard(protocol) ? "xboard" : "uci";
+        if (node.contains("groups") && node["groups"].is_array()) {
+            for (const auto& group : node["groups"]) {
+                if (!group.is_string()) continue;
+                auto name = trim(group.get<std::string>());
+                if (!name.empty() && std::find(e.groups.begin(), e.groups.end(), name) == e.groups.end())
+                    e.groups.push_back(std::move(name));
+            }
+        }
+        if (node.contains("elo") && node["elo"].is_number_integer() && node["elo"] > 0 && node["elo"] <= 5000)
+            e.elo = node["elo"].get<int>();
         // cutechess puts arguments after the program in the command; a quoted program may contain spaces.
         std::string program = command, args;
         if (!command.empty() && command.front() == '"') {
@@ -90,11 +100,18 @@ void collectJson(const nlohmann::json& node, const fs::path& base, ImportResult&
         const auto from = e.dir.empty() ? base : fs::path(e.dir);
         e.cmd           = resolve(from, program).lexically_normal().string();
         e.args          = std::move(args);
+        if (node.contains("cmd") && node.contains("args") && node["args"].is_string() && e.args.empty())
+            e.args = node["args"].get<std::string>();
         if (node.contains("arguments") && node["arguments"].is_array()) {
             for (const auto& a : node["arguments"]) e.args += (e.args.empty() ? "" : " ") + jsonText(a);
         }
         if (node.contains("options") && node["options"].is_array()) {
             for (const auto& o : node["options"]) {
+                // Native engines.json stores the options that distinguish personalities as [name, value].
+                if (o.is_array() && o.size() == 2 && o[0].is_string() && o[1].is_string()) {
+                    e.options.emplace_back(o[0].get<std::string>(), o[1].get<std::string>());
+                    continue;
+                }
                 if (!o.is_object() || !o.contains("name")) continue;
                 const auto& value = o.contains("value") ? o["value"] : o.contains("default") ? o["default"] : o["name"];
                 if (o.contains("value")) e.options.emplace_back(jsonText(o["name"]), jsonText(value));

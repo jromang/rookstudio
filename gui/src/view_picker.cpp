@@ -63,14 +63,6 @@ std::string engineProblem(const EngineEntry& e, bool& bad) {
     return "";
 }
 
-// The search of the library: the name, the name the engine gives, its author, program and notes, and its groups.
-bool libraryMatches(const EngineEntry& e, const std::string& needle) {
-    if (engineMatches(e, needle)) return true;
-    const auto n = lower(needle);
-    return std::any_of(e.groups.begin(), e.groups.end(),
-                       [&](const auto& g) { return lower(g).find(n) != std::string::npos; });
-}
-
 const char* LIBRARY_PAYLOAD     = "FCG_LIBRARY";
 const char* PARTICIPANT_PAYLOAD = "FCG_PARTICIPANT";
 
@@ -570,7 +562,7 @@ bool App::participantPicker() {
     std::vector<int> rows;
     for (int i = 0; i < static_cast<int>(engines_.size()); ++i) {
         const auto& e = engines_[i];
-        if (e.inactive || !libraryMatches(e, lib.search)) continue;
+        if (e.inactive || !engineMatches(e, lib.search)) continue;
         if (!lib.group.empty() && std::find(e.groups.begin(), e.groups.end(), lib.group) == e.groups.end()) continue;
         rows.push_back(i);
     }

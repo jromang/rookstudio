@@ -64,7 +64,7 @@ struct CheckResult {
 [[nodiscard]] bool sameEngine(const EngineEntry& a, const EngineEntry& b);
 
 // What the engine searches look in besides the engine's name: the name the engine reports, its author, its program
-// and the notes, one per line.
+// and the notes and groups, one per line.
 [[nodiscard]] std::string engineSearchText(const EngineEntry& entry);
 
 // The engine's name or its engineSearchText() contains `needle`, letter case aside. An empty needle takes every engine.

@@ -801,6 +801,7 @@ void App::drawEngines() {
         }
     }
     std::sort(groups.begin(), groups.end());
+    if (!std::binary_search(groups.begin(), groups.end(), engine_group_)) engine_group_.clear();
     {
         char buffer[128];
         const auto n = std::min(engine_search_.size(), sizeof(buffer) - 1);
@@ -813,7 +814,7 @@ void App::drawEngines() {
 
         const float half = (ImGui::GetContentRegionAvail().x - ImGui::GetStyle().ItemSpacing.x) / 2;
         if (!groups.empty()) {
-            ImGui::SetNextItemWidth(half);
+            ImGui::SetNextItemWidth(-FLT_MIN);
             if (ImGui::BeginCombo("##engine_group", engine_group_.empty() ? TR("All groups") : engine_group_.c_str())) {
                 if (ImGui::Selectable(TR("All groups"), engine_group_.empty())) engine_group_.clear();
                 for (const auto& g : groups) {
@@ -821,12 +822,17 @@ void App::drawEngines() {
                 }
                 ImGui::EndCombo();
             }
-            ImGui::SameLine();
         }
         const char* statuses[] = {TR("Every state"),     TR("Works"),    TR("Failed or changed"), TR("Not checked"),
                                   TR("Program missing"), TR("WinBoard"), TR("Inactive")};
-        ImGui::SetNextItemWidth(groups.empty() ? -FLT_MIN : half);
+        ImGui::SetNextItemWidth(half);
         ImGui::Combo("##engine_status", &engine_status_, statuses, IM_ARRAYSIZE(statuses));
+        ImGui::SameLine();
+        const char* order[] = {TR("Name"), TR("Elo")};
+        int sort            = engine_by_elo_ ? 1 : 0;
+        ImGui::SetNextItemWidth(-FLT_MIN);
+        if (ImGui::Combo("##engine_order", &sort, order, IM_ARRAYSIZE(order))) engine_by_elo_ = sort == 1;
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s %s", TR("Order:"), order[sort]);
     }
 
     // The engines several actions apply to.
@@ -884,7 +890,7 @@ void App::drawEngines() {
     }
 
     ImGui::Separator();
-    // In alphabetical order; engines_ keeps the order they were added in, which the indexes follow.
+    // Sort only the visible indices. engines_ keeps the order they were added in, which the indexes follow.
     std::vector<int> shown;
     for (int i = 0; i < static_cast<int>(engines_.size()); ++i) {
         const auto& e = engines_[i];
@@ -903,8 +909,10 @@ void App::drawEngines() {
                                   : true;
         if (keep) shown.push_back(i);
     }
-    std::stable_sort(shown.begin(), shown.end(),
-                     [&](int a, int b) { return lessCaseInsensitive(engines_[a].name, engines_[b].name); });
+    std::stable_sort(shown.begin(), shown.end(), [&](int a, int b) {
+        if (engine_by_elo_ && engines_[a].elo != engines_[b].elo) return engines_[a].elo > engines_[b].elo;
+        return lessCaseInsensitive(engines_[a].name, engines_[b].name);
+    });
     bool remove_one = false, duplicate_asked = false;
     int inactive_asked = -1;  // from the right click's menu: 1 inactive, 0 active again
 
@@ -950,7 +958,8 @@ void App::drawEngines() {
             ImGui::TextUnformatted(mark);
             ImGui::PopStyleColor();
             ImGui::SameLine();
-            const auto label  = fmt::format("{}{}##engine{}", e.name, tag, i);
+            const auto rating = engine_by_elo_ && e.elo > 0 ? fmt::format("{}  ", e.elo) : std::string();
+            const auto label  = fmt::format("{}{}{}##engine{}", rating, e.name, tag, i);
             const bool marked = engine_marked_.count(e.name) > 0;
             if (e.inactive) ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
             const bool clicked = ImGui::Selectable(label.c_str(), selected_engine_ == i || marked);
@@ -961,7 +970,7 @@ void App::drawEngines() {
                 const auto where  = m ? (m->name.empty() ? m->host : m->name) : std::string("?");
                 const float size  = ImGui::GetFontSize();
                 const ImVec2 min  = ImGui::GetItemRectMin();
-                const float x     = min.x + ImGui::CalcTextSize(fmt::format("{}{}", e.name, tag).c_str()).x + size * 0.6f;
+                const float x     = min.x + ImGui::CalcTextSize(label.c_str(), nullptr, true).x + size * 0.6f;
                 const float mid   = min.y + ImGui::GetTextLineHeight() * 0.5f;
                 auto* dl          = ImGui::GetWindowDrawList();
                 ui::drawIcon(dl, ui::Icon::Server, ImVec2(x + size * 0.4f, mid), size * 0.8f, ui::MUTED);

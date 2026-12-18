@@ -16,8 +16,8 @@
 #include "app.hpp"
 #include "board_text.hpp"
 #include "engine_lines.hpp"
+#include "engines.hpp"
 #include "i18n.hpp"
-#include "keyboard.hpp"
 #include "notation_view.hpp"
 #include "ui.hpp"
 #include "widgets.hpp"
@@ -358,14 +358,14 @@ void App::drawSideBySide() {
             const bool full = list.size() >= MAX_SIDE_ENGINES;
             if (ui::iconButton("side_add", ui::Icon::Plus, add, !full) || std::exchange(side_menu_open_, false)) {
                 side_menu_pick_ = 0;
+                side_search_[0] = 0;
                 side_installed_.clear();
                 ImGui::OpenPopup("##add_engine");
             }
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
                 ImGui::SetTooltip("%s", full ? TR("Four engines at most side by side: remove one first.")
                                              : TR("Another engine of the library analyses beside the others."));
-            const ImVec2 under(ImGui::GetItemRectMax().x, ImGui::GetItemRectMax().y + px(4));
-            if (ImGui::IsPopupOpen("##add_engine")) ImGui::SetNextWindowPos(under, ImGuiCond_Always, ImVec2(1, 0));
+            // Let ImGui fit the popup above the button when there is too little room below it.
             drawAddEngineMenu();
             ImGui::SameLine();
             if (ui::iconButton("side_analyse", b.analysing ? ui::Icon::Stop : ui::Icon::Analyse, analyse))
@@ -814,9 +814,27 @@ void App::drawAnalysisThreadsPopup() {
 
 void App::drawAddEngineMenu() {
     if (!ImGui::BeginPopup("##add_engine")) return;
-    auto& b         = board_;
-    const auto list = analysisEngines(b.settings);
-    const bool full = list.size() >= MAX_SIDE_ENGINES;
+    auto& b            = board_;
+    const auto list    = analysisEngines(b.settings);
+    const bool full    = list.size() >= MAX_SIDE_ENGINES;
+    const float width  = px(380);
+    const bool opening = ImGui::IsWindowAppearing();
+    ImGui::TextDisabled("%s", TR("The library"));
+    if (opening || (!ImGui::IsAnyItemActive() && !ImGui::IsMouseDown(ImGuiMouseButton_Left)))
+        ImGui::SetKeyboardFocusHere();
+    ImGui::SetNextItemWidth(width);
+    // Keep the arrows in the search field. Otherwise Up also focuses Download (#259).
+    int direction    = 0;
+    const bool enter = ImGui::InputTextWithHint(
+        "##find", TR("Search"), side_search_, sizeof(side_search_),
+        ImGuiInputTextFlags_CallbackHistory | ImGuiInputTextFlags_EnterReturnsTrue,
+        [](ImGuiInputTextCallbackData* data) {
+            *static_cast<int*>(data->UserData) = data->EventKey == ImGuiKey_UpArrow ? -1 : 1;
+            return 0;
+        },
+        &direction);
+    const bool filtered = ImGui::IsItemEdited();
+    if (filtered) side_menu_pick_ = 0;
     // The library's engines: those of the analysis ticked, the others offered, Enter adding the one picked.
     struct Row {
         const EngineEntry* engine;
@@ -826,75 +844,102 @@ void App::drawAddEngineMenu() {
     std::vector<std::size_t> offered;  // rows that can be added
     for (const auto& e : engines_) {
         const bool in = std::any_of(list.begin(), list.end(), [&](const SideEngine& s) { return s.engine == e.name; });
-        if (e.inactive && !in) continue;
+        if ((e.inactive && !in) || !engineMatches(e, side_search_)) continue;
         if (!in) offered.push_back(rows.size());
         rows.push_back({&e, in});
     }
     if (!offered.empty()) {
-        if (ImGui::IsKeyPressed(ImGuiKey_DownArrow))
-            side_menu_pick_ = (side_menu_pick_ + 1) % static_cast<int>(offered.size());
-        if (ImGui::IsKeyPressed(ImGuiKey_UpArrow))
-            side_menu_pick_ =
-                (side_menu_pick_ + static_cast<int>(offered.size()) - 1) % static_cast<int>(offered.size());
-        side_menu_pick_ = std::clamp(side_menu_pick_, 0, static_cast<int>(offered.size()) - 1);
+        const int n     = static_cast<int>(offered.size());
+        side_menu_pick_ = (side_menu_pick_ + direction + n) % n;
     }
-    // When an engine was installed, as far as the library tells.
-    if (side_installed_.empty()) {
-        if (!picker_.installed_read) {
-            picker_.installed_read = true;
-            picker_.installed      = catalogue::loadInstalled(storage_.root());
-        }
-        for (const auto& r : rows) {
-            std::optional<std::time_t> when;
-            for (const auto& i : picker_.installed)
-                if (!r.engine->catalogue.empty() && i.id == r.engine->catalogue && i.program == r.engine->cmd)
-                    when = static_cast<std::time_t>(i.installed);
-            if (!when && r.engine->machine.empty()) {
-                std::error_code ec;
-                const auto written = std::filesystem::last_write_time(r.engine->cmd, ec);
-                if (!ec)
-                    when = std::chrono::system_clock::to_time_t(
-                        std::chrono::time_point_cast<std::chrono::system_clock::duration>(
-                            std::chrono::file_clock::to_sys(written)));
-            }
-            side_installed_[r.engine->name] = when ? trf("installed {}", ui::dayText(*when)) : std::string();
-        }
-        side_installed_[""] = "";  // read for this opening of the menu, even without engines
+    if (!picker_.installed_read) {
+        picker_.installed_read = true;
+        picker_.installed      = catalogue::loadInstalled(storage_.root());
     }
-
-    ImGui::TextDisabled("%s", TR("The library"));
     std::optional<std::string> chosen;
-    const float width = px(380);
-    for (std::size_t k = 0; k < rows.size(); ++k) {
-        const auto& r = rows[k];
-        ImGui::PushID(static_cast<int>(k));
-        const bool picked  = !r.in && !offered.empty() && offered[static_cast<std::size_t>(side_menu_pick_)] == k;
-        std::string detail = r.in ? std::string(TR("in the analysis")) : side_installed_[r.engine->name];
-        if (searchesOnGpu(*r.engine)) detail += std::string(detail.empty() ? "" : " · ") + TR("GPU");
-        const ImVec2 p = ImGui::GetCursorScreenPos();
-        ImGui::BeginDisabled(r.in || full);
-        if (ImGui::Selectable("##row", picked, 0, ImVec2(width, ImGui::GetTextLineHeight() + px(6))))
-            chosen = r.engine->name;
-        ImGui::EndDisabled();
-        if (full && !r.in && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-            ImGui::SetTooltip("%s", TR("Four engines at most side by side: remove one first."));
-        auto* dl         = ImGui::GetWindowDrawList();
-        const ImU32 text = ImGui::GetColorU32(r.in || full ? ImGuiCol_TextDisabled : ImGuiCol_Text);
-        const float ty   = p.y + px(3);
-        dl->AddText(ImVec2(p.x + px(4), ty), text, r.engine->name.c_str());
-        dl->AddText(ImVec2(p.x + px(4.6f), ty), text, r.engine->name.c_str());
-        if (!detail.empty()) {
-            const float x = p.x + px(4) + ImGui::CalcTextSize(r.engine->name.c_str()).x + px(6);
-            dl->AddText(ImVec2(x, ty), ImGui::GetColorU32(ImGuiCol_TextDisabled), ("· " + detail).c_str());
+    const float height  = ImGui::GetTextLineHeight() + px(6);
+    const float step    = height + ImGui::GetStyle().ItemSpacing.y;
+    const int count     = static_cast<int>(rows.size());
+    const float visible = std::clamp(count, 1, 9) * step;
+    ImGui::BeginChild("##library", ImVec2(width, visible));
+    if (opening || filtered) ImGui::SetScrollY(0);
+    if (rows.empty()) ImGui::TextDisabled("%s", TR("Nothing found."));
+    const float row_width = ImGui::GetContentRegionAvail().x;
+    const auto& io        = ImGui::GetIO();
+    // Mouse and keyboard share one cursor. A stationary mouse must not undo an arrow key.
+    if (!direction && !filtered && ImGui::IsWindowHovered() &&
+        (io.MouseDelta.x || io.MouseDelta.y || io.MouseWheel || ImGui::IsMouseClicked(0))) {
+        const float y = io.MousePos.y - ImGui::GetCursorScreenPos().y + ImGui::GetStyle().ItemSpacing.y * 0.5f;
+        if (y >= 0 && y < count * step && io.MousePos.x < ImGui::GetCursorScreenPos().x + row_width) {
+            const auto row = static_cast<std::size_t>(y / step);
+            const auto it  = std::lower_bound(offered.begin(), offered.end(), row);
+            if (it != offered.end() && *it == row) side_menu_pick_ = static_cast<int>(it - offered.begin());
         }
-        const char* right = r.in ? "✓" : picked ? TR("Enter") : "";
-        if (*right) {
-            const float rw = ImGui::CalcTextSize(right).x;
-            dl->AddText(ImVec2(p.x + width - rw - px(6), ty), ImGui::GetColorU32(ImGuiCol_TextDisabled), right);
-        }
-        ImGui::PopID();
     }
-    if (!offered.empty() && !full && keyboard::enterPressed())
+    if (direction && !offered.empty()) {
+        const float top    = offered[side_menu_pick_] * step;
+        const float scroll = ImGui::GetScrollY();
+        if (top < scroll)
+            ImGui::SetScrollY(top);
+        else if (top + step > scroll + visible)
+            ImGui::SetScrollY(top + step - visible);
+    }
+    ImGuiListClipper clipper;
+    clipper.Begin(count, step);
+    while (clipper.Step()) {
+        for (int k = clipper.DisplayStart; k < clipper.DisplayEnd; ++k) {
+            const auto& r = rows[k];
+            if (!r.in && !side_installed_.contains(r.engine->name)) {
+                std::optional<std::time_t> when;
+                for (const auto& i : picker_.installed)
+                    if (!r.engine->catalogue.empty() && i.id == r.engine->catalogue && i.program == r.engine->cmd)
+                        when = static_cast<std::time_t>(i.installed);
+                if (!when && r.engine->machine.empty()) {
+                    std::error_code ec;
+                    const auto written = std::filesystem::last_write_time(r.engine->cmd, ec);
+                    if (!ec)
+                        when = std::chrono::system_clock::to_time_t(
+                            std::chrono::time_point_cast<std::chrono::system_clock::duration>(
+                                std::chrono::file_clock::to_sys(written)));
+                }
+                side_installed_[r.engine->name] = when ? trf("installed {}", ui::dayText(*when)) : std::string();
+            }
+            ImGui::PushID(r.engine);
+            const bool picked  = !r.in && !offered.empty() &&
+                                 offered[static_cast<std::size_t>(side_menu_pick_)] == static_cast<std::size_t>(k);
+            std::string detail = r.in ? std::string(TR("in the analysis")) : side_installed_[r.engine->name];
+            if (searchesOnGpu(*r.engine)) detail += std::string(detail.empty() ? "" : " · ") + TR("GPU");
+            const ImVec2 p = ImGui::GetCursorScreenPos();
+            ImGui::BeginDisabled(r.in || full);
+            ImGui::PushStyleColor(ImGuiCol_HeaderHovered,
+                                  picked ? ImGui::GetStyleColorVec4(ImGuiCol_HeaderHovered) : ImVec4());
+            if (ImGui::Selectable("##row", picked, ImGuiSelectableFlags_NoAutoClosePopups, ImVec2(row_width, height)))
+                chosen = r.engine->name;
+            ImGui::PopStyleColor();
+            ImGui::EndDisabled();
+            if (full && !r.in && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                ImGui::SetTooltip("%s", TR("Four engines at most side by side: remove one first."));
+            auto* dl          = ImGui::GetWindowDrawList();
+            const ImU32 text  = ImGui::GetColorU32(r.in || full ? ImGuiCol_TextDisabled : ImGuiCol_Text);
+            const float ty    = p.y + px(3);
+            const char* right = r.in ? "✓" : picked ? TR("Enter") : "";
+            const float rw    = ImGui::CalcTextSize(right).x;
+            dl->PushClipRect(p, ImVec2(p.x + row_width - rw - px(10), p.y + height), true);
+            dl->AddText(ImVec2(p.x + px(4), ty), text, r.engine->name.c_str());
+            dl->AddText(ImVec2(p.x + px(4.6f), ty), text, r.engine->name.c_str());
+            if (!detail.empty()) {
+                const float x = p.x + px(4) + ImGui::CalcTextSize(r.engine->name.c_str()).x + px(6);
+                dl->AddText(ImVec2(x, ty), ImGui::GetColorU32(ImGuiCol_TextDisabled), ("· " + detail).c_str());
+            }
+            dl->PopClipRect();
+            if (*right) {
+                dl->AddText(ImVec2(p.x + row_width - rw - px(6), ty), ImGui::GetColorU32(ImGuiCol_TextDisabled), right);
+            }
+            ImGui::PopID();
+        }
+    }
+    ImGui::EndChild();
+    if (!chosen && !offered.empty() && !full && enter)
         chosen = rows[offered[static_cast<std::size_t>(side_menu_pick_)]].engine->name;
     ImGui::Separator();
     if (ImGui::Selectable(TR("Download an engine…"), false, 0, ImVec2(width, 0))) {

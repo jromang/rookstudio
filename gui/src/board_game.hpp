@@ -288,6 +288,8 @@ class EnginePlayer {
     void quit();
 
    private:
+    bool pending_move_ = false;  // stop sent, still owed a bestmove (#260)
+    bool drainSearch();
     bool ready(std::chrono::milliseconds timeout);
     // The search sent: its move within `budget` (go()).
     std::optional<std::string> search(std::chrono::milliseconds budget,

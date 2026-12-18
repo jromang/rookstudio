@@ -389,6 +389,46 @@ TEST_CASE("voice: the French packs decoded, a sentence their clips end to end" *
         for (const float v : sound) peak = std::max(peak, std::abs(v));
         CHECK(peak > 0.2f);
         CHECK(peak <= 1.0f);
+        // #133: the quiet edges inside the indexed spans are all that separates two words.
+        // Measure the actual decoded sound, allowing for the Opus encoder at either edge.
+        const auto pause = [&](const char* left, const char* right) {
+            CAPTURE(left);
+            CAPTURE(right);
+            const auto a       = voice::sentence(*decoded, {left}, missing);
+            const auto b       = voice::sentence(*decoded, {right}, missing);
+            const auto audible = [](float x) { return std::abs(x) > 0.02f; };
+            const auto end     = std::find_if(a.rbegin(), a.rend(), audible);
+            const auto start   = std::find_if(b.begin(), b.end(), audible);
+            REQUIRE(end != a.rend());
+            REQUIRE(start != b.end());
+            const auto gap = (end - a.rbegin()) + (start - b.begin());
+            CHECK(gap >= voice::RATE * 90 / 1000);
+            CHECK(gap <= voice::RATE * 200 / 1000);
+        };
+        pause("piece.R", "file.a");
+        pause("file.a", "takes");
+        pause("takes", "sq.e5.end");
+        pause("piece.R", "rank.8");
+        pause("rank.8", "takes");
+        pause("takes", "sq.a4.end");
+        pause("piece.N", "sq.e5.mid");
+        pause("sq.e5.mid", "check");
+        // Both parts of g7 must be audible, separated by a short breath.
+        for (const auto* id : {"sq.g7.mid", "sq.g7.end"}) {
+            CAPTURE(id);
+            const auto square = voice::sentence(*decoded, {id}, missing);
+            REQUIRE(square.size() > voice::RATE / 2);
+            // Exclude the quiet edges at the start and end.
+            const auto margin = voice::RATE / 5;
+            int quiet = 0, longest = 0;
+            for (auto it = square.begin() + margin; it != square.end() - margin; ++it) {
+                quiet   = std::abs(*it) < 0.02f ? quiet + 1 : 0;
+                longest = std::max(longest, quiet);
+            }
+            CHECK(longest >= voice::RATE * 45 / 1000);
+            CHECK(longest <= voice::RATE * 160 / 1000);
+        }
+
         // A clip the pack lacks: no sentence, the clip named.
         CHECK(voice::sentence(*decoded, {"piece.N", "nothing"}, missing).empty());
         CHECK(missing == "nothing");

@@ -54,6 +54,16 @@ list in `generated/voice_files.cpp`), with the phrasebook for the words the inte
 left out, and its language says it has no voice. `"checked": false` (no native speaker has listened to it yet) shows
 "not yet checked by ear" beside the voice.
 
+For the French packs (#133), the packer pads the edges of the move clips, counting the quiet samples already
+there. The pause between a rook and its file or rank is about 130 ms, and the pause before check about 160 ms.
+The 120 ms between clips in the stream is outside the indexed spans and never played. The isolated e is shortened
+and faded. For e5 and g7, each voice uses its own separate letter and number recordings, with a short pause between
+them. The two forms of those squares share the same recording and differ in their trailing pause.
+
+To rebuild from a complete set of the original WAVs, run
+`python tools/voices/make_voices.py --work DIR --langs fr --pack-only` with NumPy, SoundFile and FFmpeg.
+The source WAVs remain unchanged. The voice tests measure the pauses after decoding both embedded streams.
+
 A pack is decoded at its first use (a sentence to say, the sounds' Try, a game followed where the voice is ticked),
 in the background, by the program's FFmpeg (the native Opus decoder and the Ogg demuxer of #186, read from memory),
 into 16-bit mono samples at 24 kHz (Opus at 24 kbit/s keeps nothing above 12 kHz): the language of the interface and

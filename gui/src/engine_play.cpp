@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <charconv>
 #include <cmath>
 #include <cstdlib>
 #include <fstream>
@@ -11,6 +12,7 @@
 #include <fmt/include/fmt/format.h>
 
 #include "console.hpp"
+#include "engines.hpp"
 #include "i18n.hpp"
 #include "profile_entries.hpp"
 #include "storage.hpp"
@@ -175,13 +177,120 @@ const PlayWayInfo& playWayInfo(PlayWay way) {
     return playWays().front();
 }
 
-Strength strengthFor(const PlaySettings& settings, const EngineEntry& engine) {
-    if (settings.full) return {};
-    if (const auto range = eloRange(engine)) return {std::clamp(settings.elo, range->min, range->max), 0};
-    return {0, static_cast<uint64_t>(std::clamp(settings.nodes, NODE_STEPS.front(), NODE_STEPS.back()))};
+std::optional<LevelOption> levelOption(const EngineEntry& engine, const UciOptionInfo& o) {
+    if (o.type != "spin" || o.name.empty() || o.name == "UCI_Elo" || o.name == "UCI_LimitStrength" ||
+        o.name == "Hash" || o.name == "Threads" || o.name == "MultiPV" || o.name == "Move Overhead")
+        return std::nullopt;
+    const auto parse = [](const std::string& text, int& value) {
+        const auto end      = text.data() + text.size();
+        const auto [at, ec] = std::from_chars(text.data(), end, value);
+        return ec == std::errc{} && at == end;
+    };
+    LevelOption result{o.name, 0, 0, 0};
+    // SliderInt requires both bounds to fit in half the signed range.
+    if (!parse(o.min, result.min) || !parse(o.max, result.max) || result.min >= result.max ||
+        result.min < INT32_MIN / 2 || result.max > INT32_MAX / 2)
+        return std::nullopt;
+    const auto* saved = engine.option(o.name);
+    if (!parse(saved ? *saved : o.default_value, result.value)) result.value = result.min;
+    result.value = std::clamp(result.value, result.min, result.max);
+    return result;
+}
+
+std::optional<LevelOption> strengthOption(const EngineEntry& engine) {
+    for (const auto& o : engine.uci_options) {
+        if (!engine.strength_option.empty()) {
+            if (o.name == engine.strength_option) return levelOption(engine, o);
+            continue;
+        }
+        std::string name = o.name;
+        for (auto& c : name) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+        if (name == "skill level" || name == "strength" || name == "strength (sop)" || name == "sop")
+            if (auto level = levelOption(engine, o)) return level;
+    }
+    return std::nullopt;
+}
+
+bool supportsNodes(const EngineEntry& e) { return e.protocol == "xboard" ? e.wb_nps : !isWinboard(e); }
+
+bool supportsDepth(const EngineEntry& e) { return e.protocol == "xboard" || !isWinboard(e); }
+
+StrengthMode strengthMode(const PlaySettings& s, const EngineEntry& e) {
+    using M = StrengthMode;
+    if (s.at_level && eloRange(e)) return M::Elo;
+    if (s.at_level && s.method == M::Time) return M::Library;
+    switch (s.method) {
+        case M::Time:
+        case M::Library:
+            return s.method;
+        case M::Nodes:
+            if (supportsNodes(e)) return M::Nodes;
+            break;
+        case M::Depth:
+            if (supportsDepth(e)) return M::Depth;
+            break;
+        case M::Level:
+            if (strengthOption(e)) return M::Level;
+            break;
+        case M::Elo:
+        case M::Auto:
+            break;
+    }
+    if (eloRange(e)) return M::Elo;
+    if (strengthOption(e)) return M::Level;
+    return supportsNodes(e) ? M::Nodes : M::Library;
+}
+
+bool timedStrength(const PlaySettings& s) {
+    return !s.full && !s.at_level && s.method == StrengthMode::Time &&
+           (s.way == PlayWay::Engine || s.way == PlayWay::Tactics);
+}
+
+Strength strengthFor(const PlaySettings& s, const EngineEntry& engine) {
+    Strength strength;
+    if (s.full) return strength;
+    switch (strengthMode(s, engine)) {
+        case StrengthMode::Elo: {
+            const auto range = *eloRange(engine);
+            strength.elo     = std::clamp(s.elo, range.min, range.max);
+            break;
+        }
+        case StrengthMode::Level: {
+            const auto option = *strengthOption(engine);
+            strength.option   = option.name;
+            strength.level    = s.level_engine == engine.name && s.level_option == option.name
+                                    ? std::clamp(s.level, option.min, option.max)
+                                    : option.value;
+            break;
+        }
+        case StrengthMode::Depth:
+            strength.depth = std::clamp(s.depth, 1, 128);
+            break;
+        case StrengthMode::Nodes:
+            strength.nodes = static_cast<uint64_t>(std::clamp(s.nodes, NODE_STEPS.front(), NODE_STEPS.back()));
+            break;
+        case StrengthMode::Time:
+            strength.move_ms = std::clamp(s.move_ms, 100, 60000);
+            break;
+        case StrengthMode::Library:
+            strength.library = true;
+            break;
+        case StrengthMode::Auto:
+            break;  // resolved above
+    }
+    return strength;
 }
 
 void applyStrength(EngineEntry& engine, const Strength& strength) {
+    if (strength.library) return;
+    if (!strength.option.empty()) {
+        for (const auto& o : engine.uci_options) {
+            if (o.name != strength.option) continue;
+            if (const auto level = levelOption(engine, o))
+                engine.setOption(o.name, std::to_string(std::clamp(strength.level, level->min, level->max)));
+            break;
+        }
+    }
     const bool limit = std::any_of(engine.uci_options.begin(), engine.uci_options.end(),
                                    [](const UciOptionInfo& o) { return o.name == "UCI_LimitStrength"; });
     if (strength.elo > 0) {
@@ -196,6 +305,10 @@ void applyStrength(EngineEntry& engine, const Strength& strength) {
 std::string strengthText(const Strength& strength) {
     if (strength.maia > 0) return trf("like a player of {}", strength.maia);
     if (strength.practical) return TR("full strength, for practical chances");
+    if (strength.library) return TR("Engine settings");
+    if (strength.depth) return trf("Depth {}", strength.depth);
+    if (strength.move_ms) return timeControlText(fixedClock(strength.move_ms / 1000.0));
+    if (!strength.option.empty()) return fmt::format("{} {}", strength.option, strength.level);
     if (strength.elo > 0) return trf("Elo {}", strength.elo);
     if (strength.nodes > 0)
         return trn("{} node a move", "{} nodes a move", strength.nodes, ui::exactCount(strength.nodes));
@@ -207,6 +320,10 @@ std::string strengthTag(const Strength& strength) {
         return strength.maia_model.empty() ? fmt::format("Maia-3 {}", strength.maia)
                                            : fmt::format("Maia-3 {} {}", strength.maia_model, strength.maia);
     if (strength.practical) return "full, practical chances";
+    if (strength.library) return "library";
+    if (strength.depth) return fmt::format("depth {}", strength.depth);
+    if (strength.move_ms) return fmt::format("movetime {}", strength.move_ms);
+    if (!strength.option.empty()) return fmt::format("option {} {}", strength.option, strength.level);
     if (strength.elo > 0) return fmt::format("UCI_Elo {}", strength.elo);
     if (strength.nodes > 0) return fmt::format("nodes {}", strength.nodes);
     return "full";
@@ -551,7 +668,9 @@ std::string playClockText(const GameClock& c) { return plainClock(c) ? clockText
 
 std::array<GameClock, 2> playClocks(const PlaySettings& s, bool white) {
     auto mine         = s.clock;
-    const auto theirs = s.same_clock ? s.clock : s.engine_clock;
+    const auto theirs = timedStrength(s) ? fixedClock(std::clamp(s.move_ms, 100, 60000) / 1000.0)
+                        : s.same_clock   ? s.clock
+                                         : s.engine_clock;
     if (s.same_clock && s.clock.move_s > 0 && !s.fixed_too) mine = noClock();
     return white ? std::array<GameClock, 2>{mine, theirs} : std::array<GameClock, 2>{theirs, mine};
 }
@@ -627,6 +746,13 @@ bool writeKeptGame(const fs::path& folder, const KeptGame& g) {
     if (g.paused) j["paused"] = true;
     if (g.pauses > 0) j["pauses"] = g.pauses;
     if (g.counted) j["counted"] = true;
+    if (g.strength.depth) j["depth"] = g.strength.depth;
+    if (g.strength.move_ms) j["move_ms"] = g.strength.move_ms;
+    if (g.strength.library) j["library"] = true;
+    if (!g.strength.option.empty()) {
+        j["strength_option"] = g.strength.option;
+        j["level"]           = g.strength.level;
+    }
     if (g.strength.maia > 0) j["maia"] = g.strength.maia;  // a human-like opponent (#129)
     if (!g.strength.maia_model.empty()) j["maia_model"] = g.strength.maia_model;  // Maia-3's model (#252)
     if (g.strength.practical) j["practical"] = true;       // an engine playing for practical chances (#129)
@@ -665,6 +791,11 @@ std::optional<KeptGame> readKeptGame(const fs::path& folder) {
         g.settings       = j.at("settings").get<PlaySettings>();
         g.engine         = j.at("engine").get<std::string>();
         g.strength.elo   = j.value("elo", 0);
+        g.strength.depth      = std::clamp(j.value("depth", 0), 0, 128);
+        g.strength.move_ms    = std::clamp(j.value("move_ms", 0), 0, 60000);
+        g.strength.library    = j.value("library", false);
+        g.strength.option     = j.value("strength_option", std::string());
+        g.strength.level      = j.value("level", 0);
         g.strength.nodes = j.value("nodes", uint64_t{0});
         g.strength.maia  = j.value("maia", 0);
         g.strength.maia_model = j.value("maia_model", std::string());

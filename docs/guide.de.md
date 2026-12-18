@@ -5580,7 +5580,7 @@ Partien live auf Lichess gespielt wird, sagt die Seite das und startet keine Par
 [Fairplay](#fairplay)).
 
 ### Gegen eine Engine
-<!-- en: against-an-engine 5112241a -->
+<!-- en: against-an-engine 540fdca6 -->
 
 Die Wahl wird für die nächste Partie gespeichert: Einmal getroffen, genügt *Spielen* (Enter). Der Gegner, seine Stärke
 und seine Eröffnungen stehen links; Sie, das Ziel, die Vorgabe, die Hilfsmittel und Ihre Wertung rechts, *Spielen*
@@ -5594,12 +5594,16 @@ darunter.
   *Überlässt Ihnen Taktiken*, mit ihrer Stärke, ab und zu ein Zug, der Ihnen eine Taktik überlässt (siehe [Überlassene
   Taktiken](#überlassene-taktiken)). Eine Spielweise, die die Regeln ausschalten, ist ausgegraut, mit Begründung. Ohne
   Engine in der Bibliothek erscheinen die Chips trotzdem: *Wie ein Mensch* braucht keine.
-- **Stärke der Engine**: die Elo, die sie anstrebt (`UCI_Elo`, mit `UCI_LimitStrength`), auf ihrer eigenen Skala: ein
-  Anhaltspunkt, keine FIDE-Wertung. Eine Engine ohne diese Einstellung spielt stattdessen eine Anzahl Knoten pro Zug,
-  von 1 bis zu einer Million, weniger für ein schwächeres Spiel. *Volle Stärke* lässt sie in Bestform, was auch immer
-  ihre Karte begrenzt. *Auf Ihrem Niveau*, über dem Schieberegler, stellt die Elo auf Ihre Wertung gegen Engines ein und
-  folgt ihr (siehe [Ihre Wertung gegen Engines](#ihre-wertung-gegen-engines)). Wie ein Mensch treten die Wertung und
-  die Denkzeit von Maia-3 an die Stelle der Stärke; auf praktische Chancen spielt die Engine mit voller Stärke.
+- **Stärke der Engine**. Wählen Sie, wie Sie die Spielstärke einstellen. Mit `UCI_Elo` folgt die Engine auf Wunsch
+  Ihrer Wertung (siehe [Ihre Wertung gegen Engines](#ihre-wertung-gegen-engines)). *Niveau* verwendet die Skala der
+  Engine. Für 60 % bei `Strength (sop)` ist zum Beispiel kein Elo-Wert bekannt. Über *Option für die Spielstärke…*
+  wählen Sie auf der Engine-Karte unter *Stärke* eine andere numerische Option. Der unter Spielen gesetzte Wert gilt
+  nur für die Partie.
+  Die Tiefe begrenzt die Suche in Halbzügen, die Knotenzahl den Aufwand pro Zug. Die Uhr läuft in beiden Fällen
+  weiter. Lesen Sie die WinBoard-Engine erneut ein, um `nps` zu erkennen. Bei einem externen WB2UCI-Adapter
+  entfallen beide Möglichkeiten. *Zeit pro Zug* ersetzt nur die Uhr der Engine. *Engine-Einstellungen* behält die
+  Werte der Karte bei. *Volle Stärke* hebt die hier gewählten Grenzen auf und schaltet `UCI_LimitStrength` aus.
+  Maia-3 hat eine eigene Wertung und Bedenkzeit. Auf praktische Chancen spielt die Engine mit voller Stärke.
 - **Stil der Engine: ihre Eröffnungen**, was sie vor ihren eigenen Zügen spielt: *Eigene des Gegners* (kein Buch); *Ihre
   Datenbanken* (die dort am häufigsten gespielten Züge, in all Ihren Datenbanken mit Eröffnungsbaum oder in einer
   davon); *Ihr Repertoire* (die Züge, gegen die Sie sich vorbereitet haben, dann die Engine; Sie spielen die Farbe des

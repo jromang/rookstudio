@@ -134,6 +134,113 @@ TEST_CASE("play: the strength told to the engine") {
     CHECK(strengthText({}) == "full strength");
 }
 
+TEST_CASE("play: a native level is scoped to the selected option and the game copy (#256)") {
+    auto e = withOptions({{"UCI_Elo", "spin", "2200", "800", "2700", {}},
+                          {"UCI_LimitStrength", "check", "true", "", "", {}},
+                          {"Skill Level", "spin", "20", "0", "20", {}},
+                          {"Playing ability", "spin", "1", "-5", "5", {}},
+                          {"Invalid", "spin", "1", "1", "2x", {}}});
+    e.setOption("Skill Level", "12");
+    e.setOption("UCI_LimitStrength", "true");
+    PlaySettings s;
+    CHECK(strengthMode(s, e) == StrengthMode::Elo);
+    s.method = StrengthMode::Level;
+    CHECK(strengthTag(strengthFor(s, e)) == "option Skill Level 12");
+    s.level_engine      = e.name;
+    s.level_option      = "Skill Level";
+    s.level             = 0;
+    const auto selected = strengthFor(s, e);
+    CHECK_FALSE(selected.full());
+    auto copy = e;
+    applyStrength(copy, selected);
+    CHECK(*copy.option("Skill Level") == "0");
+    CHECK(*copy.option("UCI_LimitStrength") == "false");
+    CHECK(*e.option("Skill Level") == "12");
+    auto other = e;
+    other.name = "Another";
+    CHECK(strengthFor(s, other).level == 12);
+    e.strength_option = "Playing ability";
+    CHECK(strengthFor(s, e).level == 1);
+    s.level_option = e.strength_option;
+    s.level        = -10;
+    CHECK(strengthFor(s, e).level == -5);
+    e = nlohmann::json(e).get<EngineEntry>();
+    CHECK(e.strength_option == "Playing ability");
+    e.strength_option = "Invalid";
+    CHECK_FALSE(strengthOption(e));
+    CHECK(strengthMode(s, e) == StrengthMode::Elo);
+    e.strength_option = "Removed";
+    CHECK_FALSE(strengthOption(e));
+    s.method = StrengthMode::Library;
+    copy     = e;
+    applyStrength(copy, strengthFor(s, e));
+    CHECK(copy.options == e.options);
+    CHECK(strengthTag(strengthFor(s, e)) == "library");
+    s.full = true;
+    CHECK(strengthFor(s, e).full());
+}
+
+TEST_CASE("play: WinBoard limits follow the probe and the external adapter's own options (#256)") {
+    auto e     = withOptions({{"Strength (sop)", "spin", "100", "0", "100", {}}});
+    e.cmd      = "Wb2Uci.exe";
+    e.protocol = "uci";
+    PlaySettings s;
+    CHECK_FALSE(supportsNodes(e));
+    CHECK_FALSE(supportsDepth(e));
+    CHECK(strengthMode(s, e) == StrengthMode::Level);
+    s.method = StrengthMode::Nodes;
+    CHECK(strengthFor(s, e).nodes == 0);
+    e.uci_options.clear();
+    CHECK(strengthFor(s, e).library);
+    e.protocol = "xboard";
+    e.cmd      = "engine";
+    CHECK(supportsDepth(e));
+    CHECK_FALSE(supportsNodes(e));
+    e.wb_nps = true;
+    e        = nlohmann::json(e).get<EngineEntry>();
+    CHECK(strengthFor(s, e).nodes == 1000);
+    s.method = StrengthMode::Depth;
+    CHECK(strengthTag(strengthFor(s, e)) == "depth 6");
+    s.method  = StrengthMode::Time;
+    s.move_ms = 500;
+    s.clock   = {600, 5};
+    CHECK(strengthTag(strengthFor(s, e)) == "movetime 500");
+    CHECK(playClocks(s, true)[0].base_s == 600);
+    CHECK(playClocks(s, true)[1].move_s == 0.5);
+    CHECK(playClocks(s, false)[0].move_s == 0.5);
+    s.full = true;
+    CHECK(playClocks(s, true)[1].base_s == 600);
+    s.full = false;
+    s.way  = PlayWay::Human;
+    CHECK(playClocks(s, true)[1].base_s == 600);
+}
+
+TEST_CASE("play: settings and a resumed game keep the selected method and value (#256)") {
+    const ScratchDir dir("fcg-play-method");
+    const auto e = withOptions({{"Strength", "spin", "100", "0", "100", {}}});
+    KeptGame k;
+    k.engine                = e.name;
+    k.start_fen             = std::string(chess::constants::STARTPOS);
+    k.settings.level_engine = e.name;
+    k.settings.level_option = "Strength";
+    k.settings.level        = 68;
+    k.settings.move_ms      = 450;
+    k.settings.depth        = 9;
+    for (auto method :
+         {StrengthMode::Time, StrengthMode::Level, StrengthMode::Depth, StrengthMode::Library, StrengthMode::Nodes}) {
+        k.settings.method = method;
+        k.strength        = strengthFor(k.settings, e);
+        k.clocks          = playClocks(k.settings, true);
+        REQUIRE(writePlaySettings(dir, k.settings));
+        CHECK(strengthFor(readPlaySettings(dir), e) == k.strength);
+        REQUIRE(writeKeptGame(dir, k));
+        const auto read = readKeptGame(dir);
+        REQUIRE(read);
+        CHECK(read->strength == k.strength);
+        CHECK(read->settings.method == method);
+    }
+}
+
 TEST_CASE("play: the openings picked, at random or the most played, then the engine") {
     const std::string start(chess::constants::STARTPOS);
     const auto e4 = uciMove(start, "e2e4"), d4 = uciMove(start, "d2d4"), c4 = uciMove(start, "c2c4");

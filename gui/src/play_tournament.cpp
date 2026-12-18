@@ -454,6 +454,7 @@ PlaySettings tourPlaySettings(const PlayTournament& t, const TourGame& game, con
     if (opp.band <= 0) {
         s.engine         = opp.engine;
         s.variant_engine = opp.engine;
+        s.method         = StrengthMode::Elo;
         s.full           = opp.elo <= 0;
         if (opp.elo > 0) s.elo = opp.elo;
     }

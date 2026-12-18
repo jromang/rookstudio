@@ -5442,7 +5442,7 @@ su di essa. Mentre una delle sue partite si gioca in diretta su Lichess, la pagi
 contro un motore (si veda [Fair play](#fair-play)).
 
 ### Contro un motore
-<!-- en: against-an-engine 5112241a -->
+<!-- en: against-an-engine 540fdca6 -->
 
 La scelta viene conservata per la partita successiva: una volta fatta, basta *Gioca* (Invio). L'avversario, la sua forza
 e le sue aperture sono a sinistra; lei, l'obiettivo, l'handicap, gli aiuti e il suo rating a destra, con *Gioca* sotto.
@@ -5455,12 +5455,15 @@ e le sue aperture sono a sinistra; lei, l'obiettivo, l'handicap, gli aiuti e il 
   pratiche](#possibilità-pratiche)); *Lasciandole tattiche*, alla sua forza, ogni tanto una mossa che le lascia una
   tattica (si veda [Tattiche lasciate da trovare](#tattiche-lasciate-da-trovare)). Un modo che le regole disattivano è
   in grigio, con il motivo. Senza motori nella libreria, i chip compaiono comunque: *Come un umano* non ne ha bisogno.
-- **La sua forza**: l'Elo a cui mira (`UCI_Elo`, con `UCI_LimitStrength`), sulla sua scala: un'indicazione, non un Elo
-  FIDE. Un motore senza quell'impostazione gioca invece un numero di nodi per mossa, da 1 a un milione, meno per un
-  gioco più debole. *Piena forza* lo lascia al suo meglio, qualunque limite imponga la sua scheda. *Al suo livello*,
-  sopra il cursore, imposta l'Elo sul suo rating contro i motori e lo segue (si veda [Il suo rating contro i
-  motori](#il-suo-rating-contro-i-motori)). Come un umano, il rating di Maia-3 e il suo tempo di riflessione prendono il
-  posto della forza; per le possibilità pratiche, il motore gioca a piena forza.
+- **La sua forza**. Scelga come regolare la forza del motore. Con `UCI_Elo` può seguire il suo rating (veda [Il suo
+  rating contro i motori](#il-suo-rating-contro-i-motori)). *Livello* usa la scala del motore. Per esempio, non si
+  conosce l’Elo equivalente al 60% di `Strength (sop)`. Apra *Opzione di forza…* e selezioni un’altra opzione
+  numerica sotto *Forza* nella scheda del motore. Il valore scelto in Gioca vale solo per la partita.
+  La profondità limita la ricerca in semimosse e i nodi limitano il lavoro per mossa. In entrambi i casi l’orologio
+  rimane attivo. Rilegga il motore WinBoard per rilevare `nps`. Con un adattatore WB2UCI esterno entrambi i limiti
+  rimangono nascosti. *Tempo per mossa* sostituisce solo l’orologio del motore. *Impostazioni dei motori* conserva i
+  valori della scheda. *Piena forza* elimina i limiti scelti qui e disattiva `UCI_LimitStrength`. Maia-3 usa il
+  proprio rating e tempo di riflessione. Per le possibilità pratiche il motore gioca a piena forza.
 - **Il suo stile: le sue aperture**, ciò che gioca prima delle sue mosse: *Le proprie* (nessun libro); *I suoi database*
   (le mosse più giocate lì, in tutti i suoi database con un albero delle aperture o in uno di essi); *Il suo repertorio*
   (le mosse contro cui si è preparato, poi il motore; gioca il colore del repertorio, che sceglierlo imposta); *Le

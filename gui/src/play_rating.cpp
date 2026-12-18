@@ -81,7 +81,8 @@ NotCounted whyNotCounted(const CountFacts& f) {
         if (f.strength.maia <= 0 || (!model.empty() && !maia3Strength(f.strength.maia, model)))
             return NotCounted::Human;
     } else if (f.strength.elo <= 0) {
-        return f.strength.nodes > 0 ? NotCounted::Nodes : NotCounted::FullStrength;
+        if (f.strength.nodes > 0) return NotCounted::Nodes;
+        return f.strength.full() ? NotCounted::FullStrength : NotCounted::Uncalibrated;
     }
     // The game: as it comes, from the start.
     if (f.goal != PlayGoal::None) return NotCounted::Goal;
@@ -216,6 +217,8 @@ std::string countText(NotCounted why, PlayWay way, int strength, const std::stri
         case NotCounted::FullStrength:
         case NotCounted::Practical:
             return TR("Not counted: at full strength, its strength is not known on your scale.");
+        case NotCounted::Uncalibrated:
+            return TR("This setting has no measured Elo. The game will not count for your rating.");
         case NotCounted::Nodes:
             return trf(
                 "Not counted: {} plays a number of nodes a move, not an Elo: its strength is not known on your "

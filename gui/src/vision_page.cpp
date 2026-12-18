@@ -344,12 +344,14 @@ void VisionPage::startBlindfold() {
     you.name = humanName();
     BoardMatchSetup setup;
     const bool white = run->you == chess::Color::WHITE;
+    setup.depth[white ? 1 : 0] = strength.depth;
     setup.nodes      = white ? std::array<uint64_t, 2>{0, strength.nodes} : std::array<uint64_t, 2>{strength.nodes, 0};
     setup.book       = app_.playBook(white ? chess::Color::BLACK : chess::Color::WHITE, run->rng);
     setup.first      = white ? you.name : engine.name;
     setup.second     = white ? engine.name : you.name;
     // The user's clock is long, the engine's short: a game seen in the head is not a race.
-    const GameClock slow{3600.0, 30.0}, fast{60.0, 1.0};
+    const GameClock slow{3600.0, 30.0};
+    const auto fast    = strength.move_ms ? fixedClock(strength.move_ms / 1000.0) : GameClock{60.0, 1.0};
     setup.first_clock  = white ? slow : fast;
     setup.second_clock = white ? fast : slow;
     setup.fen          = std::string(chess::constants::STARTPOS);

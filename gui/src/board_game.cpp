@@ -1424,7 +1424,9 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             }
             if (book_move) stopPonder();
             const auto position  = positionOf(moves);
-            const auto withNodes = [&](std::string go) {
+            const auto withLimits = [&](std::string go) {
+                const int depth = setup.depth[g == 0 ? at : 1 - at];
+                if (depth > 0) go += fmt::format(" depth {}", depth);
                 if (nodes[at] > 0) go += fmt::format(" nodes {}", nodes[at]);
                 return go;
             };
@@ -1470,7 +1472,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     update([&](State& s) { s.paused = false; });
                     if (stop_) break;
                 }
-                const auto go        = withNodes(clockGo(controls, clock_ms, made, side, used));
+                const auto go        = withLimits(clockGo(controls, clock_ms, made, side, used));
                 const auto allowance = clockAllowance(controls[at], made[at], clock_ms[at]);
                 const auto budget =
                     allowance ? std::chrono::milliseconds(std::max<int64_t>(0, *allowance - used)) + CLOCK_MARGIN
@@ -1563,7 +1565,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     } else if (!stop_ && !resign_ && !takeback_ && !pause_) {
                         const auto checks =
                             std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - start).count();
-                        const auto go_now = withNodes(clockGo(controls, clock_ms, made, side, used + checks));
+                        const auto go_now = withLimits(clockGo(controls, clock_ms, made, side, used + checks));
                         move              = player.go(
                             position, go_now,
                             std::max(std::chrono::milliseconds(1), budget - std::chrono::milliseconds(checks)), info,
@@ -1797,7 +1799,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     const auto go = clockGo(controls, clock_ms, next, side);
                     auto line     = moves;
                     line.push_back(reply_uci);
-                    ponderer->ponder(positionOf(line), withNodes("go ponder" + go.substr(2)));
+                    ponderer->ponder(positionOf(line), withLimits("go ponder" + go.substr(2)));
                 } else {
                     expected.clear();
                 }

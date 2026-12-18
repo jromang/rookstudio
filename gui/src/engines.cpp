@@ -381,6 +381,7 @@ ProbeResult probeEngine(const EngineEntry& entry, const std::atomic_bool* interr
 
         for (const auto* line : engine.getStdoutLines()) {
             if (auto option = parseUciOption(toUtf8(line->line))) result.options.push_back(std::move(*option));
+            if (result.protocol == "xboard" && line->line == wb2uci::NPS_INFO) result.wb_nps = true;
             if (line->line == wb2uci::NO_REUSE_INFO) result.restart = true;
         }
 

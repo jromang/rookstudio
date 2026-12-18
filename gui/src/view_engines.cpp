@@ -14,9 +14,10 @@
 #include <tour/util.hpp>
 
 #include "app.hpp"
-#include "program_format.hpp"
 #include "engine_changes.hpp"
+#include "engine_play.hpp"
 #include "i18n.hpp"
+#include "program_format.hpp"
 #include "ui.hpp"
 
 namespace fcg {
@@ -598,6 +599,7 @@ void App::applyProbe() {
     e.id_name     = result.id_name;
     e.id_author   = result.id_author;
     e.uci_options = result.options;
+    e.wb_nps      = result.wb_nps;
     pruneOptions(e);
     if (first_probe) showWdlByDefault(e);
     if (first_probe && result.restart && !e.restart) {
@@ -1210,6 +1212,7 @@ void App::drawEngines() {
         int current         = e.protocol == "uci" ? 1 : e.protocol == "xboard" ? 2 : 0;
         ImGui::SetNextItemWidth(160.0f * ImGui::GetFontSize() / 16.0f);
         if (ImGui::Combo("##protocol", &current, names, 3)) {
+            e.wb_nps   = false;
             e.protocol = current == 1 ? "uci" : current == 2 ? "xboard" : "";
             changed    = true;
             startProbe(selected_engine_);
@@ -1293,6 +1296,39 @@ void App::drawEngines() {
     if (ImGui::SmallButton(TR("Its results…"))) showEngineCard(e.name);
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("%s", TR("Its card in Ratings: results, health and rating over every tournament."));
+
+    // This association belongs to the library. Only a game changes the value (#256).
+    if (chessBoard() &&
+        (!e.strength_option.empty() || std::any_of(e.uci_options.begin(), e.uci_options.end(),
+                                                   [&](const auto& o) { return levelOption(e, o).has_value(); }))) {
+        ui::label(TR("Strength"), label);
+        const auto level     = strengthOption(e);
+        const auto automatic = e.strength_option.empty() && level ? fmt::format("{} · {}", TR("Automatic"), level->name)
+                                                                  : std::string(TR("Automatic"));
+        ImGui::SetNextItemWidth(std::min(px(300), std::max(px(100), ImGui::GetContentRegionAvail().x - px(36))));
+        if (ImGui::BeginCombo("##strength_option",
+                              e.strength_option.empty() ? automatic.c_str() : e.strength_option.c_str())) {
+            if (ImGui::Selectable(TR("Automatic"), e.strength_option.empty())) {
+                e.strength_option.clear();
+                changed = true;
+            }
+            for (const auto& o : e.uci_options) {
+                if (!levelOption(e, o)) continue;
+                ImGui::PushID(o.name.c_str());
+                if (ImGui::Selectable(o.name.c_str(), e.strength_option == o.name)) {
+                    e.strength_option = o.name;
+                    changed           = true;
+                }
+                ImGui::PopID();
+            }
+            ImGui::EndCombo();
+        }
+        ui::help(
+            TR("Choose the numeric option that controls playing strength. Play changes its value for the game only."));
+        if (!e.strength_option.empty() && !level)
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s",
+                               TR("This option is no longer available. Choose another or Automatic."));
+    }
 
     // The logo can change while the engine plays: it is for the viewers.
     ImGui::EndDisabled();

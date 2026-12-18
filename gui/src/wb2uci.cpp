@@ -376,6 +376,7 @@ void Adapter::sendUciId() {
             to_gui_(fmt::format("option name {} type button", o.name));
         }
     }
+    if (feature("nps", false)) to_gui_(NPS_INFO);
     if (!feature("reuse", true)) to_gui_(NO_REUSE_INFO);
     to_gui_("uciok");
 }
@@ -478,6 +479,7 @@ void Adapter::newGame(const std::string& fen) {
     new_game_   = false;
     in_sync_    = true;
     level_sent_ = false;
+    node_clock_ = false;
     resigned_   = false;
     start_fen_  = fen;
     moves_.clear();
@@ -549,32 +551,39 @@ void Adapter::go(const std::vector<std::string>& tokens) {
     const auto movetime = goValue(tokens, "movetime");
     engine_colour_      = board_.sideToMove();
 
-    if (!level_sent_) {
-        level_sent_ = true;
+    // CECP nps replaces the engine's wall clock until "new". Give it one virtual
+    // second per move and keep the real deadline here, even with UCI clock tokens.
+    const auto nodes    = goValue(tokens, "nodes");
+    const bool simulate = nodes && *nodes > 0 && feature("nps", false);
+    if (node_clock_ && !simulate) {
+        newGame(gui_fen_);
+        sendMoves(gui_moves_);
+    }
+    if (nodes && !simulate)
+        info(mine || movetime ? "no nps feature: using the clock without a node limit"
+                              : "no nps feature: using one second per move without a node limit");
+    if (simulate) {
+        if (!node_clock_) to_engine_("st 1");
+        to_engine_(fmt::format("nps {}", *nodes));
+        node_clock_ = true;
+    } else if (!level_sent_) {
         if (movetime) {
             // Whole seconds, rounded down (it must not run over); "?" at the end of shorter ones.
             to_engine_(fmt::format("st {}", std::max(1LL, *movetime / 1000)));
         } else if (mine) {
             to_engine_(levelCommand(goValue(tokens, "movestogo").value_or(0), *mine, inc.value_or(0)));
-        } else if (const auto nodes = goValue(tokens, "nodes")) {
-            if (feature("nps", false)) {
-                to_engine_("st 1");
-                to_engine_(fmt::format("nps {}", *nodes));
-            } else {
-                info("the engine does not support a node limit (no nps feature): 1 second per move instead");
-                to_engine_("st 1");
-            }
         } else {
-            to_engine_("st 86400");  // depth only, or infinite
+            to_engine_(nodes ? "st 1" : "st 86400");
         }
-        if (const auto depth = goValue(tokens, "depth")) to_engine_(fmt::format("sd {}", *depth));
     }
+    level_sent_ = true;
+    if (const auto depth = goValue(tokens, "depth")) to_engine_(fmt::format("sd {}", *depth));
 
     // The clocks, in centiseconds, at least 1. Colours as WinBoard sends them to engines with colors=1 (the
     // default): the other colour before the clocks (a GNU Chess kludge), the engine's own before go.
     const bool colours = feature("colors", true);
     const auto own     = mine ? mine : movetime;
-    if (own && feature("time", true)) {
+    if (own && !simulate && feature("time", true)) {
         if (colours) to_engine_(white ? "black" : "white");
         to_engine_(fmt::format("time {}", std::max(1LL, *own / 10)));
         to_engine_(fmt::format("otim {}", std::max(1LL, theirs.value_or(*own) / 10)));
@@ -584,6 +593,8 @@ void Adapter::go(const std::vector<std::string>& tokens) {
     stale_     = false;
     move_deadline_.reset();
     if (movetime) move_deadline_ = now_ + std::chrono::milliseconds(*movetime);
+    else if (simulate && mine)
+        move_deadline_ = now_ + std::chrono::milliseconds(std::max(1LL, *mine - 50));
     to_engine_("go");
 }
 

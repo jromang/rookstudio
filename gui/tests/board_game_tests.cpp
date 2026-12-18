@@ -704,6 +704,30 @@ TEST_CASE("board game: the Board page's engine match keeps its clock, its tag an
     fs::remove_all(dir);
 }
 
+TEST_CASE("board game: a depth and a node limit reach the right sides alongside the clock (#256)") {
+    const ScratchDir dir("fcg-board-limits");
+    setVar("FCG_MOCK_LOG", (dir / "engine.log").string().c_str());
+    BoardMatchSetup setup;
+    setup.first       = "Depth";
+    setup.second      = "Nodes";
+    setup.first_clock = setup.second_clock = {60, 0};
+    setup.depth[0]                         = 6;
+    setup.nodes[1]                         = 3000;
+    setup.fen                              = std::string(chess::constants::STARTPOS);
+    std::string error;
+    BoardMatch match;
+    REQUIRE(match.start(engine("Depth"), engine("Nodes"), setup, dir / "games.pgn", error));
+    waitFor(match, [](const auto& s) { return s.current.moves.size() >= 2; });
+    match.stop();
+    setVar("FCG_MOCK_LOG", nullptr);
+    const auto goes = linesStarting(logLines(dir / "engine.log"), "go");
+    REQUIRE(goes.size() >= 2);
+    CHECK(goes[0].starts_with("go wtime "));
+    CHECK(goes[0].ends_with(" depth 6"));
+    CHECK(goes[1].starts_with("go wtime "));
+    CHECK(goes[1].ends_with(" nodes 3000"));
+}
+
 TEST_CASE("board game: periods, the engine told the moves to go, the next period's time after the control") {
     const ScratchDir dir("fcg-board-game-periods");
     setVar("FCG_MOCK_LOG", (dir / "engine.log").string().c_str());

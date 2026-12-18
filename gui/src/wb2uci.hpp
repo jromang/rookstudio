@@ -45,6 +45,7 @@ struct CecpOption {
 inline constexpr const char* WHITE_POV_OPTION = "Scores from White's side";
 
 // Told before uciok when the engine asks to be started again for every game (feature reuse=0).
+inline constexpr const char* NPS_INFO      = "info string feature nps=1";
 inline constexpr const char* NO_REUSE_INFO = "info string feature reuse=0";
 
 // Parses the text of a "feature option" value, e.g. "Hash File -file book.bin", "Style -combo Solid /// *Normal".
@@ -129,6 +130,7 @@ class Adapter {
     std::vector<std::string> sent_moves_;  // as written to the engine, to tell which "Illegal move" is about one
     chess::Board board_;
     bool level_sent_ = false;
+    bool node_clock_ = false;  // simulated time via nps
     bool chess960_   = false;  // UCI_Chess960: variant fischerandom, castling as O-O and king takes rook
     bool white_pov_  = false;  // WHITE_POV_OPTION: the engine's scores are White's, not the side to move's
 

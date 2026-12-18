@@ -145,6 +145,7 @@ struct BoardMatchSetup {
     // A game against an engine of the Play page (#83, mockup M12, board 4):
     // - the nodes a move of the first and the second engine, its search stopped there too; 0 none;
     std::array<uint64_t, 2> nodes{};
+    std::array<int, 2> depth{};  // maximum plies alongside the clock, 0 for no limit
     // - the engine's openings: its move for a position (UCI), asked from the game's thread until it has none, the
     //   engine playing from there; null, the engine from the first move;
     std::function<std::optional<std::string>(const chess::Board&)> book;

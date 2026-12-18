@@ -85,12 +85,26 @@ struct PlayWayInfo {
 [[nodiscard]] std::span<const PlayWayInfo> playWays();
 [[nodiscard]] const PlayWayInfo& playWayInfo(PlayWay way);
 
+enum class StrengthMode { Auto, Elo, Level, Depth, Nodes, Time, Library };
+NLOHMANN_JSON_SERIALIZE_ENUM(StrengthMode, {{StrengthMode::Auto, "auto"},
+                                            {StrengthMode::Elo, "elo"},
+                                            {StrengthMode::Level, "level"},
+                                            {StrengthMode::Depth, "depth"},
+                                            {StrengthMode::Nodes, "nodes"},
+                                            {StrengthMode::Time, "time"},
+                                            {StrengthMode::Library, "library"}})
+
 // The Play page's choice, kept in play.json.
 struct PlaySettings {
     std::string engine;         // a library engine, by name
     int elo           = 1500;   // the Elo aimed at, for an engine with UCI_Elo
     int nodes         = 1000;   // the nodes a move, for an engine without it
     bool full         = false;  // at its full strength
+    StrengthMode method = StrengthMode::Auto;
+    int depth           = 6;
+    int move_ms         = 1000;
+    int level           = 0;
+    std::string level_engine, level_option;  // a value belongs to one option on one engine
     Openings openings = Openings::Own;
     std::string database;      // Openings::Databases: the database's folder; empty, every database with a tree
     std::string repertoire;    // Openings::Repertoire: its name
@@ -151,7 +165,8 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PlaySettings, engine, elo, nodes
                                                 player, book, vary, colour, clock, same_clock, engine_clock, from_board,
                                                 handicap, takebacks, hints, warn, games_folder, part, goal, goal_moves,
                                                 fixed_too, other, ponder, way, band, tactics_kind, tactics_often, count,
-                                                at_level, remarks, rules, chess960_number, pawn_game, variant_engine)
+                                                at_level, remarks, rules, chess960_number, pawn_game, variant_engine,
+                                                method, depth, move_ms, level, level_engine, level_option)
 
 // The time controls the Play page offers as chips (#218): 3 + 2, 5 + 3, 15 + 10, 90 + 30, 40 moves in 90 min then
 // 30 min + 30 s, 10 s a move.
@@ -184,20 +199,38 @@ struct EloRange {
 // The nodes a move the strength of an engine without UCI_Elo is chosen among: 1 to a million, by half decades.
 [[nodiscard]] std::span<const int> nodeSteps();
 
-// What the engine is told of the strength chosen: an Elo (UCI_LimitStrength and UCI_Elo), or nodes a move; neither
-// at its full strength. A human-like opponent (#129) is Maia-3's rating instead (#252; a band of Maia 1 before it),
-// and the model that plays; an engine playing for practical chances (#129) is at its full strength, `practical`.
+struct LevelOption {
+    std::string name;
+    int min, max, value;
+};
+[[nodiscard]] std::optional<LevelOption> levelOption(const EngineEntry& engine, const UciOptionInfo& option);
+[[nodiscard]] std::optional<LevelOption> strengthOption(const EngineEntry& engine);
+[[nodiscard]] bool supportsNodes(const EngineEntry& engine);
+[[nodiscard]] bool supportsDepth(const EngineEntry& engine);
+[[nodiscard]] StrengthMode strengthMode(const PlaySettings& settings, const EngineEntry& engine);
+[[nodiscard]] bool timedStrength(const PlaySettings& settings);
+
+// What the engine is told of the strength chosen. A human-like opponent (#129) is Maia-3's rating instead (#252; a band
+// of Maia 1 before it), and the model that plays; an engine playing for practical chances (#129) is at its full
+// strength, `practical`.
 struct Strength {
     int elo        = 0;
     uint64_t nodes = 0;
     int maia       = 0;  // the rating Maia plays at, 0 for an engine
     bool practical = false;
     std::string maia_model{};  // Maia-3's model that plays ("5M", "23M"); empty for Maia 1 (a game before #252)
-    [[nodiscard]] bool full() const noexcept { return elo <= 0 && nodes == 0 && maia <= 0; }
+    int depth   = 0;
+    int move_ms = 0;
+    std::string option{};
+    int level    = 0;
+    bool library = false;
+    [[nodiscard]] bool full() const noexcept {
+        return elo <= 0 && nodes == 0 && maia <= 0 && !depth && !move_ms && option.empty() && !library;
+    }
     bool operator==(const Strength&) const = default;
 };
 [[nodiscard]] Strength strengthFor(const PlaySettings& settings, const EngineEntry& engine);
-// The engine's copy given the options of an Elo: UCI_LimitStrength on, UCI_Elo; nothing for the others.
+// Set only the game's copy. Library mode keeps even the engine's own UCI_LimitStrength.
 void applyStrength(EngineEntry& engine, const Strength& strength);
 // "Elo 1,800", "1,000 nodes a move", "full strength", "like a player of 1500", "full strength, for practical chances".
 [[nodiscard]] std::string strengthText(const Strength& strength);

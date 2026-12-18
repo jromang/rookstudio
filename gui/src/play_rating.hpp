@@ -33,6 +33,7 @@ enum class NotCounted {
     Variant,       // one of Lichess's variants (#215): the rating is chess's
     FullStrength,  // an engine at full strength: its strength is not known on the user's scale
     Nodes,         // an engine set by nodes a move: the same
+    Uncalibrated,  // a depth, a time, or engine-specific settings
     Practical,     // for practical chances: at full strength
     Tactics,       // leaving tactics: it errs on purpose
     Human,         // Maia-3 (#252) of a model whose strength against engines is not measured (#253: the 5M and 23M are)

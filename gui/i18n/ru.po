@@ -5465,6 +5465,12 @@ msgstr "Выбрать папку…"
 msgid "Choose the key file, or log in with the SSH agent."
 msgstr "Выберите файл ключа или войдите через агент SSH."
 
+msgid "Choose the next level on the Play page."
+msgstr "Выберите следующий уровень на странице игры."
+
+msgid "Choose the numeric option that controls playing strength. Play changes its value for the game only."
+msgstr "Выберите числовой параметр силы игры. Его значение на странице игры действует только в этой партии."
+
 msgid "Choose the opening book"
 msgstr "Выбрать дебютную книгу"
 
@@ -6628,6 +6634,9 @@ msgstr "Глубина (полуходы)"
 
 msgid "Depth 24 takes about a minute a position on a few cores. A night shares eight hours between the positions (a minute to half an hour each), and stops at its end: Resume goes on."
 msgstr "Глубина 24 занимает около минуты на позицию на нескольких ядрах. Ночь делит восемь часов между позициями (от минуты до получаса на каждую) и останавливается в своём конце: «Продолжить» возобновляет поиск."
+
+msgid "Depth {}"
+msgstr "Глубина {}"
 
 msgid "Describe it"
 msgstr "Описать"
@@ -13076,6 +13085,9 @@ msgstr "Макс. оценка (cp)"
 msgid "Maximum number of moves"
 msgstr "Максимальное число ходов"
 
+msgid "Maximum search depth in half-moves. The clock still applies."
+msgstr "Максимальная глубина поиска в полуходах. Часы продолжают идти."
+
 msgid "May"
 msgstr "мая"
 
@@ -14359,6 +14371,9 @@ msgstr "Новые пары партий не начинаются, чтобы �
 
 msgid "No new game since then: the games you import, your Lichess games and the rounds kept in “Broadcasts” come here."
 msgstr "С тех пор новых партий нет: сюда попадают импортированные вами партии, ваши партии Lichess и туры, сохранённые в «Трансляции»."
+
+msgid "No node limit reported. Read the engine again to check for WinBoard nps support."
+msgstr "Движок не сообщил о поддержке ограничения по узлам. Прочитайте его параметры заново, чтобы проверить поддержку команды WinBoard nps."
 
 msgid "No notes in it: its games have no comment, symbol, written evaluation, arrow or square."
 msgstr "В нём нет заметок: в его партиях нет ни комментариев, ни знаков, ни записанных оценок, ни стрелок, ни полей."
@@ -20042,6 +20057,9 @@ msgstr "Серия: {} из {} · осталось верных: {} → +{} с"
 msgid "Strength"
 msgstr "Сила"
 
+msgid "Strength option…"
+msgstr "Параметр силы игры…"
+
 msgid "Strengths"
 msgstr "Сильные стороны"
 
@@ -20662,9 +20680,6 @@ msgstr "Заполнение ECO и названия дебюта"
 
 msgid "The Elo difference {}'s score stands for, with its 95 % interval, counted on the pairs of games as in a match (pentanomial); LOS: the likelihood that it is the stronger team. +{} ={} −{}."
 msgstr "Разница Elo, которой соответствует результат команды {}, с интервалом 95 %, по парам партий, как в матче (пентаномиально); LOS: вероятность того, что это более сильная команда. +{} ={} −{}."
-
-msgid "The Elo {} aims at (UCI_Elo), on its own scale: an indication, not a FIDE rating. An engine without this setting plays a number of nodes a move."
-msgstr "Elo, к которому стремится {} (UCI_Elo), по его собственной шкале: ориентир, а не рейтинг ФИДЕ. Движок без этой настройки играет заданным числом узлов на ход."
 
 msgid "The Elo {} aims at (UCI_Elo), on its own scale: from {} to {}."
 msgstr "Elo, к которому стремится {} (UCI_Elo), по его собственной шкале: от {} до {}."
@@ -21952,6 +21967,9 @@ msgstr "Упражнения, которые оценивает движок, н
 
 msgid "The exposure, quality, varnish and gloss as they were at first; the lighting stays."
 msgstr "Экспозиция, качество, лак и глянец как вначале; освещение остаётся."
+
+msgid "The external WinBoard adapter does not report support for node or depth limits."
+msgstr "Внешний адаптер WinBoard не сообщает, поддерживает ли он ограничения по узлам или глубине."
 
 msgid "The families with a line of the ECO codes {}00 to {}99"
 msgstr "Семейства с вариантом из кодов ECO от {}00 до {}99"
@@ -25571,6 +25589,9 @@ msgstr "Этот ход нужно будет найти, когда парти�
 msgid "This needs the game's review first."
 msgstr "Для этого сначала нужен разбор партии."
 
+msgid "This option is no longer available. Choose another or Automatic."
+msgstr "Этот параметр больше недоступен. Выберите другой или включите автоматический выбор."
+
 msgid "This pattern cannot find anything"
 msgstr "Этот шаблон ничего не может найти"
 
@@ -25612,6 +25633,9 @@ msgstr "Этот раздел изменился после перевода; з
 
 msgid "This section is not translated yet; here it is in English."
 msgstr "Этот раздел ещё не переведён; здесь он на английском."
+
+msgid "This setting has no measured Elo. The game will not count for your rating."
+msgstr "Для этой настройки Эло не измерен. Партия не повлияет на ваш рейтинг."
 
 msgid "This sheet stays open meanwhile: Analysis projects brings it back."
 msgstr "Этот лист пока остаётся открытым: «Проекты анализа» возвращают его."
@@ -26551,6 +26575,9 @@ msgstr "Взять новые по умолчанию"
 
 msgid "Use the new defaults: {}"
 msgstr "Взять новые по умолчанию: {}"
+
+msgid "Use the values saved on the engine card, including its own strength settings."
+msgstr "Использовать значения из карточки движка, включая его настройки силы игры."
 
 msgid "Use these bounds"
 msgstr "Использовать эти границы"
@@ -35458,9 +35485,6 @@ msgstr "Машину {} ещё ни разу не проверяли: её кл�
 
 msgid "{} has never been tested: its host key is unknown, and nothing is sent to it before."
 msgstr "Машину {} ещё ни разу не проверяли: её ключ хоста неизвестен, и до проверки ей ничего не отправляется."
-
-msgid "{} has no Elo setting (UCI_Elo): it plays a number of nodes a move, fewer for a weaker game."
-msgstr "У {} нет настройки Elo (UCI_Elo): он играет заданным числом узлов на ход — меньшим для более слабой игры."
 
 msgid "{} has no MultiPV setting: it cannot list the moves as good as its best, and plays its best move. An engine of the picker has one (Gaia, Stockfish…)."
 msgstr "У {} нет настройки MultiPV: он не может перечислить ходы, равноценные лучшему, и играет свой лучший ход. У движков из окна выбора она есть (Gaia, Stockfish…)."

@@ -688,11 +688,15 @@ TEST_CASE("play tournament: the counting rule for a tournament game") {
     play.openings  = Openings::Book;
     play.handicap  = Handicap::Queen;
     play.clock     = GameClock{180, 2};
+    play.method    = StrengthMode::Time;
+    play.move_ms   = 500;
     const auto g   = gameWith(2);
     auto s         = tourPlaySettings(t, g, play);
     CHECK(s.way == PlayWay::Engine);
     CHECK(s.engine == "Gaia 4.5.1");
     CHECK(s.elo == 1450);
+    CHECK(s.method == StrengthMode::Elo);
+    CHECK(playClocks(s, true)[1] == t.clock);
     CHECK_FALSE(s.full);
     CHECK(s.colour == (g.white == 0 ? 0 : 1));
     CHECK(s.clock == t.clock);

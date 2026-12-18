@@ -5377,6 +5377,12 @@ msgstr "选择文件夹…"
 msgid "Choose the key file, or log in with the SSH agent."
 msgstr "选择密钥文件，或使用 SSH 代理登录。"
 
+msgid "Choose the next level on the Play page."
+msgstr "请在对弈页面选择下一个级别。"
+
+msgid "Choose the numeric option that controls playing strength. Play changes its value for the game only."
+msgstr "选择控制棋力的数值选项。对弈页面仅为本局更改其值。"
+
 msgid "Choose the opening book"
 msgstr "选择开局库"
 
@@ -6524,6 +6530,9 @@ msgstr "深度（半回合）"
 
 msgid "Depth 24 takes about a minute a position on a few cores. A night shares eight hours between the positions (a minute to half an hour each), and stops at its end: Resume goes on."
 msgstr "深度 24 在几个核心上每个局面约需一分钟。“一夜”把八小时分配给各个局面（每个一分钟到半小时），结束时停止：“继续”可接着进行。"
+
+msgid "Depth {}"
+msgstr "深度 {}"
 
 msgid "Describe it"
 msgstr "添加描述"
@@ -12884,6 +12893,9 @@ msgstr "最大分数 (cp)"
 msgid "Maximum number of moves"
 msgstr "最大步数"
 
+msgid "Maximum search depth in half-moves. The clock still applies."
+msgstr "最大搜索深度以半回合为单位。棋钟仍然有效。"
+
 msgid "May"
 msgstr "5月"
 
@@ -14145,6 +14157,9 @@ msgstr "不再开始新的对局对，以便放回它加入时的程序；“继
 
 msgid "No new game since then: the games you import, your Lichess games and the rounds kept in “Broadcasts” come here."
 msgstr "此后没有新对局：您导入的对局、您的 Lichess 对局以及保存在“直播”中的轮次会显示在这里。"
+
+msgid "No node limit reported. Read the engine again to check for WinBoard nps support."
+msgstr "引擎未报告节点限制。请重新读取引擎以检查是否支持 WinBoard 的 nps 命令。"
 
 msgid "No notes in it: its games have no comment, symbol, written evaluation, arrow or square."
 msgstr "其中没有注解：其对局没有注释、符号、写明的评估、箭头或格子标记。"
@@ -19742,6 +19757,9 @@ msgstr "连对：{} / {} · 再答对 {} 道：+{} 秒"
 msgid "Strength"
 msgstr "棋力"
 
+msgid "Strength option…"
+msgstr "棋力选项…"
+
 msgid "Strengths"
 msgstr "强项"
 
@@ -20344,9 +20362,6 @@ msgstr "填写 ECO 和开局名称"
 
 msgid "The Elo difference {}'s score stands for, with its 95 % interval, counted on the pairs of games as in a match (pentanomial); LOS: the likelihood that it is the stronger team. +{} ={} −{}."
 msgstr "{} 的得分所对应的 Elo 差及其 95 % 区间，按对局对计算，与对抗赛相同（五项分布）；LOS：它是较强一队的概率。+{} ={} −{}。"
-
-msgid "The Elo {} aims at (UCI_Elo), on its own scale: an indication, not a FIDE rating. An engine without this setting plays a number of nodes a move."
-msgstr "{} 所瞄准的 Elo（UCI_Elo），按它自己的标准：仅供参考，并非 FIDE 等级分。没有此设置的引擎改为按每步节点数下棋。"
 
 msgid "The Elo {} aims at (UCI_Elo), on its own scale: from {} to {}."
 msgstr "{} 所瞄准的 Elo（UCI_Elo），按它自己的标准：从 {} 到 {}。"
@@ -21618,6 +21633,9 @@ msgstr "由引擎评判的练习不参加计时竞速：引擎需要 2 秒。"
 
 msgid "The exposure, quality, varnish and gloss as they were at first; the lighting stays."
 msgstr "恢复初始的曝光、质量、清漆和光泽；布光保持不变。"
+
+msgid "The external WinBoard adapter does not report support for node or depth limits."
+msgstr "外部 WinBoard 适配器未说明是否支持节点数或深度限制。"
 
 msgid "The families with a line of the ECO codes {}00 to {}99"
 msgstr "含有 ECO 代码 {}00 至 {}99 变化的家族"
@@ -25183,6 +25201,9 @@ msgstr "对局作为课程学习时要找的这步棋：其分数、提示、解
 msgid "This needs the game's review first."
 msgstr "这需要先进行复盘。"
 
+msgid "This option is no longer available. Choose another or Automatic."
+msgstr "此选项已不可用。请选择其他选项或自动选择。"
+
 msgid "This pattern cannot find anything"
 msgstr "这个棋型什么也找不到"
 
@@ -25224,6 +25245,9 @@ msgstr "本节在翻译后有过改动，以下为英文原文。"
 
 msgid "This section is not translated yet; here it is in English."
 msgstr "本节尚未翻译，以下为英文原文。"
+
+msgid "This setting has no measured Elo. The game will not count for your rating."
+msgstr "此设置没有实测 Elo。本局不计入您的等级分。"
 
 msgid "This sheet stays open meanwhile: Analysis projects brings it back."
 msgstr "在此期间此表单保持打开：“分析项目”可以回到这里。"
@@ -26153,6 +26177,9 @@ msgstr "全部使用新的默认值"
 
 msgid "Use the new defaults: {}"
 msgstr "全部使用新的默认值：{}"
+
+msgid "Use the values saved on the engine card, including its own strength settings."
+msgstr "使用引擎卡片中保存的值，包括引擎自身的棋力设置。"
 
 msgid "Use these bounds"
 msgstr "使用这些边界"
@@ -34486,9 +34513,6 @@ msgstr "{} 从未测试过：其主机密钥尚不知道，因此不会向它发
 
 msgid "{} has never been tested: its host key is unknown, and nothing is sent to it before."
 msgstr "{} 从未测试过：其主机密钥未知，测试之前不会向它发送任何内容。"
-
-msgid "{} has no Elo setting (UCI_Elo): it plays a number of nodes a move, fewer for a weaker game."
-msgstr "{} 没有 Elo 设置（UCI_Elo）：它按每步节点数下棋，节点越少棋力越弱。"
 
 msgid "{} has no MultiPV setting: it cannot list the moves as good as its best, and plays its best move. An engine of the picker has one (Gaia, Stockfish…)."
 msgstr "{} 没有 MultiPV 设置：它无法列出与最佳着法一样好的着法，因此走其最佳着法。引擎选择列表中的引擎有此设置（Gaia、Stockfish……）。"

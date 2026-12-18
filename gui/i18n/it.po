@@ -5421,6 +5421,12 @@ msgstr "Scegli la cartella…"
 msgid "Choose the key file, or log in with the SSH agent."
 msgstr "Scelga il file della chiave, oppure acceda con l'agente SSH."
 
+msgid "Choose the next level on the Play page."
+msgstr "Scegli il prossimo livello nella pagina Gioca."
+
+msgid "Choose the numeric option that controls playing strength. Play changes its value for the game only."
+msgstr "Scegli l’opzione numerica che regola la forza di gioco. La pagina Gioca ne modifica il valore solo per la partita."
+
 msgid "Choose the opening book"
 msgstr "Scegli il libro di aperture"
 
@@ -6576,6 +6582,9 @@ msgstr "Profondità (semimosse)"
 
 msgid "Depth 24 takes about a minute a position on a few cores. A night shares eight hours between the positions (a minute to half an hour each), and stops at its end: Resume goes on."
 msgstr "La profondità 24 richiede circa un minuto a posizione su pochi core. Una notte divide otto ore tra le posizioni (da un minuto a mezz'ora ciascuna), e si ferma alla sua fine: Riprendi continua."
+
+msgid "Depth {}"
+msgstr "Profondità {}"
 
 msgid "Describe it"
 msgstr "Descrivilo"
@@ -12980,6 +12989,9 @@ msgstr "Valutazione max (cp)"
 msgid "Maximum number of moves"
 msgstr "Numero massimo di mosse"
 
+msgid "Maximum search depth in half-moves. The clock still applies."
+msgstr "Profondità massima di ricerca in semimosse. L’orologio rimane attivo."
+
 msgid "May"
 msgstr "mag"
 
@@ -14252,6 +14264,9 @@ msgstr "Nessuna nuova coppia di partite inizia, per poter rimettere il programma
 
 msgid "No new game since then: the games you import, your Lichess games and the rounds kept in “Broadcasts” come here."
 msgstr "Nessuna nuova partita da allora: qui arrivano le partite che importa, le sue partite Lichess e i turni conservati in «Trasmissioni»."
+
+msgid "No node limit reported. Read the engine again to check for WinBoard nps support."
+msgstr "Il motore non segnala un limite di nodi. Rileggi le opzioni per verificare il supporto del comando nps di WinBoard."
 
 msgid "No notes in it: its games have no comment, symbol, written evaluation, arrow or square."
 msgstr "Nessuna nota: le sue partite non hanno commenti, simboli, valutazioni scritte, frecce né case."
@@ -19892,6 +19907,9 @@ msgstr "Di fila: {} su {} · ancora {} giusti: +{} s"
 msgid "Strength"
 msgstr "Forza"
 
+msgid "Strength option…"
+msgstr "Opzione di forza…"
+
 msgid "Strengths"
 msgstr "Punti di forza"
 
@@ -20503,9 +20521,6 @@ msgstr "L'ECO e il nome dell'apertura compilati"
 
 msgid "The Elo difference {}'s score stands for, with its 95 % interval, counted on the pairs of games as in a match (pentanomial); LOS: the likelihood that it is the stronger team. +{} ={} −{}."
 msgstr "La differenza Elo che il punteggio di {} rappresenta, con il suo intervallo al 95 %, contata sulle coppie di partite come in un match (pentanomiale); LOS: la probabilità che sia la squadra più forte. +{} ={} −{}."
-
-msgid "The Elo {} aims at (UCI_Elo), on its own scale: an indication, not a FIDE rating. An engine without this setting plays a number of nodes a move."
-msgstr "L'Elo a cui mira {} (UCI_Elo), sulla sua scala: un'indicazione, non un Elo FIDE. Un motore senza questa impostazione gioca un numero di nodi per mossa."
 
 msgid "The Elo {} aims at (UCI_Elo), on its own scale: from {} to {}."
 msgstr "L'Elo a cui mira {} (UCI_Elo), sulla sua scala: da {} a {}."
@@ -21785,6 +21800,9 @@ msgstr "Gli esercizi giudicati dal motore sono esclusi da una corsa con l'orolog
 
 msgid "The exposure, quality, varnish and gloss as they were at first; the lighting stays."
 msgstr "Esposizione, qualità, vernice e lucentezza come all'inizio; l'illuminazione resta."
+
+msgid "The external WinBoard adapter does not report support for node or depth limits."
+msgstr "L’adattatore WinBoard esterno non indica se supporta limiti di nodi o profondità."
 
 msgid "The families with a line of the ECO codes {}00 to {}99"
 msgstr "Le famiglie con una linea dei codici ECO da {}00 a {}99"
@@ -25377,6 +25395,9 @@ msgstr "Questa mossa da trovare, quando la partita viene studiata come corso: i 
 msgid "This needs the game's review first."
 msgstr "Prima serve il resoconto della partita."
 
+msgid "This option is no longer available. Choose another or Automatic."
+msgstr "Questa opzione non è più disponibile. Scegline un’altra o seleziona Automatico."
+
 msgid "This pattern cannot find anything"
 msgstr "Questo schema non può trovare niente"
 
@@ -25418,6 +25439,9 @@ msgstr "Questa sezione è cambiata dopo la traduzione; eccola in inglese."
 
 msgid "This section is not translated yet; here it is in English."
 msgstr "Questa sezione non è ancora tradotta; eccola in inglese."
+
+msgid "This setting has no measured Elo. The game will not count for your rating."
+msgstr "Questa impostazione non ha un Elo misurato. La partita non conterà per il tuo punteggio."
 
 msgid "This sheet stays open meanwhile: Analysis projects brings it back."
 msgstr "Questo foglio resta aperto nel frattempo: Progetti di analisi lo riporta."
@@ -26352,6 +26376,9 @@ msgstr "Usa i nuovi predefiniti"
 
 msgid "Use the new defaults: {}"
 msgstr "Usa i nuovi predefiniti: {}"
+
+msgid "Use the values saved on the engine card, including its own strength settings."
+msgstr "Usa i valori salvati nella scheda del motore, incluse le impostazioni di forza."
 
 msgid "Use these bounds"
 msgstr "Usa questi limiti"
@@ -34972,9 +34999,6 @@ msgstr "{} non è mai stata provata: la chiave host della macchina non è ancora
 
 msgid "{} has never been tested: its host key is unknown, and nothing is sent to it before."
 msgstr "{} non è mai stata provata: la sua chiave host è sconosciuta, e prima non le viene inviato nulla."
-
-msgid "{} has no Elo setting (UCI_Elo): it plays a number of nodes a move, fewer for a weaker game."
-msgstr "{} non ha l'impostazione dell'Elo (UCI_Elo): gioca un numero di nodi per mossa, meno per un gioco più debole."
 
 msgid "{} has no MultiPV setting: it cannot list the moves as good as its best, and plays its best move. An engine of the picker has one (Gaia, Stockfish…)."
 msgstr "{} non ha l'impostazione MultiPV: non può elencare le mosse buone quanto la sua migliore, e gioca la sua mossa migliore. Un motore del selettore ce l'ha (Gaia, Stockfish…)."

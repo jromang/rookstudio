@@ -5421,6 +5421,12 @@ msgstr "Elegir la carpeta…"
 msgid "Choose the key file, or log in with the SSH agent."
 msgstr "Elija el archivo de clave, o inicie sesión con el agente SSH."
 
+msgid "Choose the next level on the Play page."
+msgstr "Elige el siguiente nivel en la página Jugar."
+
+msgid "Choose the numeric option that controls playing strength. Play changes its value for the game only."
+msgstr "Elige la opción numérica que controla la fuerza de juego. Jugar cambia su valor solo para la partida."
+
 msgid "Choose the opening book"
 msgstr "Elija el libro de aperturas"
 
@@ -6576,6 +6582,9 @@ msgstr "Profundidad (medias jugadas)"
 
 msgid "Depth 24 takes about a minute a position on a few cores. A night shares eight hours between the positions (a minute to half an hour each), and stops at its end: Resume goes on."
 msgstr "La profundidad 24 tarda alrededor de un minuto por posición en unos pocos núcleos. Una noche reparte ocho horas entre las posiciones (de un minuto a media hora cada una), y se detiene al final: Reanudar continúa."
+
+msgid "Depth {}"
+msgstr "Profundidad {}"
 
 msgid "Describe it"
 msgstr "Describirla"
@@ -12980,6 +12989,9 @@ msgstr "Puntuación máx. (cp)"
 msgid "Maximum number of moves"
 msgstr "Número máximo de jugadas"
 
+msgid "Maximum search depth in half-moves. The clock still applies."
+msgstr "Profundidad máxima de búsqueda en medias jugadas. El reloj sigue en marcha."
+
 msgid "May"
 msgstr "may"
 
@@ -14252,6 +14264,9 @@ msgstr "No empieza ningún par de partidas nuevo, para poder volver a poner el p
 
 msgid "No new game since then: the games you import, your Lichess games and the rounds kept in “Broadcasts” come here."
 msgstr "Ninguna partida nueva desde entonces: las partidas que importa, sus partidas de Lichess y las rondas guardadas en «Retransmisiones» llegan aquí."
+
+msgid "No node limit reported. Read the engine again to check for WinBoard nps support."
+msgstr "El motor no indica un límite de nodos. Vuelve a leer sus opciones para comprobar si admite la orden nps de WinBoard."
 
 msgid "No notes in it: its games have no comment, symbol, written evaluation, arrow or square."
 msgstr "No tiene notas: sus partidas no tienen ningún comentario, símbolo, evaluación escrita, flecha ni casilla."
@@ -19892,6 +19907,9 @@ msgstr "Racha: {} de {} · {} aciertos más: +{} s"
 msgid "Strength"
 msgstr "Fuerza"
 
+msgid "Strength option…"
+msgstr "Opción de fuerza…"
+
 msgid "Strengths"
 msgstr "Puntos fuertes"
 
@@ -20503,9 +20521,6 @@ msgstr "El ECO y el nombre de la apertura completados"
 
 msgid "The Elo difference {}'s score stands for, with its 95 % interval, counted on the pairs of games as in a match (pentanomial); LOS: the likelihood that it is the stronger team. +{} ={} −{}."
 msgstr "La diferencia de Elo que representa la puntuación de {}, con su intervalo del 95 %, contada sobre los pares de partidas como en un match (pentanomial); LOS: la probabilidad de que sea el equipo más fuerte. +{} ={} −{}."
-
-msgid "The Elo {} aims at (UCI_Elo), on its own scale: an indication, not a FIDE rating. An engine without this setting plays a number of nodes a move."
-msgstr "El Elo al que apunta {} (UCI_Elo), en su propia escala: una indicación, no un rating FIDE. Un motor sin este ajuste juega un número de nodos por jugada."
 
 msgid "The Elo {} aims at (UCI_Elo), on its own scale: from {} to {}."
 msgstr "El Elo al que apunta {} (UCI_Elo), en su propia escala: de {} a {}."
@@ -21785,6 +21800,9 @@ msgstr "Los ejercicios que juzga el motor quedan fuera de una carrera con reloj:
 
 msgid "The exposure, quality, varnish and gloss as they were at first; the lighting stays."
 msgstr "La exposición, la calidad, el barniz y el brillo como estaban al principio; la iluminación se mantiene."
+
+msgid "The external WinBoard adapter does not report support for node or depth limits."
+msgstr "El adaptador externo de WinBoard no indica si admite límites de nodos o profundidad."
 
 msgid "The families with a line of the ECO codes {}00 to {}99"
 msgstr "Las familias con una línea de los códigos ECO {}00 a {}99"
@@ -25377,6 +25395,9 @@ msgstr "Esta jugada que hay que encontrar, cuando la partida se estudia como cur
 msgid "This needs the game's review first."
 msgstr "Para esto hace falta antes la revisión de la partida."
 
+msgid "This option is no longer available. Choose another or Automatic."
+msgstr "Esta opción ya no está disponible. Elige otra o selecciona Automático."
+
 msgid "This pattern cannot find anything"
 msgstr "Este patrón no puede encontrar nada"
 
@@ -25418,6 +25439,9 @@ msgstr "Esta sección cambió después de traducirse; aquí la tiene en inglés.
 
 msgid "This section is not translated yet; here it is in English."
 msgstr "Esta sección aún no está traducida; aquí la tiene en inglés."
+
+msgid "This setting has no measured Elo. The game will not count for your rating."
+msgstr "Este ajuste no tiene un Elo medido. La partida no contará para tu puntuación."
 
 msgid "This sheet stays open meanwhile: Analysis projects brings it back."
 msgstr "Esta hoja sigue abierta mientras tanto: Proyectos de análisis la trae de vuelta."
@@ -26352,6 +26376,9 @@ msgstr "Usar los nuevos por defecto"
 
 msgid "Use the new defaults: {}"
 msgstr "Usar los nuevos por defecto: {}"
+
+msgid "Use the values saved on the engine card, including its own strength settings."
+msgstr "Usar los valores guardados en la ficha del motor, incluidos sus ajustes de fuerza."
 
 msgid "Use these bounds"
 msgstr "Usar estos límites"
@@ -34972,9 +34999,6 @@ msgstr "{} nunca se ha probado: su clave de host aún no se conoce, así que no 
 
 msgid "{} has never been tested: its host key is unknown, and nothing is sent to it before."
 msgstr "{} nunca se ha probado: su clave de host es desconocida, y no se le envía nada antes de una prueba."
-
-msgid "{} has no Elo setting (UCI_Elo): it plays a number of nodes a move, fewer for a weaker game."
-msgstr "{} no tiene ajuste de Elo (UCI_Elo): juega un número de nodos por jugada, menos para un juego más débil."
 
 msgid "{} has no MultiPV setting: it cannot list the moves as good as its best, and plays its best move. An engine of the picker has one (Gaia, Stockfish…)."
 msgstr "{} no tiene ajuste MultiPV: no puede listar las jugadas igual de buenas que su mejor, y juega su mejor jugada. Un motor del selector lo tiene (Gaia, Stockfish…)."

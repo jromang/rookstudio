@@ -4874,12 +4874,15 @@ openings are on the left; you, the goal, the handicap, the aids and your rating 
   the hardest of its good moves (see [Practical chances](#practical-chances)); *Leaving you tactics*, at its strength,
   now and then a move that leaves you a tactic (see [Tactics left to find](#tactics-left-to-find)). A way the rules turn
   off is greyed, with why. With no engine in the library, the chips still show: *Like a human* needs none.
-- **Its strength**: the Elo it aims at (`UCI_Elo`, with `UCI_LimitStrength`), on its own scale: an indication, not a
-  FIDE rating. An engine without that setting plays a number of nodes a move instead, from 1 to a million, fewer for a
-  weaker game. *Full strength* leaves it at its best, whatever its card limits. *At your level*, over the slider, sets
-  the Elo to your rating against engines and follows it (see [Your rating against
-  engines](#your-rating-against-engines)). Like a human, Maia-3's rating and its thinking time take the strength's
-  place; for practical chances, the engine plays at full strength.
+- **Its strength**. Choose how to set the engine’s strength. With `UCI_Elo`, *At your level* follows your rating
+  (see [Your rating against engines](#your-rating-against-engines)). *Level* uses the engine’s own scale. For
+  example, 60% on `Strength (sop)` has no known Elo equivalent. To assign another numeric option, open *Strength
+  option…* and choose it under *Strength* on the engine card. Only the game uses the value set on the Play page.
+  *Depth* limits the search in half-moves. *Nodes per move* limits the work per move. The clock still applies to
+  both. For WinBoard, read the engine again to detect `nps`. An external WB2UCI adapter offers neither limit here.
+  *Time per move* replaces the engine’s clock only. *Engine settings* keeps the values on the card. *Full strength*
+  removes the search limits chosen here and turns off `UCI_LimitStrength`. Maia-3 uses its own rating and thinking
+  time. Practical chances uses full strength.
 - **Its style: its openings**, what it plays before its own moves: *Its own* (no book); *Your databases* (the moves
   played most there, in all your databases with an opening tree or in one of them); *Your repertoire* (the moves you
   prepared against, then the engine; you play the repertoire's colour, which choosing it sets); *A player's games* (the

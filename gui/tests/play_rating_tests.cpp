@@ -107,6 +107,13 @@ TEST_CASE("play rating: what counts, each condition alone") {
     CHECK(whyNotCounted(f) == NotCounted::FullStrength);
     f.strength = {0, 1000};
     CHECK(whyNotCounted(f) == NotCounted::Nodes);
+    f.strength       = {};
+    f.strength.depth = 6;
+    CHECK(whyNotCounted(f) == NotCounted::Uncalibrated);
+    f.strength        = {};
+    f.strength.option = "Strength (sop)";
+    f.strength.level  = 60;
+    CHECK(whyNotCounted(f) == NotCounted::Uncalibrated);
     f          = counting();
     f.way      = PlayWay::Human;
     f.strength = {0, 0, 1500, false, "5M"};  // Maia-3: at its strength measured against engines (#253)

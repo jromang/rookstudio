@@ -247,6 +247,7 @@ void App::drawPlayLevelChip(PlaySettings& s, const EngineEntry& engine, bool& ch
     const bool on    = s.at_level && !s.full;
     const auto label = trf("At your level · {}", level.rating);
     if (chip(label.c_str(), on, "play_at_level") && !on) {
+        s.method   = StrengthMode::Elo;
         s.at_level = true;
         s.full     = false;
         s.elo      = level.rating;
@@ -555,6 +556,7 @@ void App::drawPlayHistory() {
             if (human) {
                 s.band = 0;
             } else {
+                s.method   = StrengthMode::Elo;
                 s.at_level = true;
                 s.full     = false;
                 s.elo      = playLevel().rating;
@@ -622,6 +624,7 @@ void App::playCountedAtLevel() {
     // with an Elo setting.
     s.way              = PlayWay::Engine;
     s.full             = false;
+    s.method           = StrengthMode::Elo;
     s.at_level         = true;
     const auto* chosen = engineNamed(s.engine);
     if (!chosen || chosen->inactive || !eloRange(*chosen))

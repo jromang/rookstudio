@@ -96,6 +96,10 @@ struct EngineEntry {
     // only when there is a notice.
     std::optional<ProgramChanges> changes;
 
+    // Play (#256): a numeric option chosen by the user, and the built-in adapter's last probe.
+    std::string strength_option;
+    bool wb_nps = false;
+
     // Organisation.
     std::vector<std::string> groups;  // e.g. a pool, a rating list
     int elo = 0;                      // reference rating, 0 = none
@@ -173,6 +177,8 @@ template <typename BasicJsonType,
           nlohmann::detail::enable_if_t<nlohmann::detail::is_basic_json<BasicJsonType>::value, int> = 0>
 void to_json(BasicJsonType& nlohmann_json_j, const EngineEntry& nlohmann_json_t) {
     NLOHMANN_JSON_EXPAND(NLOHMANN_JSON_PASTE(NLOHMANN_JSON_TO, FCG_ENGINE_ENTRY_FIELDS))
+    if (!nlohmann_json_t.strength_option.empty()) nlohmann_json_j["strength_option"] = nlohmann_json_t.strength_option;
+    if (nlohmann_json_t.wb_nps) nlohmann_json_j["wb_nps"] = true;
     if (nlohmann_json_t.start_timeout > 0) nlohmann_json_j["start_timeout"] = nlohmann_json_t.start_timeout;
     if (!nlohmann_json_t.aliases.empty()) nlohmann_json_j["aliases"] = nlohmann_json_t.aliases;
     if (!nlohmann_json_t.logo.empty()) nlohmann_json_j["logo"] = nlohmann_json_t.logo;
@@ -191,6 +197,8 @@ template <typename BasicJsonType,
 void from_json(const BasicJsonType& nlohmann_json_j, EngineEntry& nlohmann_json_t) {
     const EngineEntry nlohmann_json_default_obj{};
     NLOHMANN_JSON_EXPAND(NLOHMANN_JSON_PASTE(NLOHMANN_JSON_FROM_WITH_DEFAULT, FCG_ENGINE_ENTRY_FIELDS))
+    NLOHMANN_JSON_FROM_WITH_DEFAULT(strength_option)
+    NLOHMANN_JSON_FROM_WITH_DEFAULT(wb_nps)
     NLOHMANN_JSON_FROM_WITH_DEFAULT(start_timeout)
     NLOHMANN_JSON_FROM_WITH_DEFAULT(aliases)
     NLOHMANN_JSON_FROM_WITH_DEFAULT(logo)

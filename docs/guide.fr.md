@@ -5488,7 +5488,7 @@ le moteur y tourne. Pendant qu'une de vos parties se joue en direct sur Lichess,
 partie contre un moteur (voir [Fair-play](#fair-play)).
 
 ### Contre un moteur
-<!-- en: against-an-engine 5112241a -->
+<!-- en: against-an-engine 540fdca6 -->
 
 Le choix est gardé pour la partie suivante : une fois fait, *Jouer* (Entrée) suffit. L'adversaire, sa force et ses
 ouvertures sont à gauche ; vous, l'objectif, le handicap, les aides et votre classement à droite, *Jouer* en dessous.
@@ -5502,12 +5502,17 @@ ouvertures sont à gauche ; vous, l'objectif, le handicap, les aides et votre cl
   de temps en temps un coup qui vous laisse une tactique (voir [Des tactiques à trouver](#des-tactiques-à-trouver)).
   Une façon de jouer que les règles désactivent est grisée, avec la raison. Sans moteur dans la bibliothèque, les
   pastilles restent affichées : *Comme un humain* n'en a besoin d'aucun.
-- **Sa force** : l'Elo qu'il vise (`UCI_Elo`, avec `UCI_LimitStrength`), sur sa propre échelle : une indication, pas un
-  classement FIDE. Un moteur sans ce réglage joue à la place un nombre de nœuds par coup, de 1 à un million, moins pour
-  un jeu plus faible. *Pleine force* le laisse à son meilleur, quoi que limite sa fiche. *À votre niveau*, au-dessus du
-  curseur, règle l'Elo sur votre classement contre les moteurs et le suit (voir [Votre classement contre les
-  moteurs](#votre-classement-contre-les-moteurs)). Comme un humain, le classement de Maia-3 et son temps de réflexion
-  prennent la place de la force ; pour les chances pratiques, le moteur joue à pleine force.
+- **Sa force**. Choisissez comment régler la force du moteur. Avec `UCI_Elo`, *À votre niveau* suit votre classement
+  (voir [Votre classement contre les moteurs](#votre-classement-contre-les-moteurs)). *Niveau* utilise l’échelle du
+  moteur. Par exemple, 60 % dans `Strength (sop)` n’a pas d’équivalent Elo connu. Pour associer une autre option
+  numérique, ouvrez *Option de force…* et choisissez-la sous *Force* sur la fiche du moteur. La valeur choisie dans
+  Jouer s’applique uniquement à la partie.
+  *Profondeur* limite la recherche en demi-coups. *Nœuds par coup* limite le travail par coup. La pendule reste
+  active dans les deux cas. Pour WinBoard, relisez les options du moteur afin de détecter `nps`. Avec un adaptateur
+  WB2UCI externe, ces deux limites sont masquées. *Temps par coup* remplace uniquement la pendule du moteur.
+  *Réglages des moteurs* conserve les valeurs de la fiche. *Pleine force* retire les limites choisies ici et
+  désactive `UCI_LimitStrength`. Maia-3 utilise son propre classement et son temps de réflexion. Pour les chances
+  pratiques, le moteur joue à pleine force.
 - **Son style : ses ouvertures**, ce qu'il joue avant ses propres coups : *Les siennes* (pas de livre) ; *Vos bases*
   (les coups les plus joués là, dans toutes vos bases ayant un arbre d'ouvertures ou dans l'une d'elles) ; *Votre
   répertoire* (les coups contre lesquels vous vous êtes préparé, puis le moteur ; vous jouez la couleur du répertoire,

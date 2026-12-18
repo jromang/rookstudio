@@ -355,6 +355,7 @@ BoardMatchSetup App::engineGameSetup(const KeptGame& kept, const EngineEntry& en
     setup.chess960     = kept.chess960;
     setup.variant      = kept.variant;  // one of Lichess's, played by its rules (#215)
     setup.human        = white ? 0 : 1;
+    setup.depth[white ? 1 : 0] = kept.strength.depth;
     setup.nodes =
         white ? std::array<uint64_t, 2>{0, kept.strength.nodes} : std::array<uint64_t, 2>{kept.strength.nodes, 0};
     // A tournament's game (#219): its name.
@@ -2072,6 +2073,7 @@ void App::drawEngineGameEnd() {
                     s.way      = PlayWay::Engine;
                     s.engine   = g.kept.engine;
                     s.full     = false;
+                    s.method   = StrengthMode::Elo;
                     s.at_level = true;
                     s.elo      = level;
                 }
@@ -2082,6 +2084,8 @@ void App::drawEngineGameEnd() {
     } else if (g.kept.tournament.empty()) {
         wrapped(g.kept.strength.practical
                     ? TR("It plays at full strength: no level to choose. The Play page changes its way of playing.")
+                : !g.kept.strength.full() && !g.kept.strength.maia && !g.kept.strength.nodes && !g.kept.strength.elo
+                    ? TR("Choose the next level on the Play page.")
                     : TR("The next level is chosen here; nothing goes up by itself."),
                 true);
     }
@@ -2108,13 +2112,13 @@ void App::drawEngineGameEnd() {
     } else if (const auto* engine = engineNamed(g.kept.engine)) {
         // The level of the next game: around this one's.
         std::vector<Strength> levels;
-        if (const auto range = eloRange(*engine)) {
+        if (const auto range = eloRange(*engine); range && (g.kept.strength.elo || g.kept.strength.full())) {
             const int at = g.kept.strength.elo > 0 ? g.kept.strength.elo : range->max;
             for (const int d : {-100, 0, 100}) {
                 const int elo = std::clamp(at + d, range->min, range->max);
                 if (levels.empty() || levels.back().elo != elo) levels.push_back({elo, 0});
             }
-        } else {
+        } else if (supportsNodes(*engine) && (g.kept.strength.nodes || g.kept.strength.full())) {
             const auto steps = nodeSteps();
             const auto at    = std::find(steps.begin(), steps.end(), static_cast<int>(g.kept.strength.nodes));
             const auto i     = at == steps.end() ? steps.size() - 1 : static_cast<std::size_t>(at - steps.begin());
@@ -2135,6 +2139,7 @@ void App::drawEngineGameEnd() {
                 s.engine   = engine->name;
                 s.full     = false;
                 s.at_level = false;  // a level chosen by hand (#217)
+                s.method   = level.elo ? StrengthMode::Elo : StrengthMode::Nodes;
                 if (level.elo > 0) s.elo = level.elo;
                 if (level.nodes > 0) s.nodes = static_cast<int>(level.nodes);
                 savePlaySettings();
@@ -2434,7 +2439,8 @@ void App::drawPlayOpponent(PlaySettings& s, bool& changed) {
         if (!e.inactive) active.push_back(&e);
     const auto how = [](const EngineEntry& e) {
         if (const auto r = eloRange(e)) return trf("an Elo from {} to {}", r->min, r->max);
-        return std::string(TR("a strength in nodes a move"));
+        if (const auto option = strengthOption(e)) return option->name;
+        return std::string(supportsNodes(e) ? TR("a strength in nodes a move") : TR("Engine settings"));
     };
     // The rules (#215, point 7): the engines that play them; the others greyed with why (the opponent in effect is the
     // view's, playView()).
@@ -2497,10 +2503,53 @@ void App::drawPlayStrength(PlaySettings& s, const EngineEntry& engine, bool& cha
     if (s.way == PlayWay::Human) return drawPlayHumanRating(s, changed);  // Maia-3's rating (#129, #252)
     ui::beginCard("##play_strength");
     heading(TR("Its strength"));
+    using M           = StrengthMode;
     const auto range = eloRange(engine);
-    syncPlayLevel(s);  // "At your level" (#217): the Elo the rating gives
+    const auto option = strengthOption(engine);
+    if (s.at_level && !range) {
+        s.at_level = false;
+        s.method   = M::Auto;
+        changed    = true;
+    }
+    const auto method = strengthMode(s, engine);
+    const auto level  = option ? fmt::format("{} · {}", TR("Level"), option->name) : std::string();
+    const auto name   = [&](M m) -> const char* {
+        switch (m) {
+            case M::Elo:
+                return TR("Elo");
+            case M::Level:
+                return level.c_str();
+            case M::Depth:
+                return TR("Depth");
+            case M::Nodes:
+                return TR("Nodes per move");
+            case M::Time:
+                return TR("Time per move");
+            case M::Library:
+                return TR("Engine settings");
+            case M::Auto:
+                return TR("Automatic");
+        }
+        return "";
+    };
     ImGui::BeginDisabled(s.full);
-    if (range) {
+    ImGui::SetNextItemWidth(-FLT_MIN);
+    if (ImGui::BeginCombo("##strength_method", name(method))) {
+        for (auto m : {M::Elo, M::Level, M::Depth, M::Nodes, M::Time, M::Library}) {
+            if ((m == M::Elo && !range) || (m == M::Level && !option) || (m == M::Depth && !supportsDepth(engine)) ||
+                (m == M::Nodes && !supportsNodes(engine)))
+                continue;
+            if (ImGui::Selectable(name(m), m == method)) {
+                s.method   = m;
+                s.at_level = false;
+                changed    = true;
+            }
+        }
+        ImGui::EndCombo();
+    }
+    const auto selected = strengthMode(s, engine);
+    if (selected == M::Elo) {
+        syncPlayLevel(s);
         int elo = std::clamp(s.elo, range->min, range->max);
         ImGui::SetNextItemWidth(std::max(px(120), ImGui::GetContentRegionAvail().x - px(70)));
         if (ImGui::SliderInt("##play_elo", &elo, range->min, range->max, "")) {
@@ -2512,13 +2561,33 @@ void App::drawPlayStrength(PlaySettings& s, const EngineEntry& engine, bool& cha
         ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.05f);
         ImGui::Text("%d", std::clamp(s.elo, range->min, range->max));
         ImGui::PopFont();
-    } else {
+    } else if (selected == M::Level) {
+        int value = s.full ? option->value : strengthFor(s, engine).level;
+        ImGui::SetNextItemWidth(-FLT_MIN);
+        const bool percent = option->min == 0 && option->max == 100;
+        if (ImGui::SliderInt("##play_level", &value, option->min, option->max, percent ? "%d %%" : "%d",
+                             ImGuiSliderFlags_AlwaysClamp)) {
+            s.level_engine = engine.name;
+            s.level_option = option->name;
+            s.level        = value;
+            changed        = true;
+        }
+        ImGui::TextDisabled("%s  ·  %d – %d", option->name.c_str(), option->min, option->max);
+    } else if (selected == M::Depth) {
+        ImGui::SetNextItemWidth(-FLT_MIN);
+        changed |= ImGui::SliderInt("##play_depth", &s.depth, 1, 128, "%d", ImGuiSliderFlags_AlwaysClamp);
+    } else if (selected == M::Time) {
+        ImGui::SetNextItemWidth(-FLT_MIN);
+        changed |= ImGui::SliderInt("##play_time", &s.move_ms, 100, 60000, "%d ms",
+                                    ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_AlwaysClamp);
+    } else if (selected == M::Nodes) {
         const auto steps = nodeSteps();
         int index        = 0;
         for (std::size_t i = 0; i < steps.size(); ++i)
             if (steps[i] <= s.nodes) index = static_cast<int>(i);
         ImGui::SetNextItemWidth(std::max(px(120), ImGui::GetContentRegionAvail().x - px(170)));
-        if (ImGui::SliderInt("##play_nodes", &index, 0, static_cast<int>(steps.size()) - 1, "")) {
+        if (ImGui::SliderInt("##play_nodes", &index, 0, static_cast<int>(steps.size()) - 1, "",
+                             ImGuiSliderFlags_NoInput)) {
             s.nodes = steps[static_cast<std::size_t>(index)];
             changed = true;
         }
@@ -2527,22 +2596,35 @@ void App::drawPlayStrength(PlaySettings& s, const EngineEntry& engine, bool& cha
         ImGui::TextUnformatted(trn("{} node a move", "{} nodes a move", n, ui::exactCount(n)).c_str());
     }
     ImGui::EndDisabled();
-    // At your level (#217, point 17): the chip under the slider, which the Elo then follows.
-    drawPlayLevelChip(s, engine, changed);
+    if (selected == M::Elo) drawPlayLevelChip(s, engine, changed);
     ImGui::PushTextWrapPos();
-    if (range)
-        wrapped(trf("The Elo {} aims at (UCI_Elo), on its own scale: an indication, not a FIDE rating. An engine "
-                    "without this setting plays a number of nodes a move.",
-                    engine.name),
-                true);
-    else
-        wrapped(trf("{} has no Elo setting (UCI_Elo): it plays a number of nodes a move, fewer for a weaker game.",
-                    engine.name),
+    if (!s.full && selected == M::Library)
+        wrapped(TR("Use the values saved on the engine card, including its own strength settings."), true);
+    if (!s.full && selected == M::Depth)
+        wrapped(TR("Maximum search depth in half-moves. The clock still applies."), true);
+    if (!s.full && !supportsNodes(engine))
+        wrapped(engine.protocol == "xboard"
+                    ? TR("No node limit reported. Read the engine again to check for WinBoard nps support.")
+                    : TR("The external WinBoard adapter does not report support for node or depth limits."),
                 true);
     ImGui::PopTextWrapPos();
     if (ImGui::Checkbox(TR("Full strength"), &s.full)) {
         if (s.full) s.at_level = false;  // (#217)
         changed = true;
+    }
+    if (!engine.strength_option.empty() ||
+        std::any_of(engine.uci_options.begin(), engine.uci_options.end(),
+                    [&](const auto& o) { return levelOption(engine, o).has_value(); })) {
+        ui::sameLineOrWrap(ImGui::CalcTextSize(TR("Strength option…")).x, px(12));
+        if (ImGui::TextLink(TR("Strength option…"))) {
+            const auto it =
+                std::find_if(engines_.begin(), engines_.end(), [&](const auto& e) { return e.name == engine.name; });
+            if (it != engines_.end()) {
+                selected_engine_ = static_cast<int>(it - engines_.begin());
+                engine_marked_.clear();
+                page_ = Page::Engines;
+            }
+        }
     }
     ui::endCard();
 }
@@ -2737,13 +2819,18 @@ void App::drawPlayYou(PlaySettings& s, bool& changed) {
         ImGui::SetCursorPosX(x + label_w + px(10));
         drawPlayClock(s, clock, which, changed);
     };
-    row(s.same_clock ? TR("Time control") : TR("Your time control"), s.clock, 0);
-    if (!s.same_clock) row(TR("The engine's"), s.engine_clock, 1);
-    if (ImGui::Checkbox(TR("The same for both##play"), &s.same_clock)) {
-        changed = true;
-        if (play_other_ == 1) play_other_ = -1;
+    const bool fixed = timedStrength(s);
+    row(!fixed && s.same_clock ? TR("Time control") : TR("Your time control"), s.clock, 0);
+    if (fixed) {
+        ImGui::TextDisabled("%s  %s", TR("The engine's"), timeControlText(playClocks(s, true)[1]).c_str());
+    } else {
+        if (!s.same_clock) row(TR("The engine's"), s.engine_clock, 1);
+        if (ImGui::Checkbox(TR("The same for both##play"), &s.same_clock)) {
+            changed = true;
+            if (play_other_ == 1) play_other_ = -1;
+        }
+        tip(TR("Untick it to give the engine a clock of its own: unequal time, a handicap too."));
     }
-    tip(TR("Untick it to give the engine a clock of its own: unequal time, a handicap too."));
     // A fixed time a move, the same for both (point 20): the user without a clock, or that time too.
     if (s.same_clock && s.clock.move_s > 0) {
         if (ImGui::Checkbox(

@@ -147,6 +147,50 @@ TEST_CASE("wb2uci: scores from White's side reversed for Black when asked; reuse
     CHECK_FALSE(plain.sentToGui(wb2uci::NO_REUSE_INFO));
 }
 
+TEST_CASE("wb2uci: a virtual node clock alongside a real clock and a fixed deadline (#256)") {
+    Wire w;
+    w.fromGui("uci");
+    w.fromEngine("feature nps=1 colors=0 done=1");
+    CHECK(w.sentToGui(wb2uci::NPS_INFO));
+    w.fromGui("position startpos");
+    w.engine.clear();
+    w.fromGui("go wtime 300000 btime 300000 nodes 1000");
+    CHECK(w.engine == std::vector<std::string>{"st 1", "nps 1000", "go"});
+    w.wait(1s);
+    CHECK_FALSE(w.sentToEngine("?"));
+    w.fromEngine("move e2e4");
+    w.fromGui("position startpos moves e2e4 e7e5");
+    w.engine.clear();
+    w.fromGui("go movetime 500 nodes 3000");
+    CHECK(w.sentToEngine("nps 3000"));
+    w.wait(499ms);
+    CHECK_FALSE(w.sentToEngine("?"));
+    w.wait(1ms);
+    CHECK(w.sentToEngine("?"));
+    w.fromEngine("move g1f3");
+    w.fromGui("position startpos moves e2e4 e7e5 g1f3 b8c6");
+    w.engine.clear();
+    w.fromGui("go wtime 60000 btime 60000 depth 6");
+    CHECK(w.sentToEngine("new"));
+    CHECK(w.sentToEngine("level 0 1 0"));
+    CHECK(w.sentToEngine("sd 6"));
+    CHECK(w.sentToEngine("time 6000"));
+}
+
+TEST_CASE("wb2uci: no nps feature leaves the real clock intact and reports the limitation (#256)") {
+    Wire w;
+    w.fromGui("uci");
+    w.fromEngine("feature nps=0 done=1");
+    CHECK_FALSE(w.sentToGui(wb2uci::NPS_INFO));
+    w.fromGui("position startpos");
+    w.fromGui("go wtime 60000 btime 60000 nodes 1000");
+    CHECK(w.sentToEngine("level 0 1 0"));
+    CHECK(w.sentToEngine("time 6000"));
+    CHECK_FALSE(w.sentToEngine("nps 1000"));
+    CHECK_FALSE(w.sentToEngine("st 1"));
+    CHECK(w.gui.back().find("no nps feature") != std::string::npos);
+}
+
 TEST_CASE("wb2uci: a game in protocol 2: setboard, SAN with usermove, clocks, thinking, the move") {
     Wire w;
     w.fromEngine("feature ping=1 setboard=1 san=1 usermove=1 done=1");
@@ -413,6 +457,9 @@ TEST_CASE("wb2uci: an engine added without a protocol is found out to be a WinBo
     const auto result = probeEngine(e);
     REQUIRE(result.ok);
     CHECK(result.protocol == "xboard");
+    CHECK_FALSE(result.wb_nps);
+    e.args = "v2 nps";
+    CHECK(probeEngine(e).wb_nps);
     CHECK(result.id_name == "WB Mover");
     const auto has = [&](const std::string& name) {
         return std::any_of(result.options.begin(), result.options.end(), [&](const auto& o) { return o.name == name; });

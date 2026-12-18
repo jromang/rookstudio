@@ -5310,7 +5310,7 @@ suas partidas é jogada ao vivo no Lichess, a página o informa e não inicia ne
 limpo](#jogo-limpo)).
 
 ### Contra um engine
-<!-- en: against-an-engine 5112241a -->
+<!-- en: against-an-engine 540fdca6 -->
 
 A escolha fica guardada para a próxima partida: depois de feita, basta *Jogar* (Enter). O adversário, a força e as
 aberturas dele ficam à esquerda; você, o objetivo, o handicap, as ajudas e o seu rating à direita, com *Jogar* embaixo.
@@ -5323,12 +5323,15 @@ aberturas dele ficam à esquerda; você, o objetivo, o handicap, as ajudas e o s
   *Deixando táticas para você*, na força dele, de vez em quando um lance que lhe deixa uma tática (veja [Táticas a
   encontrar](#táticas-a-encontrar)). Um modo que as regras desligam fica em cinza, com o motivo. Sem nenhum engine na
   biblioteca, os chips continuam aparecendo: *Como um humano* não precisa de nenhum.
-- **A força dele**: o Elo que ele busca (`UCI_Elo`, com `UCI_LimitStrength`), na escala dele: uma indicação, não um
-  rating FIDE. Um engine sem essa configuração joga em vez disso um número de nós por lance, de 1 a um milhão, menos
-  para um jogo mais fraco. *Força total* o deixa no melhor dele, seja qual for o limite da ficha dele. *No seu nível*,
-  acima do controle deslizante, ajusta o Elo ao seu rating contra engines e o acompanha (veja [Seu rating contra
-  engines](#seu-rating-contra-engines)). Como um humano, o rating do Maia-3 e o tempo de reflexão dele tomam o lugar da
-  força; por chances práticas, o engine joga com força total.
+- **A força dele**. Escolha como ajustar a força do engine. Com `UCI_Elo`, ele pode acompanhar seu rating (veja [Seu
+  rating contra engines](#seu-rating-contra-engines)). *Nível* usa a escala do engine. Por exemplo, não se conhece o
+  Elo equivalente a 60% de `Strength (sop)`. Abra *Opção de força…* e escolha outra opção numérica em *Força* na
+  ficha do engine. O valor escolhido em Jogar vale só para a partida.
+  A profundidade limita a busca em meios-lances e os nós limitam o trabalho por lance. O relógio continua valendo
+  nos dois casos. Leia novamente o engine WinBoard para detectar `nps`. Com um adaptador WB2UCI externo, os dois
+  limites ficam ocultos. *Tempo por lance* substitui apenas o relógio do engine. *Configurações dos engines* mantém
+  os valores da ficha. *Força total* remove os limites escolhidos aqui e desativa `UCI_LimitStrength`. Maia-3 usa
+  seu próprio rating e tempo de reflexão. Para chances práticas, o engine joga com força total.
 - **O estilo dele: as aberturas**, o que ele joga antes dos próprios lances: *As dele* (sem livro); *As suas bases* (os
   lances mais jogados ali, em todas as suas bases com árvore de aberturas ou numa delas); *Seu repertório* (os lances
   contra os quais você se preparou, depois o engine; você joga com a cor do repertório, que escolhê-lo define); *As

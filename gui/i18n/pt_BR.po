@@ -5421,6 +5421,12 @@ msgstr "Escolher a pasta…"
 msgid "Choose the key file, or log in with the SSH agent."
 msgstr "Escolha o arquivo de chave, ou entre com o agente SSH."
 
+msgid "Choose the next level on the Play page."
+msgstr "Escolha o próximo nível na página Jogar."
+
+msgid "Choose the numeric option that controls playing strength. Play changes its value for the game only."
+msgstr "Escolha a opção numérica que controla a força de jogo. A página Jogar só altera o valor para esta partida."
+
 msgid "Choose the opening book"
 msgstr "Escolher o livro de aberturas"
 
@@ -6576,6 +6582,9 @@ msgstr "Profundidade (meios-lances)"
 
 msgid "Depth 24 takes about a minute a position on a few cores. A night shares eight hours between the positions (a minute to half an hour each), and stops at its end: Resume goes on."
 msgstr "A profundidade 24 leva cerca de um minuto por posição em poucos núcleos. Uma noite divide oito horas entre as posições (de um minuto a meia hora cada), e para no fim dela: Retomar continua."
+
+msgid "Depth {}"
+msgstr "Profundidade {}"
 
 msgid "Describe it"
 msgstr "Descrevê-la"
@@ -12980,6 +12989,9 @@ msgstr "Avaliação máx. (cp)"
 msgid "Maximum number of moves"
 msgstr "Número máximo de lances"
 
+msgid "Maximum search depth in half-moves. The clock still applies."
+msgstr "Profundidade máxima da busca em meios-lances. O relógio continua valendo."
+
 msgid "May"
 msgstr "mai"
 
@@ -14252,6 +14264,9 @@ msgstr "Nenhum novo par de partidas começa, para que o programa com que ele ent
 
 msgid "No new game since then: the games you import, your Lichess games and the rounds kept in “Broadcasts” come here."
 msgstr "Nenhuma partida nova desde então: as partidas que você importa, as suas partidas do Lichess e as rodadas guardadas em “Transmissões” vêm para cá."
+
+msgid "No node limit reported. Read the engine again to check for WinBoard nps support."
+msgstr "O motor não informou um limite de nós. Leia as opções novamente para verificar se ele aceita o comando nps do WinBoard."
 
 msgid "No notes in it: its games have no comment, symbol, written evaluation, arrow or square."
 msgstr "Nenhuma nota nele: suas partidas não têm comentário, símbolo, avaliação escrita, seta nem casa."
@@ -19892,6 +19907,9 @@ msgstr "Sequência: {} de {} · mais {} certos: +{} s"
 msgid "Strength"
 msgstr "Força"
 
+msgid "Strength option…"
+msgstr "Opção de força…"
+
 msgid "Strengths"
 msgstr "Pontos fortes"
 
@@ -20503,9 +20521,6 @@ msgstr "O ECO e o nome da abertura preenchidos"
 
 msgid "The Elo difference {}'s score stands for, with its 95 % interval, counted on the pairs of games as in a match (pentanomial); LOS: the likelihood that it is the stronger team. +{} ={} −{}."
 msgstr "A diferença de Elo que a pontuação de {} representa, com o intervalo de 95 %, contada sobre os pares de partidas como num match (pentanomial); LOS: a probabilidade de que seja a equipe mais forte. +{} ={} −{}."
-
-msgid "The Elo {} aims at (UCI_Elo), on its own scale: an indication, not a FIDE rating. An engine without this setting plays a number of nodes a move."
-msgstr "O Elo que {} busca (UCI_Elo), na escala dele: uma indicação, não um rating FIDE. Um engine sem essa configuração joga um número de nós por lance."
 
 msgid "The Elo {} aims at (UCI_Elo), on its own scale: from {} to {}."
 msgstr "O Elo que {} busca (UCI_Elo), na escala dele: de {} a {}."
@@ -21785,6 +21800,9 @@ msgstr "Os exercícios que o engine julga ficam de fora de uma corrida com reló
 
 msgid "The exposure, quality, varnish and gloss as they were at first; the lighting stays."
 msgstr "A exposição, a qualidade, o verniz e o brilho como eram no início; a iluminação fica."
+
+msgid "The external WinBoard adapter does not report support for node or depth limits."
+msgstr "O adaptador externo do WinBoard não informa se aceita limites de nós ou de profundidade."
 
 msgid "The families with a line of the ECO codes {}00 to {}99"
 msgstr "As famílias com uma linha dos códigos ECO {}00 a {}99"
@@ -25377,6 +25395,9 @@ msgstr "Este lance a encontrar, quando a partida é estudada como curso: os pont
 msgid "This needs the game's review first."
 msgstr "Isso precisa antes da revisão da partida."
 
+msgid "This option is no longer available. Choose another or Automatic."
+msgstr "Esta opção não está mais disponível. Escolha outra ou selecione Automático."
+
 msgid "This pattern cannot find anything"
 msgstr "Este padrão não pode encontrar nada"
 
@@ -25418,6 +25439,9 @@ msgstr "Esta seção mudou depois de ser traduzida; aqui está ela em inglês."
 
 msgid "This section is not translated yet; here it is in English."
 msgstr "Esta seção ainda não foi traduzida; aqui está ela em inglês."
+
+msgid "This setting has no measured Elo. The game will not count for your rating."
+msgstr "Este ajuste não tem Elo medido. A partida não contará para sua pontuação."
 
 msgid "This sheet stays open meanwhile: Analysis projects brings it back."
 msgstr "Esta tela fica aberta enquanto isso: Projetos de análise a traz de volta."
@@ -26352,6 +26376,9 @@ msgstr "Usar os novos padrões"
 
 msgid "Use the new defaults: {}"
 msgstr "Usar os novos padrões: {}"
+
+msgid "Use the values saved on the engine card, including its own strength settings."
+msgstr "Usar os valores salvos na ficha do motor, incluindo os ajustes de força."
 
 msgid "Use these bounds"
 msgstr "Usar estes limites"
@@ -34972,9 +34999,6 @@ msgstr "A máquina {} nunca foi testada: a chave do host dela ainda não é conh
 
 msgid "{} has never been tested: its host key is unknown, and nothing is sent to it before."
 msgstr "A máquina {} nunca foi testada: a chave do host dela é desconhecida, e nada é enviado a ela antes do teste."
-
-msgid "{} has no Elo setting (UCI_Elo): it plays a number of nodes a move, fewer for a weaker game."
-msgstr "{} não tem configuração de Elo (UCI_Elo): joga um número de nós por lance, menos para um jogo mais fraco."
 
 msgid "{} has no MultiPV setting: it cannot list the moves as good as its best, and plays its best move. An engine of the picker has one (Gaia, Stockfish…)."
 msgstr "{} não tem a configuração MultiPV: não pode listar os lances tão bons quanto o melhor dele, e joga o melhor lance. Um engine do seletor a tem (Gaia, Stockfish…)."

@@ -136,8 +136,10 @@ void editCommand(const std::string& cmd) {
 }  // namespace
 
 int main(int argc, char* argv[]) {
+    bool nps = false;
     for (int i = 1; i < argc; ++i) {
         const std::string a = argv[i];
+        if (a == "nps") nps = true;
         if (a == "v1") v1 = true;
         if (a == "resign") resign = true;
         if (a == "burst") burst = true;
@@ -163,6 +165,7 @@ int main(int argc, char* argv[]) {
                           << std::endl;
                 std::cout << "feature option=\"Style -combo Solid /// *Normal /// Risky\" option=\"Clear Hash -button\""
                           << std::endl;
+                if (nps) std::cout << "feature nps=1" << std::endl;
                 std::cout << "feature done=1" << std::endl;
             }
         } else if (cmd == "variant") {

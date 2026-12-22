@@ -577,6 +577,8 @@ RookStudio comes in previews, each a step of the plan:
 - Preview 17: reports and players (the themes of the games, texts kept with a database, team events and knockouts, a
   player's style and the quality of their moves, "Plays like", FIDE's list browsed, a player's FIDE history and photo,
   the places played on a map); Maia-3's games counted for your rating; every move said aloud again.
+- Preview 18: legal moves no longer called illegal (a promotion an older engine writes in uppercase, a late answer after
+  a takeback), an opponent's strength set by what each engine offers, and long engine libraries easier to browse.
 
 Next, the Chess space's other batches of features, a preview every few batches: export, the assistant, then events,
 more electronic boards, voice input and the commentary read aloud. Alongside, what testers report; the

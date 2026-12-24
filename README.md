@@ -579,6 +579,8 @@ RookStudio comes in previews, each a step of the plan:
   the places played on a map); Maia-3's games counted for your rating; every move said aloud again.
 - Preview 18: legal moves no longer called illegal (a promotion an older engine writes in uppercase, a late answer after
   a takeback), an opponent's strength set by what each engine offers, and long engine libraries easier to browse.
+- Preview 19: a game that goes on when an engine does not stop in time after a takeback, a board resized under the
+  mouse, a shown line gone through with the arrows, and a tournament's stop that starts no other game.
 
 Next, the Chess space's other batches of features, a preview every few batches: export, the assistant, then events,
 more electronic boards, voice input and the commentary read aloud. Alongside, what testers report; the

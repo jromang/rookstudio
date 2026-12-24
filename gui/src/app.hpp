@@ -4211,10 +4211,17 @@ class App {
     // The move between the position shown last frame and `board`, sliding (#192): on `decor` while it slides.
     void boardSlide(const chess::Board& board, BoardDecor& decor);
     // The study Board's layout (#191): a handle dragged (the mouse's move along it this frame, 0 when not held), the
-    // notation's share (split) or the panels' (else) set for the view, the layout chosen; what the page shows this
-    // frame (Tabs when the window is too narrow for the one chosen, narrowed then).
+    // notation's share set for the view, the layout chosen; what the page shows this frame (Tabs when the window is
+    // too narrow for the one chosen, narrowed then).
     float layoutHandle(const char* id, ImVec2 size, bool vertical);
-    void setBoardLayoutShare(bool split, float value);
+    void setBoardSplit(float value);
+    // The handle between the board and the panels held (#262): the width the mouse gives the board's column, and the
+    // panel's on its left when the drag began.
+    struct BoardDrag {
+        float column = 0.0f;
+        float left   = 0.0f;
+    };
+    std::optional<BoardDrag> board_drag_;
     void setBoardLayout(views::BoardLayout layout);
     void drawLayoutPopup();
     // Your keys (#226, view_keys.cpp): keys.json read and written, the keys given to commands of Ctrl+K run, a line at

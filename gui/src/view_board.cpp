@@ -1670,13 +1670,14 @@ void App::drawBoardPage() {
                           enginePeriodHeight() + engineRemarkHeight() +  // the opponent's remark under its name (#220)
                           variantReserveHeight() * 2 + variantLineHeight();  // a variant's reserves and rule (#215)
     const float spacing = ImGui::GetStyle().ItemSpacing.x;
-    float size          = std::floor(std::max(
-        px(200), std::min(avail.x - side - spacing - (chessBoard() ? handle + spacing : px(20)), avail.y - under)));
-    // Without its evaluation bar (#246), the board takes the bar's room where the width is what limits it.
-    if (!boardShowsBar()) size = std::floor(std::min(size + evalBarSpace(size), std::max(px(200), avail.y - under)));
-    // The letters and figures around the board take their room from it (#192).
-    if (chessBoard() && appearance::current().coordinates == appearance::Coordinates::Outside)
-        size = std::floor(size - coordinatesMargin(size));
+    const BoardRoom room{
+        .width   = avail.x - spacing - (chessBoard() ? handle + spacing : px(20)),
+        .height  = avail.y - under,
+        .least   = px(200),
+        .bar     = boardShowsBar(),
+        .outside = chessBoard() && appearance::current().coordinates == appearance::Coordinates::Outside,
+    };
+    const float size = boardSize(room, side);
 
     if (b.editor) {
         drawPositionEditor(size);
@@ -1690,7 +1691,7 @@ void App::drawBoardPage() {
         ImGui::EndChild();
         ImGui::SameLine();
         if (const float d = layoutHandle("##split_left", ImVec2(handle, avail.y), true); d != 0.0f)
-            setBoardLayoutShare(true, view().board_split + d / std::max(1.0f, side - handle - spacing));
+            setBoardSplit(view().board_split + d / std::max(1.0f, side - handle - spacing));
         ImGui::SameLine();
     }
     ImGui::BeginGroup();
@@ -1699,13 +1700,27 @@ void App::drawBoardPage() {
     else
         drawBoardColumn(size);
     ImGui::EndGroup();
-    const float board_w = ImGui::GetItemRectSize().x;
     ImGui::SameLine();
     // The handle between the board and the panels: the board's size, kept for the view.
     if (chessBoard()) {
+        // Counted from the board's width when the drag began, so that the handle stays under the mouse (#262).
+        if (!ImGui::IsMouseDown(ImGuiMouseButton_Left)) board_drag_.reset();
         if (const float d = layoutHandle("##split_board", ImVec2(handle, avail.y), true); d != 0.0f) {
-            const float panels = avail.x - board_w - handle - 2 * spacing;
-            setBoardLayoutShare(false, (panels - d) / avail.x);
+            const bool middle = layout == BoardLayout::Middle;
+            const bool two    = middle || layout == BoardLayout::Side;
+            if (!board_drag_)
+                board_drag_ = BoardDrag{boardColumnWidth(room, side), (side - handle - spacing) * view().board_split};
+            board_drag_->column += d;
+            // Two panels keep the room they need: the drag does not turn them into tabs.
+            const float least = std::max(two ? px(560) : px(300), avail.x * 0.2f);
+            const float most  = std::max(least, std::min(avail.x - px(320), avail.x * 0.8f));
+            const float wide  = panelsForColumn(room, board_drag_->column, least, most);
+            auto v            = view();
+            v.board_side      = wide / avail.x;
+            // The panel on the board's left stays as it is.
+            if (middle) v.board_split = board_drag_->left / std::max(1.0f, wide - handle - spacing);
+            views::tidy(v);
+            if (v != view()) replaceView(v);
         }
         ImGui::SameLine();
     }
@@ -1756,12 +1771,9 @@ float App::layoutHandle(const char* id, ImVec2 size, bool vertical) {
     return vertical ? delta.x : delta.y;
 }
 
-void App::setBoardLayoutShare(bool split, float value) {
-    auto v = view();
-    if (split)
-        v.board_split = value;
-    else
-        v.board_side = value;
+void App::setBoardSplit(float value) {
+    auto v        = view();
+    v.board_split = value;
     views::tidy(v);
     if (v == view()) return;
     replaceView(v);

@@ -4,6 +4,7 @@
 #include <doctest/doctest.hpp>
 
 #include <chrono>
+#include <cmath>
 #include <filesystem>
 #include <thread>
 
@@ -15,6 +16,7 @@
 #include "analysis.hpp"
 #include "board_page.hpp"
 #include "board_text.hpp"
+#include "board_view.hpp"
 #include "clean_labels.hpp"
 #include "engine_client.hpp"
 #include "i18n.hpp"
@@ -634,4 +636,31 @@ TEST_CASE("board: a score sheet's moves waiting undone and redone with the game,
     REQUIRE(clocks.size() == 2);
     CHECK(clocks[0] == 292000);
     CHECK(clocks[1] == 292000);
+}
+
+TEST_CASE("board: the handle beside the board follows the mouse, a pixel at a time (#262)") {
+    for (const bool bar : {true, false}) {
+        for (const bool outside : {true, false}) {
+            CAPTURE(bar);
+            CAPTURE(outside);
+            const BoardRoom room{.width = 1350, .height = 720, .least = 200, .bar = bar, .outside = outside};
+            const float least = 300, most = 1055;
+            const float widest = boardColumnWidth(room, least), narrowest = boardColumnWidth(room, most);
+            REQUIRE(widest > narrowest);
+            // From the widest board to the narrowest: the column asked for, to the pixels its rounding takes.
+            float before = widest;
+            for (float column = widest; column >= narrowest; column -= 1.0f) {
+                const float side = panelsForColumn(room, column, least, most);
+                CHECK(side >= least);
+                CHECK(side <= most);
+                const float got = boardColumnWidth(room, side);
+                CHECK(std::abs(got - column) <= 3.0f);
+                CHECK(got <= before);  // dragged to the left, the board never grows
+                before = got;
+            }
+            // Beyond both ends: as far as it goes.
+            CHECK(boardColumnWidth(room, panelsForColumn(room, widest + 500, least, most)) == widest);
+            CHECK(panelsForColumn(room, 10, least, most) == most);
+        }
+    }
 }

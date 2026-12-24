@@ -147,6 +147,22 @@ void drawBoardBadge(ImDrawList* dl, ImVec2 centre, float radius, const BoardBadg
 
 // The room the eval bar takes left of a board `size` high, the gap after it included.
 [[nodiscard]] float evalBarSpace(float size);
+
+// The room the Board page gives its board (#262): `width` shared with the panels beside it, `height`, the board at
+// least `least` wide; its evaluation bar shown, its letters and figures outside it.
+struct BoardRoom {
+    float width  = 0.0f;
+    float height = 0.0f;
+    float least  = 0.0f;
+    bool bar     = true;
+    bool outside = false;
+};
+// The board's size with the panels `side` wide, and the width it then takes with its bar and its letters.
+[[nodiscard]] float boardSize(const BoardRoom& room, float side);
+[[nodiscard]] float boardColumnWidth(const BoardRoom& room, float side);
+// The panels' width, from `least` to `most`, that makes the board's column `column` wide: the widest one when several
+// do, since the height may be what limits the board.
+[[nodiscard]] float panelsForColumn(const BoardRoom& room, float column, float least, float most);
 // The bar at `top`, `size` high, `eval_white` of it White's: from the bottom, or from the top when flipped.
 void drawEvalBar(ImDrawList* dl, ImVec2 top, float size, float eval_white, bool flipped);
 

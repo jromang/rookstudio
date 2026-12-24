@@ -195,6 +195,33 @@ float coordinatesMargin(float size) { return std::floor(std::max(11.0f, size * 0
 
 float evalBarSpace(float size) { return evalBarWidth(size) + EVAL_BAR_GAP; }
 
+float boardSize(const BoardRoom& room, float side) {
+    const float high = std::max(room.least, room.height);
+    float size       = std::floor(std::max(room.least, std::min(room.width - side, room.height)));
+    // Without its evaluation bar (#246), the board takes the bar's room where the width is what limits it.
+    if (!room.bar) size = std::floor(std::min(size + evalBarSpace(size), high));
+    // The letters and figures around the board take their room from it (#192).
+    if (room.outside) size = std::floor(size - coordinatesMargin(size));
+    return size;
+}
+
+float boardColumnWidth(const BoardRoom& room, float side) {
+    const float size = boardSize(room, side);
+    return size + (room.bar ? evalBarSpace(size) : 0.0f) + (room.outside ? coordinatesMargin(size) : 0.0f);
+}
+
+float panelsForColumn(const BoardRoom& room, float column, float least, float most) {
+    column = std::min(column, boardColumnWidth(room, least));
+    if (most <= least || boardColumnWidth(room, most) >= column) return std::max(least, most);
+    // The wider the panels, the narrower the board: between `low`, wide enough for it, and `high`, too narrow.
+    float low = least, high = most;
+    while (high - low > 0.25f) {
+        const float mid                                      = (low + high) * 0.5f;
+        (boardColumnWidth(room, mid) >= column ? low : high) = mid;
+    }
+    return low;
+}
+
 void drawEvalBar(ImDrawList* dl, ImVec2 top, float size, float eval_white, bool flipped) {
     // White fills from the bottom when White is at the bottom.
     const float bar_w = evalBarWidth(size);

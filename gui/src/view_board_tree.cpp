@@ -596,7 +596,7 @@ void App::drawChessColumn() {
             const float room = avail.y - handle - 2 * spacing.y;
             drawBoardMoves(std::floor(room * view().board_split));
             if (const float d = layoutHandle("##split_stack", ImVec2(avail.x, handle), false); d != 0.0f)
-                setBoardLayoutShare(true, view().board_split + d / std::max(1.0f, room));
+                setBoardSplit(view().board_split + d / std::max(1.0f, room));
             drawChessTabs(false);
             break;
         }
@@ -607,7 +607,7 @@ void App::drawChessColumn() {
             ImGui::EndChild();
             ImGui::SameLine();
             if (const float d = layoutHandle("##split_side", ImVec2(handle, avail.y), true); d != 0.0f)
-                setBoardLayoutShare(true, view().board_split + d / std::max(1.0f, room));
+                setBoardSplit(view().board_split + d / std::max(1.0f, room));
             ImGui::SameLine();
             ImGui::BeginChild("##side_tabs", ImVec2(0, avail.y));
             drawChessTabs(false);

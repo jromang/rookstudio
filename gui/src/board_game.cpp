@@ -434,6 +434,8 @@ bool EnginePlayer::start(bool chess960, std::string& error,
                          const std::vector<std::pair<std::string, std::string>>& more) {
     std::string why;
     pending_move_ = pondering_ = false;
+    chess960_                  = chess960;
+    more_                      = more;
     if (!process_.start(engineLaunch(entry_), why)) {
         error = trf("Cannot start {}: {}", entry_.name, toUtf8(why));
         return false;
@@ -476,8 +478,20 @@ bool EnginePlayer::drainSearch() {
     return !pending_move_;
 }
 
+bool EnginePlayer::settle() {
+    if (drainSearch()) return true;
+    if (stop_) return false;
+    // Still silent: the program interrupted that search, so it is no fault of the game's. The same engine again.
+    const auto more = more_;
+    std::string error;
+    quit();
+    if (start(chess960_, error, more) && newGame()) return true;
+    quit();
+    return false;
+}
+
 bool EnginePlayer::newGame() {
-    if (!drainSearch()) return false;
+    if (pending_move_ && !settle()) return false;
     (void)process_.send("ucinewgame");
     return ready(std::chrono::seconds(60));
 }
@@ -486,10 +500,7 @@ std::optional<std::string> EnginePlayer::go(const std::string& position, const s
                                             std::chrono::milliseconds budget,
                                             const std::function<void(const std::string&)>& info, bool stop_late) {
     if (pondering_) stopPonder();
-    if (!drainSearch()) {
-        quit();
-        return std::nullopt;
-    }
+    if (!settle()) return std::nullopt;
     (void)process_.send(position);
     (void)process_.send(go);
     return search(budget, info, stop_late);
@@ -497,10 +508,7 @@ std::optional<std::string> EnginePlayer::go(const std::string& position, const s
 
 void EnginePlayer::ponder(const std::string& position, const std::string& go) {
     if (pondering_) stopPonder();
-    if (!drainSearch()) {
-        quit();
-        return;
-    }
+    if (!settle()) return;
     (void)process_.send(position);
     (void)process_.send(go);
     pondering_ = true;
@@ -561,7 +569,11 @@ bool EnginePlayer::playsVariant(std::string_view uci_name) const {
 }
 
 void EnginePlayer::setOption(const std::string& name, const std::string& value) {
-    if (has(name) && process_.running()) (void)process_.send("setoption name " + name + " value " + value);
+    if (!has(name)) return;
+    // Kept for an engine started again (settle()).
+    std::erase_if(more_, [&](const auto& m) { return m.first == name; });
+    more_.emplace_back(name, value);
+    if (process_.running()) (void)process_.send("setoption name " + name + " value " + value);
 }
 
 int EnginePlayer::optionMax(const std::string& option) const {
@@ -1472,6 +1484,9 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     update([&](State& s) { s.paused = false; });
                     if (stop_) break;
                 }
+                // A search taken back or paused whose reply is still due: waited for, or the engine started again,
+                // before its clock runs (#261).
+                if (!player.human() && !player.inProcess()) (void)player.engine().settle();
                 const auto go        = withLimits(clockGo(controls, clock_ms, made, side, used));
                 const auto allowance = clockAllowance(controls[at], made[at], clock_ms[at]);
                 const auto budget =

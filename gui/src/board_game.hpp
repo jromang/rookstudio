@@ -261,7 +261,11 @@ class EnginePlayer {
     // Started, given the library's option values, Chess960 when asked, then the options of `more` it has (name,
     // value), and ready. False with the reason.
     bool start(bool chess960, std::string& error, const std::vector<std::pair<std::string, std::string>>& more = {});
+    // Ready for a new game; for the next search, the reply still due to one interrupted read and thrown away. An engine
+    // that does not give that reply in time is ended and started again as it was, its options too (#261). False when
+    // it cannot be, or on a stop.
     bool newGame();
+    bool settle();
     // Its move for the position, within `budget`: the move in UCI, or nullopt (out of time, stopped, interrupted, or
     // the engine ended). `info` gets each info line with a score. With `stop_late`, a search still going at the end of
     // its budget is stopped, and the move it then gives within a second is taken.
@@ -291,6 +295,9 @@ class EnginePlayer {
    private:
     bool pending_move_ = false;  // stop sent, still owed a bestmove (#260)
     bool drainSearch();
+    // As it was started, for settle().
+    bool chess960_ = false;
+    std::vector<std::pair<std::string, std::string>> more_;
     bool ready(std::chrono::milliseconds timeout);
     // The search sent: its move within `budget` (go()).
     std::optional<std::string> search(std::chrono::milliseconds budget,

@@ -979,6 +979,44 @@ TEST_CASE("board game: a bestmove later than the takeback wait cannot answer the
     CHECK((next->at(1) == '1' || next->at(1) == '2'));
 }
 
+TEST_CASE("board game: an engine deaf to stop after a takeback is started again, the game goes on (#261)") {
+    BoardMatchSetup setup;
+    setup.first        = "You";
+    setup.second       = "Deaf";
+    setup.first_clock  = {60, 0};
+    setup.second_clock = {60, 0};
+    setup.fen          = std::string(chess::constants::STARTPOS);
+    setup.human        = 0;
+    EngineEntry you;
+    you.name = "You";
+    std::string error;
+    setVar("FCG_MOCK_MOVE_MS", "600000");  // reads nothing while it "thinks"
+    BoardMatch match;
+    const bool started = match.start(you, engine("Deaf"), setup, {}, error);
+    // Its process has started, with that time, once the first move is awaited; the next one will answer at once.
+    auto state = waitFor(match, [](const BoardMatch::State& s) { return s.thinking == chess::Color::WHITE; });
+    setVar("FCG_MOCK_MOVE_MS", nullptr);
+    REQUIRE_MESSAGE(started, error);
+    REQUIRE(state.thinking == chess::Color::WHITE);
+    match.play("e2e4");
+    state = waitFor(match, [](const BoardMatch::State& s) { return s.thinking == chess::Color::BLACK; });
+    REQUIRE(state.thinking == chess::Color::BLACK);
+    match.takeBack();
+    state = waitFor(match,
+                    [](const BoardMatch::State& s) { return s.takebacks == 1 && s.thinking == chess::Color::WHITE; });
+    REQUIRE(state.takebacks == 1);
+    match.play("d2d4");
+    state = waitFor(match, [](const BoardMatch::State& s) {
+        return !s.finished.empty() || (s.current.moves.size() == 2 && s.thinking == chess::Color::WHITE);
+    });
+    CHECK(state.finished.empty());
+    REQUIRE(state.current.moves.size() == 2);
+    CHECK(state.current.moves[0].san == "d4");
+    // The wait and the new start are not taken from its clock.
+    CHECK(state.current.moves[1].time_ms < 2000);
+    match.stop();
+}
+
 TEST_CASE("board game: pondering, go ponder on the reply it expects, ponderhit when it comes, stop otherwise") {
     const ScratchDir dir("fcg-board-game-ponder");
     const auto log = dir / "engine.log";

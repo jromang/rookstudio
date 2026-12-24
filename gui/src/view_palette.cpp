@@ -267,12 +267,11 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
             showRun(i);
             page_ = Page::Tournament;
         });
-        // As for the shown one: no Resume while it stops once its running games are over (its card refuses it).
         const auto offer = runs_[i].run->pauseOffer();
         if (offer == Run::PauseOffer::Resume) {
-            add(TR("Resume"), other_name, [this, i] { runs_[i].run->setPaused(false); });
+            add(TR("Resume"), other_name, [this, i] { setRunPaused(i, false); });
         } else if (offer == Run::PauseOffer::Pause) {
-            add(TR("Pause"), other_name, [this, i] { runs_[i].run->setPaused(true); });
+            add(TR("Pause"), other_name, [this, i] { setRunPaused(i, true); });
         }
     }
     const bool ready = setupReady();
@@ -666,6 +665,13 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
             page_ = Page::Board;
             startGameReview();
         });
+    }
+    if (!board_.game.moves.empty()) {
+        for (const int64_t ceiling : REVIEW_CEILINGS) {
+            if (ceiling == board_.settings.review_ceiling_ms) continue;
+            add(std::string(TR("Refine the analysis of the game up to")) + " · " + reviewCeilingText(ceiling),
+                TR("Board"), [this, ceiling] { setReviewCeiling(ceiling); });
+        }
     }
     add(TR("Copy PGN"), TR("Board"), [this] { ImGui::SetClipboardText(gamePgn(board_.tree, board_.variant).c_str()); });
     add(board_.threat_on ? TR("Hide the threat") : TR("Show the threat"), TR("Board"), [this] {

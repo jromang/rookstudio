@@ -645,12 +645,7 @@ void App::drawRunCards() {
                 break;
             case home::CardAction::Pause:
             case home::CardAction::Resume: {
-                const bool pause = !runs_[run].run->paused();
-                if (run == shown_run_) {
-                    setRunPaused(pause);
-                } else {
-                    runs_[run].run->setPaused(pause);
-                }
+                setRunPaused(run, !runs_[run].run->paused());
                 break;
             }
             case home::CardAction::None:

@@ -1400,15 +1400,17 @@ celles des `[%clk]` des coups quand la partie en a ; sinon elles sont reconstitu
 aucun.
 
 ### Analyse
-<!-- en: the-analysis 7d28eeae -->
+<!-- en: the-analysis 84f8b79a -->
 
-Un moteur de la bibliothèque analyse la position affichée et suit l'échiquier (une partie d'une variante, par un moteur
-qui connaît la variante : voir [Les variantes des échecs](#les-variantes-des-échecs)). La carte montre son moteur, puis
-un bouton avec ses *Threads*, son *Hash* (0 : celui du moteur) et ses *Lignes* (MultiPV), qu'un clic ouvre : les
-réglages propres à l'analyse, gardés pour la prochaine fois, qui ne changent ni le moteur de la bibliothèque ni aucun
-tournoi (les autres valeurs d'options de la bibliothèque sont envoyées comme une partie les envoie). À droite, les
-threads qu'utilise la page Échiquier sur ceux de la machine, dans la couleur d'avertissement pendant qu'un tournoi
-tourne (son infobulle dit combien de threads prennent les parties du tournoi : l'analyse est en concurrence avec elles).
+Un moteur de la bibliothèque analyse la position affichée et suit l'échiquier (une partie d'une variante, par un
+moteur qui connaît la variante : voir [Les variantes des échecs](#les-variantes-des-échecs)). La carte montre son
+moteur, puis un bouton avec ses *Threads*, son *Hash* (0 : celui du moteur) et ses *Lignes* (MultiPV), qu'un clic
+ouvre : les réglages propres à l'analyse, gardés pour la prochaine fois, qui ne changent ni le moteur de la
+bibliothèque ni aucun tournoi (les autres valeurs d'options de la bibliothèque sont envoyées comme une partie les
+envoie). À droite, les threads qu'utilise la page Échiquier sur ceux de la machine, dans la couleur d'avertissement
+pendant qu'un tournoi tourne (son infobulle dit combien de threads prennent les parties du tournoi : l'analyse est en
+concurrence avec elles). Dans l'espace Moteurs, la carte commence par *Analyser* (A) ; dans l'espace Échecs, ce bouton
+est parmi les outils de la page.
 
 La recherche s'affiche en tuiles (profondeur et seldepth, nœuds, vitesse, temps, accès aux tables, remplissage du
 hash), les chances de gain, de nulle et de perte quand le moteur les donne (`UCI_ShowWDL`), et chaque ligne : son
@@ -1430,17 +1432,17 @@ réseau) : le bouton d'alimentation à côté du moteur, *Décharger le moteur* 
 l'arrête, ainsi que celui de la menace.
 
 ### Analyser une partie entière
-<!-- en: analysing-a-whole-game a7e6166c -->
+<!-- en: analysing-a-whole-game 1d1efe43 -->
 
-**Analyser la partie** (G, dans les outils de la page ou dans l'en-tête du graphe) fait analyser chaque position de
-la partie par le moteur d'analyse (ses threads et son hash, une ligne), en arrière-plan, d'abord 20 ms chacune, puis
-de nouveau quatre fois plus longtemps à chaque passe (80 ms, 0,3 s, 1,3 s, 5 s…), jusqu'au temps choisi avec la
-flèche à côté du bouton (0,3 s, 1,3 s, 5 s, 20 s par position, ou *jusqu'à l'arrêt*) : le graphe vient en une seconde
-ou deux et s'affine à chaque passe. Les positions vont de la dernière à la première, ce qui laisse le hash du moteur
-garder ce qui vient après une position (mesuré : environ 16 % plus près des longues recherches que de la première à
-la dernière, pour le même temps), la position de l'échiquier en premier. L'en-tête du graphe indique la passe, le
-temps par position et la progression, et un mince liseré sous sa bande des temps ce que chaque position a reçu ;
-*Arrêter* (ou G) l'arrête.
+**Analyser la partie** (G, dans l'en-tête du graphe ; dans l'espace Échecs, aussi dans les outils de la page) fait
+analyser chaque position de la partie par le moteur d'analyse (ses threads et son hash, une ligne), en arrière-plan,
+d'abord 20 ms chacune, puis de nouveau quatre fois plus longtemps à chaque passe (80 ms, 0,3 s, 1,3 s, 5 s…), jusqu'au
+temps choisi avec la flèche à côté du bouton ou dans la palette de commandes (0,3 s, 1,3 s, 5 s, 20 s par position, ou
+*jusqu'à l'arrêt*) : le graphe vient en une seconde ou deux et s'affine à chaque passe. Les positions vont de la
+dernière à la première, ce qui laisse le hash du moteur garder ce qui vient après une position (mesuré : environ 16 %
+plus près des longues recherches que de la première à la dernière, pour le même temps), la position de l'échiquier en
+premier. L'en-tête du graphe indique la passe, le temps par position et la progression, et un mince liseré sous sa
+bande des temps ce que chaque position a reçu ; *Arrêter* (ou G) l'arrête.
 
 Chaque coup est jugé sur les chances de gain que son auteur a perdues, d'après les scores de l'analyse avant et après
 lui (la mesure de lichess : 50 % à 0.00, environ 59 % à +1.00) : 10 points perdus font une imprécision (`?!`), 20 une
@@ -1489,15 +1491,15 @@ moteur a dit ; un clic ou un glissement va au coup. Un clic sur une courbe dans 
 flèche à droite replie le graphe.
 
 ### Ce coup
-<!-- en: this-move a4a908f8 -->
+<!-- en: this-move 41d426ac -->
 
 Sous les coups, à propos du coup affiché : ce qu'a dit le moteur qui l'a joué (son score, sa profondeur et sa
 seldepth, son temps, ses nœuds, sa vitesse, ses accès aux tables, tels que le PGN les a), la ligne qu'il attendait
 après lui, le verdict de chaque analyse (la part des chances de gain perdue, le jugement, le meilleur coup et son
 score), et avec les tables de finales le résultat après le coup et si le coup a gardé celui d'avant. *Afficher* pose
 une ligne sur l'échiquier sans toucher à la partie : la position après elle, l'échiquier encadré, et par-dessus ce
-qu'est cette ligne ; Échap, un clic sur l'échiquier ou un déplacement dans la partie ramène la partie. Sur
-l'échiquier, le jugement du coup est un badge sur sa case, et la réponse que son moteur attendait une flèche en
+qu'est cette ligne. ← → Début Fin et les boutons sous l'échiquier parcourent alors la ligne ; Échap, un clic sur
+l'échiquier ou sur un coup de la partie ramène la partie. Sur l'échiquier, le jugement du coup est un badge sur sa case, et la réponse que son moteur attendait une flèche en
 pointillés.
 
 ### Variantes
@@ -7312,12 +7314,13 @@ partie est écrit dans `processor.tsv` dans le dossier du tournoi, si bien qu'un
 qu'avertir ; elle ne décide jamais une partie.
 
 ### Pause, arrêt et reprise
-<!-- en: pause-stop-and-resume f6885fa5 -->
+<!-- en: pause-stop-and-resume 83170038 -->
 
 **Pause** ne commence aucune nouvelle paire de parties. Les parties en cours vont jusqu'au bout, de même que la
 seconde partie d'une paire dont la première a commencé, si bien qu'une pause ne jette jamais un résultat. **Reprendre**
 continue. **Arrêter** termine d'abord les parties en cours, ou arrête tout de suite (les parties interrompues ne sont
-pas comptées et seront rejouées).
+pas comptées et seront rejouées). Pendant que les parties en cours se terminent, aucune autre ne commence, pas même la
+seconde partie d'une paire (jouée à la reprise du tournoi), et **Reprendre** annule l'arrêt.
 
 Un tournoi arrêté par un moteur dit lequel dans son en-tête et sur la page Tournois, sous *À traiter* :
 *Interrompu : Alpha n'a pas pu démarrer : …* (après son dernier essai), ou *Alpha a planté ou ne répond plus

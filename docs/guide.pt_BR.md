@@ -1362,7 +1362,7 @@ do `[%clk]` dos lances quando a partida os tem; senão, são reconstruídos a pa
 `10+0.1`: segundos e incremento) e do tempo de cada lance, os lances de livro não gastando nenhum.
 
 ### A análise
-<!-- en: the-analysis 7d28eeae -->
+<!-- en: the-analysis 84f8b79a -->
 
 Um engine da biblioteca analisa a posição mostrada e acompanha o tabuleiro (a partida de uma variante, por um engine
 que conhece a variante: veja [Variantes de xadrez](#variantes-de-xadrez)). O cartão mostra o engine dela, depois um
@@ -1370,7 +1370,8 @@ botão com *Threads*, *Hash* (0: o do próprio engine) e *Linhas* (MultiPV), que
 próprias da análise, guardadas para a próxima vez, que não alteram nem o engine da biblioteca nem nenhum torneio (os
 outros valores de opções da biblioteca são enviados como uma partida os envia). À direita, as threads que a página
 Tabuleiro usa, entre as da máquina, na cor de aviso enquanto um torneio roda (a dica diz quantas threads as partidas
-do torneio ocupam: a análise compete com elas).
+do torneio ocupam: a análise compete com elas). No espaço Engines, o cartão começa com *Analisar* (A); no espaço
+Xadrez, esse botão está entre as ferramentas da página.
 
 A busca aparece em quadros (profundidade e seldepth, nós, velocidade, tempo, acessos às tablebases, quanto o hash está
 cheio), as chances de vitória, empate e derrota quando o engine as fornece (`UCI_ShowWDL`), e cada linha: a pontuação
@@ -1391,16 +1392,17 @@ próxima busca, com sua tabela hash (e a memória de GPU de um engine de rede ne
 do engine, *Descarregar o engine* (também na paleta de comandos), o encerra, e também o da ameaça.
 
 ### Analisar uma partida inteira
-<!-- en: analysing-a-whole-game a7e6166c -->
+<!-- en: analysing-a-whole-game 1d1efe43 -->
 
-**Analisar a partida** (G, nas ferramentas da página ou no cabeçalho do gráfico) faz o engine de análise (as threads e
-o hash dele, uma linha) analisar cada posição da partida em segundo plano, primeiro por 20 ms cada uma, depois de novo
-por quatro vezes mais tempo a cada passada (80 ms, 0,3 s, 1,3 s, 5 s…), até o tempo escolhido com a seta ao lado do
-botão (0,3 s, 1,3 s, 5 s, 20 s por posição, ou *até ser parado*): o gráfico chega em um ou dois segundos e fica mais
-nítido a cada passada. As posições vão da última à primeira, o que deixa o hash do engine guardar o que vem depois de
-uma posição (medido: cerca de 16 % mais perto de buscas longas do que da primeira à última, pelo mesmo tempo),
-começando pela posição do tabuleiro. O cabeçalho do gráfico indica a passada, o tempo por posição e o progresso, e uma
-tira fina sob a faixa dos tempos, o que cada posição recebeu; *Parar* (ou G) a interrompe.
+**Analisar a partida** (G, no cabeçalho do gráfico; no espaço Xadrez, também nas ferramentas da página) faz o engine
+de análise (as threads e o hash dele, uma linha) analisar cada posição da partida em segundo plano, primeiro por 20 ms
+cada uma, depois de novo por quatro vezes mais tempo a cada passada (80 ms, 0,3 s, 1,3 s, 5 s…), até o tempo escolhido
+com a seta ao lado do botão ou na paleta de comandos (0,3 s, 1,3 s, 5 s, 20 s por posição, ou *até ser parado*): o
+gráfico chega em um ou dois segundos e fica mais nítido a cada passada. As posições vão da última à primeira, o que
+deixa o hash do engine guardar o que vem depois de uma posição (medido: cerca de 16 % mais perto de buscas longas do
+que da primeira à última, pelo mesmo tempo), começando pela posição do tabuleiro. O cabeçalho do gráfico indica a
+passada, o tempo por posição e o progresso, e uma tira fina sob a faixa dos tempos, o que cada posição recebeu;
+*Parar* (ou G) a interrompe.
 
 Cada lance é julgado pelas chances de vitória que o jogador que o fez perdeu, a partir das pontuações da análise antes
 e depois dele (a medida do lichess: 50 % em 0,00, cerca de 59 % em +1,00): 10 pontos perdidos é uma imprecisão (`?!`),
@@ -1449,14 +1451,15 @@ disse; um clique ou um arrasto vai até o lance. Um clique numa curva na legenda
 recolhe o gráfico.
 
 ### Este lance
-<!-- en: this-move a4a908f8 -->
+<!-- en: this-move 41d426ac -->
 
 Sob os lances, sobre o lance mostrado: o que disse o engine que o jogou (a pontuação, a profundidade e a seldepth, o
 tempo, os nós, a velocidade, os acessos às tablebases, como o PGN os tem), a linha que ele esperava depois do lance, o
 veredito de cada análise (a parte das chances de vitória perdida, o julgamento, o melhor lance e a pontuação dele) e,
 com as tablebases, o resultado depois do lance e se o lance manteve o de antes. *Mostrar* põe uma linha no tabuleiro
-sem mexer na partida: a posição depois dela, o tabuleiro enquadrado e, por cima dele, o que ela é; Esc, um clique no
-tabuleiro ou um lance percorrido na partida traz a partida de volta. No tabuleiro, o julgamento do lance é um selo na
+sem mexer na partida: a posição depois dela, o tabuleiro enquadrado e, por cima dele, o que ela é. ← → Home End e os
+botões sob o tabuleiro percorrem então a linha; Esc, um clique no tabuleiro ou em um lance da partida traz a partida
+de volta. No tabuleiro, o julgamento do lance é um selo na
 casa dele, e a resposta que o engine dele esperava, uma seta tracejada.
 
 ### Variantes
@@ -7078,12 +7081,13 @@ o que os engines de cada partida usaram é gravado em `processor.tsv` na pasta d
 mantém. Ela só avisa; nunca decide uma partida.
 
 ### Pausar, parar e retomar
-<!-- en: pause-stop-and-resume f6885fa5 -->
+<!-- en: pause-stop-and-resume 83170038 -->
 
 **Pausar** não começa nenhum novo par de partidas. As partidas em andamento vão até o fim, assim como a segunda
 partida de um par cuja primeira partida já começou, então uma pausa nunca joga um resultado fora. **Retomar**
 continua. **Parar** ou termina primeiro as partidas em andamento, ou para agora (as partidas interrompidas não são
-contadas e serão jogadas de novo).
+contadas e serão jogadas de novo). Enquanto as partidas em andamento terminam, nenhuma outra começa, nem mesmo a
+segunda partida de um par (jogada quando o torneio for retomado), e **Retomar** cancela a parada.
 
 Um torneio parado por um engine diz qual no cabeçalho e na página Torneios, em *Requer atenção*: *Interrompido: Alpha
 não conseguiu iniciar: …* (depois da última tentativa), ou *Alpha travou ou parou de responder (partida 12)* (sem

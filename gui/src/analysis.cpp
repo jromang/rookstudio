@@ -211,6 +211,12 @@ void Analyser::analyse(const AnalysisPosition& position, SearchLimit limit, bool
     if (state_ == State::Searching && !wanted_ && position == searched_ && !finished_ && limit == limit_ && !new_game) {
         return;
     }
+    // Nor when the engine ended it on its own (a mate found, no move to play): asked at every frame, it would start
+    // again each time. halt() lets it be asked again.
+    if (state_ == State::Ready && !wanted_ && finished_ && !options_due_ && position == searched_ && limit == limit_ &&
+        !new_game_due_) {
+        return;
+    }
     wanted_       = position;
     wanted_limit_ = limit;
     if (state_ == State::Searching) {
@@ -224,6 +230,7 @@ void Analyser::analyse(const AnalysisPosition& position, SearchLimit limit, bool
 
 void Analyser::halt() {
     wanted_.reset();
+    finished_ = false;
     if (state_ == State::Searching) {
         (void)process_.send("stop");
         state_    = State::Stopping;

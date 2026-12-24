@@ -2848,6 +2848,8 @@ class App {
     void saveConsoleLog(const std::string& path);
 
     // The Board page (view_board.cpp): a game or a position, and its analysis.
+    // The first, previous, next or last position of the game, or of the line shown on the board instead (#208).
+    void stepBoard(NavStep step, int total);
     void drawBoardPage();
     void drawBoardColumn(float size);  // the board, the buttons under it
     void drawBoardBackButton();        // back to the page, the mosaic, the dossier... the game came from
@@ -2904,6 +2906,11 @@ class App {
     [[nodiscard]] int boardTablebasePly() const;  // the first position they know, -1 none
     void drawPlayerStrip(chess::Color side, float size, const std::vector<std::optional<int64_t>>& clocks);
     void drawBoardGraph(float height);  // the game graph card, under the moves
+    // How far the analysis of the game goes (#207), in time per position, 0 until stopped: the choices of the graph's
+    // menu and of the command palette.
+    static constexpr std::array<int64_t, 5> REVIEW_CEILINGS{320, 1280, 5120, 20480, 0};
+    [[nodiscard]] std::string reviewCeilingText(int64_t ceiling) const;
+    void setReviewCeiling(int64_t ceiling);
     [[nodiscard]] float boardGraphHeight() const;
     [[nodiscard]] std::string boardGraphTip(int ply) const;  // the graph's tooltip at a position
     void pollBoard();  // every frame: the analysis follows the board while the page is shown
@@ -5940,6 +5947,7 @@ class App {
     void resumeRun(bool at_launch = false);
     void resumeAtLaunch();           // the tournament running when the program ended, see RunningMarker
     void setRunPaused(bool paused);  // and the marker follows
+    void setRunPaused(std::size_t index, bool paused);  // any open tournament; a resume takes back a stop once idle
     void stopRun(bool now);          // the user's stop: now, or once the running games are over
     [[nodiscard]] std::string runMarkerDir() const;  // the running tournament's folder, as the marker names it
     void enqueue();         // the current setup, to start after the running tournament

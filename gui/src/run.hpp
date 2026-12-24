@@ -232,20 +232,22 @@ class Run {
     [[nodiscard]] virtual bool stoppingWhenIdle() const = 0;
     [[nodiscard]] virtual bool stopping() const         = 0;
 
-    // What its buttons, Ctrl+K and the home page's cards offer, each rule written here once. Pause, Stop and Try again
-    // wait for no stop asked; Resume for neither stop, now or once the running games are over (which pauses it).
+    // What its buttons, Ctrl+K and the home page's cards offer, each rule written here once. None once it
+    // stops now. While it stops once the running games are over (which pauses it), Resume takes that stop back.
     [[nodiscard]] bool canPause() const { return !stopping(); }
     [[nodiscard]] bool canStop() const { return !stopping(); }
-    [[nodiscard]] bool canResume() const { return !stopping() && !stoppingWhenIdle(); }
+    [[nodiscard]] bool canResume() const { return !stopping(); }
     [[nodiscard]] bool canTryEngineAgain() const { return running() && !stopping(); }
     // Playing, and Pause (Pause all) or Resume (Resume all) would act on it.
     [[nodiscard]] bool pausable() const { return running() && !paused() && canPause(); }
-    [[nodiscard]] bool resumable() const { return running() && paused() && canResume(); }
-    // Which of the two Ctrl+K offers for it, the shown tournament's as another tab's: none once a stop was asked, now
-    // or once the running games are over (paused then, its card refusing Resume).
+    // Resume all leaves the tournaments being stopped to their own Resume.
+    [[nodiscard]] bool resumable() const { return running() && paused() && canResume() && !stoppingWhenIdle(); }
+    // Which of the two Ctrl+K offers for it, the shown tournament's as another tab's: none once it stops now.
     enum class PauseOffer { None, Pause, Resume };
     [[nodiscard]] PauseOffer pauseOffer() const {
-        return resumable() ? PauseOffer::Resume : pausable() ? PauseOffer::Pause : PauseOffer::None;
+        return running() && paused() && canResume() ? PauseOffer::Resume
+               : pausable()                         ? PauseOffer::Pause
+                                                    : PauseOffer::None;
     }
 
     // Call once per frame.

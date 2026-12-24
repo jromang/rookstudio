@@ -8804,9 +8804,6 @@ msgstr "G: detener el análisis de la partida. Sus pasadas terminadas se conserv
 msgid "G: the analysis engine goes through every position of the game, in the background, then again for longer at each pass: the graph comes at once and sharpens."
 msgstr "G: el motor de análisis recorre cada posición de la partida, en segundo plano, y luego otra vez durante más tiempo en cada pasada: el gráfico aparece enseguida y se va afinando."
 
-msgid "G: the analysis engine goes through every position of the game, in the background, then again for longer at each pass: the graph comes at once and sharpens. Its inaccuracies, mistakes and blunders are marked."
-msgstr "G: el motor de análisis recorre cada posición de la partida, en segundo plano, y luego otra vez durante más tiempo en cada pasada: el gráfico aparece enseguida y se va afinando. Se marcan sus imprecisiones, errores y errores graves."
-
 msgid "GPU"
 msgstr "GPU"
 
@@ -22096,6 +22093,9 @@ msgstr "La partida está en Lichess; su dirección se ha copiado."
 
 msgid "The game is over here: nothing to search."
 msgstr "Aquí la partida ha terminado: nada que buscar."
+
+msgid "The game is over in this position: go back in its moves to analyse it."
+msgstr "La partida ha terminado en esta posición: retroceder en sus jugadas para analizarla."
 
 msgid "The game is over: {}. Its pieces are shown, its moves kept in games/blindfold.pgn."
 msgstr "La partida ha terminado: {}. Sus piezas se muestran, y sus jugadas se guardan en games/blindfold.pgn."

@@ -8735,9 +8735,6 @@ msgstr "G：停止分析这盘棋。已完成的轮次会保留，下次从那�
 msgid "G: the analysis engine goes through every position of the game, in the background, then again for longer at each pass: the graph comes at once and sharpens."
 msgstr "G：分析引擎在后台逐一分析这盘棋的每个局面，之后每一轮用更长时间再分析一遍：图表立即出现并逐渐精确。"
 
-msgid "G: the analysis engine goes through every position of the game, in the background, then again for longer at each pass: the graph comes at once and sharpens. Its inaccuracies, mistakes and blunders are marked."
-msgstr "G：分析引擎在后台逐一分析这盘棋的每个局面，之后每一轮用更长时间再分析一遍：图表立即出现并逐渐精确。不精确、错误和大错都会被标出。"
-
 msgid "GPU"
 msgstr "GPU"
 
@@ -21928,6 +21925,9 @@ msgstr "对局已在 Lichess 上；其地址已复制。"
 
 msgid "The game is over here: nothing to search."
 msgstr "对局在此已结束：没有可搜索的。"
+
+msgid "The game is over in this position: go back in its moves to analyse it."
+msgstr "对局在此局面已经结束：请回到之前的着法进行分析。"
 
 msgid "The game is over: {}. Its pieces are shown, its moves kept in games/blindfold.pgn."
 msgstr "对局结束：{}。已显示其棋子，其着法保存在 games/blindfold.pgn 中。"

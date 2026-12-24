@@ -1392,7 +1392,7 @@ de su etiqueta `TimeControl` (`300+2`, `10+0.1`: segundos e incremento) y del ti
 jugadas de libro consuman ninguno.
 
 ### El análisis
-<!-- en: the-analysis 7d28eeae -->
+<!-- en: the-analysis 84f8b79a -->
 
 Un motor de la biblioteca busca en la posición mostrada y sigue al tablero (en una partida de una variante, un motor
 que conoce la variante: consulte [Variantes del ajedrez](#variantes-del-ajedrez)). La tarjeta muestra su motor y luego
@@ -1400,7 +1400,8 @@ un botón con sus *Threads*, su *Hash* (0: el del motor) y sus *Líneas* (MultiP
 propios del análisis, que se conservan para la próxima vez y no cambian ni el motor de la biblioteca ni ningún torneo
 (los demás valores de opciones de la biblioteca se envían como los envía una partida). A la derecha, los hilos que usa
 la página Tablero de los de la máquina, en el color de aviso mientras se juega un torneo (su descripción emergente
-indica cuántos hilos ocupan las partidas del torneo: el análisis compite con ellas).
+indica cuántos hilos ocupan las partidas del torneo: el análisis compite con ellas). En el espacio Motores, la tarjeta
+empieza por *Analizar* (A); en el espacio Ajedrez, ese botón está entre las herramientas de la página.
 
 La búsqueda se muestra en recuadros (profundidad y seldepth, nodos, velocidad, tiempo, accesos a tablas de finales, lo
 lleno que está el hash), las probabilidades de victoria, tablas y derrota cuando el motor las da (`UCI_ShowWDL`), y cada
@@ -1421,17 +1422,17 @@ la siguiente búsqueda, con su tabla hash (y la memoria de GPU de un motor de re
 al motor, *Liberar el motor* (también en la paleta de comandos), lo cierra, y también el de la amenaza.
 
 ### Analizar una partida entera
-<!-- en: analysing-a-whole-game a7e6166c -->
+<!-- en: analysing-a-whole-game 1d1efe43 -->
 
-**Analizar la partida** (G, en las herramientas de la página o en la cabecera del gráfico) hace que el motor de
-análisis (sus hilos y su hash, una línea) busque en cada posición de la partida en segundo plano, primero 20 ms cada
-una, luego de nuevo cuatro veces más en cada pasada (80 ms, 0,3 s, 1,3 s, 5 s…), hasta el tiempo elegido con la flecha
-junto al botón (0,3 s, 1,3 s, 5 s, 20 s por posición, o *hasta que lo detenga*): el gráfico aparece en un segundo o
-dos y se afina en cada pasada. Las posiciones van de la última a la primera, lo que permite que el hash del motor
-guarde lo que viene después de una posición (medido: alrededor de un 16 % más cerca de las búsquedas largas que de la
-primera a la última, con el mismo tiempo), empezando por la posición del tablero. La cabecera del gráfico indica la
-pasada, el tiempo por posición y el progreso, y una banda fina bajo su franja de tiempos lo que recibió cada posición;
-*Detener* (o G) lo detiene.
+**Analizar la partida** (G, en la cabecera del gráfico; en el espacio Ajedrez, también en las herramientas de la
+página) hace que el motor de análisis (sus hilos y su hash, una línea) busque en cada posición de la partida en
+segundo plano, primero 20 ms cada una, luego de nuevo cuatro veces más en cada pasada (80 ms, 0,3 s, 1,3 s, 5 s…),
+hasta el tiempo elegido con la flecha junto al botón o en la paleta de comandos (0,3 s, 1,3 s, 5 s, 20 s por posición,
+o *hasta que lo detenga*): el gráfico aparece en un segundo o dos y se afina en cada pasada. Las posiciones van de la
+última a la primera, lo que permite que el hash del motor guarde lo que viene después de una posición (medido:
+alrededor de un 16 % más cerca de las búsquedas largas que de la primera a la última, con el mismo tiempo), empezando
+por la posición del tablero. La cabecera del gráfico indica la pasada, el tiempo por posición y el progreso, y una
+banda fina bajo su franja de tiempos lo que recibió cada posición; *Detener* (o G) lo detiene.
 
 Cada jugada se juzga por las probabilidades de ganar que perdió quien la jugó, a partir de las puntuaciones del
 análisis antes y después de ella (la medida de lichess: 50 % a 0.00, alrededor del 59 % a +1.00): 10 puntos perdidos
@@ -1479,14 +1480,15 @@ y lo que dijo cada motor; un clic o un arrastre lleva a la jugada. Un clic en un
 muestra; la flecha de la derecha pliega el gráfico.
 
 ### Esta jugada
-<!-- en: this-move a4a908f8 -->
+<!-- en: this-move 41d426ac -->
 
 Bajo las jugadas, sobre la jugada mostrada: lo que dijo el motor que la jugó (su puntuación, profundidad y seldepth,
 tiempo, nodos, velocidad, accesos a tablas de finales, según los tenga el PGN), la línea que esperaba tras ella, el
 veredicto de cada análisis (la parte de las probabilidades de ganar perdida, el juicio, la mejor jugada y su
 puntuación), y con las tablas de finales el resultado tras la jugada y si la jugada conservó el de antes. *Mostrar*
 pone una línea en el tablero sin tocar la partida: la posición tras ella, el tablero enmarcado, lo que es, escrito
-encima; Esc, un clic en el tablero o un paso por la partida devuelven la partida. En el tablero, el juicio de la jugada
+encima. ← → Inicio Fin y los botones bajo el tablero recorren entonces la línea; Esc, un clic en el tablero o en una
+jugada de la partida devuelven la partida. En el tablero, el juicio de la jugada
 es una insignia en su casilla, y la respuesta que esperaba su motor, una flecha discontinua.
 
 ### Variantes
@@ -7260,12 +7262,13 @@ gráfica (`--run`): lo que usaron los motores de cada partida se escribe en `pro
 así que una reanudación lo conserva. Solo avisa; nunca decide una partida.
 
 ### Pausar, detener y reanudar
-<!-- en: pause-stop-and-resume f6885fa5 -->
+<!-- en: pause-stop-and-resume 83170038 -->
 
 **Pausa** no inicia ningún par de partidas nuevo. Las partidas en curso se juegan hasta el final, y también la
 segunda partida de un par cuya primera partida ha empezado, así que una pausa nunca desperdicia un resultado.
 **Reanudar** continúa. **Detener** termina primero las partidas en curso, o detiene ahora (las partidas
-interrumpidas no se cuentan y se volverán a jugar).
+interrumpidas no se cuentan y se volverán a jugar). Mientras terminan las partidas en curso no empieza ninguna otra, ni
+siquiera la segunda partida de un par (se juega al reanudar el torneo), y **Reanudar** anula la detención.
 
 Un torneo detenido por un motor dice cuál en su cabecera y en la página Torneos, bajo *Requiere atención*:
 *Interrumpido: Alpha no pudo arrancar: …* (tras su último intento), o *Alpha se colgó o dejó de responder (partida 12)*

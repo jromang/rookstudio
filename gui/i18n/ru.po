@@ -8873,9 +8873,6 @@ msgstr "G: остановить анализ партии. Завершённы�
 msgid "G: the analysis engine goes through every position of the game, in the background, then again for longer at each pass: the graph comes at once and sharpens."
 msgstr "G: движок анализа проходит по каждой позиции партии в фоне, затем снова, дольше с каждым проходом: график появляется сразу и уточняется."
 
-msgid "G: the analysis engine goes through every position of the game, in the background, then again for longer at each pass: the graph comes at once and sharpens. Its inaccuracies, mistakes and blunders are marked."
-msgstr "G: движок анализа проходит по каждой позиции партии в фоне, затем снова, дольше с каждым проходом: график появляется сразу и уточняется. Неточности, ошибки и грубые ошибки отмечаются."
-
 msgid "GPU"
 msgstr "GPU"
 
@@ -22264,6 +22261,9 @@ msgstr "Партия на Lichess; её адрес скопирован."
 
 msgid "The game is over here: nothing to search."
 msgstr "Партия здесь окончена: искать нечего."
+
+msgid "The game is over in this position: go back in its moves to analyse it."
+msgstr "В этой позиции партия окончена: для анализа нужно вернуться назад по ходам."
 
 msgid "The game is over: {}. Its pieces are shown, its moves kept in games/blindfold.pgn."
 msgstr "Партия окончена: {}. Её фигуры показаны, ходы сохранены в games/blindfold.pgn."

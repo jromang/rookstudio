@@ -1265,10 +1265,12 @@ time of each move, book moves taking none.
 
 An engine of the library searches the position shown and follows the board (a variant's game, by an engine that knows
 the variant: see [Chess variants](#chess-variants)). The card shows its engine, then one button with its *Threads*,
-*Hash* (0: the engine's own) and *Lines* (MultiPV), which a click opens: the analysis's own settings, kept for the next
-time, which change neither the engine of the library nor any tournament (the library's other option values are sent as a
-game sends them). At the right, the threads the Board page uses out of the machine's, in the warning colour while a
-tournament runs (its tooltip says how many threads the tournament's games take: the analysis competes with them).
+*Hash* (0: the engine's own) and *Lines* (MultiPV), which a click opens: the analysis's own settings, kept for the
+next time, which change neither the engine of the library nor any tournament (the library's other option values are
+sent as a game sends them). At the right, the threads the Board page uses out of the machine's, in the warning colour
+while a tournament runs (its tooltip says how many threads the tournament's games take: the analysis competes with
+them). In the Engines space, the card starts with *Analyse* (A); in the Chess space, this button is among the page's
+tools.
 
 The search shows as tiles (depth and seldepth, nodes, speed, time, tablebase hits, how full the hash is), the chances
 of a win, draw and loss when the engine gives them (`UCI_ShowWDL`), and each line: its score (White's, the best one
@@ -1288,14 +1290,14 @@ command palette), ends it and the threat's.
 
 ### Analysing a whole game
 
-**Analyse the game** (G, in the page's tools or in the graph's header) has the analysis engine (its threads and hash,
-one line) search every position of the game in the background, first for 20 ms each, then again four times longer
-at each pass (80 ms, 0.3 s, 1.3 s, 5 s…), up to the time chosen with the arrow beside the button (0.3 s, 1.3 s, 5 s,
-20 s per position, or *until stopped*): the graph comes in a second or two and sharpens at each pass. The positions
-go from the last to the first, which lets the engine's hash hold what comes after a position (measured: about 16 %
-closer to long searches than from the first to the last, for the same time), the position on the board first. The
-graph's header tells the pass, the time per position and the progress, and a thin band under its time strip what each
-position got; *Stop* (or G) stops it.
+**Analyse the game** (G, in the graph's header; in the Chess space, in the page's tools too) has the analysis engine
+(its threads and hash, one line) search every position of the game in the background, first for 20 ms each, then again
+four times longer at each pass (80 ms, 0.3 s, 1.3 s, 5 s…), up to the time chosen with the arrow beside the button or
+in the command palette (0.3 s, 1.3 s, 5 s, 20 s per position, or *until stopped*): the graph comes in a second or two
+and sharpens at each pass. The positions go from the last to the first, which lets the engine's hash hold what comes
+after a position (measured: about 16 % closer to long searches than from the first to the last, for the same time),
+the position on the board first. The graph's header tells the pass, the time per position and the progress, and a thin
+band under its time strip what each position got; *Stop* (or G) stops it.
 
 Each move is judged by the winning chances its mover lost, from the analysis's scores before and after it (lichess'
 measure: 50 % at 0.00, about 59 % at +1.00): 10 points lost is an inaccuracy (`?!`), 20 a mistake (`?`), 30 a blunder
@@ -1343,8 +1345,8 @@ Under the moves, about the move shown: what the engine that played it said (its 
 nodes, speed, tablebase hits, as the PGN has them), the line it expected after it, each analysis's verdict (the share
 of the winning chances lost, the judgement, the best move and its score), and with the tablebases the result after the
 move and whether the move kept the one before it. *Show* lays a line on the board without touching the game: the
-position after it, the board framed, what it is written over it; Esc, a click on the board or a move through the game
-brings the game back. On the board, the move's judgement is a badge on its square, and the reply its engine expected
+position after it, the board framed, what it is written over it. ← → Home End and the buttons under the board then go through
+the line; Esc, a click on the board or a move clicked in the game brings the game back. On the board, the move's judgement is a badge on its square, and the reply its engine expected
 a dashed arrow.
 
 ### Variations
@@ -6473,7 +6475,9 @@ tournament folder, so a resume keeps it. It only warns; it never decides a game.
 
 **Pause** starts no new game pair. Games in progress play to the end, and so does the second game of a pair whose
 first game has started, so a pause never throws a result away. **Resume** continues. **Stop** either finishes the
-running games first, or stops now (the interrupted games are not counted and will be played again).
+running games first, or stops now (the interrupted games are not counted and will be played again). While the running
+games finish, no other game starts, not even the second game of a pair (played once the tournament is resumed), and
+**Resume** takes the stop back.
 
 A tournament stopped by an engine says which one in its header and on the Tournaments page, under *Needs action*:
 *Interrupted: Alpha could not start: …* (after its last try), or *Alpha crashed or stopped responding (game 12)*

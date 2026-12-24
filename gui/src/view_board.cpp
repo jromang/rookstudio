@@ -79,6 +79,13 @@ std::string pillCode(const std::string& code) {
     return out;
 }
 
+// Whether the side to move has one to play: neither mate nor stalemate.
+bool hasMoves(const chess::Board& board) {
+    chess::Movelist moves;
+    chess::movegen::legalmoves(moves, board);
+    return !moves.empty();
+}
+
 // The best line's first move strong, the others lighter.
 ImU32 arrowColour(int rank) {
     static constexpr int alpha[] = {215, 130, 95, 75};
@@ -542,7 +549,11 @@ void App::pollBoard() {
     const bool shown    = b.analysing && page_ == Page::Board && !b.editor && !trainingHidesAids();
     const auto position = analysisPosition(b.game, b.chess960, b.ply);
     takeAllMoves(position);  // before the engines are told again what to search: its search ended (#198)
-    if (shown) {
+    // Mate or stalemate on the board, where a tournament's game opens: nothing to search there. An engine kept on
+    // another position goes on (#198).
+    const bool over = shown && !hasMoves(boardAt(b.game, b.chess960, b.ply)) &&
+                      engineTarget(b.settings.analysis.engine, position) == position;
+    if (shown && !over) {
         if (!(b.analyser->position() == position)) b.review_offered = 0;
         // Where it searches: the position shown, or the one it is kept on, its moves left out (#198).
         const auto& first = b.settings.analysis.engine;
@@ -1339,6 +1350,20 @@ void App::boardPointer(const chess::Board& board, std::optional<chess::Square> p
     }
 }
 
+void App::stepBoard(NavStep step, int total) {
+    auto& b = board_;
+    if (step == NavStep::None) return;
+    if (!b.preview || b.preview->hover || b.variantGame()) {
+        b.ply = stepPly(step, b.ply, total);
+        return;
+    }
+    // Through the line shown, from the position it starts from to its last; the game stays where it is.
+    auto& p        = *b.preview;
+    const auto at  = boardAt(b.game, b.chess960, std::clamp(p.ply, 0, static_cast<int>(b.game.moves.size())));
+    const int last = static_cast<int>(legalPrefix(at, p.moves, p.moves.size()).size());
+    p.moves_played = stepPly(step, p.moves_played < 0 ? last : std::min(p.moves_played, last), last);
+}
+
 void App::drawBoardPage() {
     // The display of a list (#196): the board large, nothing else; a game replayed by itself moves on.
     if (chessBoard()) pollReplay();
@@ -1352,7 +1377,8 @@ void App::drawBoardPage() {
     auto& b = board_;
 
     ui::pageTitle(TR("Board"), guideSection());
-    // The tools, on the title's line: open, paste, set up a position, analyse.
+    // The tools, on the title's line: open, paste, set up a position, play. Each analysis has its button in its card
+    // (#207): the position's in the analysis card, the game's in the graph's header.
     {
         const char* open    = TR("Open a PGN…");
         const char* paste   = TR("Paste");
@@ -1360,20 +1386,20 @@ void App::drawBoardPage() {
         const char* play    = TR("Play a game…");
         const char* analyse = b.analysing ? TR("Stop the analysis") : TR("Analyse");
         const char* review  = b.reviewing() ? TR("Stop the game's analysis") : TR("Analyse the game");
-        // Their keys: G and A, under Alt in the Chess space, where letters begin typed moves (g3, a4).
-        const bool alt          = chessBoard();
-        const std::string review_keys  = alt ? keys::name("review") : "G";  // your keys in the Chess space (#226)
-        const std::string analyse_keys = alt ? keys::name("analyse") : "A";
+        // Their keys, in the Chess space: G and A under Alt, letters beginning typed moves there (g3, a4), or your own
+        // (#226).
+        const std::string review_keys  = keys::name("review");
+        const std::string analyse_keys = keys::name("analyse");
         const char* review_key         = review_keys.c_str();
         const char* analyse_key        = analyse_keys.c_str();
         float width             = 0;
-        for (const char* label : {open, paste, edit, play, review, analyse})
-            width += ImGui::CalcTextSize(label).x + px(44);
-        width += ImGui::CalcTextSize(keyboard::name(keyboard::PASTE).c_str()).x +
-                 (alt ? ImGui::CalcTextSize(review_key).x + ImGui::CalcTextSize(analyse_key).x
-                      : ImGui::CalcTextSize("A").x * 2) +
-                 ImGui::GetFrameHeight() + px(28);
-        if (chessBoard()) width += eboardPillWidth();
+        for (const char* label : {open, paste, edit, play}) width += ImGui::CalcTextSize(label).x + px(44);
+        width += ImGui::CalcTextSize(keyboard::name(keyboard::PASTE).c_str()).x + px(12);
+        if (chessBoard()) {
+            for (const char* label : {review, analyse}) width += ImGui::CalcTextSize(label).x + px(44);
+            width += ImGui::CalcTextSize(review_key).x + ImGui::CalcTextSize(analyse_key).x + ImGui::GetFrameHeight() +
+                     px(16) + eboardPillWidth();
+        }
         ImGui::SameLine(std::max(ImGui::GetCursorPosX() + px(20), ImGui::GetContentRegionMax().x - width));
         ImGui::BeginDisabled(b.editor.has_value());
         if (ui::iconButton("board_open", ui::Icon::Folder, open)) {
@@ -1417,63 +1443,59 @@ void App::drawBoardPage() {
                                              "library from this position, with a clock for each."));
         }
         ImGui::EndDisabled();
-        ImGui::SameLine();
-        // The game analysed in passes, up to the time per position chosen beside.
-        const bool live_game =
-            (b.watching && b.match && b.match_state.running) || engineGameHidesAids() || onlineShown() || botShown();
-        ImGui::BeginDisabled(b.editor.has_value() ||
-                             (!b.reviewing() && (b.game.moves.empty() || live_game || variant)));
-        if (ui::iconButton("board_review", b.reviewing() ? ui::Icon::Stop : ui::Icon::Chart, review))
-            b.reviewing() ? cancelGameReview() : startGameReview();
-        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
-            ImGui::SetTooltip("%s", variant     ? variantOffText(b.variant, VariantOff::Analysis).c_str()
-                                    : live_game ? TR("Once the game is over.")
-                                    : alt ? TR("Alt+G: the analysis engine goes through every position of the game, in "
-                                               "the background, then again further at each pass: the graph comes at "
-                                               "once and sharpens. Its inaccuracies, mistakes and blunders are marked, "
-                                               "the same ones each time.")
-                                          : TR("G: the analysis engine goes through every position of the game, in "
-                                               "the background, then again for longer at each pass: the graph comes "
-                                               "at once and sharpens. Its inaccuracies, mistakes and blunders are "
-                                               "marked."));
-        }
-        ImGui::EndDisabled();
-        ImGui::SameLine(0, px(2));
-        if (ImGui::ArrowButton("##review_ceiling", ImGuiDir_Down)) ImGui::OpenPopup("##review_ceiling_menu");
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", TR("How far the analysis of the game goes."));
-        if (ImGui::BeginPopup("##review_ceiling_menu")) {
-            ImGui::TextDisabled("%s", TR("Refine the analysis of the game up to"));
-            for (const int64_t ceiling : {int64_t{320}, int64_t{1280}, int64_t{5120}, int64_t{20480}, int64_t{0}}) {
-                // The Chess space's passes are of nodes (#61): its last one, as many thousands as milliseconds.
-                const auto label = ceiling <= 0 ? std::string(TR("until stopped"))
-                                   : alt        ? reviewNodesText(passNodes(reviewPasses(ceiling) - 1))
-                                                : trf("{} per position", ui::formatClock(ceiling));
-                if (ImGui::MenuItem(label.c_str(), nullptr, b.settings.review_ceiling_ms == ceiling)) {
-                    b.settings.review_ceiling_ms = ceiling;
-                    saveBoardSettings();
-                }
+        // In the Chess space, where the analysis is a tab often hidden, both analyses start from here; in the Engines
+        // space, each from its card (fastchess-gui#207).
+        if (chessBoard()) {
+            ImGui::SameLine();
+            // The game analysed in passes, up to the nodes per position chosen beside.
+            const bool live_game = (b.watching && b.match && b.match_state.running) || engineGameHidesAids() ||
+                                   onlineShown() || botShown();
+            ImGui::BeginDisabled(b.editor.has_value() ||
+                                 (!b.reviewing() && (b.game.moves.empty() || live_game || variant)));
+            if (ui::iconButton("board_review", b.reviewing() ? ui::Icon::Stop : ui::Icon::Chart, review))
+                b.reviewing() ? cancelGameReview() : startGameReview();
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+                ImGui::SetTooltip(
+                    "%s", variant     ? variantOffText(b.variant, VariantOff::Analysis).c_str()
+                          : live_game ? TR("Once the game is over.")
+                                      : TR("Alt+G: the analysis engine goes through every position of the game, in "
+                                           "the background, then again further at each pass: the graph comes at "
+                                           "once and sharpens. Its inaccuracies, mistakes and blunders are marked, "
+                                           "the same ones each time."));
             }
-            ImGui::EndPopup();
-        }
-        ImGui::SameLine(0, px(4));
-        ImGui::TextDisabled("%s", review_key);
-        ImGui::SameLine();
-        ImGui::BeginDisabled(variant && !b.analysing);
-        if (ui::iconButton("board_analyse", b.analysing ? ui::Icon::Stop : ui::Icon::Analyse, analyse))
-            setBoardAnalysis(!b.analysing);
-        ImGui::EndDisabled();
-        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-            ImGui::SetTooltip("%s", variant ? variantOffText(b.variant, VariantOff::Analysis).c_str()
-                                    : alt   ? TR("Alt+A: the engines analyse the position shown, and follow the board.")
-                                            : TR("A: an engine of the library analyses the position."));
-        ImGui::SameLine(0, px(4));
-        ImGui::TextDisabled("%s", analyse_key);
-        // An electronic board's state (#132, M25 board 1): a pill, its detail a click away. Only once a board is
-        // opened: a board offered and not yet opened has no pill, and a SameLine() without it would put the board
-        // itself on this line.
-        if (chessBoard() && eboardPillWidth() > 0.0f) {
-            ImGui::SameLine(0, px(12));
-            drawEboardPill();
+            ImGui::EndDisabled();
+            ImGui::SameLine(0, px(2));
+            if (ImGui::ArrowButton("##review_ceiling", ImGuiDir_Down)) ImGui::OpenPopup("##review_ceiling_menu");
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", TR("How far the analysis of the game goes."));
+            if (ImGui::BeginPopup("##review_ceiling_menu")) {
+                ImGui::TextDisabled("%s", TR("Refine the analysis of the game up to"));
+                for (const int64_t ceiling : REVIEW_CEILINGS) {
+                    if (ImGui::MenuItem(reviewCeilingText(ceiling).c_str(), nullptr,
+                                        b.settings.review_ceiling_ms == ceiling))
+                        setReviewCeiling(ceiling);
+                }
+                ImGui::EndPopup();
+            }
+            ImGui::SameLine(0, px(4));
+            ImGui::TextDisabled("%s", review_key);
+            ImGui::SameLine();
+            ImGui::BeginDisabled(variant && !b.analysing);
+            if (ui::iconButton("board_analyse", b.analysing ? ui::Icon::Stop : ui::Icon::Analyse, analyse))
+                setBoardAnalysis(!b.analysing);
+            ImGui::EndDisabled();
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                ImGui::SetTooltip("%s",
+                                  variant ? variantOffText(b.variant, VariantOff::Analysis).c_str()
+                                          : TR("Alt+A: the engines analyse the position shown, and follow the board."));
+            ImGui::SameLine(0, px(4));
+            ImGui::TextDisabled("%s", analyse_key);
+            // An electronic board's state (#132, M25 board 1): a pill, its detail a click away. Only once a board is
+            // opened: a board offered and not yet opened has no pill, and a SameLine() without it would put the board
+            // itself on this line.
+            if (eboardPillWidth() > 0.0f) {
+                ImGui::SameLine(0, px(12));
+                drawEboardPill();
+            }
         }
     }
 
@@ -1504,7 +1526,7 @@ void App::drawBoardPage() {
         // B's column of a comparison (#189): ← → are its own. Shift+← Shift+→ are a video's ten seconds (#186).
         if (!(b.compare_open && compare_ && compare_->column == 1) && !(videoShown() && ImGui::GetIO().KeyShift)) {
             const auto step = navKeys(b.flip, !chessBoard());
-            b.ply           = stepPly(step, b.ply, total);
+            stepBoard(step, total);
             // → while a video is synced: the move reached marked at its time.
             if (step == NavStep::Next && b.ply == before + 1 && video_.sync) videoMarkMove(b.line, b.ply);
         }
@@ -2702,9 +2724,13 @@ void App::drawBoardColumn(float size) {
 
     // A line shown on the board instead of the game: its last position, framed.
     std::optional<LineBoard> line_board;
+    int line_ply = 0, line_total = 0;
     if (b.preview) {
-        auto at = boardAt(b.game, b.chess960, std::clamp(b.preview->ply, 0, static_cast<int>(b.game.moves.size())));
-        const auto moves = legalPrefix(at, b.preview->moves, b.preview->moves.size());
+        auto at    = boardAt(b.game, b.chess960, std::clamp(b.preview->ply, 0, static_cast<int>(b.game.moves.size())));
+        auto moves = legalPrefix(at, b.preview->moves, b.preview->moves.size());
+        line_total = static_cast<int>(moves.size());
+        line_ply   = b.preview->moves_played < 0 ? line_total : std::min(b.preview->moves_played, line_total);
+        moves.resize(static_cast<std::size_t>(line_ply));
         for (const auto& mv : moves) at.makeMove(mv);
         line_board.emplace(at);
         const float bar  = decor.eval_white;  // kept: the board does not move
@@ -2830,7 +2856,9 @@ void App::drawBoardColumn(float size) {
     // strips, over the line under it (the game's position, not the line's).
     if (line_board && b.preview) {
         auto* dl   = ImGui::GetWindowDrawList();
-        auto label = b.preview->label + (b.preview->hover ? "" : "  ·  " + std::string(TR("Esc or a click: the game")));
+        auto label = b.preview->label + (b.preview->hover ? ""
+                                                          : fmt::format("  ·  {}/{}  ·  {}", line_ply, line_total,
+                                                                        TR("Esc or a click: the game")));
         ImVec2 ts  = ImGui::CalcTextSize(label.c_str());
         ImVec2 p0(top.x + boardBarSpace(size) + px(8), top.y + px(8));
         float h = ts.y + px(8), w = ts.x + px(16);
@@ -2878,9 +2906,11 @@ void App::drawBoardColumn(float size) {
     if (setup_.nav_buttons || (live && b.ply < total)) {
         const float copy = ImGui::CalcTextSize(TR("Copy FEN")).x + ImGui::GetStyle().FramePadding.x * 2 +
                            ImGui::GetStyle().ItemSpacing.x;
-        const auto click =
-            drawBoardNav("##board_nav", b.ply, total, b.flip, setup_.nav_buttons, live, size - copy, !chessBoard());
-        b.ply            = stepPly(click.step, b.ply, total);
+        // A line shown on the board: the buttons go through it, as the keys do.
+        const bool line  = b.preview && !b.preview->hover;
+        const auto click = drawBoardNav("##board_nav", line ? line_ply : b.ply, line ? line_total : total, b.flip,
+                                        setup_.nav_buttons, live && !line, size - copy, !chessBoard());
+        stepBoard(click.step, total);
         if (click.hide) {
             setup_.nav_buttons = false;
             saveSetupSoon();
@@ -3021,8 +3051,18 @@ void App::drawBoardAnalysis() {
     const auto board = boardAt(b.game, b.chess960, b.ply);
 
     ui::beginCard("board_analysis");
-    ImGui::AlignTextToFramePadding();
-    ImGui::TextUnformatted(TR("Analysis"));
+    if (chessBoard()) {  // its button is on the page's title line
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(TR("Analysis"));
+    } else {
+        if (ui::iconButton("board_analyse", b.analysing ? ui::Icon::Stop : ui::Icon::Analyse,
+                           b.analysing ? TR("Stop the analysis") : TR("Analyse")))
+            setBoardAnalysis(!b.analysing);
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", TR("A: an engine of the library analyses the position."));
+        ImGui::SameLine(0, px(4));
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextDisabled("A");
+    }
     ImGui::SameLine();
     // The engine, among those of the library.
     ImGui::SetNextItemWidth(px(170));
@@ -3142,7 +3182,13 @@ void App::drawBoardAnalysis() {
         ImGui::TextWrapped("%s", a.error().c_str());
         ImGui::PopStyleColor();
     } else if (!a.active()) {
+        ImGui::PushTextWrapPos(0.0f);
         ImGui::TextDisabled("%s", TR("Press A, or Analyse, for the engine's best moves here."));
+        ImGui::PopTextWrapPos();
+    } else if (!hasMoves(board)) {
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextDisabled("%s", TR("The game is over in this position: go back in its moves to analyse it."));
+        ImGui::PopTextWrapPos();
     } else if (a.state() == Analyser::State::Starting) {
         ImGui::TextDisabled("%s", trf("Starting {}…", a.engine()).c_str());
     } else {
@@ -4839,6 +4885,18 @@ std::string App::boardGraphTip(int ply) const {
     return tip;
 }
 
+std::string App::reviewCeilingText(int64_t ceiling) const {
+    // The Chess space's passes are of nodes (#61): its last one, as many thousands as milliseconds.
+    return ceiling <= 0   ? std::string(TR("until stopped"))
+           : chessBoard() ? reviewNodesText(passNodes(reviewPasses(ceiling) - 1))
+                          : trf("{} per position", ui::formatClock(ceiling));
+}
+
+void App::setReviewCeiling(int64_t ceiling) {
+    board_.settings.review_ceiling_ms = ceiling;
+    saveBoardSettings();
+}
+
 void App::drawBoardGraph(float height) {
     auto& b = board_;
     if (height <= 0) return;
@@ -4931,6 +4989,11 @@ void App::drawBoardGraph(float height) {
                               "there next time.")
                          : TR("G: stop the analysis of the game. Its passes done are kept, and it goes on from there "
                               "next time.");
+    } else if (b.reviewing() && !chessBoard()) {  // another game's, still going
+        draw.action = TR("Stop the game's analysis");
+        draw.action_tip =
+            TR("G: stop the analysis of the game. Its passes done are kept, and it goes on from there "
+               "next time.");
     } else if (!b.reviewing() && draw.can_add) {
         // An analysis goes on from the passes done the same way: a number of nodes in the Chess space (#61), a time
         // in the Engines space; done the other way, it is made again.
@@ -4949,11 +5012,23 @@ void App::drawBoardGraph(float height) {
                          : TR("G: the analysis engine goes through every position of the game, in the background, "
                               "then again for longer at each pass: the graph comes at once and sharpens.");
     }
+    // In the Chess space, both are on the page's title line.
+    draw.action_key = draw.action && !chessBoard() ? "G" : nullptr;
+    if ((draw.can_add || draw.action) && !chessBoard()) draw.menu_tip = TR("How far the analysis of the game goes.");
     const auto ev = drawGameGraph("##board_graph", graph, b.settings.graph, draw,
                                   ImVec2(ImGui::GetContentRegionAvail().x, ImGui::GetContentRegionAvail().y));
     if (ev.go_to >= 0) showBoardLine(-1, ev.go_to);
     if (ev.view_changed) saveBoardSettings();
-    if (ev.action) running ? cancelGameReview() : startGameReview();
+    if (ev.action) b.reviewing() ? cancelGameReview() : startGameReview();
+    if (ev.menu) ImGui::OpenPopup("##review_ceiling_menu");
+    if (ImGui::BeginPopup("##review_ceiling_menu")) {
+        ImGui::TextDisabled("%s", TR("Refine the analysis of the game up to"));
+        for (const int64_t ceiling : REVIEW_CEILINGS) {
+            if (ImGui::MenuItem(reviewCeilingText(ceiling).c_str(), nullptr, b.settings.review_ceiling_ms == ceiling))
+                setReviewCeiling(ceiling);
+        }
+        ImGui::EndPopup();
+    }
     if (ev.judge >= 0 && static_cast<std::size_t>(ev.judge) < reviews.size())
         judgeWith(reviews[static_cast<std::size_t>(ev.judge)]->engine);
     if (ev.remove >= 0 && static_cast<std::size_t>(ev.remove) < reviews.size())

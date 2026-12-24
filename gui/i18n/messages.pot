@@ -8804,9 +8804,6 @@ msgstr ""
 msgid "G: the analysis engine goes through every position of the game, in the background, then again for longer at each pass: the graph comes at once and sharpens."
 msgstr ""
 
-msgid "G: the analysis engine goes through every position of the game, in the background, then again for longer at each pass: the graph comes at once and sharpens. Its inaccuracies, mistakes and blunders are marked."
-msgstr ""
-
 msgid "GPU"
 msgstr ""
 
@@ -22095,6 +22092,9 @@ msgid "The game is on Lichess; its address is copied."
 msgstr ""
 
 msgid "The game is over here: nothing to search."
+msgstr ""
+
+msgid "The game is over in this position: go back in its moves to analyse it."
 msgstr ""
 
 msgid "The game is over: {}. Its pieces are shown, its moves kept in games/blindfold.pgn."

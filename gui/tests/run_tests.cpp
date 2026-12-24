@@ -2,11 +2,13 @@
 
 #include <doctest/doctest.hpp>
 
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <filesystem>
 #include <fstream>
 #include <future>
+#include <map>
 #include <optional>
 #include <set>
 #include <thread>
@@ -204,9 +206,16 @@ TEST_CASE("pause lets running games finish and starts no new one; stop when idle
     CHECK(h.run.stoppedByUser());
     CHECK(h.run.error().empty());
 
-    // Every recorded game was scored by fastchess, and nothing was lost when stopping.
+    // Nothing was lost when stopping: every game is recorded, and scored but for those whose pair is left half played,
+    // which the statistics count once the tournament's resume plays their second game.
     REQUIRE_FALSE(h.stats.empty());
-    CHECK(static_cast<std::size_t>(h.stats.back().sum()) == h.games.size());
+    REQUIRE(h.run.tournament());
+    const auto results = h.run.tournament()->results();
+    CHECK(results.size() == h.games.size());
+    std::map<uint64_t, int> pairs;
+    for (const auto& r : results) ++pairs[r.encounter];
+    const auto halves = std::count_if(pairs.begin(), pairs.end(), [](const auto& pair) { return pair.second == 1; });
+    CHECK(static_cast<std::size_t>(h.stats.back().sum() + halves) == h.games.size());
     CHECK(h.games.size() < 400);
 
     // Both PGN files hold every game.
@@ -1029,6 +1038,43 @@ TEST_CASE("the engines' search output reaches the live view while they think") {
 
     h.run.stopWhenIdle();
     REQUIRE(h.waitFinished());
+}
+
+TEST_CASE("finish the running games, then stop: not even a pair's second game starts; a resume takes it back") {
+    if (!fs::is_regular_file(randomMover())) {
+        MESSAGE("random mover not available on this platform, skipped");
+        return;
+    }
+
+    const auto root = fs::temp_directory_path() / "fcg-run-tests-stop-idle";
+    fcg::test::removeAll(root);
+
+    // One game at a time, long enough to be stopped while it is played.
+    const ScopedEnv mock_move_ms("FCG_MOCK_MOVE_MS", "10");
+    auto setup        = randomSetup(4);
+    setup.concurrency = 1;
+    Harness h;
+    REQUIRE(h.run.start(setup, randomEngines(), topologyFromCores({{0, 0}, {0, 1}}), root).empty());
+
+    // Taken back while the first game is played: the tournament goes on.
+    REQUIRE(h.waitFor([&] { return h.run.runningGames() == 1; }));
+    h.run.stopWhenIdle();
+    CHECK(h.run.stoppingWhenIdle());
+    h.run.setPaused(false);
+    CHECK_FALSE(h.run.stoppingWhenIdle());
+    // The third game started: the second one still counts as running for a moment once it is recorded.
+    SlotState slot;
+    REQUIRE(h.waitFor([&] {
+        if (auto* obs = h.run.observer()) obs->copySlot(0, slot);
+        return slot.active && slot.game_id == 3;
+    }));
+
+    // It is the first of the second pair: it ends, and the fourth does not start.
+    h.run.stopWhenIdle();
+    REQUIRE(h.waitFinished());
+    CHECK(h.run.stoppedByUser());
+    CHECK(h.run.error().empty());
+    CHECK(h.games.size() == 3);
 }
 
 TEST_CASE("a game ended by the operator while it is played counts with their result, and the match goes on") {

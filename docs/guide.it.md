@@ -1389,15 +1389,16 @@ suo tag `TimeControl` (`300+2`, `10+0.1`: secondi e incremento) e dal tempo di o
 ne consumino.
 
 ### Analisi
-<!-- en: the-analysis 7d28eeae -->
+<!-- en: the-analysis 84f8b79a -->
 
 Un motore della libreria analizza la posizione mostrata e segue la scacchiera (la partita di una variante, con un
-motore che conosce la variante: si veda [Varianti degli scacchi](#varianti-degli-scacchi)). La scheda mostra il suo motore, poi un
-pulsante con i suoi *Threads*, *Hash* (0: quello del motore) e *Linee* (MultiPV), che un clic apre: le impostazioni
-proprie dell'analisi, conservate per la volta successiva, che non cambiano né il motore della libreria né alcun torneo
-(gli altri valori delle opzioni della libreria vengono inviati come li invia una partita). A destra, i thread che la
-pagina Scacchiera usa su quelli della macchina, nel colore di avviso mentre un torneo è in corso (il suo tooltip dice
-quanti thread prendono le partite del torneo: l'analisi compete con esse).
+motore che conosce la variante: si veda [Varianti degli scacchi](#varianti-degli-scacchi)). La scheda mostra il suo
+motore, poi un pulsante con i suoi *Threads*, *Hash* (0: quello del motore) e *Linee* (MultiPV), che un clic apre: le
+impostazioni proprie dell'analisi, conservate per la volta successiva, che non cambiano né il motore della libreria né
+alcun torneo (gli altri valori delle opzioni della libreria vengono inviati come li invia una partita). A destra, i
+thread che la pagina Scacchiera usa su quelli della macchina, nel colore di avviso mentre un torneo è in corso (il suo
+tooltip dice quanti thread prendono le partite del torneo: l'analisi compete con esse). Nello spazio Motori, la scheda
+inizia con *Analizza* (A); nello spazio Scacchi, questo pulsante è tra gli strumenti della pagina.
 
 La ricerca si presenta in riquadri (profondità e seldepth, nodi, velocità, tempo, accessi alle tablebase, quanto è
 pieno l'hash), le probabilità di vittoria, patta e sconfitta quando il motore le dà (`UCI_ShowWDL`), e ogni linea: il
@@ -1419,17 +1420,17 @@ accanto al motore, *Scarica dalla memoria il motore* (anche nella tavolozza dei 
 della minaccia.
 
 ### Analizzare una partita intera
-<!-- en: analysing-a-whole-game a7e6166c -->
+<!-- en: analysing-a-whole-game 1d1efe43 -->
 
-**Analizza la partita** (G, negli strumenti della pagina o nell'intestazione del grafico) fa analizzare al motore
-dell'analisi (i suoi thread e il suo hash, una linea) ogni posizione della partita in background, prima per 20 ms
-ciascuna, poi di nuovo quattro volte più a lungo a ogni passaggio (80 ms, 0.3 s, 1.3 s, 5 s…), fino al tempo scelto con
-la freccia accanto al pulsante (0.3 s, 1.3 s, 5 s, 20 s per posizione, o *fino all'arresto*): il grafico compare in un
-secondo o due e si affina a ogni passaggio. Le posizioni vanno dall'ultima alla prima, così l'hash del motore conserva
-ciò che viene dopo una posizione (misurato: circa il 16 % più vicino alle ricerche lunghe che dalla prima all'ultima, a
-parità di tempo), con la posizione sulla scacchiera per prima. L'intestazione del grafico indica il passaggio, il tempo
-per posizione e l'avanzamento, e una sottile fascia sotto la sua striscia dei tempi ciò che ha ricevuto ogni posizione;
-*Ferma* (o G) la ferma.
+**Analizza la partita** (G, nell'intestazione del grafico; nello spazio Scacchi, anche negli strumenti della pagina)
+fa analizzare al motore dell'analisi (i suoi thread e il suo hash, una linea) ogni posizione della partita in
+background, prima per 20 ms ciascuna, poi di nuovo quattro volte più a lungo a ogni passaggio (80 ms, 0.3 s, 1.3 s, 5
+s…), fino al tempo scelto con la freccia accanto al pulsante o nella tavolozza dei comandi (0.3 s, 1.3 s, 5 s, 20 s
+per posizione, o *fino all'arresto*): il grafico compare in un secondo o due e si affina a ogni passaggio. Le
+posizioni vanno dall'ultima alla prima, così l'hash del motore conserva ciò che viene dopo una posizione (misurato:
+circa il 16 % più vicino alle ricerche lunghe che dalla prima all'ultima, a parità di tempo), con la posizione sulla
+scacchiera per prima. L'intestazione del grafico indica il passaggio, il tempo per posizione e l'avanzamento, e una
+sottile fascia sotto la sua striscia dei tempi ciò che ha ricevuto ogni posizione; *Ferma* (o G) la ferma.
 
 Ogni mossa è giudicata dalle probabilità di vittoria che chi l'ha giocata ha perso, secondo i punteggi dell'analisi
 prima e dopo di essa (la misura di lichess: 50 % a 0.00, circa 59 % a +1.00): 10 punti persi sono un'imprecisione
@@ -1477,14 +1478,15 @@ che ha detto ogni motore; un clic o un trascinamento va alla mossa. Un clic su u
 mostra; la freccia a destra chiude il grafico.
 
 ### Questa mossa
-<!-- en: this-move a4a908f8 -->
+<!-- en: this-move 41d426ac -->
 
 Sotto le mosse, sulla mossa mostrata: ciò che ha detto il motore che l'ha giocata (il suo punteggio, profondità e
 seldepth, tempo, nodi, velocità, accessi alle tablebase, come li ha il PGN), la linea che si aspettava dopo di essa, il
 verdetto di ogni analisi (la quota delle probabilità di vittoria persa, il giudizio, la mossa migliore e il suo
 punteggio), e con le tablebase il risultato dopo la mossa e se la mossa ha mantenuto quello di prima. *Mostra* posa una
 linea sulla scacchiera senza toccare la partita: la posizione dopo di essa, la scacchiera incorniciata, con scritto
-sopra di che cosa si tratta; Esc, un clic sulla scacchiera o una mossa nella partita riporta la partita. Sulla
+sopra di che cosa si tratta. ← → Inizio Fine e i pulsanti sotto la scacchiera percorrono allora la linea; Esc, un
+clic sulla scacchiera o su una mossa della partita riporta la partita. Sulla
 scacchiera, il giudizio della mossa è un distintivo sulla sua casa, e la risposta che il suo motore si aspettava una
 freccia tratteggiata.
 
@@ -7244,12 +7246,13 @@ i motori di ogni partita viene scritto in `processor.tsv` nella cartella del tor
 limita ad avvisare; non decide mai una partita.
 
 ### Pausa, arresto e ripresa
-<!-- en: pause-stop-and-resume f6885fa5 -->
+<!-- en: pause-stop-and-resume 83170038 -->
 
 **Pausa** non avvia nuove coppie di partite. Le partite in corso arrivano alla fine, e così la seconda partita di una
 coppia la cui prima partita è iniziata, quindi una pausa non butta mai via un risultato. **Riprendi** continua.
 **Ferma** o termina prima le partite in corso, o si ferma subito (le partite interrotte non vengono contate e saranno
-rigiocate).
+rigiocate). Mentre le partite in corso finiscono non ne inizia nessun'altra, nemmeno la seconda partita di una coppia
+(giocata quando il torneo viene ripreso), e **Riprendi** annulla l'arresto.
 
 Un torneo fermato da un motore dice quale nella sua intestazione e nella pagina Tornei, sotto *Da sistemare*:
 *Interrotto: Alpha non è riuscito ad avviarsi: …* (dopo il suo ultimo tentativo), o *Alpha è andato in crash o non

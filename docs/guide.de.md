@@ -1426,15 +1426,17 @@ am Zug ist. Die Uhren sind die der `[%clk]` der Züge, wenn die Partie sie hat; 
 Zeit verbrauchen.
 
 ### Die Analyse
-<!-- en: the-analysis 7d28eeae -->
+<!-- en: the-analysis 84f8b79a -->
 
 Eine Engine der Bibliothek durchsucht die gezeigte Stellung und folgt dem Brett (die Partie einer Variante durch eine
 Engine, die die Variante kennt: siehe [Schachvarianten](#schachvarianten)). Die Karte zeigt ihre Engine, dann einen
 Knopf mit ihren *Threads*, ihrem *Hash* (0: der eigene der Engine) und ihren *Linien* (MultiPV), den ein Klick öffnet:
-die Einstellungen der Analyse selbst, die für das nächste Mal erhalten bleiben und weder die Engine der Bibliothek noch
-irgendein Turnier ändern (die übrigen Optionswerte der Bibliothek werden so gesendet, wie eine Partie sie sendet).
-Rechts die Threads, die die Seite Brett von denen der Maschine belegt, in der Warnfarbe, während ein Turnier läuft (ihr
-Tooltip sagt, wie viele Threads die Partien des Turniers belegen: Die Analyse konkurriert mit ihnen).
+die Einstellungen der Analyse selbst, die für das nächste Mal erhalten bleiben und weder die Engine der Bibliothek
+noch irgendein Turnier ändern (die übrigen Optionswerte der Bibliothek werden so gesendet, wie eine Partie sie
+sendet). Rechts die Threads, die die Seite Brett von denen der Maschine belegt, in der Warnfarbe, während ein Turnier
+läuft (ihr Tooltip sagt, wie viele Threads die Partien des Turniers belegen: Die Analyse konkurriert mit ihnen). Im
+Bereich Engines beginnt die Karte mit *Analysieren* (A); im Bereich Schach steht dieser Knopf bei den Werkzeugen der
+Seite.
 
 Die Suche erscheint als Kacheln (Tiefe und seldepth, Knoten, Geschwindigkeit, Zeit, Tablebase-Treffer, wie voll der
 Hash ist), dazu die Gewinn-, Remis- und Verlustchancen, wenn die Engine sie angibt (`UCI_ShowWDL`), und jede Linie:
@@ -1455,17 +1457,17 @@ Engine für die nächste Suche gestartet, mit ihrer Hashtabelle (und dem GPU-Spe
 Ein/Aus-Knopf neben der Engine, *Engine entladen* (auch in der Befehlspalette), beendet sie und die der Drohung.
 
 ### Eine ganze Partie analysieren
-<!-- en: analysing-a-whole-game a7e6166c -->
+<!-- en: analysing-a-whole-game 1d1efe43 -->
 
-**Partie analysieren** (G, in den Werkzeugen der Seite oder in der Kopfzeile der Grafik) lässt die Analyse-Engine
-(ihre Threads und ihr Hash, eine Linie) jede Stellung der Partie im Hintergrund durchsuchen, zuerst je 20 ms, dann bei
-jedem Durchgang erneut viermal so lange (80 ms, 0,3 s, 1,3 s, 5 s…), bis zu der Zeit, die mit dem Pfeil neben dem
-Knopf gewählt wird (0,3 s, 1,3 s, 5 s, 20 s pro Stellung oder *bis zum Stoppen*): Die Grafik ist nach ein, zwei
-Sekunden da und wird mit jedem Durchgang schärfer. Die Stellungen werden von der letzten zur ersten durchlaufen,
-sodass der Hash der Engine festhält, was nach einer Stellung kommt (gemessen: bei gleicher Zeit etwa 16 % näher an
-langen Suchen als von der ersten zur letzten), die Stellung auf dem Brett zuerst. Die Kopfzeile der Grafik nennt den
-Durchgang, die Zeit pro Stellung und den Fortschritt, und ein schmales Band unter ihrem Zeitstreifen, was jede
-Stellung bekommen hat; *Stopp* (oder G) hält sie an.
+**Partie analysieren** (G, in der Kopfzeile der Grafik; im Bereich Schach auch bei den Werkzeugen der Seite) lässt die
+Analyse-Engine (ihre Threads und ihr Hash, eine Linie) jede Stellung der Partie im Hintergrund durchsuchen, zuerst je
+20 ms, dann bei jedem Durchgang erneut viermal so lange (80 ms, 0,3 s, 1,3 s, 5 s…), bis zu der Zeit, die mit dem
+Pfeil neben dem Knopf oder in der Befehlspalette gewählt wird (0,3 s, 1,3 s, 5 s, 20 s pro Stellung oder *bis zum
+Stoppen*): Die Grafik ist nach ein, zwei Sekunden da und wird mit jedem Durchgang schärfer. Die Stellungen werden von
+der letzten zur ersten durchlaufen, sodass der Hash der Engine festhält, was nach einer Stellung kommt (gemessen: bei
+gleicher Zeit etwa 16 % näher an langen Suchen als von der ersten zur letzten), die Stellung auf dem Brett zuerst. Die
+Kopfzeile der Grafik nennt den Durchgang, die Zeit pro Stellung und den Fortschritt, und ein schmales Band unter ihrem
+Zeitstreifen, was jede Stellung bekommen hat; *Stopp* (oder G) hält sie an.
 
 Jeder Zug wird nach den Gewinnchancen beurteilt, die die ziehende Seite mit ihm verloren hat, aus den Bewertungen der
 Analyse davor und danach (das Maß von lichess: 50 % bei 0.00, etwa 59 % bei +1.00): 10 verlorene Punkte sind eine
@@ -1513,14 +1515,15 @@ die Maus darüber, nennt die Grafik den Zug und was jede Engine sagte; ein Klick
 Klick auf eine Kurve in der Legende blendet sie aus oder ein; der Pfeil rechts klappt die Grafik ein.
 
 ### Dieser Zug
-<!-- en: this-move a4a908f8 -->
+<!-- en: this-move 41d426ac -->
 
 Unter den Zügen, zum gezeigten Zug: was die Engine, die ihn gespielt hat, sagte (ihre Bewertung, Tiefe und seldepth,
 Zeit, Knoten, Geschwindigkeit, Tablebase-Treffer, so wie das PGN sie hat), die Linie, die sie danach erwartete, der
 Befund jeder Analyse (der Anteil der verlorenen Gewinnchancen, das Urteil, der beste Zug und seine Bewertung), und mit
 den Tablebases das Ergebnis nach dem Zug und ob der Zug das vorherige gehalten hat. *Zeigen* legt eine Linie auf das
-Brett, ohne die Partie zu berühren: die Stellung danach, das Brett umrahmt, darüber geschrieben, was es ist; Esc, ein
-Klick auf das Brett oder ein Schritt durch die Partie holt die Partie zurück. Auf dem Brett ist das Urteil über den
+Brett, ohne die Partie zu berühren: die Stellung danach, das Brett umrahmt, darüber geschrieben, was es ist. ← → Pos1
+Ende und die Knöpfe unter dem Brett gehen dann durch die Linie; Esc, ein Klick auf das Brett oder auf einen Zug der
+Partie holt die Partie zurück. Auf dem Brett ist das Urteil über den
 Zug ein Abzeichen auf seinem Feld, und die Antwort, die seine Engine erwartete, ein gestrichelter Pfeil.
 
 ### Varianten
@@ -7434,12 +7437,14 @@ macht. Sie braucht von beidem je 20 s, um das zu beurteilen, und zählt jede ges
 ein Fortsetzen es behält. Sie warnt nur; sie entscheidet nie eine Partie.
 
 ### Pausieren, anhalten und fortsetzen
-<!-- en: pause-stop-and-resume f6885fa5 -->
+<!-- en: pause-stop-and-resume 83170038 -->
 
 **Pause** startet kein neues Partiepaar. Laufende Partien werden zu Ende gespielt, ebenso die zweite Partie eines
 Paars, dessen erste Partie begonnen hat, so dass eine Pause nie ein Ergebnis wegwirft. **Fortsetzen** macht weiter.
 **Stopp** spielt entweder zuerst die laufenden Partien zu Ende oder hält sofort an (die unterbrochenen Partien werden
-nicht gezählt und neu gespielt).
+nicht gezählt und neu gespielt). Während die laufenden Partien zu Ende gehen, beginnt keine weitere, auch nicht die
+zweite Partie eines Paars (sie wird gespielt, wenn das Turnier fortgesetzt wird), und **Fortsetzen** nimmt den Stopp
+zurück.
 
 Ein Turnier, das von einer Engine angehalten wurde, sagt in seinem Kopf und auf der Seite Turniere unter *Zu erledigen*,
 welche es war: *Unterbrochen: Alpha konnte nicht starten: …* (nach ihrem letzten Versuch) oder *Alpha ist abgestürzt

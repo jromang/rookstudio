@@ -104,13 +104,13 @@ TEST_CASE("commands: a tournament's Pause, Resume, Stop and Try again follow the
         CAPTURE(bits);
         CHECK(r.canPause() == !r.stopping());
         CHECK(r.canStop() == !r.stopping());
-        CHECK(r.canResume() == (!r.stopping() && !r.stoppingWhenIdle()));
+        CHECK(r.canResume() == !r.stopping());
         CHECK(r.canTryEngineAgain() == (r.running() && !r.stopping()));
         CHECK(r.pausable() == (r.running() && !r.paused() && !r.stopping()));
         CHECK(r.resumable() == (r.running() && r.paused() && !r.stopping() && !r.stoppingWhenIdle()));
     }
 
-    // Stopped once its running games are over, it is paused, and that pause is not lifted.
+    // Stopped once its running games are over, it is paused: its Resume takes the stop back, Resume all leaves it.
     FakeRun r;
     r.state_s = Run::State::Running;
     CHECK(r.pausable());
@@ -119,13 +119,14 @@ TEST_CASE("commands: a tournament's Pause, Resume, Stop and Try again follow the
     r.setPaused(true);
     CHECK(r.canPause());
     CHECK(r.canStop());
-    CHECK_FALSE(r.canResume());
+    CHECK(r.canResume());
     CHECK_FALSE(r.resumable());
     CHECK(r.canTryEngineAgain());
     // Stopped now, nothing more is offered.
     r.stopNow();
     CHECK_FALSE(r.canPause());
     CHECK_FALSE(r.canStop());
+    CHECK_FALSE(r.canResume());
     CHECK_FALSE(r.canTryEngineAgain());
     CHECK_FALSE(r.pausable());
 }
@@ -143,15 +144,15 @@ TEST_CASE("commands: Ctrl+K offers Pause or Resume as the tournament's card does
         CHECK((offer == Run::PauseOffer::Resume) == (r.running() && r.paused() && r.canResume()));
         CHECK((offer == Run::PauseOffer::Pause) == (r.running() && !r.paused() && r.canPause()));
     }
-    // Stopping once its running games are over, it is paused: neither Resume (the card refuses it) nor Pause.
+    // Stopping once its running games are over, it is paused: Resume, which takes the stop back.
     FakeRun r;
     r.state_s = Run::State::Running;
     CHECK(r.pauseOffer() == Run::PauseOffer::Pause);
     r.setPaused(true);
     CHECK(r.pauseOffer() == Run::PauseOffer::Resume);
     r.stopWhenIdle();
-    CHECK_FALSE(r.canResume());
-    CHECK(r.pauseOffer() == Run::PauseOffer::None);
+    CHECK(r.canResume());
+    CHECK(r.pauseOffer() == Run::PauseOffer::Resume);
     // Stopped now: nothing either.
     FakeRun stopped;
     stopped.state_s = Run::State::Running;

@@ -20,6 +20,7 @@
 #include "engines.hpp"
 #include "https.hpp"
 #include "mock_engines.hpp"
+#include "own_temp.hpp"
 #include "scripted_server.hpp"
 #include "test_support.hpp"
 
@@ -238,7 +239,8 @@ TEST_CASE("engine versions: a deleted version a tournament asks for again, downl
     CHECK(list[0].retired == 0);
 
     // A file that is not the one of its hash: refused, nothing kept.
-    fs::remove_all(versionFolder(profile.path, "sample", "4.4.3"));
+    // Its program has just been run: Windows may hold it a moment more.
+    removeAll(versionFolder(profile.path, "sample", "4.4.3"));
     auto wrong                    = *pick;
     wrong.choices[0].asset.sha256 = std::string(64, '0');
     const auto refused            = installEngine(profile.path, engine, wrong);

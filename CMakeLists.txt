@@ -125,6 +125,11 @@ if(CMAKE_BUILD_TYPE STREQUAL "Release")
     else()
         add_link_options(-Wl,--gc-sections -s)
     endif()
+    if(MINGW)
+        # Not the date of the link: a library that did not change is the same file in the next version, which an update
+        # leaves in place (gui/src/self_update.hpp).
+        add_link_options(-Wl,--no-insert-timestamp)
+    endif()
 endif()
 
 # ---------------------------------------------------------------------------
@@ -723,7 +728,7 @@ if(FCG_BUILD_GUI)
         SOURCE_SUBDIR fcg-no-cmake)
     FetchContent_MakeAvailable(libssh2)
 
-    # Ed25519 signatures for the SSH client, which Mbed TLS 4 does not implement: Monocypher (CC0 or BSD-2-Clause,
+    # Ed25519 signatures for the SSH client and the new versions (#233), which Mbed TLS 4 does not implement: Monocypher (CC0 or BSD-2-Clause,
     # audited by Cure53 in 2020), its core and its optional Ed25519 (SHA-512) compiled in. It signs with the user's
     # Ed25519 key and verifies a server's Ed25519 host key (gui/libssh2-psa).
     FetchContent_Declare(monocypher
@@ -1132,7 +1137,7 @@ if(FCG_BUILD_GUI)
     target_compile_definitions(fcg_lib PUBLIC FCG_VERSION="${PROJECT_VERSION}${FCG_VERSION_SUFFIX}")
     # The commentary library too, without the assistant's runtime: the Board page's reference games read it.
     target_link_libraries(fcg_lib PUBLIC fcg_study fcg_commentary fcg_tournament imgui_lib PRIVATE mbedtls fcg_libssh2
-                                         tinygettext fcg_md4c fcg_hunspell)
+                                         fcg_monocypher tinygettext fcg_md4c fcg_hunspell)
     if(FCG_ASSISTANT)
         # The assistant's child process is this program too (--assistant), and the window talks with it.
         target_link_libraries(fcg_lib PUBLIC fcg_assistant)

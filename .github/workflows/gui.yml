@@ -395,17 +395,19 @@ jobs:
         run: |
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then version="${GITHUB_REF_NAME}"; else version="${GITHUB_SHA::7}"; fi
           macos="rookstudio-${version}-macos-universal"
-          mkdir -p "dist/${macos}"
+          mkdir -p dist/RookStudio
+          # The list of its files (gui/src/self_update.hpp), in the application: with it, it can update itself.
+          python3 tools/file_list.py build/RookStudio.app/Contents build/RookStudio.app/Contents/Resources/FILES.txt
           # The application alone, as on Linux and Windows: it carries fastchess built in, and the guide (F1).
-          cp -R build/RookStudio.app "dist/${macos}/"
-          cp README.md LICENSE gui/assets/ATTRIBUTION.md "dist/${macos}/"
-          cp -R gui/assets/licenses "dist/${macos}/"
+          cp -R build/RookStudio.app dist/RookStudio/
+          cp README.md LICENSE gui/assets/ATTRIBUTION.md dist/RookStudio/
+          cp -R gui/assets/licenses dist/RookStudio/
           # Not signed by a developer (that needs an Apple Developer account): signed ad hoc, the whole bundle
           # sealed, which Apple silicon requires. Gatekeeper still asks, at the first start, to allow it.
-          codesign --force --deep --sign - "dist/${macos}/RookStudio.app"
-          codesign --verify --deep --strict "dist/${macos}/RookStudio.app"
+          codesign --force --deep --sign - dist/RookStudio/RookStudio.app
+          codesign --verify --deep --strict dist/RookStudio/RookStudio.app
           # ditto keeps the bundle as it is: permissions, signature, extended attributes.
-          ditto -c -k --keepParent "dist/${macos}" "dist/${macos}.zip"
+          ditto -c -k --keepParent dist/RookStudio "dist/${macos}.zip"
           ls -l dist
 
       - uses: actions/upload-artifact@v7
@@ -418,6 +420,9 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [linux, windows-build, windows-tests, macos]
     runs-on: ubuntu-latest
+    # Its secret, UPDATE_KEY, signs the release for the programs that update themselves; the environment gives it to
+    # tags v* alone (docs/design/updates.md).
+    environment: release
     permissions:
       contents: write
       # To run the website's workflow once the release is out (a release made with this job's token starts no
@@ -436,29 +441,49 @@ jobs:
           # The guide is built into the program (F1): its Markdown files are not shipped.
           docs="README.md LICENSE gui/assets/ATTRIBUTION.md"
 
-          linux="rookstudio-${version}-linux-x86_64"
-          mkdir -p "dist/${linux}"
-          cp artifacts/linux/rookstudio "dist/${linux}/"
-          chmod +x "dist/${linux}/rookstudio"
+          # Each archive holds one folder, RookStudio, without the version: a program that updates itself stays in it.
+          # FILES.txt lists its files: those a new version replaces, and those alone (gui/src/self_update.hpp).
+          mkdir -p dist
+          linux="linux/RookStudio"
+          mkdir -p "${linux}"
+          cp artifacts/linux/rookstudio "${linux}/"
+          chmod +x "${linux}/rookstudio"
           # The assistant's language model runtime (llama.cpp), beside the program that runs it.
-          cp artifacts/linux/*.so "dist/${linux}/"
-          cp ${docs} "dist/${linux}/"
-          cp -r gui/assets/licenses "dist/${linux}/"
-          tar -C dist -czf "dist/${linux}.tar.gz" "${linux}"
+          cp artifacts/linux/*.so "${linux}/"
+          cp ${docs} "${linux}/"
+          cp -r gui/assets/licenses "${linux}/"
+          python3 tools/file_list.py "${linux}"
+          tar -C linux -czf "dist/rookstudio-${version}-linux-x86_64.tar.gz" RookStudio
 
-          windows="rookstudio-${version}-windows-x86_64"
-          mkdir -p "dist/${windows}"
-          cp artifacts/windows/rookstudio.exe "dist/${windows}/"
-          cp artifacts/windows/*.dll "dist/${windows}/"
-          cp ${docs} "dist/${windows}/"
-          cp -r gui/assets/licenses "dist/${windows}/"
-          (cd dist && zip -qr "${windows}.zip" "${windows}")
+          windows="windows/RookStudio"
+          mkdir -p "${windows}"
+          cp artifacts/windows/rookstudio.exe "${windows}/"
+          cp artifacts/windows/*.dll "${windows}/"
+          cp ${docs} "${windows}/"
+          cp -r gui/assets/licenses "${windows}/"
+          python3 tools/file_list.py "${windows}"
+          (cd windows && zip -qr "../dist/rookstudio-${version}-windows-x86_64.zip" RookStudio)
 
           # Packaged on the Mac, the application bundle signed there.
           cp "artifacts/macos/rookstudio-${version}-macos-universal.zip" dist/
 
           (cd dist && sha256sum *.tar.gz *.zip > SHA256SUMS.txt)
           ls -l dist
+
+      - name: Sign
+        # The list of the archives' SHA-256, signed (Ed25519): the program installs nothing that is not. Checked with
+        # the public key the program has, so that a wrong secret stops here and not on the users' machines.
+        env:
+          UPDATE_KEY: ${{ secrets.UPDATE_KEY }}
+        run: |
+          [ -n "${UPDATE_KEY}" ] || { echo "The release environment has no UPDATE_KEY"; exit 1; }
+          (umask 077; printf '%s\n' "${UPDATE_KEY}" > "${RUNNER_TEMP}/update-key.pem")
+          openssl pkeyutl -sign -rawin -inkey "${RUNNER_TEMP}/update-key.pem" -in dist/SHA256SUMS.txt \
+            -out dist/SHA256SUMS.txt.sig
+          public=$(openssl pkey -in "${RUNNER_TEMP}/update-key.pem" -pubout -outform DER | tail -c 32 | xxd -p -c 64)
+          rm -f "${RUNNER_TEMP}/update-key.pem"
+          grep -q "\"${public}\"" gui/src/self_update.cpp || { echo "The program does not know this key"; exit 1; }
+          [ "$(stat -c %s dist/SHA256SUMS.txt.sig)" = 64 ]
 
       - name: Publish
         env:
@@ -471,7 +496,7 @@ jobs:
           # pre-release, which the programs of a release do not offer.
           if [[ "${GITHUB_REF_NAME}" == *-* && "${GITHUB_REF_NAME}" != v0.* ]]; then args+=(--prerelease); fi
           gh release create "${GITHUB_REF_NAME}" --title "RookStudio ${GITHUB_REF_NAME}" "${args[@]}" \
-            dist/*.tar.gz dist/*.zip dist/SHA256SUMS.txt
+            dist/*.tar.gz dist/*.zip dist/SHA256SUMS.txt dist/SHA256SUMS.txt.sig
 
       - name: The website
         env:

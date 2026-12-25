@@ -282,6 +282,9 @@ class App {
 
     // Builds one frame of UI. Call between ImGui::NewFrame() and ImGui::Render().
     void frame();
+    // Whether the window as it is drawn now is wanted (a problem's report, #228), and its picture then.
+    [[nodiscard]] bool wantsWindowPicture() const noexcept { return problem_wait_ == 1; }
+    void takeWindowPicture(publish::Image picture);
 
     // The window asked to close: confirm first if a match is running.
     void requestQuit();
@@ -3572,8 +3575,10 @@ class App {
     // the page), an animated GIF, a PDF; a database's game or its filter's games as a page or as PGN, the table's names
     // written in them on request; a repertoire, a dossier, an opening report or a crosstable printed, or as a page.
     // Nothing leaves the machine.
+    struct ScoreSource;
+    struct VideoExport;
     struct ExportSheet {
-        enum class Subject { Board, Database, Repertoire, Dossier, Report, Crosstable, Exercises };
+        enum class Subject { Board, Database, Repertoire, Dossier, Report, Crosstable, Exercises, ScoreSheets };
         Subject subject = Subject::Board;
         Page over       = Page::Board;
         std::string subject_text;  // "Moreau – Lindqvist, Autumn Open 2026, round 9"
@@ -3617,6 +3622,10 @@ class App {
         uint32_t shuffle = 1;
         bool choosing    = false;  // the positions ticked, in place of the preview
         std::array<char, 120> sheet_title{};
+        // An event's games for its score sheets (view_export_tables.cpp), a video being made (view_export_video.cpp).
+        std::shared_ptr<ScoreSource> score;
+        std::shared_ptr<VideoExport> making;
+        int qr = 0;                        // the diagram's QR code: 0 not shown, 1 the position's, 2 the game's
         std::optional<bool> page_details;  // the page's settings unfolded; at first for a document, not a worksheet
         std::array<char, 60> page_name{};  // the name a style is kept under
         bool naming = false;
@@ -3696,6 +3705,24 @@ class App {
     [[nodiscard]] publish::PageSetup pageSetup(const std::string& title);
     [[nodiscard]] std::string pageStyleKey();  // what the preview was made with
     void drawPageStyle();
+    // A game in words (#221, view_export_text.cpp): a Word file, what is pasted, plain text; its QR code.
+    [[nodiscard]] publish::Document textDocument();
+    void drawTextPreview(float width);
+    void drawTextOptions();
+    void copyText(bool formatted);
+    [[nodiscard]] std::string qrAddress(bool game);  // empty: none can be made of it now
+    void drawQrOptions();
+    void saveQr();
+    void writeQr(const std::filesystem::path& file);
+    // A repertoire as tables, an event's score sheets (#221, view_export_tables.cpp).
+    void drawTheoryOptions();
+    void openScoreSheets(bool event);  // the crosstable's event, or blank ones
+    void drawScoreOptions();
+    [[nodiscard]] std::vector<publish::Page> scorePages();
+    // A game as a video (#222, view_export_video.cpp).
+    void drawVideoPreview(float width);
+    void drawVideoOptions();
+    void startVideo(const std::filesystem::path& file);
     void exportPrint();  // "Open to print": the PDF in the profile, opened in the system's reader
     void copyDiagram();  // Ctrl+Shift+C: the Board page's position as an image in the clipboard
     [[nodiscard]] publish::DiagramSpec exportDiagramSpec() const;
@@ -6728,6 +6755,12 @@ class App {
     // "Report a problem…" (report.hpp): a new GitHub issue in the browser, filled with the version, the system and
     // the log; `seen`, when given, fills what went wrong.
     void reportProblem(const std::string& seen = {});
+    // The sheet of a problem's report (#228, view_report_problem.cpp), in place of the page: the window's picture as it
+    // was, marks drawn on it, the text of the issue; the user alone sends them.
+    struct ProblemSheet;
+    std::shared_ptr<ProblemSheet> problem_;
+    int problem_wait_ = 0;  // the frames before its picture is taken: the menu that asked it gone
+    void drawProblem();
     bool reportButton(const char* id, bool small = false, const std::string& seen = {});  // the button, its tooltip
     [[nodiscard]] std::string systemReport() const;
 

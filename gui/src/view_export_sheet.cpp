@@ -222,11 +222,13 @@ std::vector<publish::Page> App::exportPages() {
         readExportPositions();
         return publish::sheetPages(export_->chosen_positions, sheetOptions(false), exportLook());
     }
+    if (export_->subject == ExportSheet::Subject::ScoreSheets) return scorePages();
     return publish::layOut(exportDocument());
 }
 
 std::string App::exportTitle() {
     if (exportSettings().format == static_cast<int>(ExportFormat::Sheet)) return export_->sheet_title.data();
+    if (export_->subject == ExportSheet::Subject::ScoreSheets) return export_->subject_text;
     return exportDocument().title;
 }
 

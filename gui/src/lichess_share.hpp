@@ -14,6 +14,9 @@ namespace fcg::lichess {
 
 inline constexpr const char* SCOPE_PREFERENCE_WRITE = "preference:write";
 
+// The analysis board on a game's moves (SAN), which are in the address itself: Lichess sees them when it is opened. A
+// game from the standard position only; empty past the length the site takes.
+[[nodiscard]] std::string gameUrl(const std::vector<std::string>& sans);
 // Lichess's analysis board on a position: the position in the address, nothing else.
 [[nodiscard]] std::string analysisUrl(const std::string& fen, bool chess960, bool black_below);
 

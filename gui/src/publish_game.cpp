@@ -167,7 +167,7 @@ struct Movetext {
             else if (need_number)
                 add(fmt::format("{}…", number(ply)), MUTED_COLOUR, FontId::Regular, 1, "num");
             need_number     = false;
-            std::string san = localSan(m.san);
+            std::string san = options ? sanIn(options->letters, m.san) : localSan(m.san);
             for (const auto nag : m.notes.nags)
                 if (nag <= 9) san += nagSign(nag);
             add(san + " ", colour, depth == 0 && options ? FontId::SemiBold : FontId::Regular);
@@ -220,6 +220,23 @@ struct Movetext {
 
 }  // namespace
 
+std::string sanIn(GamePrintOptions::Letters letters, const std::string& san) {
+    if (letters == GamePrintOptions::Letters::Interface) return localSan(san);
+    if (letters == GamePrintOptions::Letters::English) return san;
+    std::string out;
+    for (std::size_t i = 0; i < san.size(); ++i) {
+        const bool piece = i == 0 || san[i - 1] == '=';
+        const char c     = san[i];
+        out += piece && c == 'K'   ? "♔"
+               : piece && c == 'Q' ? "♕"
+               : piece && c == 'R' ? "♖"
+               : piece && c == 'B' ? "♗"
+               : piece && c == 'N' ? "♘"
+                                   : std::string(1, c);
+    }
+    return out;
+}
+
 Document gameDocument(const PrintGame& game, const GamePrintOptions& options, const DocumentLook& look) {
     Document d;
     d.letter  = options.letter;
@@ -239,6 +256,12 @@ Document gameDocument(const PrintGame& game, const GamePrintOptions& options, co
     if (options.headers) {
         d.blocks.push_back(title(gameTitle(h)));
         if (!sub.empty()) d.blocks.push_back(subtitle(sub));
+    }
+    if (!options.qr.empty()) {
+        Block code;
+        code.kind    = Block::Kind::Qr;
+        code.caption = options.qr;
+        d.blocks.push_back(std::move(code));
     }
     Movetext m(game.tree, game.chess960);
     m.options      = &options;

@@ -1685,6 +1685,8 @@ bool App::applyChessFocusWord(const std::string& w) {
             dropFile(file);
         }
     });
+    words.on({"score-sheets"}, [&] { openScoreSheets(false); });  // blank ones (#221)
+    words.on({"report-problem"}, [&] { reportProblem(); });       // the sheet of a problem's report (#228)
     words.on({"export*=*"}, [&] {
         // The Export sheet (#93) on a format (html, diagram, diagrams for a game's
         // every few moves, sheet, gif, pdf, pgn): export=FILE[@PLY]@FORMAT, FILE on the
@@ -1716,6 +1718,7 @@ bool App::applyChessFocusWord(const std::string& w) {
             format         = name == "diagram"    ? static_cast<int>(ExportFormat::Diagram)
                              : name == "diagrams" ? static_cast<int>(ExportFormat::Diagram)
                              : name == "sheet"    ? static_cast<int>(ExportFormat::Sheet)
+                             : name == "text"     ? static_cast<int>(ExportFormat::Text)
                              : name == "gif"      ? static_cast<int>(ExportFormat::Gif)
                              : name == "pdf"      ? static_cast<int>(ExportFormat::Pdf)
                              : name == "pgn"      ? static_cast<int>(ExportFormat::Pgn)

@@ -15,6 +15,7 @@
 #include <fmt/include/fmt/format.h>
 
 #include "i18n.hpp"
+#include "qr.hpp"
 
 namespace fcg::publish {
 
@@ -122,6 +123,19 @@ std::string printable(const std::string& text) {
             out += U'?';
     }
     return changed ? utf8(out) : text;
+}
+
+void qrRects(std::vector<PageRect>& rects, const QrCode& code, float x, float y, float side) {
+    const float m = side / static_cast<float>(std::max(1, code.size));
+    for (int r = 0; r < code.size; ++r)
+        for (int c = 0; c < code.size; ++c) {
+            if (!code.at(c, r)) continue;
+            int end = c;
+            while (end + 1 < code.size && code.at(end + 1, r)) ++end;
+            rects.push_back({x + static_cast<float>(c) * m, y + static_cast<float>(r) * m,
+                             static_cast<float>(end - c + 1) * m, m, TEXT_COLOUR});
+            c = end;
+        }
 }
 
 namespace {
@@ -422,6 +436,16 @@ struct Layout {
         y += 4;
     }
 
+    // A QR code (#221), its modules as bars; two or three centimetres, as its size asks to be read.
+    void qr(const Block& b) {
+        const auto code = makeQr(b.caption);
+        if (code.size == 0) return;
+        const float side = std::min(colWidth(), std::max(57.0f, static_cast<float>(code.size) * 1.7f));
+        need(side + 8);
+        qrRects(page().rects, code, colLeft(), y + 2, side);
+        y += side + 8;
+    }
+
     void bars(const Block& b) {
         const float size = doc.size * 0.9f, row_h = size * 1.6f;
         float label_w = 0;
@@ -491,6 +515,9 @@ struct Layout {
                 break;
             case Block::Kind::Bars:
                 bars(b);
+                break;
+            case Block::Kind::Qr:
+                qr(b);
                 break;
             case Block::Kind::Rule:
                 need(8);
@@ -732,6 +759,7 @@ std::string documentHtml(const Document& doc) {
             case Block::Kind::Space:
             case Block::Kind::PageBreak:
             case Block::Kind::Picture:  // a document's page of HTML has no folder for it
+            case Block::Kind::Qr:
                 break;
         }
     }

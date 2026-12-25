@@ -24,12 +24,15 @@
 
 #include "app.hpp"
 #include "board_text.hpp"
+#include "clipboard_image.hpp"
 #include "console.hpp"
 #include "guide.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
 #include "publish_pdf.hpp"
 #include "publish_reports.hpp"
+#include "publish_tables.hpp"
+#include "publish_word.hpp"
 #include "renderer.hpp"
 #include "ui.hpp"
 #include "widgets.hpp"
@@ -56,6 +59,8 @@ const char* formatLabel(ExportFormat f) {
             return "PGN";
         case ExportFormat::Sheet:
             return TR("Worksheet");
+        case ExportFormat::Text:
+            return TR("Text and Word");
     }
     return "";
 }
@@ -74,6 +79,8 @@ ui::Icon formatIcon(ExportFormat f) {
             return ui::Icon::FileText;
         case ExportFormat::Sheet:
             return ui::Icon::Cap;
+        case ExportFormat::Text:
+            return ui::Icon::File;
     }
     return ui::Icon::File;
 }
@@ -89,6 +96,8 @@ const char* extensionOf(ExportFormat f, bool svg) {
         case ExportFormat::Pdf:
         case ExportFormat::Sheet:
             return ".pdf";
+        case ExportFormat::Text:
+            return ".docx";
         case ExportFormat::Pgn:
             return ".pgn";
     }
@@ -229,21 +238,6 @@ int drawSpans(const std::vector<publish::Span>& spans, float width, int first, i
     ImGui::Dummy(ImVec2(width, h * static_cast<float>(drawn)));
     return node_row;
 }
-
-// A clipboard image: its PNG, and a BMP for the programs of Windows that want one, until the clipboard lets it go.
-struct ClipboardImage {
-    std::string png, bmp;
-};
-const void* clipboardData(void* userdata, const char* mime, std::size_t* size) {
-    const auto* image = static_cast<const ClipboardImage*>(userdata);
-    if (mime && std::string_view(mime) == "image/bmp") {
-        *size = image->bmp.size();
-        return image->bmp.data();
-    }
-    *size = image->png.size();
-    return image->png.data();
-}
-void clipboardCleanup(void* userdata) { delete static_cast<ClipboardImage*>(userdata); }
 
 bool writeFile(const fs::path& path, const std::string& bytes) {
     std::ofstream out(path, std::ios::binary | std::ios::trunc);
@@ -412,7 +406,8 @@ void App::openBoardExport(int format) {
                                                    m.header("Date").substr(0, 4)));
     if (s.stem.empty()) s.stem = "game";
     if (board_origin_ && s.snapshot) s.found = board_origin_->found;
-    s.formats = {ExportFormat::Html, ExportFormat::Diagram, ExportFormat::Sheet, ExportFormat::Gif, ExportFormat::Pdf};
+    s.formats = {ExportFormat::Html, ExportFormat::Diagram, ExportFormat::Sheet,
+                 ExportFormat::Gif,  ExportFormat::Pdf,     ExportFormat::Text};
     showExport(std::move(s), format);
 }
 
@@ -487,8 +482,8 @@ void App::openDatabaseExport(bool all, int format) {
                                          [](const study::SearchHit& h, study::GameId g) { return h.id < g; });
         if (it != e.found->end() && it->id == e.chosen) e.game.ply = static_cast<int>(it->ply);
     }
-    e.formats = {ExportFormat::Html, ExportFormat::Diagram, ExportFormat::Sheet,
-                 ExportFormat::Gif,  ExportFormat::Pdf,     ExportFormat::Pgn};
+    e.formats = {ExportFormat::Html, ExportFormat::Diagram, ExportFormat::Sheet, ExportFormat::Gif,
+                 ExportFormat::Pdf,  ExportFormat::Text,    ExportFormat::Pgn};
     showExport(std::move(e), format);
 }
 
@@ -628,6 +623,12 @@ publish::Document App::exportDocument() {
         const auto& file = r.entries()[static_cast<std::size_t>(e.repertoire)];
         std::optional<study::Coverage> cover;
         if (coverage_ && r.active() == e.repertoire) cover = *coverage_;
+        if (st.theory_table && publish::theoryLines(file.lines) > 1) {
+            publish::TheoryOptions theory;
+            theory.one_table = st.theory_one;
+            theory.last      = st.theory_notes ? publish::TheoryLast::Notes : publish::TheoryLast::Nothing;
+            return laid(publish::theoryDocument(file.name, file.side, file.lines, cover, theory, exportLook()));
+        }
         return laid(publish::repertoireDocument(file.name, file.side, file.lines, cover, letter, exportLook()));
     }
     publish::PrintGame g;
@@ -646,6 +647,7 @@ publish::Document App::exportDocument() {
     o.evals     = st.pdf_evals;
     o.headers       = st.pdf_headers;
     o.all_languages = st.pdf_all_languages;
+    if (st.game_qr) o.qr = qrAddress(true);
     return laid(publish::gameDocument(g, o, exportLook()));
 }
 
@@ -706,6 +708,9 @@ void App::exportSave() {
         case ExportFormat::Pdf:
         case ExportFormat::Sheet:
             filters = {{"PDF", "pdf"}};
+            break;
+        case ExportFormat::Text:
+            filters = {{TR("Word document"), "docx"}, {TR("Text"), "txt"}};
             break;
         case ExportFormat::Pgn:
             filters = {{"PGN", "pgn"}};
@@ -873,6 +878,11 @@ void App::exportTo(const fs::path& chosen) {
         case ExportFormat::Sheet:
             done(writeFile(path, exportPdf()), path);
             break;
+        case ExportFormat::Text: {
+            const auto doc = textDocument();
+            done(writeFile(path, path.extension() == ".txt" ? publish::plainText(doc) : publish::docxBytes(doc)), path);
+            break;
+        }
         case ExportFormat::Pgn: {
             if (!e.snapshot) break;
             if (!e.all) {
@@ -953,9 +963,7 @@ void App::copyDiagram() {
     const auto spec     = exportDiagramSpec();
     const auto pieces   = exportPieces();
     const auto image    = publish::diagramImage(spec, *pieces, st.dense ? 960 : 480);
-    auto* data          = new ClipboardImage{publish::pngBytes(image), publish::bmpBytes(image)};
-    const char* mimes[] = {"image/png", "image/bmp"};
-    if (SDL_SetClipboardData(clipboardData, clipboardCleanup, data, mimes, 2)) {
+    if (copyImage(image)) {
         boardToast(TR("The diagram is in the clipboard"));
         if (export_) export_->said = TR("The diagram is in the clipboard");
     } else {
@@ -1126,9 +1134,13 @@ void App::drawExportPreview(float width) {
     };
     // A page of the document as its PDF will have it.
     const auto pages = [&] {
-        auto key = fmt::format("{}|{}|{}|{}|{}|{}|{}|{}|{}|{}", static_cast<int>(e.subject), st.paper, pageStyleKey(),
-                               st.diagrams, st.pdf_assistant, st.pdf_evals, st.pdf_headers, st.pdf_all_languages,
-                               e.repertoire, appearance::current().pieces);
+        auto key =
+            fmt::format("{}|{}|{}|{}|{}|{}|{}|{}|{}|{}", static_cast<int>(e.subject), st.paper,
+                        pageStyleKey() + fmt::format("{}{}{}{}|{}|{}|{}{}{}", st.game_qr, st.theory_table,
+                                                     st.theory_one, st.theory_notes, st.score_kind, st.score_count,
+                                                     st.score_moves, st.score_two_up, st.score_times),
+                        st.diagrams, st.pdf_assistant, st.pdf_evals, st.pdf_headers, st.pdf_all_languages, e.repertoire,
+                        appearance::current().pieces);
         if (format == ExportFormat::Sheet) {
             readExportPositions();
             key +=
@@ -1322,6 +1334,9 @@ void App::drawExportPreview(float width) {
             }
             break;
         }
+        case ExportFormat::Text:
+            drawTextPreview(width);
+            break;
         case ExportFormat::Sheet:
             if (e.choosing) {
                 drawPositionChoice(width);
@@ -1476,9 +1491,13 @@ void App::drawExportOptions() {
         case ExportFormat::Sheet:
             drawSheetOptions();
             break;
+        case ExportFormat::Text:
+            drawTextOptions();
+            break;
         case ExportFormat::Diagram: {
             drawPositionSources();
             const bool series = exportSeries();
+            if (!series && game) drawQrOptions();
             int svg           = st.svg ? 1 : 0;
             if (choice("diagram_file", svg, {"PNG", "SVG"})) {
                 st.svg = svg == 1;
@@ -1646,6 +1665,8 @@ void App::drawExportOptions() {
                 keep(ImGui::Checkbox(TR("The assistant's comments, marked"), &st.pdf_assistant));
                 keep(ImGui::Checkbox(TR("The evaluations, beside the moves"), &st.pdf_evals));
                 keep(ImGui::Checkbox(TR("The headers at the top of the page"), &st.pdf_headers));
+                if (!qrAddress(true).empty())
+                    keep(ImGui::Checkbox(TR("A QR code that opens the game on lichess.org"), &st.game_qr));
                 // A comment in several languages (#190): the interface's language, or all of them.
                 if (study::hasLanguages(e.game.tree)) {
                     ImGui::AlignTextToFramePadding();
@@ -1661,6 +1682,11 @@ void App::drawExportOptions() {
                                                    "English, else the first), or each one after the other, after its "
                                                    "code"));
                 }
+            } else if (e.subject == ExportSheet::Subject::Repertoire) {
+                drawTheoryOptions();
+            } else if (e.subject == ExportSheet::Subject::ScoreSheets) {
+                drawScoreOptions();
+                if (!export_) return;
             } else if (e.subject == ExportSheet::Subject::Crosstable) {
                 ImGui::TextDisabled("%s", TR("Landscape, every player listed."));
             }

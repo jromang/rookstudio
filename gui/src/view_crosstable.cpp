@@ -1277,11 +1277,12 @@ void App::drawStudyCrosstable() {
                 c.all = !c.all;
         }
         // Printed, and as a page of HTML (#93), at the right.
-        const char* print = TR("Print…");
-        const char* html  = TR("HTML page");
-        const auto& style = ImGui::GetStyle();
-        const float w =
-            ImGui::CalcTextSize(print).x + ImGui::CalcTextSize(html).x + style.FramePadding.x * 4 + style.ItemSpacing.x;
+        const char* print  = TR("Print…");
+        const char* html   = TR("HTML page");
+        const char* sheets = TR("Score sheets…");
+        const auto& style  = ImGui::GetStyle();
+        const float w = ImGui::CalcTextSize(print).x + ImGui::CalcTextSize(html).x + ImGui::CalcTextSize(sheets).x +
+                        style.FramePadding.x * 6 + style.ItemSpacing.x * 2;
         ImGui::SameLine(std::max(ImGui::GetCursorPosX() + px(12), ImGui::GetContentRegionMax().x - w));
         if (ImGui::SmallButton(print)) openCrosstableExport(false);
         if (ImGui::IsItemHovered())
@@ -1289,6 +1290,10 @@ void App::drawStudyCrosstable() {
         ImGui::SameLine();
         if (ImGui::SmallButton(html)) openCrosstableExport(true);
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", TR("The crosstable as a page of its own"));
+        ImGui::SameLine();
+        if (ImGui::SmallButton(sheets)) openScoreSheets(true);
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", TR("To print: blank, with a round's names, or filled with the moves played"));
     }
     if (!c.said.empty()) {
         ImGui::PushTextWrapPos();

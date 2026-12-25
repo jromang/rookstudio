@@ -17,6 +17,108 @@ namespace fcg {
 
 namespace fs = std::filesystem;
 
+namespace {
+
+// Every setting with its name in the file.
+template <typename Settings, typename Field>
+void eachSetting(Settings& s, Field&& f) {
+    f("format", s.format);
+    f("html_comments", s.html_comments);
+    f("html_variations", s.html_variations);
+    f("html_marks", s.html_marks);
+    f("html_assistant", s.html_assistant);
+    f("html_evals", s.html_evals);
+    f("html_clocks", s.html_clocks);
+    f("svg", s.svg);
+    f("dense", s.dense);
+    f("coordinates", s.coordinates);
+    f("diagram_marks", s.diagram_marks);
+    f("last_move", s.last_move);
+    f("side_dot", s.side_dot);
+    f("black_below", s.black_below);
+    f("grey", s.grey);
+    f("gif_size", s.gif_size);
+    f("gif_delay", s.gif_delay);
+    f("gif_last", s.gif_last);
+    f("gif_banner", s.gif_banner);
+    f("gif_last_move", s.gif_last_move);
+    f("gif_arrows", s.gif_arrows);
+    f("paper", s.paper);
+    f("columns", s.columns);
+    f("diagrams", s.diagrams);
+    f("pdf_assistant", s.pdf_assistant);
+    f("pdf_evals", s.pdf_evals);
+    f("pdf_headers", s.pdf_headers);
+    f("sheet_per_page", s.sheet_per_page);
+    f("sheet_solutions", s.sheet_solutions);
+    f("sheet_order", s.sheet_order);
+    f("sheet_name_line", s.sheet_name_line);
+    f("sheet_lines", s.sheet_lines);
+    f("sheet_levels", s.sheet_levels);
+    f("sheet_prompts", s.sheet_prompts);
+    f("sheet_solver_below", s.sheet_solver_below);
+    f("sheet_coordinates", s.sheet_coordinates);
+    f("sheet_grey", s.sheet_grey);
+    f("series_moves", s.series_moves);
+    f("series_captions", s.series_captions);
+    f("pages", s.pages);
+    f("page_styles", s.page_styles);
+    f("page_header", s.page_header);
+    f("page_numbers", s.page_numbers);
+    f("page_header_text", s.page_header_text);
+    f("page_header_right", s.page_header_right);
+    f("pdf_all_languages", s.pdf_all_languages);
+    f("write_names", s.write_names);
+    f("pgn_drop", s.pgn_drop);
+    f("pgn_intro", s.pgn_intro);
+    f("folder", s.folder);
+    f("text_letters", s.text_letters);
+    f("text_diagrams", s.text_diagrams);
+    f("text_comments", s.text_comments);
+    f("text_variations", s.text_variations);
+    f("text_evals", s.text_evals);
+    f("game_qr", s.game_qr);
+    f("theory_table", s.theory_table);
+    f("theory_one", s.theory_one);
+    f("theory_notes", s.theory_notes);
+    f("score_kind", s.score_kind);
+    f("score_count", s.score_count);
+    f("score_moves", s.score_moves);
+    f("score_two_up", s.score_two_up);
+    f("score_times", s.score_times);
+    f("video", s.video);
+    f("video_frame", s.video_frame);
+    f("video_height", s.video_height);
+    f("video_fps", s.video_fps);
+    f("video_sound", s.video_sound);
+    f("video_move", s.video_move);
+    f("video_last", s.video_last);
+    f("video_reading", s.video_reading);
+    f("video_real_time", s.video_real_time);
+    f("video_comments", s.video_comments);
+    f("video_marks", s.video_marks);
+    f("video_last_move", s.video_last_move);
+    f("video_eval_bar", s.video_eval_bar);
+    f("video_titles", s.video_titles);
+    f("video_3d", s.video_3d);
+    f("video_camera", s.video_camera);
+}
+
+}  // namespace
+
+void to_json(nlohmann::json& j, const ExportSettings& settings) {
+    j = nlohmann::json::object();
+    eachSetting(settings, [&](const char* name, const auto& value) { j[name] = value; });
+}
+
+// What the file lacks keeps its default.
+void from_json(const nlohmann::json& j, ExportSettings& settings) {
+    settings = {};
+    eachSetting(settings, [&](const char* name, auto& value) {
+        if (const auto it = j.find(name); it != j.end()) it->get_to(value);
+    });
+}
+
 const std::vector<PageStyle>& readyPageStyles() {
     static const std::vector<PageStyle> ready{
         {"normal", 2, 1, false, false, PAGE_TEXT_SIZE},

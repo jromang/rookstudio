@@ -16,6 +16,10 @@
 #include "publish_html.hpp"
 #include "publish_text.hpp"
 
+namespace fcg {
+struct QrCode;
+}
+
 namespace fcg::publish {
 
 inline constexpr Rgba TEXT_COLOUR{31, 35, 41, 255};
@@ -77,7 +81,8 @@ struct Block {
         Rule,
         Space,
         PageBreak,
-        Picture
+        Picture,
+        Qr  // `caption` as a QR code
     };
     Kind kind = Kind::Paragraph;
     std::vector<Span> spans;
@@ -168,6 +173,9 @@ struct Page {
     std::vector<PageImage> images;  // the comments' pictures (#186)
     std::vector<PageText> texts;
 };
+
+// A QR code drawn `side` wide at (x, y): its modules, those side by side as one bar.
+void qrRects(std::vector<PageRect>& rects, const QrCode& code, float x, float y, float side);
 
 // The document on its pages; each page numbered at its foot, the pieces' notice and license on the last.
 [[nodiscard]] std::vector<Page> layOut(const Document& document);

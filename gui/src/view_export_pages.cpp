@@ -56,6 +56,8 @@ std::string App::pageKind() const {
             return "report";
         case ExportSheet::Subject::Crosstable:
             return "crosstable";
+        case ExportSheet::Subject::ScoreSheets:
+            return "scoresheets";
         case ExportSheet::Subject::Exercises:
             return "sheet";
         default:

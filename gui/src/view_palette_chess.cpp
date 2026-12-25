@@ -953,6 +953,9 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         });
         add(TR("Copy the diagram"), "Ctrl+Shift+C", [this] { copyDiagram(); });
     }
+    add(TR("Blank score sheets…"), TR("Print"), [this] { openScoreSheets(false); });
+    if (crosstable_ && crosstable_->input)
+        add(trf("Score sheets of {}…", crosstable_->title), TR("Print"), [this] { openScoreSheets(true); });
     if (dossier_ && dossier_->shown && dossier_->report && dossier_->report->board.games > 0) {
         // Their style (#174): the dossier's fourth tab; their moves (#175), its fifth.
         add(trf("The style of {}", dossier_->subject.name), "Alt+4", [this] { dossier_->tab = 3; });

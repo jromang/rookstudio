@@ -128,18 +128,7 @@ struct Sheet {
 
     void qr(std::string text, float x, float y, float side) {
         for (std::size_t at; (at = text.find("…")) != std::string::npos;) text.replace(at, 3, "...");
-        const auto code = makeQr(text);
-        if (code.size == 0) return;
-        const float m = side / static_cast<float>(code.size);
-        for (int r = 0; r < code.size; ++r)
-            for (int c = 0; c < code.size; ++c) {
-                if (!code.at(c, r)) continue;
-                int end = c;
-                while (end + 1 < code.size && code.at(end + 1, r)) ++end;
-                page.rects.push_back({x + static_cast<float>(c) * m, y + static_cast<float>(r) * m,
-                                      static_cast<float>(end - c + 1) * m, m, INK});
-                c = end;
-            }
+        if (const auto code = makeQr(text); code.size > 0) qrRects(page.rects, code, x, y, side);
     }
 
     void place(std::size_t index, float x, float y, float w, float h) {

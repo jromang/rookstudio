@@ -40,7 +40,13 @@ struct GamePrintOptions {
     // A comment in several languages (#190): every language one after the other, each after its code; else the
     // untagged text and the language the document is in (DocumentLook::lang), else English, else the first.
     bool all_languages = false;
+    // The pieces in the moves (#221): the interface's letters, English's, or figurines (for a file whose font has
+    // them).
+    enum class Letters : int { Interface = 0, English, Figurines };
+    Letters letters = Letters::Interface;
+    std::string qr;  // an address as a QR code under the title; empty: none
 };
+[[nodiscard]] std::string sanIn(GamePrintOptions::Letters letters, const std::string& san);
 
 // The plies of the game that get a diagram: the key moments (the review's, else the moves marked !!, ??, ?, !), the
 // moves whose comment has marks (arrows, squares, or [#]), or the end of every tenth move.

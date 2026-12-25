@@ -17,6 +17,18 @@ Response post(const std::string& path, const Form& fields, const std::atomic<boo
 
 }  // namespace
 
+std::string gameUrl(const std::vector<std::string>& sans) {
+    std::string moves;
+    for (const auto& san : sans) {
+        if (!moves.empty()) moves += '_';
+        for (const char c : san)
+            if (c != '+' && c != '#') moves += c;  // a "+" would be read as a space
+    }
+    constexpr std::size_t MOST = 5000;  // what the site reads of it
+    if (moves.empty() || moves.size() > MOST) return {};
+    return servers().api + "/analysis/pgn/" + moves;
+}
+
 std::string analysisUrl(const std::string& fen, bool chess960, bool black_below) {
     std::string path = fen;
     for (auto& c : path)

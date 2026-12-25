@@ -15,7 +15,7 @@
 namespace fcg {
 
 // The sheet's formats, by the numbers export.json keeps (their chips have an order of their own).
-enum class ExportFormat : int { Html = 0, Diagram = 1, Gif = 2, Pdf = 3, Pgn = 4, Sheet = 5 };
+enum class ExportFormat : int { Html = 0, Diagram = 1, Gif = 2, Pdf = 3, Pgn = 4, Sheet = 5, Text = 6 };
 
 // How the pages of a PDF are laid out (#221, mockup M34, board 3): one of the three ready ones by its name, one kept by
 // the user under a name, or one of these with something changed. Each kind of document remembers its own.
@@ -67,15 +67,28 @@ struct ExportSettings {
          sheet_solver_below = true, sheet_coordinates = false, sheet_grey = true;
     int series_moves     = 3;  // a game's positions every so many moves
     bool series_captions = true;
+    // A game in words (#221): its pieces' letters (publish::GamePrintOptions::Letters), its diagrams (DiagramsAt).
+    int text_letters = 2, text_diagrams = 0;
+    bool text_comments = true, text_variations = true, text_evals = false;
+    bool game_qr = false;  // under a game's title, in a PDF or a Word file: the code that opens it on lichess.org
+    // A repertoire as tables (publish::TheoryOptions).
+    bool theory_table = false, theory_one = false, theory_notes = true;
+    // Score sheets: 0 blank, 1 with a round's names, 2 filled.
+    int score_kind = 1, score_count = 20, score_moves = 60;
+    bool score_two_up = true, score_times = false;
+    // A game as a video (#222), the GIF's format otherwise: its frame (0 wide, 1 square, 2 tall), its height in pixels,
+    // its pace in seconds, what it shows, what is heard (0 nothing, 1 the moves' sounds, 2 the moves said).
+    bool video      = false;
+    int video_frame = 0, video_height = 1080, video_fps = 30, video_sound = 0;
+    float video_move = 1.5f, video_last = 4;
+    bool video_reading = true, video_real_time = false, video_comments = true, video_marks = true,
+         video_last_move = true, video_eval_bar = false, video_titles = false;
+    bool video_3d = false, video_camera = false;
     std::string folder;  // where the last file went
 };
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(
-    ExportSettings, format, html_comments, html_variations, html_marks, html_assistant, html_evals, html_clocks, svg,
-    dense, coordinates, diagram_marks, last_move, side_dot, black_below, grey, gif_size, gif_delay, gif_last,
-    gif_banner, gif_last_move, gif_arrows, paper, columns, diagrams, pdf_assistant, pdf_evals, pdf_headers,
-    sheet_per_page, sheet_solutions, sheet_order, sheet_name_line, sheet_lines, sheet_levels, sheet_prompts,
-    sheet_solver_below, sheet_coordinates, sheet_grey, series_moves, series_captions, pages, page_styles, page_header,
-    page_numbers, page_header_text, page_header_right, pdf_all_languages, write_names, pgn_drop, pgn_intro, folder)
+// Written by hand in export_sheet.cpp: nlohmann's macros take 63 members at most.
+void to_json(nlohmann::json& j, const ExportSettings& settings);
+void from_json(const nlohmann::json& j, ExportSettings& settings);
 
 // The style of a kind of document: the one it had, else the normal one with the columns chosen before there were
 // styles.

@@ -148,10 +148,6 @@ bool swapIn(const fs::path& file, const fs::path& coming, const fs::path& aside,
                          nullptr))
             return true;
     }
-#elif defined(__APPLE__)
-    step();
-    // Cut between the two, the old application is where the new one was: exchange() and undo() look at which is which.
-    if (::renamex_np(coming.c_str(), file.c_str(), RENAME_SWAP) == 0) return move(coming, aside, error);
 #else
     if (fs::is_regular_file(file, ec)) {
         step();
@@ -159,6 +155,14 @@ bool swapIn(const fs::path& file, const fs::path& coming, const fs::path& aside,
         fs::create_hard_link(file, aside, ec);
         if (!ec) return move(coming, file, error);
     }
+#    ifdef __APPLE__
+    else {
+        step();
+        // The application, a folder. Cut between the two, the old one is where the new one was: exchange() and undo()
+        // look at which is which.
+        if (::renamex_np(coming.c_str(), file.c_str(), RENAME_SWAP) == 0) return move(coming, aside, error);
+    }
+#    endif
 #endif
     // A disk without hard links (exFAT, a USB stick), or the system's own way refused.
     if (fs::exists(file, ec) && !move(file, aside, error)) return false;

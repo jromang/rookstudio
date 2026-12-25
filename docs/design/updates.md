@@ -58,7 +58,7 @@ Everything is in `.rookstudio-update`, in the program's folder, so that a rename
 The install runs in the program itself, at the very end of `main()`, or before its window opens when a version was ready
 and the program had been stopped without closing. A program that runs can be renamed on every system, not overwritten on
 Windows. Each exchange leaves the program in place at every moment: a hard link then a rename on Linux, `ReplaceFile`
-on Windows, `renamex_np(RENAME_SWAP)` on macOS; two renames where the disk has no such thing (exFAT).
+on Windows, `renamex_np(RENAME_SWAP)` for macOS's application; two renames where the disk has no such thing (exFAT).
 
 `state.json` says that an install is under way before the first exchange. A start that reads it finishes the exchanges
 (what is no longer in `new/` is already in place), or puts everything back when that fails. The program is linked with

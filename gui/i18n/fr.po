@@ -655,10 +655,10 @@ msgid "A Polyglot copy (.bin) added to the library, for the setup's Openings and
 msgstr "Une copie Polyglot (.bin) ajoutée à la bibliothèque, pour les Ouvertures de la configuration et les livres propres des participants : ses coups rouges écartés, chaque coup pesant les points marqués par ses parties, le double pour un coup vert. Le livre CTG reste tel quel."
 
 msgid "A QR code that opens the game on lichess.org"
-msgstr "Un code QR qui ouvre la partie sur lichess.org"
+msgstr "Un QR code qui ouvre la partie sur lichess.org"
 
 msgid "A QR code:"
-msgstr "Un code QR :"
+msgstr "Un QR code :"
 
 msgid "A Swiss tournament"
 msgstr "Un tournoi suisse"
@@ -3374,7 +3374,7 @@ msgid "Another program writes to it: another RookStudio importing, for instance.
 msgstr "Un autre programme y écrit : un autre RookStudio en train d'importer, par exemple."
 
 msgid "Another sheet of the same positions: two groups, two orders"
-msgstr "Une autre feuille des mêmes positions : deux groupes, deux ordres"
+msgstr "Une autre fiche des mêmes positions : deux groupes, deux ordres"
 
 msgid "Another transliteration of the name: a single player of that name on the list, the games' ratings near theirs."
 msgstr "Une autre translittération du nom : un seul joueur de ce nom sur la liste, les classements des parties proches du sien."
@@ -6710,7 +6710,7 @@ msgid "Denmark"
 msgstr "Danemark"
 
 msgid "Dense"
-msgstr "Dense"
+msgstr "Compacte"
 
 msgid "Depth"
 msgstr "Profondeur"
@@ -11441,7 +11441,7 @@ msgid "Laos"
 msgstr "Laos"
 
 msgid "Large print"
-msgstr "Gros caractères"
+msgstr "Grands caractères"
 
 msgid "Large tournament"
 msgstr "Grand tournoi"
@@ -17513,10 +17513,10 @@ msgid "Puzzles: {} · {}"
 msgstr "Problèmes : {} · {}"
 
 msgid "QR code"
-msgstr "Code QR"
+msgstr "QR code"
 
 msgid "QR code: {}"
-msgstr "Code QR : {}"
+msgstr "QR code : {}"
 
 msgid "Qatar"
 msgstr "Qatar"
@@ -28081,13 +28081,13 @@ msgid "Works"
 msgstr "Fonctionne"
 
 msgid "Worksheet"
-msgstr "Feuille d'exercices"
+msgstr "Fiche d'exercices"
 
 msgid "Worksheet of “{}”…"
-msgstr "Feuille d'exercices de « {} »…"
+msgstr "Fiche d'exercices de « {} »…"
 
 msgid "Worksheet…"
-msgstr "Feuille d'exercices…"
+msgstr "Fiche d'exercices…"
 
 msgid "Worse by the engine ({}): {}."
 msgstr "Moins bon selon le moteur ({}) : {}."
@@ -29712,7 +29712,7 @@ msgid "anywhere"
 msgstr "n'importe où"
 
 msgid "as QR codes"
-msgstr "en codes QR"
+msgstr "en QR codes"
 
 msgid "as a table"
 msgstr "en tableau"

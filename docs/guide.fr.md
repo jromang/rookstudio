@@ -2849,10 +2849,10 @@ RookStudio, sur votre disque : rien n'est envoyé nulle part (partager une parti
   les flèches de la partie, selon ce qui est coché. Il est fait en arrière-plan, avec sa progression et *Annuler*, et
   son poids est estimé avant : au-delà de 2 Mo, la feuille dit qu'il est lourd pour un message ou un forum, et propose
   un passage ou une taille plus petite. La vidéo, un MP4 : voir [Une partie en vidéo](#une-partie-en-vidéo).
-- **Feuille d'exercices** : des positions à résoudre, sur papier (voir [Feuilles d'exercices et feuilles de
-  partie](#feuilles-dexercices-et-feuilles-de-partie)).
+- **Fiche d'exercices** : des positions à résoudre, sur papier (voir [Fiches d'exercices et feuilles de
+  partie](#fiches-dexercices-et-feuilles-de-partie)).
 - **Texte et Word** : la partie pour un document à vous (voir [Mise en page, Word et codes
-  QR](#mise-en-page-word-et-codes-qr)).
+  QR](#mise-en-page-word-et-qr-codes)).
 - **Impression · PDF** : un PDF fait par RookStudio, le même sur tous les systèmes, son aperçu étant la page exacte.
   *Ouvrir pour imprimer* (Entrée, <kbd>Ctrl</kbd>+<kbd>P</kbd>) le donne au lecteur du système, qui imprime ;
   *Enregistrer le PDF…* le garde là où vous le choisissez. Le papier est A4 ou Letter, selon la langue et le pays du
@@ -2890,18 +2890,18 @@ puis les parties vers lesquelles ils renvoient, chaque lien suivi du numéro de 
 textes d'une base](#les-textes-dune-base)). L'Échiquier de l'espace Moteurs garde ses propres exports (*Copier le
 PGN*, *Enregistrer la partie en PGN…*).
 
-### Feuilles d'exercices et feuilles de partie
+### Fiches d'exercices et feuilles de partie
 <!-- en: worksheets-and-score-sheets be47e50b -->
 
-Une **feuille d'exercices** imprime quatre, six, neuf ou douze positions par page, avec un titre, une ligne pour le nom
-et la date, et deux lignes pour répondre. *Feuille d'exercices…* se trouve sur une collection d'exercices et sur *Mes
+Une **fiche d'exercices** imprime quatre, six, neuf ou douze positions par page, avec un titre, une ligne pour le nom
+et la date, et deux lignes pour répondre. *Fiche d'exercices…* se trouve sur une collection d'exercices et sur *Mes
 erreurs* (voir [Collections d'exercices](#collections-dexercices) et [Vos erreurs en
-exercices](#vos-erreurs-en-exercices)), et *Feuille d'exercices*, parmi les formats de la feuille Export, prend les
+exercices](#vos-erreurs-en-exercices)), et *Fiche d'exercices*, parmi les formats de la feuille Export, prend les
 diagrammes marqués d'une partie ou les parties du filtre. *Choisir…* garde ou écarte chaque position (un clic, ou
 Espace). Elles viennent telles quelles, les plus faciles d'abord, ou mélangées : *Mélanger de nouveau* donne une autre
 feuille des mêmes positions, pour un second groupe.
 
-Les solutions sont sur une page à part à la fin, à garder ou à donner plus tard ; ou en code QR à côté de chaque
+Les solutions sont sur une page à part à la fin, à garder ou à donner plus tard ; ou en QR code à côté de chaque
 position, qui contient la solution elle-même (un téléphone l'affiche sans Internet) ; ou pas données. Les positions sans
 solution sont comptées, avec *Les écarter*.
 
@@ -2914,14 +2914,14 @@ ronde, ou remplies avec les coups joués ; Ctrl+K *Feuilles de partie vierges…
 A4, à couper, ou une seule ; 40, 60 coups ou plus par feuille, une colonne pour le temps si vous le voulez. Une partie
 plus longue que sa feuille continue sur une seconde.
 
-### Mise en page, Word et codes QR
+### Mise en page, Word et QR codes
 <!-- en: page-layout-word-and-qr-codes f01a17f4 -->
 
-*Mise en page*, parmi les réglages d'un PDF, propose *Normale*, *Dense* et *Gros caractères*. *Changer…* règle le
+*Mise en page*, parmi les réglages d'un PDF, propose *Normale*, *Compacte* et *Grands caractères*. *Changer…* règle le
 papier, la police (Inter, ou Source Serif, à empattements), la taille du texte, les marges, 10 mm de plus au bord
 intérieur pour relier, un en-tête à vous sur chaque page et les numéros de page ; *Garder cette mise en page sous un
 nom…* ajoute la vôtre aux autres (un clic droit la retire). Chaque type de document, une partie, un répertoire, une
-feuille d'exercices, garde la sienne.
+fiche d'exercices, garde la sienne.
 
 Un répertoire s'imprime en variantes ou **en tableau** : une ligne par variante, une colonne par coup, un coup déjà
 donné plus haut n'étant pas répété ; un tableau par branche, ou un seul, avec vos notes dans la dernière colonne si vous
@@ -2938,7 +2938,7 @@ le voulez.
 
 Les pièces s'écrivent avec vos lettres, les lettres anglaises, ou en figurines.
 
-**Un code QR**, à côté d'un diagramme (*de la position* ou *de la partie*), ou imprimé avec une partie : un téléphone
+**Un QR code**, à côté d'un diagramme (*de la position* ou *de la partie*), ou imprimé avec une partie : un téléphone
 l'ouvre sur l'échiquier de lichess.org. Le créer n'envoie rien : les coups sont dans l'adresse, sans les noms ni les
 commentaires, et Lichess les voit quand quelqu'un scanne le code. Une longue partie donne un code fin : imprimez-le sur
 5 cm de large au moins, ou prenez celui de la position. Une partie qui ne commence pas à la position habituelle n'a que

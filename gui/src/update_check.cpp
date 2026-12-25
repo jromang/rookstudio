@@ -74,7 +74,7 @@ int compareVersions(std::string_view a, std::string_view b) {
     return compareSuffixes(pa.suffix, pb.suffix);
 }
 
-std::optional<Release> parseRelease(std::string_view json) {
+std::optional<Release> parseRelease(std::string_view json, std::string_view downloads) {
     try {
         const auto j = nlohmann::json::parse(json);
         if (!j.is_object() || j.value("draft", false) || j.value("prerelease", false)) return std::nullopt;
@@ -94,6 +94,15 @@ std::optional<Release> parseRelease(std::string_view json) {
         const std::string_view prefix = "https://github.com/jromang/rookstudio/";
         r.url =
             url.rfind(prefix, 0) == 0 && url.find_first_of(" \t\r\n\"<>") == std::string::npos ? url : RELEASES_PAGE;
+        if (const auto files = j.find("assets"); files != j.end() && files->is_array()) {
+            for (const auto& f : *files) {
+                Asset a{f.value("name", std::string{}), f.value("browser_download_url", std::string{}),
+                        f.value("size", uint64_t{0})};
+                if (!a.name.empty() && a.url.rfind(downloads, 0) == 0 &&
+                    a.url.find_first_of(" \t\r\n\"<>") == std::string::npos)
+                    r.assets.push_back(std::move(a));
+            }
+        }
         return r;
     } catch (const nlohmann::json::exception&) {
         return std::nullopt;
@@ -103,7 +112,7 @@ std::optional<Release> parseRelease(std::string_view json) {
 bool checkDue(int64_t last, int64_t now) { return last <= 0 || now < last || now - last >= 24 * 3600; }
 
 const Release* notice(const Settings& settings, std::string_view current) {
-    if (!settings.enabled || !settings.latest || settings.latest->version.empty()) return nullptr;
+    if (!settings.latest || settings.latest->version.empty()) return nullptr;
     if (compareVersions(settings.latest->version, current) <= 0) return nullptr;
     if (!settings.dismissed.empty() && compareVersions(settings.latest->version, settings.dismissed) <= 0) {
         return nullptr;
@@ -116,13 +125,13 @@ Checker::~Checker() {
     if (future_.valid()) future_.wait();
 }
 
-void Checker::start() {
+void Checker::start(std::string_view api) {
     if (future_.valid()) return;
-    future_ = std::async(std::launch::async, [this] {
+    future_ = std::async(std::launch::async, [this, api = std::string(api)] {
         Answer answer;
         HttpRequest request;
         request.method    = "GET";
-        request.url       = LATEST_API;
+        request.url       = api;
         request.timeout_s = 15;
         request.headers   = {{"Accept", "application/vnd.github+json"}, {"X-GitHub-Api-Version", "2022-11-28"}};
         const auto result = politeRequest(request, &cancel_);
@@ -130,7 +139,7 @@ void Checker::start() {
             answer.error = result.error;
         } else if (result.status != 200) {
             answer.error = "GitHub answered " + std::to_string(result.status);
-        } else if (!(answer.release = parseRelease(result.body))) {
+        } else if (!(answer.release = parseRelease(result.body, api == LATEST_API ? std::string(DOWNLOADS) : api))) {
             answer.error = "GitHub's answer has no release";
         }
         return answer;

@@ -157,6 +157,7 @@
 #include "topology.hpp"
 #include "twic.hpp"
 #include "ui.hpp"
+#include "update_ui.hpp"
 #include "variation_checks.hpp"
 #include "video_player.hpp"
 #include "views.hpp"
@@ -264,6 +265,8 @@ struct AppOptions {
     std::string focus_window;  // page or tab shown at startup (for screenshots)
     float ui_scale = 1.0f;     // DPI scale, to rebuild the style when the theme changes
     bool scripted  = false;    // scripted screenshots: nothing is asked from the internet
+    std::filesystem::path program;  // this program's file, and what holds it: a new version replaces it (#233)
+    update::InUse* in_use = nullptr;
 };
 
 // A game mark's name and colour (#161), in the list and its menus.
@@ -290,6 +293,8 @@ class App {
     // The window asked to close: confirm first if a match is running.
     void requestQuit();
     [[nodiscard]] bool shouldQuit() const noexcept { return quit_; }
+    // Once it should: what is done with the program's files after the window (#233).
+    [[nodiscard]] UpdateAtQuit updateAtQuit();
     // Frames wanted at a steadier pace than the usual 30 a second: a 3D board's camera moving.
     // 60 frames a second while a 3D board turns or a video plays (#186).
     [[nodiscard]] bool wantsSmoothFrames() const {
@@ -6745,17 +6750,33 @@ class App {
     bool resume_guarded_  = false;  // resumed at launch, the marker says so until it has played a while
     std::filesystem::path resume_crashed_;  // the tournament whose resume at launch ended the program
 
-    // New versions (update_check.hpp): the check at launch, a notice on the home page, the version in Settings.
-    void startUpdateCheck(bool asked);  // `asked`: from Settings, its result shown there
+    // New versions (#233, view_update.cpp): looked for at launch, prepared in the background, told on the home pages
+    // and in Settings, installed by main() once the window is closed.
+    void startUpdates();
+    void startUpdateCheck(bool asked);  // `asked`: by the user, its result told
     void pollUpdateCheck();
+    [[nodiscard]] bool updateHeld() const;
+    [[nodiscard]] UpdateStage updateStage() const;
+    void prepareUpdate();
+    void cancelUpdate();
+    [[nodiscard]] std::string updateWaits();
+    void restartForUpdate();
+    void goBackVersion();
+    void setUpdateMode(update::Mode mode);
+    [[nodiscard]] bool updateQuestion() const;
+    void drawUpdateQuestion();
     void drawUpdateNotice();
+    void drawUpdateNotes();
+    [[nodiscard]] std::string updateDot();
     void drawVersionSettings();
+    void addUpdateCommands(const PaletteAdd& add);
     void copyVersion();
     update::Settings updates_;
     update::Checker update_checker_;
-    bool update_asked_ = false;  // the check running was asked from Settings
-    std::string update_status_;  // what the check asked from Settings found
-    bool update_notes_open_ = false;
+    bool update_asked_ = false;  // the check running was asked by the user
+    std::string update_status_;  // what it found
+    std::unique_ptr<ProgramUpdate> program_update_;
+    bool scroll_to_version_ = false;  // asked from the command palette
 
     // "Report a problem…" (report.hpp): a new GitHub issue in the browser, filled with the version, the system and
     // the log; `seen`, when given, fills what went wrong.

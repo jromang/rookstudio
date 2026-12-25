@@ -3770,9 +3770,6 @@ msgstr "В полную силу. Когда несколько ходов од�
 msgid "At its own speed"
 msgstr "С обычной скоростью"
 
-msgid "At launch, at most once a day, the program asks GitHub for its latest release; the home page tells when there is a newer one, with its notes and a link to its page. Nothing is downloaded nor installed."
-msgstr "При запуске, не чаще раза в день, программа запрашивает у GitHub свой последний выпуск; главная страница сообщит вам о более новой версии, покажет её описание и ссылку на её страницу. Ничего не скачивается и не устанавливается."
-
 msgid "At least"
 msgstr "Не меньше"
 
@@ -5267,6 +5264,9 @@ msgstr "Изменено только для этого турнира."
 msgid "Changed for this tournament only. Its list, or ✎, saves it as a profile, updates the profile or reverts to it."
 msgstr "Изменено только для этого турнира. Его список или ✎ сохраняет это как профиль, обновляет профиль или возвращает к нему."
 
+msgid "Changed in Settings."
+msgstr "Меняется на странице «Параметры»."
+
 msgid "Changed · Ctrl+Z undoes it"
 msgstr "Изменено · Ctrl+Z отменяет"
 
@@ -5989,6 +5989,9 @@ msgstr "Одновременные партии"
 
 msgid "Conditions, one per line, all true in the same position. A click on a word changes it."
 msgstr "Условия, по одному в строке, все выполняются в одной и той же позиции. Щелчок по слову меняет его."
+
+msgid "Confirm: go back to {}"
+msgstr "Подтвердить: вернуться к {}"
 
 msgid "Confirmed: “{}”. Ctrl+Z undoes."
 msgstr "Подтверждено: «{}». Ctrl+Z — отменить."
@@ -6968,6 +6971,9 @@ msgstr[0] "Скачать и добавить {} месяц"
 msgstr[1] "Скачать и добавить {} месяца"
 msgstr[2] "Скачать и добавить {} месяцев"
 
+msgid "Download and install when I quit"
+msgstr "Загрузить и установить при выходе"
+
 msgid "Download and prepare"
 msgstr "Скачать и подготовить"
 
@@ -7001,8 +7007,14 @@ msgstr "Скачать таблицы Syzygy для 3–5 фигур · {}"
 msgid "Download the model ({})"
 msgstr "Скачать модель ({})"
 
+msgid "Download the new versions and install them when I quit"
+msgstr "Загружать новые версии и устанавливать их при выходе"
+
 msgid "Download the tables of 3 to 5 pieces · {}"
 msgstr "Скачать таблицы для 3–5 фигур · {}"
+
+msgid "Download them and install them when I quit"
+msgstr "Загружать их и устанавливать при выходе"
 
 msgid "Download · 43 MB"
 msgstr "Скачать · 43 МБ"
@@ -7019,11 +7031,17 @@ msgstr "Загружается заново с карточки её движк�
 msgid "Downloaded from GitHub (the wooorm/dictionaries collection, at a fixed version, checked) into your profile; nothing else leaves the machine. Settings › Appearance › Spelling removes it."
 msgstr "Скачивается с GitHub (коллекция wooorm/dictionaries, фиксированная версия, с проверкой) в ваш профиль; больше ничего не уходит с компьютера. Параметры › Внешний вид › Орфография удаляет его."
 
+msgid "Downloaded from GitHub in the background, checked, then installed when RookStudio closes."
+msgstr "Загружается с GitHub в фоне, проверяется и устанавливается при закрытии RookStudio."
+
 msgid "Downloaded from its author's release, its SHA-256 hash checked, into the engines folder of the profile."
 msgstr "Скачивается из выпуска автора, с проверкой хеша SHA-256, в папку движков профиля."
 
 msgid "Downloaded · used"
 msgstr "Скачана · используется"
+
+msgid "Downloading RookStudio {}"
+msgstr "Загрузка RookStudio {}"
 
 msgid "Downloading the assistant's model: {} %"
 msgstr "Загрузка модели ассистента: {} %"
@@ -9341,6 +9359,12 @@ msgstr "Глянец %.0f %%"
 msgid "Go back"
 msgstr "Вернуться"
 
+msgid "Go back to RookStudio {}"
+msgstr "Вернуться к RookStudio {}"
+
+msgid "Go back to {}"
+msgstr "Вернуться к {}"
+
 msgid "Go on"
 msgstr "Продолжить"
 
@@ -10436,6 +10460,9 @@ msgstr "Она заканчивается иначе, на {}: добавлен�
 msgid "It expected"
 msgstr "Ожидал"
 
+msgid "It goes on from where it stopped."
+msgstr "Загрузка продолжится с того места, где остановилась."
+
 msgid "It goes to the trash, from where it can be put back."
 msgstr "Он попадёт в корзину, откуда его можно восстановить."
 
@@ -11389,6 +11416,9 @@ msgstr "Ничью сохраняли ходы: {} (зелёные поля)."
 
 msgid "Kept the win: {} (the green squares)."
 msgstr "Выигрыш сохраняли ходы: {} (зелёные поля)."
+
+msgid "Kept until the next update."
+msgstr "Хранится до следующего обновления."
 
 msgid "Kept when RookStudio closed, at move {}: the clocks wait until you resume."
 msgstr "Сохранена при закрытии RookStudio на {}-м ходу: часы ждут, пока вы не продолжите."
@@ -12701,6 +12731,9 @@ msgstr "Посмотреть снова"
 msgid "Look at the others"
 msgstr "Просмотреть остальные"
 
+msgid "Look for a new version"
+msgstr "Искать новую версию"
+
 msgid "Look for a newer list"
 msgstr "Поискать более новый список"
 
@@ -13550,6 +13583,9 @@ msgstr "Ход 10"
 msgid "Move 15"
 msgstr "Ход 15"
 
+msgid "Move RookStudio to the Applications folder first."
+msgstr "Сначала переместите RookStudio в папку «Программы»."
+
 msgid "Move down"
 msgstr "Вниз"
 
@@ -13772,6 +13808,12 @@ msgstr "Никогда"
 msgid "Never in a game on Lichess, rated or casual: fair play. The game against an engine has it."
 msgstr "Никогда в партии на Lichess, рейтинговой или товарищеской: честная игра. В партии против движка это есть."
 
+msgid "Never look"
+msgstr "Никогда не искать"
+
+msgid "Never look for new versions"
+msgstr "Никогда не искать новые версии"
+
 msgid "Never more than a quarter of its clock; “Move now” (Alt+M) has it play at once."
 msgstr "Никогда не больше четверти времени на её часах; «Ходить сейчас» (Alt+M) заставляет её сходить сразу."
 
@@ -13841,8 +13883,14 @@ msgstr "Новые турниры создаются там, а списки п�
 msgid "New tournaments go to {} again."
 msgstr "Новые турниры снова будут сохраняться в {}."
 
+msgid "New versions"
+msgstr "Новые версии"
+
 msgid "New view"
 msgstr "Новый вид"
+
+msgid "New: RookStudio can update itself"
+msgstr "Новое: RookStudio может обновляться самостоятельно"
 
 msgid "New: analysis projects"
 msgstr "Новое: проекты анализа"
@@ -14909,6 +14957,9 @@ msgstr "В учитываемой партии нет предупреждени
 msgid "No {} in this game's PGN"
 msgstr "Нет {} в PGN этой партии"
 
+msgid "No, thanks"
+msgstr "Нет, спасибо"
+
 msgid "No, the text alone"
 msgstr "Нет, только текст"
 
@@ -15803,6 +15854,9 @@ msgstr "На {}. Используйте её, чтобы вводить парт
 msgid "On: a click on a move, or →, marks it at the video's time; the board then follows the video, and a click on a marked move goes to its moment. Other programs call this video sync."
 msgstr "Включено: щелчок по ходу или → отмечает его на текущем времени видео; затем доска следует за видео, а щелчок по отмеченному ходу переходит к его моменту. Другие программы называют это синхронизацией видео."
 
+msgid "Once a day at most, it asks GitHub for its latest version. Nothing else is sent."
+msgstr "Не чаще раза в день программа спрашивает у GitHub свою последнюю версию. Больше ничего не отправляется."
+
 msgid "Once downloaded, it becomes the engine of the analysis and of the assistant; the page goes on where it was."
 msgstr "После загрузки он станет движком анализа и ассистента; страница продолжит работу с того же места."
 
@@ -15961,6 +16015,12 @@ msgstr "Отдельный порт для каждой партии"
 
 msgid "One position per named variation"
 msgstr "Одна позиция на название варианта"
+
+msgid "One question to GitHub a day at most; nothing else is sent."
+msgstr "Не больше одного запроса к GitHub в день; больше ничего не отправляется."
+
+msgid "One question to GitHub a day at most; nothing else is sent. Changed later in Settings."
+msgstr "Не больше одного запроса к GitHub в день; больше ничего не отправляется. Позже меняется на странице «Параметры»."
 
 msgid "One queue, the spaced repetition (FSRS) of the Openings' training, each card at its date. Then: tomorrow {} · within three days {}."
 msgstr "Одна очередь, интервальное повторение (FSRS), как в тренировке дебютов, каждая карточка — в свой срок. Далее: завтра {} · в течение трёх дней {}."
@@ -18386,6 +18446,12 @@ msgstr "Перезапустить"
 msgid "Restart an engine that crashes"
 msgstr "Перезапускать вылетевший движок"
 
+msgid "Restart and install RookStudio {}"
+msgstr "Перезапустить и установить RookStudio {}"
+
+msgid "Restart now"
+msgstr "Перезапустить сейчас"
+
 msgid "Restart the engine for every game"
 msgstr "Перезапускать движок для каждой партии"
 
@@ -18644,6 +18710,9 @@ msgstr "RookStudio может его скопировать: fastchess-gui ос�
 msgid "RookStudio cannot draw its window."
 msgstr "RookStudio не может отрисовать своё окно."
 
+msgid "RookStudio cannot replace itself in {}: this folder is protected."
+msgstr "RookStudio не может заменить себя в {}: эта папка защищена."
+
 msgid "RookStudio closed, the engine stays in Lichess's list without answering; at the next start, the service resumes if it was in service when you closed."
 msgstr "Когда RookStudio закрыт, движок остаётся в списке Lichess, но не отвечает; при следующем запуске сервис возобновится, если он работал, когда вы закрыли программу."
 
@@ -18662,11 +18731,17 @@ msgstr "RookStudio не знает такого адреса Lichess: у Lichess
 msgid "RookStudio for {} {}"
 msgstr "RookStudio для {} {}"
 
+msgid "RookStudio is being downloaded in the background."
+msgstr "RookStudio загружается в фоне."
+
 msgid "RookStudio is not in {}: Install puts it there."
 msgstr "RookStudio нет в {}: «Установить» поместит его туда."
 
 msgid "RookStudio is not installed on {}: Install it from Settings > Machines."
 msgstr "RookStudio не установлен на {}: установите его в разделе Параметры > Машины."
+
+msgid "RookStudio is up to date: {}."
+msgstr "RookStudio обновлён: {}."
 
 msgid "RookStudio itself searches, not the analysis's engine: an exhaustive search that finds every key (so the cooks), every defence and every mate. An engine finds one mate, not the others."
 msgstr "Ищет сам RookStudio, а не движок анализа: полный перебор находит каждый ключ (а значит, и побочные решения), каждую защиту и каждый мат. Движок находит один мат, но не остальные."
@@ -18695,6 +18770,9 @@ msgstr "RookStudio играет ваши партии через Board API Liche
 msgid "RookStudio reads your name and public data only; it asks for more when a feature needs it."
 msgstr "RookStudio читает только ваше имя и публичные данные; больше он запросит, когда это понадобится какой-либо функции."
 
+msgid "RookStudio restarts with the version before. Your profile is not touched, and this version is no longer proposed."
+msgstr "RookStudio перезапустится с предыдущей версией. Ваш профиль не изменится, а эта версия больше не будет предлагаться."
+
 msgid "RookStudio sends nothing: you do, on GitHub's page, once you have read it."
 msgstr "RookStudio ничего не отправляет: это делаете вы, на странице GitHub, прочитав сообщение."
 
@@ -18707,8 +18785,20 @@ msgstr "RookStudio скопирован на {}, но там не запуска
 msgid "RookStudio was not asked to start this engine on a machine."
 msgstr "RookStudio не получал запроса запустить этот движок на машине."
 
+msgid "RookStudio {} could not be downloaded: {}"
+msgstr "Не удалось загрузить RookStudio {}: {}"
+
+msgid "RookStudio {} could not be written on the disk: {}"
+msgstr "Не удалось записать RookStudio {} на диск: {}"
+
+msgid "RookStudio {} has no signed file for this system."
+msgstr "У RookStudio {} нет подписанного файла для этой системы."
+
 msgid "RookStudio {} installed in {} (protocol {})."
 msgstr "RookStudio {} установлен в {} (протокол {})."
+
+msgid "RookStudio {} is downloaded and checked."
+msgstr "RookStudio {} загружен и проверен."
 
 msgid "RookStudio {} is in {} (protocol {})."
 msgstr "RookStudio {} находится в {} (протокол {})."
@@ -18716,14 +18806,47 @@ msgstr "RookStudio {} находится в {} (протокол {})."
 msgid "RookStudio {} is in {}, too old to run tournaments for this window: Update replaces it."
 msgstr "RookStudio {} находится в {}, но слишком стар, чтобы играть турниры для этого окна: «Обновить» заменит его."
 
+msgid "RookStudio {} is not downloaded yet: {}."
+msgstr "RookStudio {} ещё не загружен: {}."
+
 msgid "RookStudio {} is out (this is {})."
 msgstr "Вышел RookStudio {} (у вас {})."
+
+msgid "RookStudio {} is out."
+msgstr "Вышел RookStudio {}."
+
+msgid "RookStudio {} is out. It cannot replace itself in {}: this folder is protected."
+msgstr "Вышел RookStudio {}. Он не может заменить себя в {}: эта папка защищена."
+
+msgid "RookStudio {} is out. To let it update itself, close it and move RookStudio to the Applications folder: macOS runs it from a temporary place for now."
+msgstr "Вышел RookStudio {}. Чтобы он обновлялся самостоятельно, закройте его и переместите RookStudio в папку «Программы»: пока macOS запускает его из временного места."
+
+msgid "RookStudio {} is out: it can be downloaded after your game."
+msgstr "Вышел RookStudio {}: его можно будет загрузить после вашей партии."
+
+msgid "RookStudio {} is ready. It will be installed after the bot's game, when the program closes."
+msgstr "RookStudio {} готов. Он установится после партии бота, при закрытии программы."
+
+msgid "RookStudio {} is ready. It will be installed after the tournament “{}”, when the program closes."
+msgstr "RookStudio {} готов. Он установится после турнира «{}», при закрытии программы."
+
+msgid "RookStudio {} is ready. It will be installed after the tournaments running, when the program closes."
+msgstr "RookStudio {} готов. Он установится после идущих турниров, при закрытии программы."
+
+msgid "RookStudio {} is ready. It will be installed once the other windows of RookStudio are closed, and the tournaments they left playing are over."
+msgstr "RookStudio {} готов. Он установится, когда другие окна RookStudio будут закрыты, а оставленные ими турниры закончатся."
+
+msgid "RookStudio {} is ready. It will be installed when you close the program."
+msgstr "RookStudio {} готов. Он установится, когда вы закроете программу."
 
 msgid "RookStudio {} on {} cannot run tournaments for this window: Update it from Settings > Machines."
 msgstr "RookStudio {} на {} не может играть турниры для этого окна: обновите его в разделе Параметры > Машины."
 
 msgid "RookStudio {} — {} physical cores, {} threads"
 msgstr "RookStudio {} — физических ядер: {}, потоков: {}"
+
+msgid "RookStudio {}: checking and unpacking…"
+msgstr "RookStudio {}: проверка и распаковка…"
 
 msgid "RookStudio's folder on the machine, for the program, its tournaments, books and tablebases: relative to the user's home folder, or absolute (/srv/fcg, D:\\fcg)."
 msgstr "Папка RookStudio на машине — для программы, её турниров, книг и эндшпильных таблиц: относительно домашней папки пользователя или абсолютная (/srv/fcg, D:\\fcg)."
@@ -20753,6 +20876,9 @@ msgstr "Команды"
 msgid "Technical"
 msgstr "Техническая"
 
+msgid "Tell me"
+msgstr "Сообщать мне"
+
 msgid "Tell me when a new version is out"
 msgstr "Сообщать о выходе новой версии"
 
@@ -22316,6 +22442,12 @@ msgstr "Файл начинается с введения: «{}» — комме
 msgid "The file cannot be read: {}."
 msgstr "Не удаётся прочитать файл: {}."
 
+msgid "The file downloaded is damaged. It was deleted, and nothing was installed."
+msgstr "Загруженный файл повреждён. Он удалён, ничего не установлено."
+
+msgid "The file downloaded is not signed by RookStudio. It was deleted, and nothing was installed."
+msgstr "Загруженный файл не подписан RookStudio. Он удалён, ничего не установлено."
+
 msgid "The file for this processor: the fastest it runs, from what it supports (AVX2, BMI2, AVX-512…)."
 msgstr "Файл для этого процессора: самый быстрый из тех, что он может выполнять, по поддерживаемым инструкциям (AVX2, BMI2, AVX-512…)."
 
@@ -23686,6 +23818,12 @@ msgstr "Не удалось прочитать новые партии, прош
 
 msgid "The new positions come in the repertoire's order: {}."
 msgstr "Новые позиции идут в порядке репертуара: {}."
+
+msgid "The new version could not be installed, and nothing changed: {}"
+msgstr "Не удалось установить новую версию, ничего не изменилось: {}"
+
+msgid "The new version could not be installed: {}"
+msgstr "Не удалось установить новую версию: {}"
 
 msgid "The new version for the engine, and the one before as an engine of its own: for a match between them."
 msgstr "Новая версия — для движка, а предыдущая — как отдельный движок: для матча между ними."
@@ -25889,6 +26027,9 @@ msgstr "Подумать ещё раз · Esc"
 msgid "Think again: the move held taken back"
 msgstr "Подумать ещё раз: задержанный ход берётся назад"
 
+msgid "This RookStudio does not come from an archive of its releases: it is updated the way it was installed."
+msgstr "Этот RookStudio не из архива его выпусков: он обновляется так же, как был установлен."
+
 msgid "This analysis's own threads, hash and lines: they change neither the engine in the library nor a tournament."
 msgstr "Собственные потоки, хеш и варианты этого анализа: они не меняют ни движок в библиотеке, ни турнир."
 
@@ -26996,6 +27137,9 @@ msgstr "Обновите графический драйвер или включ
 msgid "Update {}"
 msgstr "Обновить {}"
 
+msgid "Update · {}"
+msgstr "Обновить · {}"
+
 msgid "Upsets"
 msgstr "Сенсации"
 
@@ -27097,9 +27241,6 @@ msgstr "Версия"
 
 msgid "Version {} is out, without a build for this processor yet."
 msgstr "Вышла версия {}, но сборки для этого процессора пока нет."
-
-msgid "Version {} is out."
-msgstr "Вышла версия {}."
 
 msgid "Very broad: {} ({} %)"
 msgstr "Очень широко: {} ({} %)"

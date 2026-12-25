@@ -3692,9 +3692,6 @@ msgstr "全力下棋。当几步着法一样好时（残局中常有几十步都
 msgid "At its own speed"
 msgstr "原速"
 
-msgid "At launch, at most once a day, the program asks GitHub for its latest release; the home page tells when there is a newer one, with its notes and a link to its page. Nothing is downloaded nor installed."
-msgstr "启动时（每天最多一次），程序向 GitHub 查询其最新发布版本；有更新的版本时，主页会提示，并显示其说明和页面链接。不会下载或安装任何东西。"
-
 msgid "At least"
 msgstr "至少"
 
@@ -5181,6 +5178,9 @@ msgstr "仅为本次比赛修改。"
 msgid "Changed for this tournament only. Its list, or ✎, saves it as a profile, updates the profile or reverts to it."
 msgstr "仅为本次比赛修改。在其列表或 ✎ 中可另存为配置、更新配置或恢复。"
 
+msgid "Changed in Settings."
+msgstr "可在设置中更改。"
+
 msgid "Changed · Ctrl+Z undoes it"
 msgstr "已修改 · Ctrl+Z 撤销"
 
@@ -5897,6 +5897,9 @@ msgstr "同时进行的对局"
 
 msgid "Conditions, one per line, all true in the same position. A click on a word changes it."
 msgstr "条件，每行一个，须在同一局面中全部成立。单击某个词可更改它。"
+
+msgid "Confirm: go back to {}"
+msgstr "确认：返回 {}"
 
 msgid "Confirmed: “{}”. Ctrl+Z undoes."
 msgstr "已确认：“{}”。Ctrl+Z 可撤销。"
@@ -6858,6 +6861,9 @@ msgid "Download and add {} month"
 msgid_plural "Download and add {} months"
 msgstr[0] "下载并添加 {} 个月"
 
+msgid "Download and install when I quit"
+msgstr "下载并在退出时安装"
+
 msgid "Download and prepare"
 msgstr "下载并准备"
 
@@ -6891,8 +6897,14 @@ msgstr "下载 3 至 5 子 Syzygy 残局库 · {}"
 msgid "Download the model ({})"
 msgstr "下载模型（{}）"
 
+msgid "Download the new versions and install them when I quit"
+msgstr "下载新版本并在退出时安装"
+
 msgid "Download the tables of 3 to 5 pieces · {}"
 msgstr "下载 3 至 5 子残局库 · {}"
+
+msgid "Download them and install them when I quit"
+msgstr "下载并在退出时安装"
 
 msgid "Download · 43 MB"
 msgstr "下载 · 43 MB"
@@ -6909,11 +6921,17 @@ msgstr "如果有锦标赛再次需要它，会按其引擎卡片重新下载，
 msgid "Downloaded from GitHub (the wooorm/dictionaries collection, at a fixed version, checked) into your profile; nothing else leaves the machine. Settings › Appearance › Spelling removes it."
 msgstr "从 GitHub（wooorm/dictionaries 词典集，固定版本，经过校验）下载到您的配置文件夹；没有其他任何内容离开本机。可在“设置 › 外观 › 拼写”中移除。"
 
+msgid "Downloaded from GitHub in the background, checked, then installed when RookStudio closes."
+msgstr "在后台从 GitHub 下载，经检查后，在 RookStudio 关闭时安装。"
+
 msgid "Downloaded from its author's release, its SHA-256 hash checked, into the engines folder of the profile."
 msgstr "从作者的发布版本下载，校验 SHA-256 哈希值后，存入配置文件夹中的引擎文件夹。"
 
 msgid "Downloaded · used"
 msgstr "已下载 · 使用中"
+
+msgid "Downloading RookStudio {}"
+msgstr "正在下载 RookStudio {}"
 
 msgid "Downloading the assistant's model: {} %"
 msgstr "正在下载助手的模型：{} %"
@@ -9199,6 +9217,12 @@ msgstr "光泽 %.0f %%"
 msgid "Go back"
 msgstr "返回该局面"
 
+msgid "Go back to RookStudio {}"
+msgstr "返回 RookStudio {}"
+
+msgid "Go back to {}"
+msgstr "返回 {}"
+
 msgid "Go on"
 msgstr "继续"
 
@@ -10272,6 +10296,9 @@ msgstr "它的结尾不同，从 {} 开始：在那里作为变化加入，末�
 msgid "It expected"
 msgstr "预期"
 
+msgid "It goes on from where it stopped."
+msgstr "将从中断处继续下载。"
+
 msgid "It goes to the trash, from where it can be put back."
 msgstr "它会被移到回收站，可以从那里恢复。"
 
@@ -11215,6 +11242,9 @@ msgstr "能保持和局的着法：{}（绿色格子）。"
 
 msgid "Kept the win: {} (the green squares)."
 msgstr "能保持胜势的着法：{}（绿色格子）。"
+
+msgid "Kept until the next update."
+msgstr "保留到下次更新。"
 
 msgid "Kept when RookStudio closed, at move {}: the clocks wait until you resume."
 msgstr "RookStudio 关闭时已保存，停在第 {} 回合：棋钟会等到您继续时再走。"
@@ -12519,6 +12549,9 @@ msgstr "重新查看"
 msgid "Look at the others"
 msgstr "查看其余对局"
 
+msgid "Look for a new version"
+msgstr "查找新版本"
+
 msgid "Look for a newer list"
 msgstr "查找更新的名单"
 
@@ -13356,6 +13389,9 @@ msgstr "第 10 回合"
 msgid "Move 15"
 msgstr "第 15 回合"
 
+msgid "Move RookStudio to the Applications folder first."
+msgstr "请先将 RookStudio 移到“应用程序”文件夹。"
+
 msgid "Move down"
 msgstr "下移"
 
@@ -13574,6 +13610,12 @@ msgstr "从不"
 msgid "Never in a game on Lichess, rated or casual: fair play. The game against an engine has it."
 msgstr "Lichess 上的对局，无论计分与否，都绝不提供（公平竞赛）。与引擎的对局才有此功能。"
 
+msgid "Never look"
+msgstr "从不查找"
+
+msgid "Never look for new versions"
+msgstr "从不查找新版本"
+
 msgid "Never more than a quarter of its clock; “Move now” (Alt+M) has it play at once."
 msgstr "绝不超过其棋钟剩余时间的四分之一；“立即走棋”（Alt+M）让它马上走。"
 
@@ -13643,8 +13685,14 @@ msgstr "新锦标赛将建在这里，列表显示在这里找到的锦标赛。
 msgid "New tournaments go to {} again."
 msgstr "新锦标赛将重新保存到 {}。"
 
+msgid "New versions"
+msgstr "新版本"
+
 msgid "New view"
 msgstr "新建视图"
+
+msgid "New: RookStudio can update itself"
+msgstr "新功能：RookStudio 可以自行更新"
 
 msgid "New: analysis projects"
 msgstr "新功能：分析项目"
@@ -14695,6 +14743,9 @@ msgstr "计分对局中没有败着警告"
 msgid "No {} in this game's PGN"
 msgstr "本局 PGN 中没有 {}"
 
+msgid "No, thanks"
+msgstr "不用了，谢谢"
+
 msgid "No, the text alone"
 msgstr "不，只要文字"
 
@@ -15583,6 +15634,9 @@ msgstr "位于 {}。可用它录入对局、摆放局面，并用实体棋子分
 msgid "On: a click on a move, or →, marks it at the video's time; the board then follows the video, and a click on a marked move goes to its moment. Other programs call this video sync."
 msgstr "开启时：单击一步着法或按 →，即在视频的当前时间标记该着法；之后棋盘会跟随视频，单击已标记的着法即可转到其时刻。其他程序称之为视频同步。"
 
+msgid "Once a day at most, it asks GitHub for its latest version. Nothing else is sent."
+msgstr "每天最多一次向 GitHub 查询最新版本。不会发送其他任何内容。"
+
 msgid "Once downloaded, it becomes the engine of the analysis and of the assistant; the page goes on where it was."
 msgstr "下载后，它将成为分析和助手使用的引擎；页面会从原处继续。"
 
@@ -15741,6 +15795,12 @@ msgstr "每局一个端口"
 
 msgid "One position per named variation"
 msgstr "每个命名变化一个局面"
+
+msgid "One question to GitHub a day at most; nothing else is sent."
+msgstr "每天最多向 GitHub 查询一次；不会发送其他任何内容。"
+
+msgid "One question to GitHub a day at most; nothing else is sent. Changed later in Settings."
+msgstr "每天最多向 GitHub 查询一次；不会发送其他任何内容。以后可在设置中更改。"
 
 msgid "One queue, the spaced repetition (FSRS) of the Openings' training, each card at its date. Then: tomorrow {} · within three days {}."
 msgstr "一个队列，采用与开局训练相同的间隔重复（FSRS），每张卡片按其日期出现。之后：明天 {} 个 · 三天内 {} 个。"
@@ -18134,6 +18194,12 @@ msgstr "重新启动"
 msgid "Restart an engine that crashes"
 msgstr "重启崩溃的引擎"
 
+msgid "Restart and install RookStudio {}"
+msgstr "重新启动并安装 RookStudio {}"
+
+msgid "Restart now"
+msgstr "立即重新启动"
+
 msgid "Restart the engine for every game"
 msgstr "每局对局都重启引擎"
 
@@ -18372,6 +18438,9 @@ msgstr "RookStudio 可以复制它：fastchess-gui 保持原样，并可继续�
 msgid "RookStudio cannot draw its window."
 msgstr "RookStudio 无法绘制其窗口。"
 
+msgid "RookStudio cannot replace itself in {}: this folder is protected."
+msgstr "RookStudio 无法在 {} 中替换自身：该文件夹受保护。"
+
 msgid "RookStudio closed, the engine stays in Lichess's list without answering; at the next start, the service resumes if it was in service when you closed."
 msgstr "RookStudio 关闭后，引擎仍留在 Lichess 的列表中但不会应答；下次启动时，如果关闭时处于服务中，服务会自动恢复。"
 
@@ -18390,11 +18459,17 @@ msgstr "RookStudio 无法识别这个 Lichess 地址：没有向 Lichess 发出�
 msgid "RookStudio for {} {}"
 msgstr "适用于 {} {} 的 RookStudio"
 
+msgid "RookStudio is being downloaded in the background."
+msgstr "RookStudio 正在后台下载。"
+
 msgid "RookStudio is not in {}: Install puts it there."
 msgstr "RookStudio 不在 {} 中：“安装 RookStudio”会把它装到那里。"
 
 msgid "RookStudio is not installed on {}: Install it from Settings > Machines."
 msgstr "{} 上没有安装 RookStudio：请在 设置 > 机器 中安装。"
+
+msgid "RookStudio is up to date: {}."
+msgstr "RookStudio 已是最新：{}。"
 
 msgid "RookStudio itself searches, not the analysis's engine: an exhaustive search that finds every key (so the cooks), every defence and every mate. An engine finds one mate, not the others."
 msgstr "由 RookStudio 自己搜索，而不是分析引擎：穷尽式搜索，找出每个钥着（因此也找出多解）、每种防守和每个将杀。引擎只找到一个将杀，找不到其他的。"
@@ -18423,6 +18498,9 @@ msgstr "RookStudio 通过 Lichess 的 Board API 用您的账户下您的对局�
 msgid "RookStudio reads your name and public data only; it asks for more when a feature needs it."
 msgstr "RookStudio 只读取您的用户名和公开数据；某项功能需要更多权限时才会请求。"
 
+msgid "RookStudio restarts with the version before. Your profile is not touched, and this version is no longer proposed."
+msgstr "RookStudio 将以之前的版本重新启动。您的个人资料不受影响，也不会再提示当前版本。"
+
 msgid "RookStudio sends nothing: you do, on GitHub's page, once you have read it."
 msgstr "RookStudio 不发送任何内容：由您在 GitHub 页面上阅读后自行发送。"
 
@@ -18435,8 +18513,20 @@ msgstr "RookStudio 已复制到 {}，但无法在那里启动：{}"
 msgid "RookStudio was not asked to start this engine on a machine."
 msgstr "RookStudio 并未被要求在机器上启动此引擎。"
 
+msgid "RookStudio {} could not be downloaded: {}"
+msgstr "无法下载 RookStudio {}：{}"
+
+msgid "RookStudio {} could not be written on the disk: {}"
+msgstr "无法将 RookStudio {} 写入磁盘：{}"
+
+msgid "RookStudio {} has no signed file for this system."
+msgstr "RookStudio {} 没有适用于本系统的已签名文件。"
+
 msgid "RookStudio {} installed in {} (protocol {})."
 msgstr "RookStudio {} 已安装到 {}（协议 {}）。"
+
+msgid "RookStudio {} is downloaded and checked."
+msgstr "RookStudio {} 已下载并通过检查。"
 
 msgid "RookStudio {} is in {} (protocol {})."
 msgstr "RookStudio {} 位于 {}（协议 {}）。"
@@ -18444,14 +18534,47 @@ msgstr "RookStudio {} 位于 {}（协议 {}）。"
 msgid "RookStudio {} is in {}, too old to run tournaments for this window: Update replaces it."
 msgstr "RookStudio {} 位于 {}，版本太旧，无法为此窗口运行锦标赛：“更新 RookStudio”会替换它。"
 
+msgid "RookStudio {} is not downloaded yet: {}."
+msgstr "RookStudio {} 尚未下载完成：{}。"
+
 msgid "RookStudio {} is out (this is {})."
 msgstr "RookStudio {} 已发布（当前为 {}）。"
+
+msgid "RookStudio {} is out."
+msgstr "RookStudio {} 已发布。"
+
+msgid "RookStudio {} is out. It cannot replace itself in {}: this folder is protected."
+msgstr "RookStudio {} 已发布。它无法在 {} 中替换自身：该文件夹受保护。"
+
+msgid "RookStudio {} is out. To let it update itself, close it and move RookStudio to the Applications folder: macOS runs it from a temporary place for now."
+msgstr "RookStudio {} 已发布。若要让它自行更新，请关闭它并将 RookStudio 移到“应用程序”文件夹：目前 macOS 从临时位置运行它。"
+
+msgid "RookStudio {} is out: it can be downloaded after your game."
+msgstr "RookStudio {} 已发布：您可以在对局结束后下载。"
+
+msgid "RookStudio {} is ready. It will be installed after the bot's game, when the program closes."
+msgstr "RookStudio {} 已就绪。将在机器人的对局结束后、程序关闭时安装。"
+
+msgid "RookStudio {} is ready. It will be installed after the tournament “{}”, when the program closes."
+msgstr "RookStudio {} 已就绪。将在锦标赛“{}”结束后、程序关闭时安装。"
+
+msgid "RookStudio {} is ready. It will be installed after the tournaments running, when the program closes."
+msgstr "RookStudio {} 已就绪。将在正在进行的锦标赛结束后、程序关闭时安装。"
+
+msgid "RookStudio {} is ready. It will be installed once the other windows of RookStudio are closed, and the tournaments they left playing are over."
+msgstr "RookStudio {} 已就绪。待 RookStudio 的其他窗口关闭、它们留下的锦标赛结束后安装。"
+
+msgid "RookStudio {} is ready. It will be installed when you close the program."
+msgstr "RookStudio {} 已就绪。将在您关闭程序时安装。"
 
 msgid "RookStudio {} on {} cannot run tournaments for this window: Update it from Settings > Machines."
 msgstr "RookStudio {}（在 {} 上）无法为此窗口运行锦标赛：请在 设置 > 机器 中更新。"
 
 msgid "RookStudio {} — {} physical cores, {} threads"
 msgstr "RookStudio {} — {} 个物理核心，{} 个线程"
+
+msgid "RookStudio {}: checking and unpacking…"
+msgstr "RookStudio {}：正在检查和解压…"
 
 msgid "RookStudio's folder on the machine, for the program, its tournaments, books and tablebases: relative to the user's home folder, or absolute (/srv/fcg, D:\\fcg)."
 msgstr "RookStudio 在该机器上的文件夹，用于存放程序及其锦标赛、开局库和残局库：可以是相对于用户主文件夹的路径，也可以是绝对路径（/srv/fcg、D:\\fcg）。"
@@ -20435,6 +20558,9 @@ msgstr "各队"
 msgid "Technical"
 msgstr "技术性"
 
+msgid "Tell me"
+msgstr "通知我"
+
 msgid "Tell me when a new version is out"
 msgstr "有新版本时通知我"
 
@@ -21978,6 +22104,12 @@ msgstr "该文件以一篇简介开头：“{}”，即一局无着法对局的�
 msgid "The file cannot be read: {}."
 msgstr "无法读取文件：{}。"
 
+msgid "The file downloaded is damaged. It was deleted, and nothing was installed."
+msgstr "下载的文件已损坏。文件已删除，未安装任何内容。"
+
+msgid "The file downloaded is not signed by RookStudio. It was deleted, and nothing was installed."
+msgstr "下载的文件没有 RookStudio 的签名。文件已删除，未安装任何内容。"
+
 msgid "The file for this processor: the fastest it runs, from what it supports (AVX2, BMI2, AVX-512…)."
 msgstr "适用于此处理器的文件：根据其支持的指令集（AVX2、BMI2、AVX-512…）选择运行最快的版本。"
 
@@ -23340,6 +23472,12 @@ msgstr "无法读取经过您的变化的新对局：{}"
 
 msgid "The new positions come in the repertoire's order: {}."
 msgstr "新局面按开局体系中的顺序出现：{}。"
+
+msgid "The new version could not be installed, and nothing changed: {}"
+msgstr "无法安装新版本，一切保持原样：{}"
+
+msgid "The new version could not be installed: {}"
+msgstr "无法安装新版本：{}"
 
 msgid "The new version for the engine, and the one before as an engine of its own: for a match between them."
 msgstr "引擎改用新版本，旧版本作为单独的引擎保留：便于两者对战。"
@@ -25497,6 +25635,9 @@ msgstr "再想想 · Esc"
 msgid "Think again: the move held taken back"
 msgstr "再想想：撤回被拦下的着法"
 
+msgid "This RookStudio does not come from an archive of its releases: it is updated the way it was installed."
+msgstr "此 RookStudio 并非来自其发布的压缩包：请按安装时的方式更新。"
+
 msgid "This analysis's own threads, hash and lines: they change neither the engine in the library nor a tournament."
 msgstr "本分析自己的线程、哈希和变化数：既不改变库中的引擎，也不影响比赛。"
 
@@ -26592,6 +26733,9 @@ msgstr "请更新显卡驱动，或在虚拟机或远程桌面的设置中开启
 msgid "Update {}"
 msgstr "更新 {}"
 
+msgid "Update · {}"
+msgstr "更新 · {}"
+
 msgid "Upsets"
 msgstr "爆冷"
 
@@ -26693,9 +26837,6 @@ msgstr "版本"
 
 msgid "Version {} is out, without a build for this processor yet."
 msgstr "版本 {} 已发布，但还没有适用于此处理器的编译版本。"
-
-msgid "Version {} is out."
-msgstr "版本 {} 已发布。"
 
 msgid "Very broad: {} ({} %)"
 msgstr "范围很广：{}（{} %）"

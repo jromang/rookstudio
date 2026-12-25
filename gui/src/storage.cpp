@@ -321,7 +321,12 @@ void Storage::setMachineBudget(const MachineBudget& budget) const {
 update::Settings Storage::updateSettings() const {
     const auto s = settings();
     update::Settings out;
-    out.enabled   = setting(s, "check_new_version", false);
+    // "check_new_version", the only choice before #233, still says whether one is told: an earlier version reads it.
+    const auto mode = setting(s, "new_versions", std::string{});
+    out.mode      = mode == "install"                                                            ? update::Mode::Install
+                    : mode == "tell" || (mode.empty() && setting(s, "check_new_version", false)) ? update::Mode::Tell
+                                                                                                 : update::Mode::Never;
+    out.chosen    = !mode.empty() || out.mode != update::Mode::Never;
     out.checked   = setting(s, "new_version_checked", int64_t{0});
     out.dismissed = setting(s, "new_version_dismissed", std::string{});
     if (s.contains("latest_release") && s["latest_release"].is_object()) {
@@ -425,7 +430,11 @@ void Storage::setFideFederation(const std::string& federation) const {
 
 void Storage::setUpdateSettings(const update::Settings& updates) const {
     auto settings                     = this->settings();
-    settings["check_new_version"]     = updates.enabled;
+    settings["check_new_version"]     = updates.mode != update::Mode::Never;
+    if (updates.chosen)
+        settings["new_versions"] = updates.mode == update::Mode::Install ? "install"
+                                   : updates.mode == update::Mode::Tell  ? "tell"
+                                                                         : "never";
     settings["new_version_checked"]   = updates.checked;
     settings["new_version_dismissed"] = updates.dismissed;
     if (updates.latest) {

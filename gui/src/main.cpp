@@ -63,6 +63,7 @@
 #include "renderer.hpp"
 #include "report.hpp"
 #include "screenshot.hpp"
+#include "self_update.hpp"
 #include "storage.hpp"
 #include "topology.hpp"
 #include "ui.hpp"
@@ -123,6 +124,7 @@ struct Args {
     std::optional<std::string> tunnel;    // localhost.run, or ssh://user@host[:port][/remote_port]
     fcg::ControlOptions control;          // --control stdio|socket, --detach, --allowance
     std::string attach;                   // --attach: a tournament folder whose process to talk with
+    bool updated = false;                 // --updated: started again after its files were exchanged (#233)
     std::vector<std::string> files;       // files to open (#227): a PGN, FEN or EPD file, a database's archive
 };
 
@@ -136,6 +138,8 @@ Args parseArgs(int argc, char** argv) {
             args.profile = next();
         else if (a == "--autostart")
             args.autostart = true;
+        else if (a == "--updated")
+            args.updated = true;
         else if (a == "--shot") {
             const auto spec = next();
             Shot shot;
@@ -429,6 +433,7 @@ bool runFirstStart(SDL_Window* window, const fs::path& own, const Args& args, bo
     fcg::first::Page page;
     page.own              = own;
     page.offer_file_types = fcg::file_types::declares();
+    page.can_install      = fcg::update::placeOf(fcg::update::runningProgram()).ok();
     if (system_profile || std::getenv("FCG_LEGACY_PROFILE")) page.legacy = fcg::first::legacyProfile(own);
     if (!page.legacy.empty()) page.summary = fcg::first::summarize(page.legacy);
 
@@ -521,6 +526,11 @@ bool runFirstStart(SDL_Window* window, const fs::path& own, const Args& args, bo
     }
     profile.setViews(fcg::views::toJson(chosen), shown);
     profile.setPagesOffered({"training", "play"});  // the views offered hold the Training and Play pages (#80, #83)
+    // New versions (#233), as chosen.
+    auto updates   = profile.updateSettings();
+    updates.mode   = page.new_versions;
+    updates.chosen = true;
+    profile.setUpdateSettings(updates);
     // The files opened from the file manager (#227), as ticked.
     if (page.offer_file_types) {
         std::set<std::string> types;
@@ -590,11 +600,41 @@ void useBookCache(const fcg::Storage& storage) {
     (void)fcg::tour::pruneBookCache(30);
 }
 
+// The program started again as this one was, once its files were exchanged (#233); without the files it was given when
+// it has `opened` them. --updated: it does not exchange its own again before its window, whatever it finds.
+void startAgain(const fcg::update::Place& place, const Args& args, bool opened, int argc, char** argv) {
+    std::vector<std::string> again;
+    for (int i = 1; i < argc; ++i) {
+        const std::string a = argv[i];
+        if (a == "--updated") continue;
+        if (opened && std::find(args.files.begin(), args.files.end(), a) != args.files.end()) continue;
+        again.push_back(a);
+    }
+    again.push_back("--updated");
+    auto program = (place.folder / place.program).string();
+    if (place.bundle) {  // through macOS, which reads the application anew
+        again.insert(again.begin(), {"-n", program, "--args"});
+        program = "/usr/bin/open";
+    }
+    fcg::ChildProcess child;
+    std::string error;
+    if (!child.start(program, again, error, true)) {
+        std::fprintf(stderr, "error: %s\n", error.c_str());
+        return;
+    }
+    child.closeInput();
+    child.closeOutput();
+}
+
 // The program, headless or with its window; its arguments as given, for --detach to start itself again with them.
 int run(const Args& args, int argc, char** argv) {
     fcg::Console::instance().attach();
     fastchess::engine::xboard_adapter = selfPath(argc > 0 ? argv[0] : "");
     fcg::tour::book_adapter           = fastchess::engine::xboard_adapter;
+
+    // Held as long as this process runs, the window or a tournament: a new version waits for it (#233).
+    const auto program = fcg::update::runningProgram();
+    fcg::update::InUse in_use(program);
 
     // Engine probes read timeouts from the global configuration before any run exists.
     fastchess::config::TournamentConfig               = std::make_unique<fastchess::config::Tournament>();
@@ -656,6 +696,19 @@ int run(const Args& args, int argc, char** argv) {
         broadcast.lichess    = args.lichess;
         broadcast.tunnel     = args.tunnel;
         return fcg::runHeadless(args.run, storage, fcg::detectTopology(), broadcast, args.control);
+    }
+
+    // An install cut half way ended first, and a version that was ready when the program was stopped without closing
+    // (the machine shut down) put in place; then the program starts again with its new files (#233).
+    if (args.shots.empty() && !args.autostart && !args.updated) {
+        const auto place = fcg::update::placeOf(program);
+        const auto state = fcg::update::stateOf(place);
+        const bool ready = !state.ready.empty() && fcg::update::compareVersions(state.ready, FCG_VERSION) > 0;
+        if ((state.installing || ready) && in_use.alone() &&
+            (state.installing ? fcg::update::recover(place) : fcg::update::install(place, FCG_VERSION).ok)) {
+            startAgain(place, args, false, argc, argv);
+            return 0;
+        }
     }
 
 #if !defined(_WIN32) && !defined(__APPLE__)
@@ -766,6 +819,9 @@ int run(const Args& args, int argc, char** argv) {
     options.focus_window = args.focus;
     options.ui_scale     = scale;
     options.scripted     = !args.shots.empty();
+    options.program      = program;
+    options.in_use       = &in_use;
+    fcg::UpdateAtQuit update;
 
     // The app lives in its own scope so its destructor (which joins the run thread) runs before teardown.
     {
@@ -865,6 +921,7 @@ int run(const Args& args, int argc, char** argv) {
             const auto spent  = std::chrono::steady_clock::now() - frame_start;
             if (spent < target) std::this_thread::sleep_for(target - spent);
         }
+        update = app.updateAtQuit();
     }
 
     if (remember_place) profile.setWindowPlace(tracker.place());
@@ -873,6 +930,16 @@ int run(const Args& args, int argc, char** argv) {
     ImPlot::DestroyContext();
     ImGui::DestroyContext();
     SDL_Quit();
+
+    // The new version put in place, now that nothing of this one runs but this (#233): the tournaments just stopped
+    // are given a moment to end; one left playing keeps its program, and the version waits for the next time.
+    if (update.install || update.back) {
+        for (int i = 0; i < 30 && !in_use.alone(); ++i) std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        if (in_use.alone())
+            (void)(update.back ? fcg::update::goBack(update.place, FCG_VERSION)
+                               : fcg::update::install(update.place, FCG_VERSION));
+    }
+    if (update.restart) startAgain(update.place, args, true, argc, argv);
 
     return 0;
 }

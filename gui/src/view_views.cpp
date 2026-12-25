@@ -354,6 +354,15 @@ void App::drawViewRail(float width, float button) {
             if (id == PageId::Tournaments) tournaments_dirty_ = true;
             if (id == PageId::Ratings) game_db_dirty_ = true;
         }
+        if (id == PageId::Settings) {
+            if (const auto news = updateDot(); !news.empty()) {  // a new version that waits (#233)
+                const auto min = ImGui::GetItemRectMin();
+                ImGui::GetWindowDrawList()->AddCircleFilled(
+                    ImVec2(min.x + width * 0.5f + ImGui::GetFontSize() * 0.75f, min.y + button * 0.3f),
+                    ImGui::GetFontSize() * 0.22f, ui::ACCENT);
+                ImGui::SetItemTooltip("%s", news.c_str());
+            }
+        }
         if (id == PageId::Tournaments) {
             // The games being played, at the icon's top right.
             if (const int playing = gamesPlaying(true); playing > 0) {

@@ -203,10 +203,33 @@ the [Board](#board) page and analyses it.
 ### Version and new versions
 
 The version is in the window title and in **Settings**, whose *Copy* puts it on the clipboard with the system, for a bug
-report. *Tell me when a new version is out* (off by default) asks GitHub for the latest release at launch, at most once
-a day and in the background; when it is newer, the Tournaments page says so, with *Download page* (the release's page on
-GitHub, in the browser), *What's new* (its notes) and *Hide* (until the next version). Nothing is downloaded or
-installed by the program, and a failure (no network, GitHub unreachable) is only written in the log.
+report.
+
+RookStudio can update itself. The first start asks what to do about new versions, and **Settings** changes it:
+
+- *Never look for new versions*, the choice at first: GitHub is asked nothing;
+- *Tell me when a new version is out*: at launch, once a day at most, GitHub is asked for the latest release. When it is
+  newer, the home page says so, with *Update* and its size, *What's new* (its notes) and *Hide* (until the next version);
+- *Download the new versions and install them when I quit*: nothing to click.
+
+*Look for a new version*, in **Settings** and in Ctrl+K, asks at once, whatever the choice. The question to GitHub holds
+nothing about you.
+
+*Update* downloads the version in the background, with its progress; you can change page and go on working. After a cut,
+*Resume* goes on from where it stopped. The file is checked before it is unpacked: it must be the one RookStudio's
+release was signed with, and nothing is installed otherwise. Then *Restart now* installs it, or simply close RookStudio.
+
+It never interrupts anything: a tournament running, the Lichess bot's game or another window of RookStudio puts the
+install off, and the notice says what it waits for. During your live games online, nothing is shown nor downloaded; a dot
+on *Settings* says that a version is out.
+
+Only the program's own files are replaced. Your profile, your databases, and whatever you put in RookStudio's folder
+(the portable mode's `data`, engines, books) are not touched. The version before is kept until the next update: *Go back
+to…*, in **Settings**, restarts with it. An install cut half way (the power, a crash) is finished at the next start.
+
+Where RookStudio cannot replace itself, it says why and offers the *Download page*: a folder protected by the system
+(`C:\Program Files`), or on macOS an application still where it was downloaded, to move to *Applications* first. A
+RookStudio built from its sources, or installed by a package manager, is updated the way it was installed.
 
 ### Reporting a problem
 

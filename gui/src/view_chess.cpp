@@ -68,9 +68,14 @@ void App::drawChessHome() {
     const bool tournaments = v.holds(views::PageId::Tournaments);
 
     // The Training page offered once to a view made before it (#80); then the Play page (#83).
+    const float top = ImGui::GetCursorPosY();
+    drawUpdateNotice();
+    if (ImGui::GetCursorPosY() != top) ImGui::Dummy(ImVec2(0, px(6)));
+    const float offers = ImGui::GetCursorPosY();
     training_->drawOffer();
     drawPlayOffer();
     drawAnalysisOffer();  // the ready-made view of the analysis projects (#200)
+    if (ImGui::GetCursorPosY() == offers) drawUpdateQuestion();  // one question at a time (#233)
     // The arena or the Swiss the user is in from here, first (R3, #95).
     arenas_->drawHome();
 

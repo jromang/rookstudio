@@ -218,14 +218,41 @@ sob os tabuleiros*, e *Mostrar…* para trazê-los de volta). A roda do mouse so
 nunca os lances. **A** em qualquer tabuleiro abre a posição dele na página [Tabuleiro](#tabuleiro) e a analisa.
 
 ### Versão e novas versões
-<!-- en: version-and-new-versions 6305c913 -->
+<!-- en: version-and-new-versions 33e764fb -->
 
 A versão está no título da janela e em **Preferências**, cujo *Copiar* a coloca na área de transferência junto com o
-sistema, para um relatório de bug. *Avisar quando sair uma nova versão* (desligado por padrão) pergunta ao GitHub,
-ao iniciar, qual é a última versão publicada, no máximo uma vez por dia e em segundo plano; quando ela é mais
-recente, a página Torneios avisa, com *Página de download* (a página da versão no GitHub, no navegador), *Novidades*
-(as notas dela) e *Ocultar* (até a próxima versão). O programa não baixa nem instala nada, e uma falha (sem rede,
-GitHub inacessível) só é registrada no log.
+sistema, para um relatório de bug.
+
+O RookStudio pode se atualizar sozinho. A primeira abertura pergunta o que fazer com as novas versões, e
+**Preferências** permite mudar:
+
+- *Nunca procurar novas versões*, a escolha inicial: nada é perguntado ao GitHub;
+- *Avisar quando sair uma nova versão*: ao iniciar, no máximo uma vez por dia, pergunta-se ao GitHub qual é a última
+  versão publicada. Quando ela é mais recente, a página inicial avisa, com *Atualizar* e o tamanho, *Novidades* (as
+  notas dela) e *Ocultar* (até a próxima versão);
+- *Baixar as novas versões e instalá-las ao sair*: nenhum clique.
+
+*Procurar uma nova versão*, em **Preferências** e em Ctrl+K, pergunta na hora, qualquer que seja a escolha. A pergunta
+ao GitHub não contém nada sobre você.
+
+*Atualizar* baixa a versão em segundo plano, com o progresso; você pode mudar de página e continuar trabalhando. Depois
+de uma interrupção, *Retomar* continua de onde parou. O arquivo é verificado antes de ser descompactado: ele deve ser
+aquele com o qual a versão do RookStudio foi assinada; caso contrário, nada é instalado. Depois, *Reiniciar agora* a
+instala, ou simplesmente feche o RookStudio.
+
+Nada é interrompido: um torneio em andamento, a partida do bot do Lichess ou outra janela do RookStudio adiam a
+instalação, e o aviso diz o que ela espera. Durante as suas partidas ao vivo on-line, nada é mostrado nem baixado; um
+ponto em *Preferências* diz que há uma versão disponível.
+
+Só os arquivos do programa são substituídos. O seu perfil, as suas bases e tudo o que você colocou na pasta do RookStudio
+(o `data` do modo portátil, motores, livros) não são alterados. A versão anterior fica guardada até a próxima
+atualização: *Voltar para a…*, em **Preferências**, reinicia com ela. Uma instalação interrompida no meio (a energia, uma
+falha) é concluída na próxima abertura.
+
+Onde o RookStudio não pode se substituir, ele diz por quê e oferece a *Página de download*: uma pasta protegida pelo
+sistema (`C:\Program Files`), ou, no macOS, um aplicativo que ainda está onde foi baixado, a mover primeiro para
+*Aplicativos*. Um RookStudio compilado a partir do código-fonte, ou instalado por um gerenciador de pacotes, é
+atualizado da forma como foi instalado.
 
 ### Relatar um problema
 <!-- en: reporting-a-problem 9ce2c705 -->

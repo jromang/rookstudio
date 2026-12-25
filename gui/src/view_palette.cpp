@@ -768,10 +768,7 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
     add(TR("Open the profile folder"), TR("Settings"), [this] { ui::openPath(storage_.root()); });
     add(TR("Open the tournaments folder"), TR("Settings"), [this] { ui::openPath(storage_.runsDir()); });
     add(TR("Change the tournaments folder…"), TR("Settings"), [this] { applyFix(changeTournamentsFolderFix()); });
-    if (const auto* release = update::notice(updates_, FCG_VERSION)) {
-        add(trf("Download page of RookStudio {}", release->version), TR("Settings"),
-            [url = release->url] { SDL_OpenURL(url.c_str()); });
-    }
+    addUpdateCommands(add);
     add(TR("Software rendering"), TR("Settings"), page(Page::Settings));  // the checkbox and what draws the window
     // Appearance: its section of Settings, then its choices made at once (the board of the theme in use).
     add(TR("Appearance: board colours, pieces, move sounds"), TR("Settings"), [this, go = page(Page::Settings)] {

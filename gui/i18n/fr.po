@@ -3731,9 +3731,6 @@ msgstr "À pleine force. Quand plusieurs coups se valent (des dizaines à 0,00 d
 msgid "At its own speed"
 msgstr "À sa vitesse normale"
 
-msgid "At launch, at most once a day, the program asks GitHub for its latest release; the home page tells when there is a newer one, with its notes and a link to its page. Nothing is downloaded nor installed."
-msgstr "Au lancement, au plus une fois par jour, le programme demande à GitHub sa dernière version publiée ; la page d'accueil vous dit quand il y en a une plus récente, avec ses notes et un lien vers sa page. Rien n'est téléchargé ni installé."
-
 msgid "At least"
 msgstr "Au moins"
 
@@ -5224,6 +5221,9 @@ msgstr "Modifié pour ce tournoi seulement."
 msgid "Changed for this tournament only. Its list, or ✎, saves it as a profile, updates the profile or reverts to it."
 msgstr "Modifié pour ce tournoi seulement. Sa liste, ou ✎, l'enregistre comme profil, met le profil à jour ou y revient."
 
+msgid "Changed in Settings."
+msgstr "Se change dans Réglages."
+
 msgid "Changed · Ctrl+Z undoes it"
 msgstr "Modifié · Ctrl+Z l'annule"
 
@@ -5943,6 +5943,9 @@ msgstr "Parties simultanées"
 
 msgid "Conditions, one per line, all true in the same position. A click on a word changes it."
 msgstr "Des conditions, une par ligne, toutes vraies dans la même position. Un clic sur un mot le change."
+
+msgid "Confirm: go back to {}"
+msgstr "Confirmer : revenir à la {}"
 
 msgid "Confirmed: “{}”. Ctrl+Z undoes."
 msgstr "Confirmé : « {} ». Ctrl+Z annule."
@@ -6913,6 +6916,9 @@ msgid_plural "Download and add {} months"
 msgstr[0] "Télécharger et ajouter {} mois"
 msgstr[1] "Télécharger et ajouter {} mois"
 
+msgid "Download and install when I quit"
+msgstr "Télécharger et installer à la fermeture"
+
 msgid "Download and prepare"
 msgstr "Télécharger et préparer"
 
@@ -6946,8 +6952,14 @@ msgstr "Télécharger les tables Syzygy de 3 à 5 pièces · {}"
 msgid "Download the model ({})"
 msgstr "Télécharger le modèle ({})"
 
+msgid "Download the new versions and install them when I quit"
+msgstr "Télécharger les nouvelles versions et les installer à la fermeture"
+
 msgid "Download the tables of 3 to 5 pieces · {}"
 msgstr "Télécharger les tables de 3 à 5 pièces · {}"
+
+msgid "Download them and install them when I quit"
+msgstr "Les télécharger et les installer à la fermeture"
 
 msgid "Download · 43 MB"
 msgstr "Télécharger · 43 Mo"
@@ -6964,11 +6976,17 @@ msgstr "Téléchargée à nouveau depuis la fiche de son moteur, son empreinte v
 msgid "Downloaded from GitHub (the wooorm/dictionaries collection, at a fixed version, checked) into your profile; nothing else leaves the machine. Settings › Appearance › Spelling removes it."
 msgstr "Téléchargé depuis GitHub (la collection wooorm/dictionaries, à une version fixe, vérifiée) dans votre profil ; rien d'autre ne quitte la machine. Réglages › Apparence › Orthographe le retire."
 
+msgid "Downloaded from GitHub in the background, checked, then installed when RookStudio closes."
+msgstr "Téléchargée depuis GitHub en arrière-plan, vérifiée, puis installée à la fermeture de RookStudio."
+
 msgid "Downloaded from its author's release, its SHA-256 hash checked, into the engines folder of the profile."
 msgstr "Téléchargé depuis la version publiée par son auteur, son empreinte SHA-256 vérifiée, dans le dossier des moteurs du profil."
 
 msgid "Downloaded · used"
 msgstr "Téléchargé · utilisé"
+
+msgid "Downloading RookStudio {}"
+msgstr "Téléchargement de RookStudio {}"
 
 msgid "Downloading the assistant's model: {} %"
 msgstr "Téléchargement du modèle de l'assistant : {} %"
@@ -9270,6 +9288,12 @@ msgstr "Brillance %.0f %%"
 msgid "Go back"
 msgstr "Y revenir"
 
+msgid "Go back to RookStudio {}"
+msgstr "Revenir à RookStudio {}"
+
+msgid "Go back to {}"
+msgstr "Revenir à la {}"
+
 msgid "Go on"
 msgstr "Continuer"
 
@@ -10354,6 +10378,9 @@ msgstr "Elle finit autrement, à {} : ajoutée là comme variante, ses joueurs �
 msgid "It expected"
 msgstr "Il attendait"
 
+msgid "It goes on from where it stopped."
+msgstr "Le téléchargement reprend où il s'était arrêté."
+
 msgid "It goes to the trash, from where it can be put back."
 msgstr "Il va à la corbeille, d'où il peut être restauré."
 
@@ -11302,6 +11329,9 @@ msgstr "Coups qui gardaient la nulle : {} (les cases vertes)."
 
 msgid "Kept the win: {} (the green squares)."
 msgstr "Coups qui gardaient le gain : {} (les cases vertes)."
+
+msgid "Kept until the next update."
+msgstr "Gardée jusqu'à la prochaine mise à jour."
 
 msgid "Kept when RookStudio closed, at move {}: the clocks wait until you resume."
 msgstr "Gardée à la fermeture de RookStudio, au coup {} : les pendules attendent que vous repreniez."
@@ -12610,6 +12640,9 @@ msgstr "Réessayer"
 msgid "Look at the others"
 msgstr "Examiner les autres"
 
+msgid "Look for a new version"
+msgstr "Chercher une nouvelle version"
+
 msgid "Look for a newer list"
 msgstr "Chercher une liste plus récente"
 
@@ -13453,6 +13486,9 @@ msgstr "Coup 10"
 msgid "Move 15"
 msgstr "Coup 15"
 
+msgid "Move RookStudio to the Applications folder first."
+msgstr "Déplacez d'abord RookStudio dans le dossier Applications."
+
 msgid "Move down"
 msgstr "Descendre"
 
@@ -13673,6 +13709,12 @@ msgstr "Jamais"
 msgid "Never in a game on Lichess, rated or casual: fair play. The game against an engine has it."
 msgstr "Jamais dans une partie sur Lichess, classée ou amicale : fair-play. La partie contre un moteur l'a."
 
+msgid "Never look"
+msgstr "Ne jamais chercher"
+
+msgid "Never look for new versions"
+msgstr "Ne jamais chercher de nouvelle version"
+
 msgid "Never more than a quarter of its clock; “Move now” (Alt+M) has it play at once."
 msgstr "Jamais plus du quart de sa pendule ; « Jouer maintenant » (Alt+M) le fait jouer aussitôt."
 
@@ -13742,8 +13784,14 @@ msgstr "Les nouveaux tournois y sont créés, et les listes montrent les tournoi
 msgid "New tournaments go to {} again."
 msgstr "Les nouveaux tournois vont de nouveau dans {}."
 
+msgid "New versions"
+msgstr "Nouvelles versions"
+
 msgid "New view"
 msgstr "Nouvelle vue"
+
+msgid "New: RookStudio can update itself"
+msgstr "Nouveau : RookStudio peut se mettre à jour lui-même"
 
 msgid "New: analysis projects"
 msgstr "Nouveau : les projets d'analyse"
@@ -14802,6 +14850,9 @@ msgstr "Pas d'avertissement avant un coup perdant dans une partie comptée"
 msgid "No {} in this game's PGN"
 msgstr "Pas de {} dans le PGN de cette partie"
 
+msgid "No, thanks"
+msgstr "Non merci"
+
 msgid "No, the text alone"
 msgstr "Non, le texte seul"
 
@@ -15693,6 +15744,9 @@ msgstr "Sur {}. Utilisez-le pour saisir des parties, mettre en place des positio
 msgid "On: a click on a move, or →, marks it at the video's time; the board then follows the video, and a click on a marked move goes to its moment. Other programs call this video sync."
 msgstr "Activé : un clic sur un coup, ou →, le marque au temps de la vidéo ; l'échiquier suit ensuite la vidéo, et un clic sur un coup marqué va à son moment. D'autres programmes appellent cela la synchronisation vidéo."
 
+msgid "Once a day at most, it asks GitHub for its latest version. Nothing else is sent."
+msgstr "Une fois par jour au plus, il demande à GitHub sa dernière version. Rien d'autre n'est envoyé."
+
 msgid "Once downloaded, it becomes the engine of the analysis and of the assistant; the page goes on where it was."
 msgstr "Une fois téléchargé, il devient le moteur de l'analyse et de l'assistant ; la page reprend où elle en était."
 
@@ -15851,6 +15905,12 @@ msgstr "Un port par partie"
 
 msgid "One position per named variation"
 msgstr "Une position par variante nommée"
+
+msgid "One question to GitHub a day at most; nothing else is sent."
+msgstr "Une question à GitHub par jour au plus ; rien d'autre n'est envoyé."
+
+msgid "One question to GitHub a day at most; nothing else is sent. Changed later in Settings."
+msgstr "Une question à GitHub par jour au plus ; rien d'autre n'est envoyé. Se change plus tard dans Réglages."
 
 msgid "One queue, the spaced repetition (FSRS) of the Openings' training, each card at its date. Then: tomorrow {} · within three days {}."
 msgstr "Une seule file, la répétition espacée (FSRS) de l'entraînement des Ouvertures, chaque carte à sa date. Ensuite : demain {} · d'ici trois jours {}."
@@ -18260,6 +18320,12 @@ msgstr "Redémarrer"
 msgid "Restart an engine that crashes"
 msgstr "Relancer un moteur qui plante"
 
+msgid "Restart and install RookStudio {}"
+msgstr "Redémarrer et installer RookStudio {}"
+
+msgid "Restart now"
+msgstr "Redémarrer maintenant"
+
 msgid "Restart the engine for every game"
 msgstr "Relancer le moteur à chaque partie"
 
@@ -18508,6 +18574,9 @@ msgstr "RookStudio peut le copier : fastchess-gui reste tel quel et peut continu
 msgid "RookStudio cannot draw its window."
 msgstr "RookStudio ne peut pas dessiner sa fenêtre."
 
+msgid "RookStudio cannot replace itself in {}: this folder is protected."
+msgstr "RookStudio ne peut pas se remplacer dans {} : ce dossier est protégé."
+
 msgid "RookStudio closed, the engine stays in Lichess's list without answering; at the next start, the service resumes if it was in service when you closed."
 msgstr "RookStudio fermé, le moteur reste dans la liste de Lichess sans répondre ; au prochain démarrage, le service reprend s'il était en service à la fermeture."
 
@@ -18526,11 +18595,17 @@ msgstr "RookStudio ne connaît pas cette adresse Lichess : rien n'a été demand
 msgid "RookStudio for {} {}"
 msgstr "RookStudio pour {} {}"
 
+msgid "RookStudio is being downloaded in the background."
+msgstr "RookStudio se télécharge en arrière-plan."
+
 msgid "RookStudio is not in {}: Install puts it there."
 msgstr "RookStudio n'est pas dans {} : Installer l'y met."
 
 msgid "RookStudio is not installed on {}: Install it from Settings > Machines."
 msgstr "RookStudio n'est pas installé sur {} : installez-le depuis Réglages > Machines."
+
+msgid "RookStudio is up to date: {}."
+msgstr "RookStudio est à jour : {}."
 
 msgid "RookStudio itself searches, not the analysis's engine: an exhaustive search that finds every key (so the cooks), every defence and every mate. An engine finds one mate, not the others."
 msgstr "C'est RookStudio lui-même qui cherche, pas le moteur d'analyse : une recherche exhaustive qui trouve chaque clé (donc les démolitions), chaque défense et chaque mat. Un moteur trouve un mat, pas les autres."
@@ -18559,6 +18634,9 @@ msgstr "RookStudio joue vos parties par la Board API de Lichess, avec votre comp
 msgid "RookStudio reads your name and public data only; it asks for more when a feature needs it."
 msgstr "RookStudio ne lit que votre nom et vos données publiques ; il en demande plus quand une fonction en a besoin."
 
+msgid "RookStudio restarts with the version before. Your profile is not touched, and this version is no longer proposed."
+msgstr "RookStudio redémarre avec la version d'avant. Votre profil n'est pas touché, et cette version-ci n'est plus proposée."
+
 msgid "RookStudio sends nothing: you do, on GitHub's page, once you have read it."
 msgstr "RookStudio n'envoie rien : c'est vous qui le faites, sur la page de GitHub, après l'avoir relu."
 
@@ -18571,8 +18649,20 @@ msgstr "RookStudio a été copié sur {}, mais il ne démarre pas là-bas : {}"
 msgid "RookStudio was not asked to start this engine on a machine."
 msgstr "On n'a pas demandé à RookStudio de démarrer ce moteur sur une machine."
 
+msgid "RookStudio {} could not be downloaded: {}"
+msgstr "RookStudio {} n'a pas pu être téléchargé : {}"
+
+msgid "RookStudio {} could not be written on the disk: {}"
+msgstr "RookStudio {} n'a pas pu être écrit sur le disque : {}"
+
+msgid "RookStudio {} has no signed file for this system."
+msgstr "RookStudio {} n'a pas de fichier signé pour ce système."
+
 msgid "RookStudio {} installed in {} (protocol {})."
 msgstr "RookStudio {} installé dans {} (protocole {})."
+
+msgid "RookStudio {} is downloaded and checked."
+msgstr "RookStudio {} est téléchargé et vérifié."
 
 msgid "RookStudio {} is in {} (protocol {})."
 msgstr "RookStudio {} est dans {} (protocole {})."
@@ -18580,14 +18670,47 @@ msgstr "RookStudio {} est dans {} (protocole {})."
 msgid "RookStudio {} is in {}, too old to run tournaments for this window: Update replaces it."
 msgstr "RookStudio {} est dans {}, trop ancien pour jouer des tournois pour cette fenêtre : Mettre à jour le remplace."
 
+msgid "RookStudio {} is not downloaded yet: {}."
+msgstr "RookStudio {} n'est pas encore téléchargé : {}."
+
 msgid "RookStudio {} is out (this is {})."
 msgstr "RookStudio {} est disponible (vous avez la {})."
+
+msgid "RookStudio {} is out."
+msgstr "RookStudio {} est disponible."
+
+msgid "RookStudio {} is out. It cannot replace itself in {}: this folder is protected."
+msgstr "RookStudio {} est disponible. Il ne peut pas se remplacer dans {} : ce dossier est protégé."
+
+msgid "RookStudio {} is out. To let it update itself, close it and move RookStudio to the Applications folder: macOS runs it from a temporary place for now."
+msgstr "RookStudio {} est disponible. Pour qu'il se mette à jour lui-même, fermez-le et déplacez RookStudio dans le dossier Applications : macOS le lance pour l'instant depuis un emplacement temporaire."
+
+msgid "RookStudio {} is out: it can be downloaded after your game."
+msgstr "RookStudio {} est disponible : vous pourrez le télécharger après votre partie."
+
+msgid "RookStudio {} is ready. It will be installed after the bot's game, when the program closes."
+msgstr "RookStudio {} est prêt. Il s'installera après la partie du bot, à la fermeture du programme."
+
+msgid "RookStudio {} is ready. It will be installed after the tournament “{}”, when the program closes."
+msgstr "RookStudio {} est prêt. Il s'installera après le tournoi « {} », à la fermeture du programme."
+
+msgid "RookStudio {} is ready. It will be installed after the tournaments running, when the program closes."
+msgstr "RookStudio {} est prêt. Il s'installera après les tournois en cours, à la fermeture du programme."
+
+msgid "RookStudio {} is ready. It will be installed once the other windows of RookStudio are closed, and the tournaments they left playing are over."
+msgstr "RookStudio {} est prêt. Il s'installera quand les autres fenêtres de RookStudio seront fermées et que les tournois qu'elles ont laissés en cours seront finis."
+
+msgid "RookStudio {} is ready. It will be installed when you close the program."
+msgstr "RookStudio {} est prêt. Il s'installera quand vous fermerez le programme."
 
 msgid "RookStudio {} on {} cannot run tournaments for this window: Update it from Settings > Machines."
 msgstr "RookStudio {} sur {} ne peut pas jouer de tournois pour cette fenêtre : mettez-le à jour depuis Réglages > Machines."
 
 msgid "RookStudio {} — {} physical cores, {} threads"
 msgstr "RookStudio {} — {} cœurs physiques, {} threads"
+
+msgid "RookStudio {}: checking and unpacking…"
+msgstr "RookStudio {} : vérification et décompression…"
 
 msgid "RookStudio's folder on the machine, for the program, its tournaments, books and tablebases: relative to the user's home folder, or absolute (/srv/fcg, D:\\fcg)."
 msgstr "Le dossier de RookStudio sur la machine, pour le programme, ses tournois, livres et tables de finales : relatif au dossier personnel de l'utilisateur, ou absolu (/srv/fcg, D:\\fcg)."
@@ -20594,6 +20717,9 @@ msgstr "Équipes"
 msgid "Technical"
 msgstr "Technique"
 
+msgid "Tell me"
+msgstr "Me prévenir"
+
 msgid "Tell me when a new version is out"
 msgstr "Me prévenir quand une nouvelle version sort"
 
@@ -22147,6 +22273,12 @@ msgstr "Le fichier commence par une introduction : « {} », le commentaire d'un
 msgid "The file cannot be read: {}."
 msgstr "Le fichier est illisible : {}."
 
+msgid "The file downloaded is damaged. It was deleted, and nothing was installed."
+msgstr "Le fichier téléchargé est abîmé. Il a été supprimé, rien n'est installé."
+
+msgid "The file downloaded is not signed by RookStudio. It was deleted, and nothing was installed."
+msgstr "Le fichier téléchargé n'est pas signé par RookStudio. Il a été supprimé, rien n'est installé."
+
 msgid "The file for this processor: the fastest it runs, from what it supports (AVX2, BMI2, AVX-512…)."
 msgstr "Le fichier pour ce processeur : le plus rapide qu'il fait tourner, d'après ce qu'il prend en charge (AVX2, BMI2, AVX-512…)."
 
@@ -23513,6 +23645,12 @@ msgstr "Les nouvelles parties passées par vos lignes n'ont pas pu être lues : 
 
 msgid "The new positions come in the repertoire's order: {}."
 msgstr "Les nouvelles positions viennent dans l'ordre du répertoire : {}."
+
+msgid "The new version could not be installed, and nothing changed: {}"
+msgstr "La nouvelle version n'a pas pu s'installer, et rien n'a changé : {}"
+
+msgid "The new version could not be installed: {}"
+msgstr "La nouvelle version n'a pas pu s'installer : {}"
 
 msgid "The new version for the engine, and the one before as an engine of its own: for a match between them."
 msgstr "La nouvelle version pour le moteur, et la précédente comme moteur à part : pour un match entre elles."
@@ -25693,6 +25831,9 @@ msgstr "Réfléchir encore · Échap"
 msgid "Think again: the move held taken back"
 msgstr "Réfléchir encore : le coup retenu repris"
 
+msgid "This RookStudio does not come from an archive of its releases: it is updated the way it was installed."
+msgstr "Ce RookStudio ne vient pas d'une archive de ses versions : il se met à jour comme il a été installé."
+
 msgid "This analysis's own threads, hash and lines: they change neither the engine in the library nor a tournament."
 msgstr "Les threads, le hash et les lignes propres à cette analyse : ils ne changent ni le moteur de la bibliothèque ni un tournoi."
 
@@ -26794,6 +26935,9 @@ msgstr "Mettez à jour le pilote graphique, ou activez l'accélération 3D dans 
 msgid "Update {}"
 msgstr "Mettre à jour {}"
 
+msgid "Update · {}"
+msgstr "Mettre à jour · {}"
+
 msgid "Upsets"
 msgstr "Surprises"
 
@@ -26895,9 +27039,6 @@ msgstr "Version"
 
 msgid "Version {} is out, without a build for this processor yet."
 msgstr "La version {} est disponible, sans compilation pour ce processeur pour l'instant."
-
-msgid "Version {} is out."
-msgstr "La version {} est sortie."
 
 msgid "Very broad: {} ({} %)"
 msgstr "Très large : {} ({} %)"

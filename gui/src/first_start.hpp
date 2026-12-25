@@ -11,6 +11,8 @@
 #include <optional>
 #include <string>
 
+#include "update_check.hpp"
+
 namespace fcg::first {
 
 // A profile that has never started: its settings.json has neither views nor a space yet.
@@ -50,6 +52,10 @@ struct Page {
     // The files opened from the file manager (#227): offered where the program declares itself, .pgn ticked.
     bool offer_file_types = false;
     std::array<bool, 3> file_types{true, false, false};  // .pgn, .fen, .epd
+    // New versions (#233): looked for or not, downloaded and installed or only told, where the program can replace
+    // itself (`can_install`).
+    update::Mode new_versions = update::Mode::Never;
+    bool can_install          = false;
 };
 // Draws the page over the whole window; true once its choice is made (Continue, Start without, Enter).
 bool drawPage(Page& page);

@@ -68,6 +68,7 @@ void App::drawHome() {
     drawHomeHeader();
 
     if (!start_error_.empty()) drawMessage(start_error_, start_fixes_, start_fixes_for_, true, "start_error");
+    drawUpdateQuestion();
     drawUpdateNotice();
     drawGettingStarted();
 

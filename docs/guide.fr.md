@@ -226,14 +226,41 @@ souris sur une liste de coups fait défiler la liste, jamais les coups. **A** su
 position sur la page [Échiquier](#échiquier) et l'analyse.
 
 ### Version et nouvelles versions
-<!-- en: version-and-new-versions 6305c913 -->
+<!-- en: version-and-new-versions 33e764fb -->
 
 La version est dans le titre de la fenêtre et dans **Réglages**, dont *Copier* la met dans le presse-papiers avec le
-système, pour un rapport de bug. *Me prévenir quand une nouvelle version sort* (désactivé par défaut) demande à GitHub
-la dernière version publiée au lancement, au plus une fois par jour et en arrière-plan ; quand elle est plus récente,
-la page Tournois le dit, avec *Page de téléchargement* (la page de la version sur GitHub, dans le navigateur),
-*Nouveautés* (ses notes) et *Masquer* (jusqu'à la version suivante). Le programme ne télécharge et n'installe rien,
-et un échec (pas de réseau, GitHub injoignable) est seulement écrit dans le journal.
+système, pour un rapport de bug.
+
+RookStudio peut se mettre à jour lui-même. Le premier lancement demande quoi faire des nouvelles versions, et
+**Réglages** permet d'en changer :
+
+- *Ne jamais chercher de nouvelle version*, le choix de départ : rien n'est demandé à GitHub ;
+- *Me prévenir quand une nouvelle version sort* : au lancement, une fois par jour au plus, la dernière version publiée
+  est demandée à GitHub. Quand elle est plus récente, la page d'accueil le dit, avec *Mettre à jour* et sa taille,
+  *Nouveautés* (ses notes) et *Masquer* (jusqu'à la version suivante) ;
+- *Télécharger les nouvelles versions et les installer à la fermeture* : aucun clic.
+
+*Chercher une nouvelle version*, dans **Réglages** et dans Ctrl+K, demande tout de suite, quel que soit le choix. La
+question posée à GitHub ne contient rien sur vous.
+
+*Mettre à jour* télécharge la version en arrière-plan, avec sa progression ; vous pouvez changer de page et continuer à
+travailler. Après une coupure, *Reprendre* continue là où le téléchargement s'était arrêté. Le fichier est vérifié avant
+d'être décompressé : il doit être celui avec lequel la version de RookStudio a été signée, sinon rien n'est installé.
+Ensuite, *Redémarrer maintenant* l'installe, ou fermez simplement RookStudio.
+
+Rien n'est jamais interrompu : un tournoi en cours, la partie du bot de Lichess ou une autre fenêtre de RookStudio
+repousse l'installation, et l'avis dit ce qu'elle attend. Pendant vos parties en direct en ligne, rien n'est affiché ni
+téléchargé ; un point sur *Réglages* dit qu'une version est disponible.
+
+Seuls les fichiers du programme sont remplacés. Votre profil, vos bases et tout ce que vous avez mis dans le dossier de
+RookStudio (le `data` du mode portable, des moteurs, des livres) ne sont pas touchés. La version d'avant est gardée
+jusqu'à la mise à jour suivante : *Revenir à la…*, dans **Réglages**, redémarre avec elle. Une installation coupée en
+route (le courant, un plantage) se termine au démarrage suivant.
+
+Là où RookStudio ne peut pas se remplacer, il dit pourquoi et propose la *Page de téléchargement* : un dossier protégé
+par le système (`C:\Program Files`), ou sur macOS une application restée là où elle a été téléchargée, à déplacer
+d'abord dans *Applications*. Un RookStudio construit depuis ses sources, ou installé par un gestionnaire de paquets, se
+met à jour comme il a été installé.
 
 ### Signaler un problème
 <!-- en: reporting-a-problem 9ce2c705 -->

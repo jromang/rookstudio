@@ -161,10 +161,7 @@ App::App(SDL_Window* window, Storage storage, CpuTopology topology, AppOptions o
     // The assistant: its settings now, its model loaded at the first question (this program, started --assistant).
     assistant_ = std::make_shared<AssistantService>(storage_.root(), fastchess::engine::xboard_adapter);
     // A new version, asked for at most once a day when the user wants it; the release found last time meanwhile.
-    updates_ = storage_.updateSettings();
-    if (updates_.enabled && !options_.scripted && update::checkDue(updates_.checked, std::time(nullptr))) {
-        startUpdateCheck(false);
-    }
+    startUpdates();
 }
 
 App::~App() {

@@ -433,6 +433,7 @@ The programs are on the [releases page](https://github.com/jromang/rookstudio/re
 with its notes: `rookstudio-<version>-linux-x86_64.tar.gz`, `rookstudio-<version>-windows-x86_64.zip` and
 `rookstudio-<version>-macos-universal.zip`, with `SHA256SUMS.txt` to check them. Unpack the archive and keep its files
 together: the assistant's runtime (llama.cpp) is in libraries beside the program.
+RookStudio then finds, downloads and installs its next versions itself, if you ask it to.
 
 - Windows and Linux: an x86-64 processor of 2009 or later (x86-64-v2: SSE4.2 and POPCNT; an Intel Sandy Bridge does).
 - Windows: 64-bit Windows 10 version 1903 (May 2019) or newer. No installer, nothing else to install: run
@@ -478,7 +479,8 @@ Nothing leaves the machine without your action, and what does is said where you 
   GitHub release, checked against its hash). None of these ships with RookStudio. *Popular engines…* reads its
   catalogue and the engines' latest releases on GitHub while its list is open; an engine added from it has its new
   versions looked for once a day, when the Engines page opens.
-- *Tell me when a new version is out* is off by default. *Report a problem…* opens a filled issue in your browser, to
+- RookStudio looks for its new versions only if you say so, once a day at most, and installs one only when it is signed
+  with the project's key ([how](docs/design/updates.md)). *Report a problem…* opens a filled issue in your browser, to
   read before sending it: the program sends nothing itself.
 - The analysis, the assistant, the reviews, the reports and the exports run on your machine.
 

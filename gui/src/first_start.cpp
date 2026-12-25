@@ -274,6 +274,24 @@ bool drawPage(Page& page) {
         ImGui::Dummy(ImVec2(0, px(14)));
     }
 
+    // New versions (#233): nothing is asked from GitHub unless chosen here, or in Settings later.
+    {
+        ImGui::TextUnformatted(TR("New versions"));
+        int mode = static_cast<int>(page.new_versions);
+        ImGui::RadioButton(TR("Never look"), &mode, static_cast<int>(update::Mode::Never));
+        ImGui::SameLine(0, px(16));
+        ImGui::RadioButton(TR("Tell me"), &mode, static_cast<int>(update::Mode::Tell));
+        if (page.can_install) {
+            ImGui::SameLine(0, px(16));
+            ImGui::RadioButton(TR("Download them and install them when I quit"), &mode,
+                               static_cast<int>(update::Mode::Install));
+        }
+        page.new_versions = static_cast<update::Mode>(mode);
+        ImGui::TextDisabled("%s", TR("One question to GitHub a day at most; nothing else is sent. Changed later in "
+                                     "Settings."));
+        ImGui::Dummy(ImVec2(0, px(14)));
+    }
+
     // fastchess-gui's profile, to copy.
     if (!page.legacy.empty()) {
         ui::beginCard("first_legacy", ImVec2(width, 0));

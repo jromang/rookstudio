@@ -233,14 +233,20 @@ browser), *Novità* (le sue note) e *Nascondi* (fino alla versione successiva). 
 nulla, e un errore (nessuna rete, GitHub irraggiungibile) viene solo scritto nel log.
 
 ### Segnalare un problema
-<!-- en: reporting-a-problem 3e4e5989 -->
+<!-- en: reporting-a-problem 9ce2c705 -->
 
-*Segnala un problema…* (in **Impostazioni**, nella pagina **Log**, nella tavolozza dei comandi e nel messaggio di un
-errore all'avvio) apre una nuova issue su GitHub nel browser, dal modulo di segnalazione dei bug, già compilata con la
-versione, il sistema (sistema operativo, processore, memoria, scheda grafica e driver) e le ultime righe del log.
-La rilegga prima di inviarla, tolga ciò che non vuole mostrare (percorsi, nomi di motori) e dica cosa ha fatto, cosa si
-aspettava e cosa è successo. Il programma non invia nulla da sé. Le idee vanno nello stesso posto: *New issue*,
-*Idea*.
+*Segnala un problema…* (in **Impostazioni**, nella pagina **Log**, nella tavolozza dei comandi) mostra che cosa
+partirebbe prima che parta qualcosa: la versione, il sistema (sistema operativo, processore, memoria, scheda grafica e
+driver) e le ultime righe del log, ciascuno da spuntare o no, e un'immagine della finestra com'era al momento della
+richiesta. L'immagine resta fuori finché non dice *Sì*: trascini per una freccia, un cerchio, una parte da nascondere o
+la parte da tenere, faccia clic per una parola; ciò che è nascosto non è più nell'immagine, e non sotto un rettangolo
+che si potrebbe sollevare, e Ctrl+Z toglie l'ultimo segno.
+
+*Apri la segnalazione su GitHub* apre una nuova issue nel browser, dal modulo di segnalazione dei bug, già compilata.
+GitHub non accetta immagini da un programma: è negli appunti, e Lei la incolla nel testo (Ctrl+V). Rilegga la
+segnalazione prima di inviarla, tolga ciò che non vuole mostrare (percorsi, nomi di motori) e dica cosa ha fatto, cosa
+si aspettava e cosa è successo. Il programma non invia nulla da sé. Il messaggio di un errore all'avvio apre lo stesso
+modulo, senza immagine. Le idee vanno nello stesso posto: *New issue*, *Idea*.
 
 ### Dimensione e posizione della finestra
 <!-- en: window-size-and-place 892d41c4 -->
@@ -2791,7 +2797,7 @@ l'assistente risponde ciò che stabiliscono il motore, i suoi database e i fatti
 delle sue partite si gioca su Lichess, e nascoste durante una partita contro un motore fino alla sua fine.
 
 ### Esportare e stampare
-<!-- en: exporting-and-printing 96d7943a -->
+<!-- en: exporting-and-printing c7485950 -->
 
 *Esporta…* sotto la Scacchiera per lo studio, accanto a *Copia FEN* e *lichess.org…*, apre il pannello Esporta al posto
 della pagina; Esc vi torna. I suoi formati sono dei chip in cima, con quello scelto l'ultima volta già scelto
@@ -2822,11 +2828,16 @@ partite verso Lichess](#posizioni-e-partite-verso-lichess)).
   o il doppio per uno schermo ad alta densità; l'SVG non ha dimensione e si disegna nitido a qualsiasi dimensione.
   *Copia l'immagine*, o <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>C</kbd> da qualsiasi punto della pagina Scacchiera (e
   *Copia il diagramma* nella tavolozza dei comandi), mette il PNG negli appunti, per un messaggio o un documento.
-- **GIF animata**: la partita con i colori dell'app, da una mossa a un'altra (*Solo da … a …* per un tratto), un
-  fotogramma per mossa alla velocità scelta, l'ultimo tenuto più a lungo; i nomi dei giocatori e il risultato in una
-  fascia, la mossa sotto la scacchiera, l'ultima mossa evidenziata e le frecce della partita, come spuntato. Viene
-  creata in background, con il suo avanzamento e *Annulla*, e il suo peso stimato prima: sopra i 2 MB, il pannello dice
-  che è pesante per un messaggio o un forum, e propone un tratto o una dimensione più piccola.
+- **GIF o video**. La GIF, breve, per un messaggio o un forum: la partita con i colori dell'app, da una mossa a un'altra
+  (*Solo da … a …* per un tratto), un fotogramma per mossa alla velocità scelta, l'ultimo tenuto più a lungo; i nomi dei
+  giocatori e il risultato in una fascia, la mossa sotto la scacchiera, l'ultima mossa evidenziata e le frecce della
+  partita, come spuntato. Viene creata in background, con il suo avanzamento e *Annulla*, e il suo peso stimato prima:
+  sopra i 2 MB, il pannello dice che è pesante per un messaggio o un forum, e propone un tratto o una dimensione più
+  piccola. Il video, un MP4: veda [Una partita in video](#una-partita-in-video).
+- **Foglio di esercizi**: posizioni da risolvere, su carta (veda [Fogli di esercizi e
+  formulari](#fogli-di-esercizi-e-formulari)).
+- **Testo e Word**: la partita per un Suo documento (veda [Layout di pagina, Word e codici
+  QR](#layout-di-pagina-word-e-codici-qr)).
 - **Stampa · PDF**: un PDF creato da RookStudio, identico su ogni sistema, con l'anteprima che è la pagina esatta. *Apri
   per stampare* (Invio, <kbd>Ctrl</kbd>+<kbd>P</kbd>) lo passa al lettore del sistema, che stampa; *Salva il PDF…* lo
   conserva dove sceglie. La carta è A4 o Letter, secondo la lingua e il paese del sistema, o come scelto. Una partita si
@@ -2834,9 +2845,9 @@ partite verso Lichess](#posizioni-e-partite-verso-lichess)).
   del resoconto, altrimenti le mosse segnate !!, ??, ? e !), a ogni commento con frecce o case (o `[#]`, o un diagramma
   segnato con Ctrl+D), ogni 10 mosse, o nessuno; i commenti dell'assistente e le valutazioni accanto alle mosse quando
   spuntati; le immagini dei commenti sotto di essi; un commento scritto in più lingue nella lingua dell'interfaccia o in
-  tutte (*Commenti in*). Il suo testo si può selezionare e copiare: i suoi caratteri sono incorporati, Inter, e il
-  carattere cinese del sistema quando la pagina ha caratteri cinesi. Quando il sistema non ha un lettore di file PDF, il
-  PDF viene salvato e si apre la sua cartella.
+  tutte (*Commenti in*). Il suo testo si può selezionare e copiare: i suoi caratteri sono incorporati, Inter o Source
+  Serif, e il carattere cinese del sistema quando la pagina ha caratteri cinesi. Quando il sistema non ha un lettore di
+  file PDF, il PDF viene salvato e si apre la sua cartella.
 - **PGN**, dalla pagina Database: la partita scelta o le partite del filtro. *Scrivi i nomi nelle partite*
   (disattivato all'inizio, le partite come sono state lette) scrive il Bianco e il Nero come li ha la tabella dei nomi
   del database (si veda [Nomi dei giocatori](#nomi-dei-giocatori)), con gli ID FIDE e i titoli dei giocatori quando li
@@ -2862,6 +2873,76 @@ diventano un PDF o una pagina dalla loro scheda o da un testo letto (*Esporta…
 partite a cui rimandano, ogni collegamento seguito dal numero della sua partita nel documento (si veda [I testi di un
 database](#i-testi-di-un-database)). La Scacchiera dello spazio Motori
 mantiene le sue esportazioni (*Copia PGN*, *Salva la partita in PGN…*).
+
+### Fogli di esercizi e formulari
+<!-- en: worksheets-and-score-sheets be47e50b -->
+
+Un **foglio di esercizi** stampa quattro, sei, nove o dodici posizioni per pagina, con un titolo, una riga per il nome e
+la data e due righe per rispondere. *Foglio di esercizi…* si trova su una collezione di esercizi e su *I miei errori*
+(veda [Collezioni di esercizi](#collezioni-di-esercizi) e [I suoi errori come esercizi](#i-suoi-errori-come-esercizi)),
+e *Foglio di esercizi*, tra i formati del pannello Esporta, prende i diagrammi segnati di una partita o le partite del
+filtro. *Scegli…* tiene o scarta ogni posizione (un clic, o Spazio). Vengono così come sono, prima le più facili, o
+mescolate: *Mescola di nuovo* dà un altro foglio con le stesse posizioni, per un secondo gruppo.
+
+Le soluzioni sono su una pagina a parte alla fine, da tenere o da dare più tardi; o come codice QR accanto a ogni
+posizione, che contiene la soluzione stessa (un telefono la mostra senza Internet); o non date. Le posizioni senza
+soluzione sono contate, con *Scartale*.
+
+*Diagramma, PNG o SVG* salva anche più diagrammi in una volta: i diagrammi segnati di una partita, uno ogni qualche
+mossa, o le partite del filtro alla posizione trovata. Una nuova cartella riceve le immagini, numerate in ordine, e
+niente viene sovrascritto; oppure *Un solo PDF, sei per pagina…*.
+
+**Formulari**: *Formulari…* sopra la tabella incrociata di un torneo li stampa con i nomi di un turno, o compilati con
+le mosse giocate; Ctrl+K *Formulari vuoti…* ne stampa di vuoti. Due su una pagina A4, da tagliare, o uno; 40, 60 o più
+mosse per formulario, una colonna per il tempo se vuole. Una partita più lunga del suo formulario continua su un
+secondo.
+
+### Layout di pagina, Word e codici QR
+<!-- en: page-layout-word-and-qr-codes f01a17f4 -->
+
+*Layout di pagina*, tra le impostazioni di un PDF, offre *Normale*, *Densa* e *Caratteri grandi*. *Cambia…* regola la
+carta, il carattere (Inter, o Source Serif, con grazie), la dimensione del testo, i margini, 10 mm in più sul bordo
+interno per rilegare, una Sua intestazione su ogni pagina e i numeri di pagina; *Conserva questo layout con un nome…*
+aggiunge il Suo agli altri (un clic destro lo toglie). Ogni tipo di documento, una partita, un repertorio, un foglio di
+esercizi, conserva il proprio.
+
+Un repertorio si stampa in varianti o **come tabella**: una riga per variante, una colonna per mossa, senza ripetere una
+mossa già data sopra; una tabella per ogni ramo, o una sola, con le Sue note nell'ultima colonna se vuole.
+
+**Testo e Word** porta una partita in un Suo documento:
+
+- *Salva il documento Word…* scrive un `.docx`, che aprono anche LibreOffice, Pages e Google Docs: le intestazioni, le
+  mosse, i commenti e diagrammi nei momenti chiave. I suoi stili hanno un nome: cambi *Scacchi mosse* nel documento e
+  tutta la partita lo segue. Salvato come `.txt`, ha il solo testo;
+- *Copia con la formattazione* mette la stessa cosa negli appunti, da incollare in un documento già aperto (su Windows e
+  Linux);
+- *Copia il testo*: il solo testo, per un messaggio.
+
+I pezzi si scrivono con le Sue lettere, con quelle inglesi o come figurine.
+
+**Un codice QR**, accanto a un diagramma (*della posizione* o *della partita*), o stampato con una partita: un telefono
+la apre sulla scacchiera di lichess.org. Crearlo non invia nulla: le mosse sono nell'indirizzo, senza i nomi né i
+commenti, e Lichess le vede quando qualcuno inquadra il codice. Una partita lunga dà un codice fitto: lo stampi largo
+almeno 5 cm, o prenda quello della posizione. Una partita che non parte dalla posizione abituale ha solo quello della
+posizione.
+
+### Una partita in video
+<!-- en: a-game-as-a-video 856cb9c6 -->
+
+*Video, MP4*, nel formato *GIF o video*, filma la scacchiera con i giocatori, la mossa, il suo commento e le mosse
+precedenti. L'immagine è larga, quadrata, o verticale per un telefono, da 720p a 2160p. Il cursore sotto l'anteprima
+scorre le mosse.
+
+Una mossa resta il tempo fissato, di più quando ha un commento, il tempo di leggerlo; o la partita conserva il proprio
+ritmo, secondo i suoi orologi, in cinque minuti al massimo. I commenti, le frecce, l'ultima mossa, la barra di
+valutazione e un titolo si spuntano. Il video è muto, a meno che non chieda i suoni delle mosse, o le mosse dette ad
+alta voce quando c'è la voce della Sua lingua.
+
+La scacchiera può essere quella 3D, vista come la mostra la pagina Scacchiera: ferma, o con la telecamera che le gira
+lentamente intorno. In questo secondo caso ogni immagine è ridisegnata dalla scheda grafica, e ci vogliono molti minuti.
+
+Il video è creato sul Suo computer, in background: può chiudere il pannello, e aspetta finché qui si gioca un torneo.
+Annullato, non lascia alcun file.
 
 ## Database
 <!-- en: databases e5980ed0 -->

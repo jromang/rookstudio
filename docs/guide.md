@@ -210,11 +210,17 @@ installed by the program, and a failure (no network, GitHub unreachable) is only
 
 ### Reporting a problem
 
-*Report a problem…* (in **Settings**, on the **Log** page, in the command palette, and in the message of a failure
-at startup) opens a new issue on GitHub in the browser, from the bug report form, already filled with the version,
-the system (operating system, processor, memory, graphics card and driver) and the last lines of the log. Read it
-before sending it, remove what you do not want to show (paths, engine names) and say what you did, what you
-expected and what happened. The program sends nothing itself. Ideas go to the same place: *New issue*, *Idea*.
+*Report a problem…* (in **Settings**, on the **Log** page, in the command palette) shows what would go before anything
+does: the version, the system (operating system, processor, memory, graphics card and driver) and the last lines of the
+log, each to tick or not, and a picture of the window as it was when you asked. The picture stays out unless you say
+*Yes*: drag for an arrow, a circle, a part to hide or the part to keep, click for a word; what is hidden is no longer in
+the picture, not under a rectangle that could be lifted, and Ctrl+Z takes the last mark back.
+
+*Open the report on GitHub* opens a new issue in the browser, from the bug report form, already filled. GitHub takes no
+picture from a program: it is in the clipboard, and you paste it in the text (Ctrl+V). Read the report before sending
+it, remove what you do not want to show (paths, engine names) and say what you did, what you expected and what happened.
+The program sends nothing itself. The message of a failure at startup opens the same form, without a picture. Ideas go
+to the same place: *New issue*, *Idea*.
 
 ### Window size and place
 
@@ -2531,11 +2537,15 @@ lichess.org is *lichess.org…*'s, see [Positions and games to Lichess](#positio
   dense screen; the SVG has no size and is drawn sharp at any. *Copy the image*, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+
   <kbd>C</kbd> from anywhere on the Board page (and *Copy the diagram* in the command palette), puts the PNG in the
   clipboard, for a message or a document.
-- **Animated GIF**: the game in the app's colours, from one move to another (*Only from … to …* for a passage), a frame
-  a move at the speed chosen, the last held longer; the players' names and the result in a banner, the move under the
-  board, the last move marked and the game's arrows, as ticked. It is made in the background, with its progress and
-  *Cancel*, and its weight estimated before: above 2 MB, the sheet says it is heavy for a message or a forum, and offers
-  a passage or a smaller size.
+- **GIF or video**. The GIF, short, for a message or a forum: the game in the app's colours, from one move to another
+  (*Only from … to …* for a passage), a frame a move at the speed chosen, the last held longer; the players' names and
+  the result in a banner, the move under the board, the last move marked and the game's arrows, as ticked. It is made in
+  the background, with its progress and *Cancel*, and its weight estimated before: above 2 MB, the sheet says it is
+  heavy for a message or a forum, and offers a passage or a smaller size. The video, an MP4: see [A game as a
+  video](#a-game-as-a-video).
+- **Worksheet**: positions to solve, on paper (see [Worksheets and score sheets](#worksheets-and-score-sheets)).
+- **Text and Word**: the game for a document of yours (see [Page layout, Word and QR
+  codes](#page-layout-word-and-qr-codes)).
 - **Print · PDF**: a PDF made by RookStudio, the same on every system, its preview the exact page. *Open to print*
   (Enter, <kbd>Ctrl</kbd>+<kbd>P</kbd>) gives it to the system's reader, which prints; *Save the PDF…* keeps it where
   you choose. The paper is A4 or Letter, as the system's language and country have it, or as chosen. A game is printed
@@ -2543,9 +2553,9 @@ lichess.org is *lichess.org…*'s, see [Positions and games to Lichess](#positio
   else the moves marked !!, ??, ? and !), at each comment with arrows or squares (or `[#]`, or a diagram marked with
   Ctrl+D), every 10 moves, or none; the assistant's comments and the evaluations beside the moves when ticked; the
   comments' pictures under them; a comment written in several languages in the interface's language or in all of them
-  (*Comments in*). Its text can be selected and copied: its fonts are embedded, Inter, and the system's Chinese font
-  when the page has Chinese characters. When the system has no reader of PDF files, the PDF is saved and its folder
-  opens.
+  (*Comments in*). Its text can be selected and copied: its fonts are embedded, Inter or Source Serif, and the system's
+  Chinese font when the page has Chinese characters. When the system has no reader of PDF files, the PDF is saved and
+  its folder opens.
 - **PGN**, from the Databases page: the chosen game or the filter's games. *Write the names in the games* (off at
   first, the games as they were read) writes White and Black as the database's table of names has them (see
   [Players' names](#players-names)), with the players' FIDE ids and titles when it knows them; the database itself
@@ -2567,6 +2577,70 @@ same content as a page of its own, their lines replayable on a board beside the 
 or a page from their card or from a text read (*Export…*, *Print…*): the texts first, then the games they link, each
 link followed by its game's number in the document (see [A database's texts](#a-databases-texts)). The Engines
 space's Board keeps its own exports (*Copy PGN*, *Save the game as PGN…*).
+
+### Worksheets and score sheets
+
+A **worksheet** prints four, six, nine or twelve positions a page, with a title, a line for the name and the date, and
+two lines to answer on. *Worksheet…* is on a collection of exercises and on *My mistakes* (see [Collections of
+exercises](#collections-of-exercises) and [Your mistakes as exercises](#your-mistakes-as-exercises)), and *Worksheet*
+among the formats of the Export sheet takes a game's marked diagrams or the filter's games. *Choose…* keeps or leaves
+out each position (a click, or Space). They come as they are, the easiest first, or shuffled: *Shuffle again* gives
+another sheet of the same positions, for a second group.
+
+The solutions are on a page of their own at the end, to keep or to give later; or as a QR code beside each position,
+which holds the solution itself (a phone shows it without the Internet); or not given. Positions without a solution are
+counted, with *Leave them out*.
+
+*Diagram, PNG or SVG* saves several diagrams at once too: a game's marked diagrams, one every few moves, or the filter's
+games at the position found. A new folder receives the pictures, numbered in their order, and nothing is written over;
+or *One PDF of them, six a page…*.
+
+**Score sheets**: *Score sheets…* above a tournament's crosstable prints them with a round's names, or filled with the
+moves played; Ctrl+K *Blank score sheets…* prints empty ones. Two on an A4 page, to cut, or one; 40, 60 or more moves a
+sheet, a column for the time if you like. A game longer than its sheet goes on to a second one.
+
+### Page layout, Word and QR codes
+
+*Page layout*, among a PDF's settings, offers *Normal*, *Dense* and *Large print*. *Change…* sets the paper, the font
+(Inter, or Source Serif, a font with serifs), the size of the text, the margins, 10 mm more at the inner edge to bind, a
+header of yours on every page and the page numbers; *Keep this layout under a name…* adds yours to the others (a right
+click removes it). Each kind of document, a game, a repertoire, a worksheet, keeps its own.
+
+A repertoire is printed in lines or **as a table**: a row a line, a column a move, a move already given above not said
+again; one table for each branch, or a single one, with your notes in the last column if you like.
+
+**Text and Word** gives a game to a document of yours:
+
+- *Save the Word document…* writes a `.docx`, which LibreOffice, Pages and Google Docs open too: the headers, the moves,
+  the comments, and diagrams at the key moments. Its styles are named: change *Chess moves* in the document and the
+  whole game follows. Saved as `.txt`, it has the words alone;
+- *Copy with the formatting* puts the same thing in the clipboard, to paste in a document already open (on Windows and
+  Linux);
+- *Copy the text*: the words, for a message.
+
+The pieces are written with your letters, the English ones, or as figurines.
+
+**A QR code**, beside a diagram (*of the position* or *of the game*), or printed with a game: a phone opens it on
+lichess.org's board. Making it sends nothing: the moves are in the address, without the names nor the comments, and
+Lichess sees them when someone scans the code. A long game makes a fine code: print it at least 5 cm wide, or take the
+position's. A game that does not start from the usual position has only the position's.
+
+### A game as a video
+
+*Video, MP4*, in the *GIF or video* format, films the board with the players, the move, its comment and the moves before
+it. The picture is wide, square, or tall for a phone, from 720p to 2160p. The slider under the preview goes through the
+moves.
+
+A move stays the time set, longer when it has a comment, the time to read it; or the game keeps its own rhythm, by its
+clocks, in five minutes at most. The comments, the arrows, the last move, the evaluation bar and a title are ticked. The
+video is silent unless you ask for the moves' sounds, or for the moves said aloud when the voice of your language is
+there.
+
+The board can be the 3D one, seen as the Board page shows it: still, or with the camera turning slowly round it. Each
+picture of the second is drawn anew by the graphics card, and it takes many minutes.
+
+The video is made on your computer, in the background: you can close the sheet, and it waits while a tournament plays
+here. Cancelled, it leaves no file.
 
 ## Databases
 

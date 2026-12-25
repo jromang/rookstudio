@@ -235,14 +235,20 @@ página Torneos lo indica, con *Página de descarga* (la página de esa versión
 inaccesible) solo se escribe en el registro.
 
 ### Informar de un problema
-<!-- en: reporting-a-problem 3e4e5989 -->
+<!-- en: reporting-a-problem 9ce2c705 -->
 
-*Informar de un problema…* (en **Ajustes**, en la página **Registro**, en la paleta de comandos y en el mensaje de
-un fallo al iniciar) abre una nueva incidencia en GitHub en el navegador, a partir del formulario de informe de
-errores, ya rellenada con la versión, el sistema (sistema operativo, procesador, memoria, tarjeta gráfica y
-controlador) y las últimas líneas del registro. Léala antes de enviarla, quite lo que no quiera mostrar (rutas,
-nombres de motores) y explique qué hizo, qué esperaba y qué ocurrió. El programa no envía nada por sí mismo. Las
-ideas van al mismo sitio: *New issue*, *Idea*.
+*Informar de un problema…* (en **Ajustes**, en la página **Registro**, en la paleta de comandos) muestra lo que se
+enviaría antes de que salga nada: la versión, el sistema (sistema operativo, procesador, memoria, tarjeta gráfica y
+controlador) y las últimas líneas del registro, cada cosa con su casilla, y una imagen de la ventana tal como estaba
+cuando lo pidió. La imagen queda fuera mientras no diga *Sí*: arrastre para una flecha, un círculo, una parte que
+ocultar o la parte que conservar, haga clic para una palabra; lo que se oculta ya no está en la imagen, y no bajo un
+rectángulo que se pudiera levantar, y Ctrl+Z quita la última marca.
+
+*Abrir el informe en GitHub* abre una nueva incidencia en el navegador, a partir del formulario de informe de errores,
+ya rellenada. GitHub no acepta imágenes de un programa: está en el portapapeles, y usted la pega en el texto (Ctrl+V).
+Lea el informe antes de enviarlo, quite lo que no quiera mostrar (rutas, nombres de motores) y explique qué hizo, qué
+esperaba y qué ocurrió. El programa no envía nada por sí mismo. El mensaje de un fallo al iniciar abre el mismo
+formulario, sin imagen. Las ideas van al mismo sitio: *New issue*, *Idea*.
 
 ### Tamaño y posición de la ventana
 <!-- en: window-size-and-place 892d41c4 -->
@@ -2788,7 +2794,7 @@ responde lo que establecen el motor, sus bases de datos y los hechos. Ambas se b
 de sus partidas, y se ocultan durante una partida contra un motor hasta que termina.
 
 ### Exportar e imprimir
-<!-- en: exporting-and-printing 96d7943a -->
+<!-- en: exporting-and-printing c7485950 -->
 
 *Exportar…* bajo el Tablero de estudio, junto a *Copiar FEN* y *lichess.org…*, abre la hoja Exportar en lugar de la
 página; Esc vuelve a ella. Sus formatos son botones en lo alto, con el elegido la última vez ya seleccionado
@@ -2820,11 +2826,16 @@ Lichess](#posiciones-y-partidas-a-lichess)).
   nítido a cualquiera. *Copiar la imagen*, o <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>C</kbd> desde cualquier lugar de la
   página Tablero (y *Copiar el diagrama* en la paleta de comandos), pone el PNG en el portapapeles, para un mensaje o un
   documento.
-- **GIF animado**: la partida con los colores de la aplicación, de una jugada a otra (*Solo de … a …* para un pasaje), un
-  fotograma por jugada a la velocidad elegida, con el último más largo; los nombres de los jugadores y el resultado en
-  una banda, la jugada bajo el tablero, la última jugada marcada y las flechas de la partida, según lo marcado. Se hace
-  en segundo plano, con su progreso y *Cancelar*, y su peso se estima antes: por encima de 2 MB, la hoja dice que es
-  pesado para un mensaje o un foro, y ofrece un pasaje o un tamaño menor.
+- **GIF o vídeo**. El GIF, corto, para un mensaje o un foro: la partida con los colores de la aplicación, de una jugada
+  a otra (*Solo de … a …* para un pasaje), un fotograma por jugada a la velocidad elegida, con el último más largo; los
+  nombres de los jugadores y el resultado en una banda, la jugada bajo el tablero, la última jugada marcada y las
+  flechas de la partida, según lo marcado. Se hace en segundo plano, con su progreso y *Cancelar*, y su peso se estima
+  antes: por encima de 2 MB, la hoja dice que es pesado para un mensaje o un foro, y ofrece un pasaje o un tamaño menor.
+  El vídeo, un MP4: véase [Una partida en vídeo](#una-partida-en-vídeo).
+- **Hoja de ejercicios**: posiciones para resolver, en papel (véase [Hojas de ejercicios y
+  planillas](#hojas-de-ejercicios-y-planillas)).
+- **Texto y Word**: la partida para un documento suyo (véase [Diseño de página, Word y códigos
+  QR](#diseño-de-página-word-y-códigos-qr)).
 - **Imprimir · PDF**: un PDF hecho por RookStudio, igual en todos los sistemas, con su vista previa como la página
   exacta. *Abrir para imprimir* (Intro, <kbd>Ctrl</kbd>+<kbd>P</kbd>) lo pasa al lector del sistema, que imprime;
   *Guardar el PDF…* lo guarda donde elija. El papel es A4 o Letter, según el idioma y el país del sistema, o según lo
@@ -2833,8 +2844,9 @@ Lichess](#posiciones-y-partidas-a-lichess)).
   o casillas (o `[#]`, o un diagrama marcado con Ctrl+D), cada 10 jugadas, o ninguno; los comentarios del asistente y
   las evaluaciones junto a las jugadas, si están marcados; las imágenes de los comentarios debajo de ellos; un
   comentario escrito en varios idiomas, en el idioma de la interfaz o en todos ellos (*Comentarios en*). Su texto se
-  puede seleccionar y copiar: sus fuentes van incrustadas, Inter, y la fuente china del sistema cuando la página tiene
-  caracteres chinos. Cuando el sistema no tiene lector de archivos PDF, el PDF se guarda y se abre su carpeta.
+  puede seleccionar y copiar: sus fuentes van incrustadas, Inter o Source Serif, y la fuente china del sistema cuando la
+  página tiene caracteres chinos. Cuando el sistema no tiene lector de archivos PDF, el PDF se guarda y se abre su
+  carpeta.
 - **PGN**, desde la página Bases de datos: la partida elegida o las partidas del filtro. *Escribir los nombres en las
   partidas* (desactivado al principio, las partidas tal como se leyeron) escribe blancas y negras como los tiene la
   tabla de nombres de la base de datos (consulte [Nombres de los jugadores](#nombres-de-los-jugadores)), con los id FIDE
@@ -2861,6 +2873,77 @@ PDF o una página desde su tarjeta o desde un texto que se lee (*Exportar…*, *
 partidas que enlazan, cada enlace seguido del número de su partida en el documento (consulte [Los textos de una base de
 datos](#los-textos-de-una-base-de-datos)). El Tablero del espacio Motores conserva sus propias exportaciones
 (*Copiar PGN*, *Guardar la partida como PGN…*).
+
+### Hojas de ejercicios y planillas
+<!-- en: worksheets-and-score-sheets be47e50b -->
+
+Una **hoja de ejercicios** imprime cuatro, seis, nueve o doce posiciones por página, con un título, una línea para el
+nombre y la fecha, y dos líneas para responder. *Hoja de ejercicios…* está en una colección de ejercicios y en *Mis
+errores* (véase [Colecciones de ejercicios](#colecciones-de-ejercicios) y [Sus errores como
+ejercicios](#sus-errores-como-ejercicios)), y *Hoja de ejercicios*, entre los formatos de la hoja Exportar, toma los
+diagramas marcados de una partida o las partidas del filtro. *Elegir…* conserva o descarta cada posición (un clic, o
+Espacio). Vienen tal cual, las más fáciles primero, o mezcladas: *Mezclar de nuevo* da otra hoja con las mismas
+posiciones, para un segundo grupo.
+
+Las soluciones están en una página aparte al final, para guardar o para entregar más tarde; o en un código QR junto a
+cada posición, que contiene la propia solución (un móvil la muestra sin Internet); o no se dan. Las posiciones sin
+solución se cuentan, con *Descartarlas*.
+
+*Diagrama, PNG o SVG* también guarda varios diagramas a la vez: los diagramas marcados de una partida, uno cada pocas
+jugadas, o las partidas del filtro en la posición encontrada. Una carpeta nueva recibe las imágenes, numeradas en orden,
+y no se sobrescribe nada; o bien *Un solo PDF, seis por página…*.
+
+**Planillas**: *Planillas…* sobre la tabla cruzada de un torneo las imprime con los nombres de una ronda, o rellenas con
+las jugadas; Ctrl+K *Planillas en blanco…* las imprime vacías. Dos en una página A4, para cortar, o una; 40, 60 o más
+jugadas por planilla, con una columna para el tiempo si quiere. Una partida más larga que su planilla sigue en una
+segunda.
+
+### Diseño de página, Word y códigos QR
+<!-- en: page-layout-word-and-qr-codes f01a17f4 -->
+
+*Diseño de página*, entre los ajustes de un PDF, ofrece *Normal*, *Densa* y *Letra grande*. *Cambiar…* ajusta el papel,
+la fuente (Inter, o Source Serif, con remates), el tamaño del texto, los márgenes, 10 mm más en el borde interior para
+encuadernar, un encabezado suyo en cada página y los números de página; *Guardar este diseño con un nombre…* añade el
+suyo a los demás (un clic derecho lo quita). Cada tipo de documento, una partida, un repertorio, una hoja de ejercicios,
+conserva el suyo.
+
+Un repertorio se imprime en variantes o **en una tabla**: una fila por variante, una columna por jugada, sin repetir una
+jugada ya dada más arriba; una tabla por rama, o una sola, con sus notas en la última columna si quiere.
+
+**Texto y Word** lleva una partida a un documento suyo:
+
+- *Guardar el documento de Word…* escribe un `.docx`, que también abren LibreOffice, Pages y Google Docs: las cabeceras,
+  las jugadas, los comentarios y diagramas en los momentos clave. Sus estilos tienen nombre: cambie *Ajedrez jugadas* en
+  el documento y toda la partida lo sigue. Guardado como `.txt`, solo tiene el texto;
+- *Copiar con el formato* pone lo mismo en el portapapeles, para pegarlo en un documento ya abierto (en Windows y
+  Linux);
+- *Copiar el texto*: solo el texto, para un mensaje.
+
+Las piezas se escriben con sus letras, las inglesas, o como figurines.
+
+**Un código QR**, junto a un diagrama (*de la posición* o *de la partida*), o impreso con una partida: un móvil la abre
+en el tablero de lichess.org. Crearlo no envía nada: las jugadas están en la dirección, sin los nombres ni los
+comentarios, y Lichess las ve cuando alguien escanea el código. Una partida larga da un código fino: imprímalo con 5 cm
+de ancho como mínimo, o use el de la posición. Una partida que no empieza en la posición habitual solo tiene el de la
+posición.
+
+### Una partida en vídeo
+<!-- en: a-game-as-a-video 856cb9c6 -->
+
+*Vídeo, MP4*, en el formato *GIF o vídeo*, filma el tablero con los jugadores, la jugada, su comentario y las jugadas
+anteriores. La imagen es ancha, cuadrada, o vertical para un móvil, de 720p a 2160p. El control bajo la vista previa
+recorre las jugadas.
+
+Una jugada se queda el tiempo fijado, más cuando tiene un comentario, lo que se tarda en leerlo; o la partida conserva
+su propio ritmo, según sus relojes, en cinco minutos como máximo. Los comentarios, las flechas, la última jugada, la
+barra de evaluación y un título se marcan. El vídeo es mudo, salvo que pida los sonidos de las jugadas, o las jugadas
+dichas en voz alta cuando está la voz de su idioma.
+
+El tablero puede ser el 3D, visto como lo muestra la página Tablero: quieto, o con la cámara girando despacio a su
+alrededor. En este segundo caso la tarjeta gráfica dibuja de nuevo cada imagen, y tarda muchos minutos.
+
+El vídeo se hace en su ordenador, en segundo plano: puede cerrar la hoja, y espera mientras se juega aquí un torneo. Si
+se cancela, no deja ningún archivo.
 
 ## Bases de datos
 <!-- en: databases e5980ed0 -->

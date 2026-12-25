@@ -587,9 +587,7 @@ void App::drawSeriesPreview(float width) {
     ImGui::SetCursorScreenPos(start);
     ImGui::Dummy(ImVec2(width, row_h * static_cast<float>((shown + columns - 1) / columns)));
     if (e.chosen_positions.size() > shown)
-        ImGui::TextDisabled("%s", trn("and {} more", "and {} more", e.chosen_positions.size() - shown,
-                                      ui::exactCount(e.chosen_positions.size() - shown))
-                                      .c_str());
+        ImGui::TextDisabled("%s", trf("and {} more", ui::exactCount(e.chosen_positions.size() - shown)).c_str());
 }
 
 }  // namespace fcg

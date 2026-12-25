@@ -236,14 +236,21 @@ la page Tournois le dit, avec *Page de téléchargement* (la page de la version 
 et un échec (pas de réseau, GitHub injoignable) est seulement écrit dans le journal.
 
 ### Signaler un problème
-<!-- en: reporting-a-problem 3e4e5989 -->
+<!-- en: reporting-a-problem 9ce2c705 -->
 
-*Signaler un problème…* (dans **Réglages**, sur la page **Journal**, dans la palette de commandes, et dans le message
-d'un échec au démarrage) ouvre un nouveau ticket sur GitHub dans le navigateur, à partir du formulaire de rapport de
-bug, déjà rempli avec la version, le système (système d'exploitation, processeur, mémoire, carte graphique et pilote)
-et les dernières lignes du journal. Relisez-le avant de l'envoyer, retirez ce que vous ne voulez pas montrer (chemins,
-noms de moteurs) et dites ce que vous avez fait, ce que vous attendiez et ce qui s'est passé. Le programme n'envoie rien
-lui-même. Les idées vont au même endroit : *New issue*, *Idea*.
+*Signaler un problème…* (dans **Réglages**, sur la page **Journal**, dans la palette de commandes) montre ce qui
+partirait avant que rien ne parte : la version, le système (système d'exploitation, processeur, mémoire, carte graphique
+et pilote) et les dernières lignes du journal, chacun à cocher ou non, et une image de la fenêtre telle qu'elle était au
+moment de votre demande. L'image reste de côté tant que vous ne dites pas *Oui* : faites glisser pour une flèche, un
+cercle, une partie à cacher ou la partie à garder, cliquez pour un mot ; ce qui est caché n'est plus dans l'image, et
+non sous un rectangle que l'on pourrait soulever, et Ctrl+Z retire la dernière marque.
+
+*Ouvrir le rapport sur GitHub* ouvre un nouveau ticket dans le navigateur, à partir du formulaire de rapport de bug,
+déjà rempli. GitHub n'accepte pas d'image venant d'un programme : elle est dans le presse-papiers, et vous la collez
+dans le texte (Ctrl+V). Relisez le rapport avant de l'envoyer, retirez ce que vous ne voulez pas montrer (chemins, noms
+de moteurs) et dites ce que vous avez fait, ce que vous attendiez et ce qui s'est passé. Le programme n'envoie rien
+lui-même. Le message d'un échec au démarrage ouvre le même formulaire, sans image. Les idées vont au même endroit : *New
+issue*, *Idea*.
 
 ### Taille et position de la fenêtre
 <!-- en: window-size-and-place 892d41c4 -->
@@ -2803,7 +2810,7 @@ qu'établissent le moteur, vos bases et les faits. Les deux sont verrouillés pe
 Lichess, et masqués pendant une partie contre un moteur jusqu'à sa fin.
 
 ### Exporter et imprimer
-<!-- en: exporting-and-printing 96d7943a -->
+<!-- en: exporting-and-printing c7485950 -->
 
 *Exporter…* sous l'Échiquier d'étude, à côté de *Copier le FEN* et de *lichess.org…*, ouvre la feuille Export à la
 place de la page ; Échap y revient. Ses formats sont des pastilles en haut, celui choisi la dernière fois déjà choisi
@@ -2836,11 +2843,16 @@ RookStudio, sur votre disque : rien n'est envoyé nulle part (partager une parti
   dessine net à n'importe laquelle. *Copier l'image*, ou <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>C</kbd> de n'importe où
   sur la page Échiquier (et *Copier le diagramme* dans la palette de commandes), met le PNG dans le presse-papiers,
   pour un message ou un document.
-- **GIF animé** : la partie aux couleurs de l'application, d'un coup à un autre (*Seulement de … à …* pour un
-  passage), une image par coup à la vitesse choisie, la dernière tenue plus longtemps ; les noms des joueurs et le résultat dans un
-  bandeau, le coup sous l'échiquier, le dernier coup marqué et les flèches de la partie, selon ce qui est coché. Il est
-  fait en arrière-plan, avec sa progression et *Annuler*, et son poids est estimé avant : au-delà de 2 Mo, la feuille
-  dit qu'il est lourd pour un message ou un forum, et propose un passage ou une taille plus petite.
+- **GIF ou vidéo**. Le GIF, court, pour un message ou un forum : la partie aux couleurs de l'application, d'un coup à un
+  autre (*Seulement de … à …* pour un passage), une image par coup à la vitesse choisie, la dernière tenue plus
+  longtemps ; les noms des joueurs et le résultat dans un bandeau, le coup sous l'échiquier, le dernier coup marqué et
+  les flèches de la partie, selon ce qui est coché. Il est fait en arrière-plan, avec sa progression et *Annuler*, et
+  son poids est estimé avant : au-delà de 2 Mo, la feuille dit qu'il est lourd pour un message ou un forum, et propose
+  un passage ou une taille plus petite. La vidéo, un MP4 : voir [Une partie en vidéo](#une-partie-en-vidéo).
+- **Feuille d'exercices** : des positions à résoudre, sur papier (voir [Feuilles d'exercices et feuilles de
+  partie](#feuilles-dexercices-et-feuilles-de-partie)).
+- **Texte et Word** : la partie pour un document à vous (voir [Mise en page, Word et codes
+  QR](#mise-en-page-word-et-codes-qr)).
 - **Impression · PDF** : un PDF fait par RookStudio, le même sur tous les systèmes, son aperçu étant la page exacte.
   *Ouvrir pour imprimer* (Entrée, <kbd>Ctrl</kbd>+<kbd>P</kbd>) le donne au lecteur du système, qui imprime ;
   *Enregistrer le PDF…* le garde là où vous le choisissez. Le papier est A4 ou Letter, selon la langue et le pays du
@@ -2849,9 +2861,9 @@ RookStudio, sur votre disque : rien n'est envoyé nulle part (partager une parti
   avec des flèches ou des cases (ou `[#]`, ou un diagramme marqué avec Ctrl+D), tous les 10 coups, ou aucun ; les
   commentaires de l'assistant et les évaluations à côté des coups quand c'est coché ; les images des commentaires sous
   eux ; un commentaire écrit en plusieurs langues dans la langue de l'interface ou dans toutes (*Commentaires en*). Son
-  texte peut être sélectionné et copié : ses polices sont
-  incorporées, Inter, et la police chinoise du système quand la page a des caractères chinois. Quand le système n'a pas
-  de lecteur de fichiers PDF, le PDF est enregistré et son dossier s'ouvre.
+  texte peut être sélectionné et copié : ses polices sont incorporées, Inter ou Source Serif, et la police chinoise du
+  système quand la page a des caractères chinois. Quand le système n'a pas de lecteur de fichiers PDF, le PDF est
+  enregistré et son dossier s'ouvre.
 - **PGN**, depuis la page Bases : la partie choisie ou les parties du filtre. *Écrire les noms dans les parties*
   (désactivé au départ, les parties telles qu'elles ont été lues) écrit White et Black comme les a la table des noms de
   la base (voir [Noms des joueurs](#noms-des-joueurs)), avec les identifiants FIDE et les titres des joueurs quand elle
@@ -2877,6 +2889,79 @@ deviennent un PDF ou une page depuis leur carte ou depuis un texte lu (*Exporter
 puis les parties vers lesquelles ils renvoient, chaque lien suivi du numéro de sa partie dans le document (voir [Les
 textes d'une base](#les-textes-dune-base)). L'Échiquier de l'espace Moteurs garde ses propres exports (*Copier le
 PGN*, *Enregistrer la partie en PGN…*).
+
+### Feuilles d'exercices et feuilles de partie
+<!-- en: worksheets-and-score-sheets be47e50b -->
+
+Une **feuille d'exercices** imprime quatre, six, neuf ou douze positions par page, avec un titre, une ligne pour le nom
+et la date, et deux lignes pour répondre. *Feuille d'exercices…* se trouve sur une collection d'exercices et sur *Mes
+erreurs* (voir [Collections d'exercices](#collections-dexercices) et [Vos erreurs en
+exercices](#vos-erreurs-en-exercices)), et *Feuille d'exercices*, parmi les formats de la feuille Export, prend les
+diagrammes marqués d'une partie ou les parties du filtre. *Choisir…* garde ou écarte chaque position (un clic, ou
+Espace). Elles viennent telles quelles, les plus faciles d'abord, ou mélangées : *Mélanger de nouveau* donne une autre
+feuille des mêmes positions, pour un second groupe.
+
+Les solutions sont sur une page à part à la fin, à garder ou à donner plus tard ; ou en code QR à côté de chaque
+position, qui contient la solution elle-même (un téléphone l'affiche sans Internet) ; ou pas données. Les positions sans
+solution sont comptées, avec *Les écarter*.
+
+*Diagramme, PNG ou SVG* enregistre aussi plusieurs diagrammes d'un coup : les diagrammes marqués d'une partie, un tous
+les quelques coups, ou les parties du filtre à la position trouvée. Un nouveau dossier reçoit les images, numérotées
+dans l'ordre, et rien n'est écrasé ; ou bien *Un seul PDF, six par page…*.
+
+**Feuilles de partie** : *Feuilles de partie…* au-dessus du tableau croisé d'un tournoi les imprime avec les noms d'une
+ronde, ou remplies avec les coups joués ; Ctrl+K *Feuilles de partie vierges…* en imprime de vides. Deux sur une page
+A4, à couper, ou une seule ; 40, 60 coups ou plus par feuille, une colonne pour le temps si vous le voulez. Une partie
+plus longue que sa feuille continue sur une seconde.
+
+### Mise en page, Word et codes QR
+<!-- en: page-layout-word-and-qr-codes f01a17f4 -->
+
+*Mise en page*, parmi les réglages d'un PDF, propose *Normale*, *Dense* et *Gros caractères*. *Changer…* règle le
+papier, la police (Inter, ou Source Serif, à empattements), la taille du texte, les marges, 10 mm de plus au bord
+intérieur pour relier, un en-tête à vous sur chaque page et les numéros de page ; *Garder cette mise en page sous un
+nom…* ajoute la vôtre aux autres (un clic droit la retire). Chaque type de document, une partie, un répertoire, une
+feuille d'exercices, garde la sienne.
+
+Un répertoire s'imprime en variantes ou **en tableau** : une ligne par variante, une colonne par coup, un coup déjà
+donné plus haut n'étant pas répété ; un tableau par branche, ou un seul, avec vos notes dans la dernière colonne si vous
+le voulez.
+
+**Texte et Word** donne une partie à un document à vous :
+
+- *Enregistrer le document Word…* écrit un `.docx`, que LibreOffice, Pages et Google Docs ouvrent aussi : les en-têtes,
+  les coups, les commentaires, et des diagrammes aux moments clés. Ses styles ont un nom : changez *Échecs coups* dans
+  le document et toute la partie suit. Enregistré en `.txt`, il n'a que le texte ;
+- *Copier avec la mise en forme* met la même chose dans le presse-papiers, à coller dans un document déjà ouvert (sous
+  Windows et Linux) ;
+- *Copier le texte* : le texte seul, pour un message.
+
+Les pièces s'écrivent avec vos lettres, les lettres anglaises, ou en figurines.
+
+**Un code QR**, à côté d'un diagramme (*de la position* ou *de la partie*), ou imprimé avec une partie : un téléphone
+l'ouvre sur l'échiquier de lichess.org. Le créer n'envoie rien : les coups sont dans l'adresse, sans les noms ni les
+commentaires, et Lichess les voit quand quelqu'un scanne le code. Une longue partie donne un code fin : imprimez-le sur
+5 cm de large au moins, ou prenez celui de la position. Une partie qui ne commence pas à la position habituelle n'a que
+celui de la position.
+
+### Une partie en vidéo
+<!-- en: a-game-as-a-video 856cb9c6 -->
+
+*Vidéo, MP4*, dans le format *GIF ou vidéo*, filme l'échiquier avec les joueurs, le coup, son commentaire et les coups
+d'avant. L'image est large, carrée, ou en hauteur pour un téléphone, de 720p à 2160p. Le curseur sous l'aperçu parcourt
+les coups.
+
+Un coup reste le temps réglé, plus longtemps quand il a un commentaire, le temps de le lire ; ou la partie garde son
+propre rythme, d'après ses pendules, en cinq minutes au plus. Les commentaires, les flèches, le dernier coup, la barre
+d'évaluation et un titre se cochent. La vidéo est muette, sauf si vous demandez les sons des coups, ou les coups
+annoncés à voix haute quand la voix de votre langue est là.
+
+L'échiquier peut être celui en 3D, vu comme la page Échiquier le montre : immobile, ou avec la caméra qui tourne
+lentement autour de lui. Dans ce second cas, chaque image est redessinée par la carte graphique, et cela prend de
+nombreuses minutes.
+
+La vidéo est fabriquée sur votre ordinateur, en arrière-plan : vous pouvez fermer la feuille, et elle attend tant qu'un
+tournoi se joue ici. Annulée, elle ne laisse aucun fichier.
 
 ## Bases
 <!-- en: databases e5980ed0 -->

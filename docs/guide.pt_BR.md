@@ -228,14 +228,20 @@ recente, a página Torneios avisa, com *Página de download* (a página da vers�
 GitHub inacessível) só é registrada no log.
 
 ### Relatar um problema
-<!-- en: reporting-a-problem 3e4e5989 -->
+<!-- en: reporting-a-problem 9ce2c705 -->
 
-*Relatar um problema…* (em **Preferências**, na página **Log**, na paleta de comandos e na mensagem de uma falha ao
-iniciar) abre uma nova issue no GitHub, no navegador, a partir do formulário de relatório de bug, já preenchida com a
-versão, o sistema (sistema operacional, processador, memória, placa de vídeo e driver) e as últimas linhas do log.
-Leia antes de enviar, remova o que você não quer mostrar (caminhos, nomes de engines) e diga o que você fez, o que
-esperava e o que aconteceu. O programa não envia nada por conta própria. As ideias vão para o mesmo lugar: *New
-issue*, *Idea*.
+*Relatar um problema…* (em **Preferências**, na página **Log**, na paleta de comandos) mostra o que iria antes que
+qualquer coisa vá: a versão, o sistema (sistema operacional, processador, memória, placa de vídeo e driver) e as últimas
+linhas do log, cada um para marcar ou não, e uma imagem da janela como estava quando você pediu. A imagem fica de fora
+enquanto você não disser *Sim*: arraste para uma seta, um círculo, uma parte a esconder ou a parte a manter, clique para
+uma palavra; o que é escondido não está mais na imagem, e não sob um retângulo que se pudesse levantar, e Ctrl+Z desfaz
+a última marca.
+
+*Abrir o relato no GitHub* abre uma nova issue no navegador, a partir do formulário de relatório de bug, já preenchida.
+O GitHub não aceita imagem de um programa: ela está na área de transferência, e você a cola no texto (Ctrl+V). Leia o
+relato antes de enviar, remova o que você não quer mostrar (caminhos, nomes de engines) e diga o que você fez, o que
+esperava e o que aconteceu. O programa não envia nada por conta própria. A mensagem de uma falha ao iniciar abre o mesmo
+formulário, sem imagem. As ideias vão para o mesmo lugar: *New issue*, *Idea*.
 
 ### Tamanho e posição da janela
 <!-- en: window-size-and-place 892d41c4 -->
@@ -2720,7 +2726,7 @@ bloqueados enquanto uma das suas partidas é jogada no Lichess, e ocultos durant
 fim dela.
 
 ### Exportar e imprimir
-<!-- en: exporting-and-printing 96d7943a -->
+<!-- en: exporting-and-printing c7485950 -->
 
 *Exportar…* sob o Tabuleiro de estudo, ao lado de *Copiar FEN* e *lichess.org…*, abre a tela Exportar no lugar da
 página; Esc volta a ela. Os formatos dela são chips no alto, com o escolhido da última vez já escolhido
@@ -2750,11 +2756,16 @@ para o Lichess](#posições-e-partidas-para-o-lichess)).
   pixels de largura, ou o dobro para uma tela densa; o SVG não tem tamanho e é desenhado nítido em qualquer um.
   *Copiar a imagem*, ou <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> de qualquer lugar da página Tabuleiro (e
   *Copiar o diagrama* na paleta de comandos), põe o PNG na área de transferência, para uma mensagem ou um documento.
-- **GIF animado**: a partida nas cores do aplicativo, de um lance a outro (*Só de … a …* para um trecho), um quadro por
-  lance na velocidade escolhida, o último mantido por mais tempo; os nomes dos jogadores e o resultado numa faixa, o
-  lance sob o tabuleiro, o último lance marcado e as setas da partida, conforme marcado. Ele é feito em segundo plano,
-  com o progresso e *Cancelar*, e o peso dele é estimado antes: acima de 2 MB, a tela diz que ele é pesado para uma
-  mensagem ou um fórum, e oferece um trecho ou um tamanho menor.
+- **GIF ou vídeo**. O GIF, curto, para uma mensagem ou um fórum: a partida nas cores do aplicativo, de um lance a outro
+  (*Só de … a …* para um trecho), um quadro por lance na velocidade escolhida, o último mantido por mais tempo; os nomes
+  dos jogadores e o resultado numa faixa, o lance sob o tabuleiro, o último lance marcado e as setas da partida,
+  conforme marcado. Ele é feito em segundo plano, com o progresso e *Cancelar*, e o peso dele é estimado antes: acima de
+  2 MB, a tela diz que ele é pesado para uma mensagem ou um fórum, e oferece um trecho ou um tamanho menor. O vídeo, um
+  MP4: veja [Uma partida em vídeo](#uma-partida-em-vídeo).
+- **Folha de exercícios**: posições para resolver, no papel (veja [Folhas de exercícios e
+  planilhas](#folhas-de-exercícios-e-planilhas)).
+- **Texto e Word**: a partida para um documento seu (veja [Layout da página, Word e códigos
+  QR](#layout-da-página-word-e-códigos-qr)).
 - **Impressão · PDF**: um PDF feito pelo RookStudio, igual em todos os sistemas, e a pré-visualização é a página exata.
   *Abrir para imprimir* (Enter, <kbd>Ctrl</kbd>+<kbd>P</kbd>) o entrega ao leitor do sistema, que imprime; *Salvar o
   PDF…* o guarda onde você escolher. O papel é A4 ou Letter, como o idioma e o país do sistema indicam, ou como
@@ -2763,8 +2774,8 @@ para o Lichess](#posições-e-partidas-para-o-lichess)).
   casas (ou `[#]`, ou um diagrama marcado com Ctrl+D), a cada 10 lances, ou nenhum; os comentários do assistente e as
   avaliações ao lado dos lances quando marcados; as imagens dos comentários sob eles; um comentário escrito em vários
   idiomas no idioma da interface ou em todos eles (*Comentários em*). O texto dele pode ser selecionado e copiado: as
-  fontes estão embutidas, Inter, e a fonte chinesa do sistema quando a página tem caracteres chineses. Quando o sistema
-  não tem leitor de arquivos PDF, o PDF é salvo e a pasta dele se abre.
+  fontes estão embutidas, Inter ou Source Serif, e a fonte chinesa do sistema quando a página tem caracteres chineses.
+  Quando o sistema não tem leitor de arquivos PDF, o PDF é salvo e a pasta dele se abre.
 - **PGN**, da página Bases: a partida escolhida ou as partidas do filtro. *Escrever os nomes nas partidas* (desligado no
   início, com as partidas como foram lidas) escreve Brancas e Pretas como a tabela de nomes da base os tem (veja [Nomes
   dos jogadores](#nomes-dos-jogadores)), com os ids FIDE e os títulos dos jogadores quando ela os conhece; a própria
@@ -2790,6 +2801,75 @@ página a partir do cartão deles ou de um texto em leitura (*Exportar…*, *Imp
 partidas a que eles levam, cada link seguido do número da partida dele no documento (veja [Os textos de uma
 base](#os-textos-de-uma-base)). O Tabuleiro dos engines mantém as próprias exportações
 (*Copiar PGN*, *Salvar a partida em PGN…*).
+
+### Folhas de exercícios e planilhas
+<!-- en: worksheets-and-score-sheets be47e50b -->
+
+Uma **folha de exercícios** imprime quatro, seis, nove ou doze posições por página, com um título, uma linha para o nome
+e a data, e duas linhas para responder. *Folha de exercícios…* está em uma coleção de exercícios e em *Meus erros* (veja
+[Coleções de exercícios](#coleções-de-exercícios) e [Seus erros como exercícios](#seus-erros-como-exercícios)), e *Folha
+de exercícios*, entre os formatos da tela Exportar, usa os diagramas marcados de uma partida ou as partidas do filtro.
+*Escolher…* mantém ou deixa de fora cada posição (um clique, ou Espaço). Elas vêm como estão, as mais fáceis primeiro,
+ou embaralhadas: *Embaralhar de novo* dá outra folha com as mesmas posições, para um segundo grupo.
+
+As soluções ficam em uma página à parte no fim, para guardar ou entregar mais tarde; ou em um código QR ao lado de cada
+posição, que contém a própria solução (um celular a mostra sem Internet); ou não são dadas. As posições sem solução são
+contadas, com *Deixá-las de fora*.
+
+*Diagrama, PNG ou SVG* também salva vários diagramas de uma vez: os diagramas marcados de uma partida, um a cada poucos
+lances, ou as partidas do filtro na posição encontrada. Uma pasta nova recebe as imagens, numeradas em ordem, e nada é
+sobrescrito; ou então *Um só PDF, seis por página…*.
+
+**Planilhas**: *Planilhas…* acima da tabela cruzada de um torneio as imprime com os nomes de uma rodada, ou preenchidas
+com os lances jogados; Ctrl+K *Planilhas em branco…* as imprime vazias. Duas em uma página A4, para cortar, ou uma; 40,
+60 ou mais lances por planilha, com uma coluna para o tempo se você quiser. Uma partida mais longa que a planilha
+continua em uma segunda.
+
+### Layout da página, Word e códigos QR
+<!-- en: page-layout-word-and-qr-codes f01a17f4 -->
+
+*Layout da página*, entre os ajustes de um PDF, oferece *Normal*, *Denso* e *Letras grandes*. *Alterar…* ajusta o papel,
+a fonte (Inter, ou Source Serif, com serifas), o tamanho do texto, as margens, 10 mm a mais na borda interna para
+encadernar, um cabeçalho seu em cada página e os números de página; *Guardar este layout com um nome…* acrescenta o seu
+aos outros (um clique direito o remove). Cada tipo de documento, uma partida, um repertório, uma folha de exercícios,
+guarda o seu.
+
+Um repertório é impresso em variantes ou **em tabela**: uma linha por variante, uma coluna por lance, sem repetir um
+lance já dado acima; uma tabela para cada ramo, ou uma só, com suas notas na última coluna se você quiser.
+
+**Texto e Word** leva uma partida a um documento seu:
+
+- *Salvar o documento do Word…* grava um `.docx`, que LibreOffice, Pages e Google Docs também abrem: os cabeçalhos, os
+  lances, os comentários e diagramas nos momentos-chave. Seus estilos têm nome: mude *Xadrez lances* no documento e a
+  partida inteira acompanha. Salvo como `.txt`, tem só o texto;
+- *Copiar com a formatação* põe a mesma coisa na área de transferência, para colar em um documento já aberto (no Windows
+  e no Linux);
+- *Copiar o texto*: só o texto, para uma mensagem.
+
+As peças são escritas com suas letras, com as inglesas ou como figurinas.
+
+**Um código QR**, ao lado de um diagrama (*da posição* ou *da partida*), ou impresso com uma partida: um celular a abre
+no tabuleiro do lichess.org. Criá-lo não envia nada: os lances estão no endereço, sem os nomes nem os comentários, e o
+Lichess os vê quando alguém lê o código. Uma partida longa dá um código fino: imprima-o com pelo menos 5 cm de largura,
+ou use o da posição. Uma partida que não começa da posição habitual só tem o da posição.
+
+### Uma partida em vídeo
+<!-- en: a-game-as-a-video 856cb9c6 -->
+
+*Vídeo, MP4*, no formato *GIF ou vídeo*, filma o tabuleiro com os jogadores, o lance, seu comentário e os lances
+anteriores. A imagem é larga, quadrada, ou vertical para um celular, de 720p a 2160p. O controle sob a pré-visualização
+percorre os lances.
+
+Um lance fica o tempo definido, mais quando tem um comentário, o necessário para lê-lo; ou a partida mantém o próprio
+ritmo, pelos relógios, em no máximo cinco minutos. Os comentários, as setas, o último lance, a barra de avaliação e um
+título são marcados. O vídeo é mudo, a menos que você peça os sons dos lances, ou os lances ditos em voz alta quando a
+voz do seu idioma está presente.
+
+O tabuleiro pode ser o 3D, visto como a página Tabuleiro o mostra: parado, ou com a câmera girando devagar em torno
+dele. No segundo caso, cada imagem é redesenhada pela placa de vídeo, e isso leva muitos minutos.
+
+O vídeo é feito no seu computador, em segundo plano: você pode fechar a tela, e ele espera enquanto um torneio é jogado
+aqui. Cancelado, não deixa nenhum arquivo.
 
 ## Bases de dados
 <!-- en: databases e5980ed0 -->

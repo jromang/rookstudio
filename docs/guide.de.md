@@ -244,14 +244,20 @@ Turniere es Ihnen, mit *Download-Seite* (die Seite der Version auf GitHub, im Br
 (kein Netz, GitHub nicht erreichbar) wird nur ins Protokoll geschrieben.
 
 ### Ein Problem melden
-<!-- en: reporting-a-problem 3e4e5989 -->
+<!-- en: reporting-a-problem 9ce2c705 -->
 
-*Problem melden…* (in den **Einstellungen**, auf der Seite **Protokoll**, in der Befehlspalette und in der Meldung eines
-Fehlschlags beim Start) öffnet im Browser ein neues Issue auf GitHub, aus dem Formular für Fehlerberichte, schon
-ausgefüllt mit der Version, dem System (Betriebssystem, Prozessor, Speicher, Grafikkarte und Treiber) und den letzten
-Zeilen des Protokolls. Lesen Sie es vor dem Absenden, entfernen Sie, was Sie nicht zeigen wollen (Pfade, Engine-Namen),
-und schreiben Sie, was Sie getan haben, was Sie erwartet haben und was passiert ist. Das Programm selbst sendet nichts.
-Ideen gehören an denselben Ort: *New issue*, *Idea*.
+*Problem melden…* (in den **Einstellungen**, auf der Seite **Protokoll**, in der Befehlspalette) zeigt, was mitginge,
+bevor irgendetwas geht: die Version, das System (Betriebssystem, Prozessor, Speicher, Grafikkarte und Treiber) und die
+letzten Zeilen des Protokolls, jeweils zum Anhaken, und ein Bild des Fensters, wie es war, als Sie die Meldung öffneten.
+Das Bild bleibt außen vor, solange Sie nicht *Ja* sagen: Ziehen Sie für einen Pfeil, einen Kreis, einen zu verdeckenden
+oder den zu behaltenden Teil, klicken Sie für ein Wort; was verdeckt ist, ist nicht mehr im Bild, also nicht nur unter
+einem Rechteck, das sich abheben ließe, und Strg+Z nimmt die letzte Markierung zurück.
+
+*Den Bericht auf GitHub öffnen* öffnet im Browser ein neues Issue aus dem Formular für Fehlerberichte, schon ausgefüllt.
+GitHub nimmt kein Bild von einem Programm an: Es ist in der Zwischenablage, und Sie fügen es in den Text ein (Strg+V).
+Lesen Sie den Bericht vor dem Absenden, entfernen Sie, was Sie nicht zeigen wollen (Pfade, Engine-Namen), und schreiben
+Sie, was Sie getan haben, was Sie erwartet haben und was passiert ist. Das Programm selbst sendet nichts. Die Meldung
+eines Fehlschlags beim Start öffnet dasselbe Formular, ohne Bild. Ideen gehören an denselben Ort: *New issue*, *Idea*.
 
 ### Größe und Lage des Fensters
 <!-- en: window-size-and-place 892d41c4 -->
@@ -2861,7 +2867,7 @@ Datenbanken und die Fakten belegen. Beides ist gesperrt, solange eine Ihrer Part
 während einer Partie gegen eine Engine bis zu ihrem Ende ausgeblendet.
 
 ### Exportieren und drucken
-<!-- en: exporting-and-printing 96d7943a -->
+<!-- en: exporting-and-printing c7485950 -->
 
 *Exportieren…* unter dem Brett fürs Studium, neben *FEN kopieren* und *lichess.org…*, öffnet anstelle der Seite den
 Bereich Exportieren; Esc geht zurück zur Seite. Seine Formate sind Chips oben, das zuletzt gewählte schon gewählt
@@ -2894,23 +2900,28 @@ Festplatte: Nichts wird irgendwohin gesendet (eine Partie auf lichess.org zu tei
   Größe und wird in jeder scharf gezeichnet. *Bild kopieren* oder <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>C</kbd>
   überall auf der Seite Brett (und *Diagramm kopieren* in der Befehlspalette) legt das PNG in die Zwischenablage, für
   eine Nachricht oder ein Dokument.
-- **Animiertes GIF**: die Partie in den Farben der App, von einem Zug zu einem anderen (*Nur von … bis …* für einen
-  Ausschnitt), ein Bild pro Zug in der gewählten Geschwindigkeit, das letzte länger gehalten; die Namen der Spieler und
-  das Ergebnis in einem Banner, der Zug unter dem Brett, der letzte Zug markiert und die Pfeile der Partie, wie
-  angehakt. Es wird im Hintergrund erstellt, mit seinem Fortschritt und *Abbrechen*, und sein Gewicht vorher
-  geschätzt: Über 2 MB sagt der Bereich, dass es für eine Nachricht oder ein Forum groß ist, und bietet einen
-  Ausschnitt oder eine kleinere Größe an.
+- **GIF oder Video**. Das GIF, kurz, für eine Nachricht oder ein Forum: die Partie in den Farben der App, von einem Zug
+  zu einem anderen (*Nur von … bis …* für einen Ausschnitt), ein Bild pro Zug in der gewählten Geschwindigkeit, das
+  letzte länger gehalten; die Namen der Spieler und das Ergebnis in einem Banner, der Zug unter dem Brett, der letzte
+  Zug markiert und die Pfeile der Partie, wie angehakt. Es wird im Hintergrund erstellt, mit seinem Fortschritt und
+  *Abbrechen*, und sein Gewicht vorher geschätzt: Über 2 MB sagt der Bereich, dass es für eine Nachricht oder ein Forum
+  groß ist, und bietet einen Ausschnitt oder eine kleinere Größe an. Das Video, ein MP4: siehe [Eine Partie als
+  Video](#eine-partie-als-video).
+- **Übungsblatt**: Stellungen zum Lösen, auf Papier (siehe [Übungsblätter und
+  Partieformulare](#übungsblätter-und-partieformulare)).
+- **Text und Word**: die Partie für ein eigenes Dokument (siehe [Seitenlayout, Word und
+  QR-Codes](#seitenlayout-word-und-qr-codes)).
 - **Drucken · PDF**: ein von RookStudio erstelltes PDF, gleich auf jedem System, seine Vorschau die genaue Seite. *Zum
   Drucken öffnen* (Enter, <kbd>Strg</kbd>+<kbd>P</kbd>) übergibt es dem Anzeigeprogramm des Systems, das druckt; *PDF
   speichern…* bewahrt es dort auf, wo Sie wollen. Das Papier ist A4 oder Letter, wie es Sprache und Land des Systems
   vorsehen, oder wie gewählt. Eine Partie wird in einer oder zwei Spalten gedruckt, ihre Kopfdaten oben auf der Seite,
   mit Diagrammen bei ihren Schlüsselmomenten (den Fehlern der Auswertung, sonst den mit !!, ??, ? und ! markierten
-  Zügen), bei jedem Kommentar mit Pfeilen oder Feldern (oder `[#]` oder einem mit Strg+D markierten Diagramm), alle
-  10 Züge oder keinen; die Kommentare des Assistenten und die Bewertungen neben den Zügen, wenn angehakt; die Bilder der
+  Zügen), bei jedem Kommentar mit Pfeilen oder Feldern (oder `[#]` oder einem mit Strg+D markierten Diagramm), alle 10
+  Züge oder keinen; die Kommentare des Assistenten und die Bewertungen neben den Zügen, wenn angehakt; die Bilder der
   Kommentare darunter; ein in mehreren Sprachen geschriebener Kommentar in der Sprache der Oberfläche oder in allen
-  (*Sprache der Kommentare*). Der Text lässt sich markieren und kopieren: Die
-  Schriften sind eingebettet, Inter und die chinesische Schrift des Systems, wenn die Seite chinesische Zeichen hat. Hat
-  das System kein Anzeigeprogramm für PDF-Dateien, wird das PDF gespeichert, und sein Ordner öffnet sich.
+  (*Sprache der Kommentare*). Der Text lässt sich markieren und kopieren: Die Schriften sind eingebettet, Inter oder
+  Source Serif und die chinesische Schrift des Systems, wenn die Seite chinesische Zeichen hat. Hat das System kein
+  Anzeigeprogramm für PDF-Dateien, wird das PDF gespeichert, und sein Ordner öffnet sich.
 - **PGN**, von der Seite Datenbanken aus: die gewählte Partie oder die Partien des Filters. *Die Namen in die Partien
   schreiben* (zu Beginn aus, die Partien wie gelesen) schreibt Weiß und Schwarz so, wie die Namenstabelle der
   Datenbank sie hat (siehe [Spielernamen](#spielernamen)), mit den FIDE-IDs und Titeln der Spieler, wenn sie sie kennt;
@@ -2936,6 +2947,77 @@ werden von ihrer Karte oder von einem gelesenen Text aus zu einem PDF oder einer
 zuerst die Texte, dann die Partien, auf die sie verweisen, auf jeden Link folgt die Nummer seiner Partie im Dokument
 (siehe [Die Texte einer Datenbank](#die-texte-einer-datenbank)). Das Brett des Bereichs Engines behält seine eigenen
 Exporte (*PGN kopieren*, *Partie als PGN speichern…*).
+
+### Übungsblätter und Partieformulare
+<!-- en: worksheets-and-score-sheets be47e50b -->
+
+Ein **Übungsblatt** druckt vier, sechs, neun oder zwölf Stellungen je Seite, mit einem Titel, einer Zeile für Name und
+Datum und zwei Zeilen für die Antwort. *Übungsblatt…* gibt es bei einer Sammlung von Übungen und bei *Meine Fehler*
+(siehe [Übungssammlungen](#übungssammlungen) und [Ihre Fehler als Übungen](#ihre-fehler-als-übungen)), und *Übungsblatt*
+unter den Formaten des Bereichs Exportieren nimmt die markierten Diagramme einer Partie oder die Partien des Filters.
+*Wählen…* behält jede Stellung oder lässt sie weg (ein Klick oder die Leertaste). Sie kommen unverändert, die
+leichtesten zuerst oder gemischt: *Neu mischen* gibt ein anderes Blatt mit denselben Stellungen, für eine zweite Gruppe.
+
+Die Lösungen stehen auf einer eigenen Seite am Ende, zum Behalten oder zum späteren Austeilen; oder als QR-Code neben
+jeder Stellung, der die Lösung selbst enthält (ein Handy zeigt sie ohne Internet); oder sie werden nicht angegeben.
+Stellungen ohne Lösung werden gezählt, mit *Weglassen*.
+
+*Diagramm, PNG oder SVG* speichert auch mehrere Diagramme auf einmal: die markierten Diagramme einer Partie, eines alle
+paar Züge oder die Partien des Filters in der gefundenen Stellung. Ein neuer Ordner nimmt die Bilder auf, der Reihe nach
+nummeriert, und nichts wird überschrieben; oder *Ein PDF davon, sechs je Seite…*.
+
+**Partieformulare**: *Partieformulare…* über der Kreuztabelle eines Turniers druckt sie mit den Namen einer Runde oder
+mit den gespielten Zügen; Strg+K *Leere Partieformulare…* druckt leere. Zwei auf einer A4-Seite, zum Schneiden, oder
+eines; 40, 60 oder mehr Züge je Blatt, auf Wunsch eine Spalte für die Zeit. Eine Partie, die länger ist als ihr Blatt,
+geht auf einem zweiten weiter.
+
+### Seitenlayout, Word und QR-Codes
+<!-- en: page-layout-word-and-qr-codes f01a17f4 -->
+
+*Seitenlayout*, unter den Einstellungen eines PDFs, bietet *Normal*, *Kompakt* und *Großdruck*. *Ändern…* stellt das
+Papier ein, die Schrift (Inter oder Source Serif, eine Schrift mit Serifen), die Textgröße, die Ränder, 10 mm mehr am
+Innenrand zum Binden, eine eigene Kopfzeile auf jeder Seite und die Seitenzahlen; *Dieses Layout unter einem Namen
+behalten…* fügt Ihres den anderen hinzu (ein Rechtsklick entfernt es). Jede Art von Dokument, eine Partie, ein
+Repertoire, ein Übungsblatt, behält das eigene.
+
+Ein Repertoire wird in Varianten oder **als Tabelle** gedruckt: eine Zeile je Variante, eine Spalte je Zug, ein weiter
+oben schon genannter Zug wird nicht wiederholt; eine Tabelle je Zweig oder eine einzige, auf Wunsch mit Ihren Notizen in
+der letzten Spalte.
+
+**Text und Word** gibt eine Partie an ein eigenes Dokument:
+
+- *Word-Dokument speichern…* schreibt eine `.docx`, die auch LibreOffice, Pages und Google Docs öffnen: die Kopfdaten,
+  die Züge, die Kommentare und Diagramme bei den Schlüsselmomenten. Ihre Formatvorlagen haben Namen: Ändern Sie *Schach
+  Züge* im Dokument, und die ganze Partie folgt. Als `.txt` gespeichert, bleibt nur der Text;
+- *Mit Formatierung kopieren* legt dasselbe in die Zwischenablage, zum Einfügen in ein schon offenes Dokument (unter
+  Windows und Linux);
+- *Text kopieren*: nur der Text, für eine Nachricht.
+
+Die Figuren werden mit Ihren Buchstaben, den englischen oder als Figurinen geschrieben.
+
+**Ein QR-Code**, neben einem Diagramm (*der Stellung* oder *der Partie*) oder mit einer Partie gedruckt: Ein Handy
+öffnet sie auf dem Brett von lichess.org. Beim Erstellen wird nichts gesendet: Die Züge stehen in der Adresse, ohne
+Namen und Kommentare, und Lichess sieht sie, wenn jemand den Code scannt. Eine lange Partie ergibt einen feinen Code:
+Drucken Sie ihn mindestens 5 cm breit oder nehmen Sie den der Stellung. Eine Partie, die nicht aus der üblichen
+Grundstellung beginnt, hat nur den der Stellung.
+
+### Eine Partie als Video
+<!-- en: a-game-as-a-video 856cb9c6 -->
+
+*Video, MP4*, im Format *GIF oder Video*, filmt das Brett mit den Spielern, dem Zug, seinem Kommentar und den Zügen
+davor. Das Bild ist breit, quadratisch oder hoch, für ein Handy, von 720p bis 2160p. Der Regler unter der Vorschau geht
+durch die Züge.
+
+Ein Zug bleibt die eingestellte Zeit, länger bei einem Kommentar, so lange, wie man zum Lesen braucht; oder die Partie
+behält ihren eigenen Rhythmus nach ihren Uhren, in höchstens fünf Minuten. Die Kommentare, die Pfeile, der letzte Zug,
+der Bewertungsbalken und ein Titelbild werden angehakt. Das Video ist stumm, es sei denn, Sie wünschen die Geräusche der
+Züge oder die Züge gesprochen, wenn die Stimme Ihrer Sprache da ist.
+
+Das Brett kann das 3D-Brett sein, so wie es auf der Brettseite zu sehen ist: still, oder mit der Kamera, die sich
+langsam darum dreht. Im zweiten Fall wird jedes Bild von der Grafikkarte neu gezeichnet, und das dauert viele Minuten.
+
+Das Video entsteht auf Ihrem Computer, im Hintergrund: Sie können den Bereich schließen, und es wartet, solange hier ein
+Turnier läuft. Abgebrochen, hinterlässt es keine Datei.
 
 ## Datenbanken
 <!-- en: databases e5980ed0 -->

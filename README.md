@@ -268,9 +268,11 @@ and checked against the review's facts](docs/screenshots/study-review.png)
 - FIDE's rating list browsed in place (a federation, women, juniors, seniors, the biggest rises), a player's FIDE
   rating month by month and their photo, asked of Lichess only when you click.
 - Export: a page of HTML in one file, which replays the game offline, on a phone too; a diagram in PNG or SVG
-  (Ctrl+Shift+C copies it); an animated GIF; a PDF made by RookStudio, its text selectable, to print; a PGN with the
-  players' names as the database's table of names writes them. Repertoires, dossiers, reports and crosstables print
-  too.
+  (Ctrl+Shift+C copies it), several at once too; an animated GIF, or a video with the board flat or in 3D; a PDF made by
+  RookStudio, its text selectable, with a page layout of yours; a Word document; a PGN with the players' names as the
+  database's table of names writes them. Repertoires, dossiers, reports and crosstables print too.
+- Worksheets of exercises, their solutions on a page of their own or as QR codes; a tournament's score sheets; a QR code
+  that opens a position or a game on lichess.org's board.
 
 | The opening report of the Italian Game after 3.Bc4 | The crosstable of a Swiss tournament, its tie-breaks and what is wrong with its data |
 |---|---|
@@ -418,7 +420,8 @@ troubleshooting and a glossary. It is built into the program, in every language 
 version that runs: F1 opens it beside the page, at the section of what is under the mouse, with its contents, a search
 and links between sections. Tooltips tell what a control does, and a problem the program reports names the engine, the
 file or the resource, with its fix in place. *Report a problem…* opens a new issue in the browser, filled with the
-version, the system and the end of the log, to read and complete before sending it.
+version, the system and the end of the log, to read and complete before sending it; a picture of the window, on which
+you draw or hide a part, can go with it.
 
 | The guide beside the page, F1 at the section of what is under the mouse | In every language of the interface |
 |---|---|
@@ -507,8 +510,9 @@ cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
-The videos beside a game, a lesson's recorded voice and the moves said aloud need FFmpeg (reduced to decoding),
-dav1d and libopus, built from their release sources when `FCG_VIDEO` is on (the default): that takes GNU make, and
+The videos beside a game, a game exported as a video, a lesson's recorded voice and the moves said aloud need FFmpeg
+(reduced to what they use), dav1d, libopus and OpenH264, built from their release sources when `FCG_VIDEO` is on (the
+default): that takes GNU make, and
 nasm, meson and pkg-config for the x86 assembly, AV1 and the lessons' voice. Configure says which is missing and what it
 leaves out without it; without GNU make it builds without them all, as `-DFCG_VIDEO=OFF` does, and the program then
 says what is unavailable (`-DFCG_VIDEO_REQUIRED=ON`, the CI's, makes a missing make an error instead).
@@ -581,8 +585,10 @@ RookStudio comes in previews, each a step of the plan:
   a takeback), an opponent's strength set by what each engine offers, and long engine libraries easier to browse.
 - Preview 19: a game that goes on when an engine does not stop in time after a takeback, a board resized under the
   mouse, a shown line gone through with the arrows, and a tournament's stop that starts no other game.
+- Preview 20: export (worksheets of exercises, the page layout, Word, QR codes, score sheets, a game as a video), a
+  problem reported with a picture of the window, and Lichess's monthly files imported with their dates.
 
-Next, the Chess space's other batches of features, a preview every few batches: export, the assistant, then events,
+Next, the Chess space's other batches of features, a preview every few batches: the assistant, then events,
 more electronic boards, voice input and the commentary read aloud. Alongside, what testers report; the
 assistant's comments in the six other languages of the interface, which needs phrasebooks for each and a new training of
 its model; more of Lichess (the token's permissions, bookmarks synced both ways, notes on players). Then 1.0, when

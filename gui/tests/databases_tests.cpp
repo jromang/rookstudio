@@ -201,8 +201,10 @@ TEST_CASE("databases: an import in the background, then the database's opening t
     JobGroup jobs;
     DatabaseShelf shelf(jobs, profile);
     const auto index = shelf.create("Test");
-    REQUIRE(shelf.startImport(index, pgnFile(profile, 40)));
-    CHECK_FALSE(shelf.startImport(index, pgnFile(profile, 40)));  // one at a time
+    // Written once: written again while the import reads it, it is empty for a moment.
+    const auto file = pgnFile(profile, 40);
+    REQUIRE(shelf.startImport(index, file));
+    CHECK_FALSE(shelf.startImport(index, file));  // one at a time
     std::optional<study::DatabaseImport> report;
     const auto give_up = std::chrono::steady_clock::now() + std::chrono::seconds(60);
     while (!(report = shelf.finishedImport()) && std::chrono::steady_clock::now() < give_up)

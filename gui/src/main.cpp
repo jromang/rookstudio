@@ -825,10 +825,16 @@ int run(const Args& args, int argc, char** argv) {
             app.frame();
 
             ImGui::Render();
-            if (!shots.empty()) fcg::render::forceDraw();  // a screenshot reads the frame drawn
+            if (!shots.empty() || app.wantsWindowPicture()) fcg::render::forceDraw();  // the frame drawn is read
             int fb_w = 0, fb_h = 0;
             SDL_GetWindowSizeInPixels(window, &fb_w, &fb_h);
             fcg::render::draw(fb_w, fb_h);
+
+            if (app.wantsWindowPicture()) {  // a problem's report (#228)
+                fcg::publish::Image picture;
+                picture.rgba = fcg::render::readWindow(fb_w, fb_h, picture.width, picture.height);
+                app.takeWindowPicture(std::move(picture));
+            }
 
             const double elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count();
 

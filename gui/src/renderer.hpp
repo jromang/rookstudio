@@ -9,6 +9,7 @@
 // One window, so the state is the module's own, as for the OpenGL functions (gl.hpp).
 
 #include <string>
+#include <vector>
 
 #include <SDL3/SDL_video.h>
 #include <imgui.h>
@@ -43,6 +44,8 @@ void present();
 void forceDraw();
 // Saves what draw() drew as a PNG file, between draw() and present().
 bool screenshot(const std::string& file, int fb_width, int fb_height);
+// The same pixels, RGBA, rows from the top; empty when they cannot be read.
+std::vector<unsigned char> readWindow(int fb_width, int fb_height, int& width, int& height);
 
 // The backends, the context or renderer, then the window. Before ImGui::DestroyContext().
 void shutdown();

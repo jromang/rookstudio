@@ -1,7 +1,7 @@
 # The program's "Report a problem…" opens this form with the version, system and log fields filled: their ids are
 # the query parameters it sends (gui/src/report.cpp). Keep them in step.
 name: Bug report
-description: Something in fastchess-gui does not work as it should.
+description: Something in RookStudio does not work as it should.
 labels: ["bug"]
 body:
   - type: markdown
@@ -39,7 +39,7 @@ body:
     attributes:
       label: Version
       description: Settings > Version, or the window title.
-      placeholder: fastchess-gui 0.6.0
+      placeholder: RookStudio 0.7.0-preview.19
     validations:
       required: true
   - type: textarea
@@ -52,7 +52,7 @@ body:
     id: log
     attributes:
       label: Log
-      description: The last lines of the Log page (fastchess-gui.log in the profile folder).
+      description: The last lines of the Log page (rookstudio.log in the profile folder).
       render: text
   - type: textarea
     id: engine_log

@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: User guide
-    url: https://github.com/jromang/fastchess-gui/blob/gui/docs/guide.md
+    url: https://github.com/jromang/rookstudio/blob/main/docs/guide.md
     about: Every page, setting and file of the program, explained. The answer may be there.

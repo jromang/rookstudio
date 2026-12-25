@@ -31,6 +31,7 @@
 #include "report.hpp"
 #include "setup_checks.hpp"
 #include "ui.hpp"
+#include "view_report_problem.hpp"
 
 namespace fcg {
 
@@ -230,14 +231,19 @@ void App::drawShell() {
     }
     // The Export sheet in place of the page it was opened from, over a dossier or a report too (#93); a player's
     // dossier (#90); an opening report (#91).
-    const bool exporting = !views_sheet_.open && export_ && export_->over == page_;
+    // A problem's report, over any page (#228).
+    const bool problem = problem_wait_ > 0 || problem_;
+    if (problem) drawProblem();
+    const bool reporting = problem_ && problem_->shown;
+    const bool exporting = !views_sheet_.open && !reporting && export_ && export_->over == page_;
     if (exporting) drawExport();
-    const bool dossier = !views_sheet_.open && !exporting && dossier_ && dossier_->shown && dossier_->over == page_;
+    const bool dossier =
+        !views_sheet_.open && !reporting && !exporting && dossier_ && dossier_->shown && dossier_->over == page_;
     if (dossier) drawDossier();
-    const bool report = !views_sheet_.open && !exporting && !dossier && opening_report_ && opening_report_->shown &&
-                        opening_report_->over == page_;
+    const bool report = !views_sheet_.open && !reporting && !exporting && !dossier && opening_report_ &&
+                        opening_report_->shown && opening_report_->over == page_;
     if (report) drawOpeningReport();
-    switch (views_sheet_.open || exporting || dossier || report ? Page::Count : page_) {
+    switch (views_sheet_.open || reporting || exporting || dossier || report ? Page::Count : page_) {
         case Page::Home:
             drawHome();
             break;
@@ -1268,28 +1274,14 @@ std::string App::systemReport() const {
     return out;
 }
 
-void App::reportProblem(const std::string& seen) {
-    report::Facts facts;
-    facts.version  = "RookStudio " FCG_VERSION;
-    facts.system   = systemReport();
-    facts.log      = report::lastLines(storage_.root() / "rookstudio.log", 80);
-    facts.seen     = seen;
-    const auto url = report::issueUrl(facts);
-    if (!SDL_OpenURL(url.c_str())) {
-        ImGui::SetClipboardText(url.c_str());
-        Console::instance().add(
-            TR("The browser could not be opened: the address of the new issue is on the clipboard."), true);
-    }
-}
-
 bool App::reportButton(const char* id, bool small, const std::string& seen) {
     ImGui::PushID(id);
     const bool pressed = small ? ImGui::SmallButton(TR("Report a problem…")) : ImGui::Button(TR("Report a problem…"));
     ImGui::PopID();
     if (ImGui::IsItemHovered()) {
-        ImGui::SetTooltip("%s", TR("Opens a new issue on GitHub in the browser, filled with the version, the system, "
-                                   "the graphics driver and the last lines of the log. Read it and complete it before "
-                                   "sending it: the program sends nothing itself."));
+        ImGui::SetTooltip("%s", TR("A picture of the window to mark if you like, the version, the system and the last "
+                                   "lines of the log, then GitHub's page in the browser, where you complete the report "
+                                   "and send it: the program sends nothing itself."));
     }
     if (pressed) reportProblem(seen);
     return pressed;

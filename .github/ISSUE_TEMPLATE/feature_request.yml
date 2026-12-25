@@ -1,5 +1,5 @@
 name: Idea
-description: Something fastchess-gui could do, or do better.
+description: Something RookStudio could do, or do better.
 labels: ["enhancement"]
 body:
   - type: textarea
@@ -21,4 +21,4 @@ body:
     attributes:
       label: Version
       description: Settings > Version, or the window title.
-      placeholder: fastchess-gui 0.6.0
+      placeholder: RookStudio 0.7.0-preview.19

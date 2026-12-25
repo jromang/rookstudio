@@ -384,23 +384,45 @@ void present() {
     }
 }
 
-bool screenshot(const std::string& file, int fb_width, int fb_height) {
+std::vector<unsigned char> readWindow(int fb_width, int fb_height, int& width, int& height) {
+    width = height = 0;
     if (g.path == Path::OpenGL) {
-        if (fb_width <= 0 || fb_height <= 0) return false;
-        std::vector<unsigned char> pixels(static_cast<std::size_t>(fb_width) * fb_height * 4);
+        if (fb_width <= 0 || fb_height <= 0) return {};
+        const auto stride = static_cast<std::size_t>(fb_width) * 4;
+        std::vector<unsigned char> pixels(stride * static_cast<std::size_t>(fb_height));
         gl::fn().PixelStorei(gl::PACK_ALIGNMENT, 1);
         gl::fn().ReadPixels(0, 0, fb_width, fb_height, gl::RGBA, gl::UNSIGNED_BYTE, pixels.data());
-        return savePng(file, fb_width, fb_height, pixels.data(), fb_width * 4, true);  // OpenGL rows go up
+        // OpenGL's rows go up.
+        for (int y = 0; y < fb_height / 2; ++y)
+            std::swap_ranges(
+                pixels.begin() + static_cast<std::ptrdiff_t>(stride * static_cast<std::size_t>(y)),
+                pixels.begin() + static_cast<std::ptrdiff_t>(stride * static_cast<std::size_t>(y + 1)),
+                pixels.begin() + static_cast<std::ptrdiff_t>(stride * static_cast<std::size_t>(fb_height - 1 - y)));
+        width  = fb_width;
+        height = fb_height;
+        return pixels;
     }
-    if (g.path != Path::Sdl) return false;
+    if (g.path != Path::Sdl) return {};
     SDL_Surface* read = SDL_RenderReadPixels(g.renderer, nullptr);
-    if (!read) return false;
+    if (!read) return {};
     SDL_Surface* rgba = SDL_ConvertSurface(read, SDL_PIXELFORMAT_RGBA32);
     SDL_DestroySurface(read);
-    if (!rgba) return false;
-    const bool ok = savePng(file, rgba->w, rgba->h, rgba->pixels, rgba->pitch, false);
+    if (!rgba) return {};
+    std::vector<unsigned char> pixels(static_cast<std::size_t>(rgba->w) * 4 * static_cast<std::size_t>(rgba->h));
+    for (int y = 0; y < rgba->h; ++y)
+        std::memcpy(pixels.data() + static_cast<std::size_t>(y) * rgba->w * 4,
+                    static_cast<const unsigned char*>(rgba->pixels) + static_cast<std::ptrdiff_t>(y) * rgba->pitch,
+                    static_cast<std::size_t>(rgba->w) * 4);
+    width  = rgba->w;
+    height = rgba->h;
     SDL_DestroySurface(rgba);
-    return ok;
+    return pixels;
+}
+
+bool screenshot(const std::string& file, int fb_width, int fb_height) {
+    int width = 0, height = 0;
+    const auto pixels = readWindow(fb_width, fb_height, width, height);
+    return !pixels.empty() && savePng(file, width, height, pixels.data(), width * 4, false);
 }
 
 void shutdown() {

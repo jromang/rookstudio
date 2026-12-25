@@ -3444,6 +3444,9 @@ Each database is searched in the background; the games found are listed with wha
 likeness cannot be asked (no attack on the board, players not known, too few evaluations), the panel says what to
 do. Escape brings the tabs back.
 
+The endgame and the attack are those of the position shown: when another move stays on the board a moment, the
+databases are searched again for it. The panel says how many games were found, and lists the first 200.
+
 ### Fast games from a position
 
 Ctrl+K *Judge the position by fast games* (or an engine's menu in the Analysis tab) shows, in place of the Board's tabs,

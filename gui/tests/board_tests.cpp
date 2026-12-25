@@ -645,6 +645,16 @@ TEST_CASE("board: a score sheet's moves waiting undone and redone with the game,
     CHECK(clocks[1] == 292000);
 }
 
+TEST_CASE("board: the buttons of a bar go on under it, none wider than the room given (#243)") {
+    const std::vector<float> widths{60, 80, 50, 60, 90, 40, 30, 80};
+    CHECK(wrappedRows(widths, 4, 600) == std::vector<int>(8, 0));
+    CHECK(wrappedRows(widths, 4, 518) == std::vector<int>(8, 0));  // exactly their widths and the gaps between
+    CHECK(wrappedRows(widths, 4, 517) == std::vector<int>{0, 0, 0, 0, 0, 0, 0, 1});
+    CHECK(wrappedRows(widths, 4, 200) == std::vector<int>{0, 0, 0, 1, 1, 1, 2, 2});
+    CHECK(wrappedRows(widths, 4, 10) == std::vector<int>{0, 1, 2, 3, 4, 5, 6, 7});  // one a row, never none
+    CHECK(wrappedRows({}, 4, 10).empty());
+}
+
 TEST_CASE("board: the handle beside the board follows the mouse, a pixel at a time (#262)") {
     for (const bool bar : {true, false}) {
         for (const bool outside : {true, false}) {

@@ -3931,7 +3931,7 @@ im Hintergrund wie die anderen Tabs und lässt sich mit ihnen kombinieren („de
 ungleichfarbige Läufer am Ende“); jede gefundene Partie öffnet sich bei der ersten Stellung, die diesen Charakter hat.
 
 ### Partien wie die auf dem Brett
-<!-- en: games-like-the-one-on-the-board 68a40446 -->
+<!-- en: games-like-the-one-on-the-board c653e22d -->
 
 Alt+L auf dem Brett fürs Studium (oder Strg+K *Partien wie diese*) zeigt anstelle seiner Tabs die Partien Ihrer
 Datenbanken, die der auf dem Brett ähneln, nach einer Ähnlichkeit, die mit einem Klick gewählt wird:
@@ -3949,6 +3949,9 @@ Jede Datenbank wird im Hintergrund durchsucht; die gefundenen Partien werden mit
 haben: Ein Klick öffnet eine, *Als Liste öffnen* öffnet sie alle als Liste (Strg+← und Strg+→ von einer zur nächsten),
 jede bei ihrem Moment. Wenn sich nach einer Ähnlichkeit nicht fragen lässt (kein Angriff auf dem Brett, Spieler
 unbekannt, zu wenige Bewertungen), sagt der Bereich, was zu tun ist. Esc holt die Tabs zurück.
+
+Endspiel und Angriff sind die der gezeigten Stellung: Bleibt ein anderer Zug einen Moment auf dem Brett, werden die
+Datenbanken für ihn neu durchsucht. Der Bereich sagt, wie viele Partien gefunden wurden, und listet die ersten 200 auf.
 
 ### Schnelle Partien ab einer Stellung
 <!-- en: fast-games-from-a-position 6fcc936b -->

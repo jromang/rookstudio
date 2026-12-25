@@ -34159,6 +34159,10 @@ msgid "{} game flagged unbalanced when it ended: both engines saw a side far ahe
 msgid_plural "{} games flagged unbalanced when they ended: both engines saw a side far ahead right after the book."
 msgstr[0] "{} 局在结束时被标记为失衡：两个引擎在出库后立即都认为一方大幅领先。"
 
+msgid "{} game found"
+msgid_plural "{} games found"
+msgstr[0] "找到 {} 局对局"
+
 msgid "{} game from an unbalanced opening"
 msgid_plural "{} games from an unbalanced opening"
 msgstr[0] "{} 局来自失衡的开局"
@@ -34419,6 +34423,9 @@ msgstr "同时 {} 局，每局 1 个线程"
 
 msgid "{} games at once, {} engine processes each. A tournament that starts goes first; the Board's analysis (Alt+A) too, the queue goes on after."
 msgstr "同时 {} 局，每局 {} 个引擎进程。开始的锦标赛优先；棋盘的分析（Alt+A）也优先，队列随后继续。"
+
+msgid "{} games found, the first {} listed"
+msgstr "找到 {} 局对局，列出前 {} 局"
 
 msgid "{} games going into “{}”"
 msgstr "{} 局对局正在存入“{}”"

@@ -34578,6 +34578,11 @@ msgid_plural "{} games flagged unbalanced when they ended: both engines saw a si
 msgstr[0] "{} partie signalée déséquilibrée à sa fin : les deux moteurs voyaient un camp nettement devant juste après le livre."
 msgstr[1] "{} parties signalées déséquilibrées à leur fin : les deux moteurs voyaient un camp nettement devant juste après le livre."
 
+msgid "{} game found"
+msgid_plural "{} games found"
+msgstr[0] "{} partie trouvée"
+msgstr[1] "{} parties trouvées"
+
 msgid "{} game from an unbalanced opening"
 msgid_plural "{} games from an unbalanced opening"
 msgstr[0] "{} partie d'une ouverture déséquilibrée"
@@ -34901,6 +34906,9 @@ msgstr "{} parties à la fois, 1 thread chacune"
 
 msgid "{} games at once, {} engine processes each. A tournament that starts goes first; the Board's analysis (Alt+A) too, the queue goes on after."
 msgstr "{} parties à la fois, {} processus de moteur chacune. Un tournoi qui commence passe avant ; l'analyse de l'Échiquier (Alt+A) aussi, la file reprend après."
+
+msgid "{} games found, the first {} listed"
+msgstr "{} parties trouvées, les {} premières listées"
 
 msgid "{} games going into “{}”"
 msgstr "{} parties en cours d'ajout à « {} »"

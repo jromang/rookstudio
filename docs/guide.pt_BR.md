@@ -3741,7 +3741,7 @@ tantos *Lances seguidos*. Ela roda em segundo plano como as outras abas e se com
 das Pretas, bispos de cores opostas no fim"); cada partida encontrada abre na primeira posição que tem esse caráter.
 
 ### Partidas parecidas com a do Tabuleiro
-<!-- en: games-like-the-one-on-the-board 68a40446 -->
+<!-- en: games-like-the-one-on-the-board c653e22d -->
 
 Alt+L no Tabuleiro de estudo (ou Ctrl+K *Partidas parecidas com esta*) mostra, no lugar das abas dele, as partidas das
 suas bases parecidas com a do tabuleiro, por uma semelhança escolhida com um clique:
@@ -3758,6 +3758,9 @@ Cada base é buscada em segundo plano; as partidas encontradas são listadas com
 e *Abri-las como uma lista* abre todas como uma lista (Ctrl+← e Ctrl+→ passam de uma à outra), cada uma no seu
 momento. Quando uma semelhança não pode ser pedida (nenhum ataque no tabuleiro, jogadores desconhecidos, poucas
 avaliações), o painel diz o que fazer. Esc traz as abas de volta.
+
+O final e o ataque são os da posição mostrada: quando outro lance fica um momento no tabuleiro, as bases são buscadas
+de novo para ele. O painel diz quantas partidas foram encontradas e lista as 200 primeiras.
 
 ### Partidas rápidas a partir de uma posição
 <!-- en: fast-games-from-a-position 6fcc936b -->

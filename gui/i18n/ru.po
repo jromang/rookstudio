@@ -34997,6 +34997,12 @@ msgstr[0] "{} партия отмечена как неравная по её о
 msgstr[1] "{} партии отмечены как неравные по их окончании: оба движка видели одну сторону далеко впереди сразу после книги."
 msgstr[2] "{} партий отмечены как неравные по их окончании: оба движка видели одну сторону далеко впереди сразу после книги."
 
+msgid "{} game found"
+msgid_plural "{} games found"
+msgstr[0] "Найдена {} партия"
+msgstr[1] "Найдено {} партии"
+msgstr[2] "Найдено {} партий"
+
 msgid "{} game from an unbalanced opening"
 msgid_plural "{} games from an unbalanced opening"
 msgstr[0] "{} партия из неравного дебюта"
@@ -35383,6 +35389,9 @@ msgstr "Одновременно партий: {}, по 1 потоку на ка
 
 msgid "{} games at once, {} engine processes each. A tournament that starts goes first; the Board's analysis (Alt+A) too, the queue goes on after."
 msgstr "Одновременно партий: {}, процессов движка на каждую: {}. Начавшийся турнир идёт первым, как и анализ Доски (Alt+A); очередь продолжается после."
+
+msgid "{} games found, the first {} listed"
+msgstr "Найдено партий: {}, показаны первые {}"
 
 msgid "{} games going into “{}”"
 msgstr "Партии ({}) добавляются в «{}»"

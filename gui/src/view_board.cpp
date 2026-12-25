@@ -1074,12 +1074,28 @@ void App::boardSlide(const chess::Board& board, BoardDecor& decor) {
 
 bool App::overlaysLocked() const { return liveGameOn() != nullptr || aidsLocked() || onlineShown(); }
 
-void App::drawOverlayBar() {
+std::vector<std::string> App::overlayLabels() {
+    const char* names[] = {TR("Attacked"),     TR("Undefended"), TR("Control"), TR("Mobility"),
+                           TR("Weak squares"), TR("Pawns"),      TR("Path"),    TR("Picked piece")};
+    static_assert(std::size(names) == overlays::LAYERS);
+    std::vector<std::string> out;
+    for (int i = 0; i < overlays::LAYERS; ++i) out.push_back(fmt::format("{} {}##overlay{}", i + 1, names[i], i));
+    return out;
+}
+
+std::vector<int> App::overlayRows(float width) {
+    std::vector<float> widths;
+    for (const auto& label : overlayLabels())
+        widths.push_back(ImGui::CalcTextSize(label.c_str(), nullptr, true).x + ImGui::GetStyle().FramePadding.x * 2);
+    return wrappedRows(widths, px(4), width);
+}
+
+void App::drawOverlayBar(float width) {
     auto& b = board_;
     if (keys::pressed("overlays")) b.overlay_bar = !b.overlay_bar;
     if (!b.overlay_bar) return;
-    const char* names[] = {TR("Attacked"),     TR("Undefended"), TR("Control"), TR("Mobility"),
-                           TR("Weak squares"), TR("Pawns"),      TR("Path"),    TR("Picked piece")};
+    const auto labels   = overlayLabels();
+    const auto rows     = overlayRows(width);  // never wider than the board, which would push the panels (#243)
     const char* tips[]  = {
         TR("The pieces an opponent attacks: orange when defended, red when en prise (undefended, or attacked by a "
            "piece worth less)."),
@@ -1099,14 +1115,14 @@ void App::drawOverlayBar() {
     const bool keys    = keyboard::plain() && !locked && !repairTakesKeys();  // 1 to 4: the repair panel's (#166)
     for (int i = 0; i < overlays::LAYERS; ++i) {
         const unsigned bit = 1u << i;
-        if (i > 0) ImGui::SameLine(0, px(4));
+        const auto n       = static_cast<std::size_t>(i);
+        if (i > 0 && rows[n] == rows[n - 1]) ImGui::SameLine(0, px(4));
         const bool enabled = !locked && (bit != overlays::Verdict || verdict);
         const bool lit     = (on & bit) && enabled;
         ImGui::BeginDisabled(!enabled);
         if (lit) ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
-        const auto label = fmt::format("{} {}##overlay{}", i + 1, names[i], i);
         const bool key   = keys && enabled && ImGui::IsKeyPressed(static_cast<ImGuiKey>(ImGuiKey_1 + i), false);
-        if (ImGui::SmallButton(label.c_str()) || key) on ^= bit;
+        if (ImGui::SmallButton(labels[n].c_str()) || key) on ^= bit;
         if (lit) ImGui::PopStyleColor();
         ImGui::EndDisabled();
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
@@ -1692,13 +1708,22 @@ void App::drawBoardPage() {
                           enginePeriodHeight() + engineRemarkHeight() +  // the opponent's remark under its name (#220)
                           variantReserveHeight() * 2 + variantLineHeight();  // a variant's reserves and rule (#215)
     const float spacing = ImGui::GetStyle().ItemSpacing.x;
-    const BoardRoom room{
+    BoardRoom room{
         .width   = avail.x - spacing - (chessBoard() ? handle + spacing : px(20)),
         .height  = avail.y - under,
         .least   = px(200),
         .bar     = boardShowsBar(),
         .outside = chessBoard() && appearance::current().coordinates == appearance::Coordinates::Outside,
     };
+    // The overlays' bar as wide as the board at most: the rows it then takes, past the one counted above (#243).
+    if (chessBoard() && b.overlay_bar) {
+        for (int rows = 1;;) {
+            const int needed = overlayRows(boardColumnWidth(room, side)).back() + 1;
+            if (needed <= rows) break;
+            room.height -= static_cast<float>(needed - rows) * ImGui::GetTextLineHeightWithSpacing();
+            rows = needed;
+        }
+    }
     const float size = boardSize(room, side);
 
     if (b.editor) {
@@ -2743,7 +2768,8 @@ void App::drawBoardColumn(float size) {
     const chess::Board& shown = line_board ? *line_board : board;
 
     if (chessBoard()) {
-        drawOverlayBar();
+        const bool outside = appearance::current().coordinates == appearance::Coordinates::Outside;
+        drawOverlayBar(size + boardBarSpace(size) + (outside ? coordinatesMargin(size) : 0.0f));
         if (!line_board) boardOverlays(board, decor, lines, fresh);
         if (!line_board) eboardDecor(decor);  // the squares an electronic board differs on (#132)
     }

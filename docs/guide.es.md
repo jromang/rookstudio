@@ -3837,7 +3837,7 @@ ellas («el peón d aislado de las negras, alfiles de distinto color al final»)
 primera posición que lo tiene.
 
 ### Partidas como la del Tablero
-<!-- en: games-like-the-one-on-the-board 68a40446 -->
+<!-- en: games-like-the-one-on-the-board c653e22d -->
 
 Alt+L en el Tablero de estudio (o Ctrl+K *Partidas como esta*) muestra, en lugar de sus pestañas, las partidas de sus
 bases de datos parecidas a la del tablero, según un parecido elegido con un clic:
@@ -3855,6 +3855,9 @@ Cada base de datos se busca en segundo plano; las partidas encontradas se listan
 y *Abrirlas como una lista* las abre todas como una lista (Ctrl+← y Ctrl+→ pasan de una a la siguiente), cada una en su
 momento. Cuando no se puede pedir un parecido (ningún ataque en el tablero, jugadores desconocidos, muy pocas
 evaluaciones), el panel dice qué hacer. Esc devuelve las pestañas.
+
+El final y el ataque son los de la posición mostrada: cuando otra jugada permanece un momento en el tablero, las bases
+de datos se buscan de nuevo para ella. El panel dice cuántas partidas se han encontrado y lista las 200 primeras.
 
 ### Partidas rápidas desde una posición
 <!-- en: fast-games-from-a-position 6fcc936b -->

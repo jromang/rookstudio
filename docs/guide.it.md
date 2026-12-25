@@ -3834,7 +3834,7 @@ schede e si combina con esse ("il pedone di donna isolato del Nero, alfieri di c
 partita trovata si apre alla prima posizione che ha quel carattere.
 
 ### Partite simili a quella sulla Scacchiera
-<!-- en: games-like-the-one-on-the-board 68a40446 -->
+<!-- en: games-like-the-one-on-the-board c653e22d -->
 
 Alt+L sulla Scacchiera per lo studio (o Ctrl+K *Partite simili a questa*) mostra, al posto delle sue schede, le partite
 dei suoi database simili a quella sulla scacchiera, secondo una somiglianza scelta con un clic:
@@ -3851,6 +3851,10 @@ Ogni database viene esaminato in background; le partite trovate sono elencate co
 apre una, *Aprile come lista* le apre tutte come lista (Ctrl+← e Ctrl+→ passano dall'una all'altra), ciascuna al suo
 momento. Quando una somiglianza non si può chiedere (nessun attacco sulla scacchiera, giocatori non noti, troppo poche
 valutazioni), il pannello dice cosa fare. Esc riporta le schede.
+
+Il finale e l'attacco sono quelli della posizione mostrata: quando un'altra mossa resta un momento sulla scacchiera, i
+database vengono esaminati di nuovo per quella. Il pannello dice quante partite sono state trovate ed elenca le prime
+200.
 
 ### Partite veloci da una posizione
 <!-- en: fast-games-from-a-position 6fcc936b -->

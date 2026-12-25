@@ -210,6 +210,21 @@ float boardColumnWidth(const BoardRoom& room, float side) {
     return size + (room.bar ? evalBarSpace(size) : 0.0f) + (room.outside ? coordinatesMargin(size) : 0.0f);
 }
 
+std::vector<int> wrappedRows(const std::vector<float>& widths, float gap, float room) {
+    std::vector<int> rows;
+    int row = 0;
+    float x = 0.0f;
+    for (const float width : widths) {
+        if (x > 0.0f && x + gap + width > room) {
+            ++row;
+            x = 0.0f;
+        }
+        x += (x > 0.0f ? gap : 0.0f) + width;
+        rows.push_back(row);
+    }
+    return rows;
+}
+
 float panelsForColumn(const BoardRoom& room, float column, float least, float most) {
     column = std::min(column, boardColumnWidth(room, least));
     if (most <= least || boardColumnWidth(room, most) >= column) return std::max(least, most);

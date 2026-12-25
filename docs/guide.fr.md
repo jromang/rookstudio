@@ -3855,7 +3855,7 @@ et se combine avec eux (« le pion dame isolé des Noirs, des fous de couleurs o
 trouvée s'ouvre à la première position qui l'a.
 
 ### Des parties comme celle de l'Échiquier
-<!-- en: games-like-the-one-on-the-board 68a40446 -->
+<!-- en: games-like-the-one-on-the-board c653e22d -->
 
 Alt+L sur l'Échiquier d'étude (ou Ctrl+K *Des parties comme celle-ci*) montre, à la place de ses onglets, les parties
 de vos bases qui ressemblent à celle de l'échiquier, selon une ressemblance choisie d'un clic :
@@ -3872,6 +3872,10 @@ Chaque base est cherchée en arrière-plan ; les parties trouvées sont listées
 ouvrant une, *Les ouvrir en liste* les ouvrant toutes comme une liste (Ctrl+← et Ctrl+→ de l'une à la suivante),
 chacune à son moment. Quand une ressemblance ne peut pas être demandée (pas d'attaque sur l'échiquier, des joueurs
 inconnus, trop peu d'évaluations), le panneau dit quoi faire. Échap ramène les onglets.
+
+La finale et l'attaque sont celles de la position affichée : quand un autre coup reste un instant sur l'échiquier, les
+bases sont cherchées de nouveau pour lui. Le panneau dit combien de parties ont été trouvées, et liste les 200
+premières.
 
 ### Des parties rapides depuis une position
 <!-- en: fast-games-from-a-position 6fcc936b -->

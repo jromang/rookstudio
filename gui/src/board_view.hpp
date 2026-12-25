@@ -163,6 +163,8 @@ struct BoardRoom {
 // The panels' width, from `least` to `most`, that makes the board's column `column` wide: the widest one when several
 // do, since the height may be what limits the board.
 [[nodiscard]] float panelsForColumn(const BoardRoom& room, float column, float least, float most);
+// The row of each button of a bar `room` wide, their widths given, `gap` between two: the bar goes on under itself.
+[[nodiscard]] std::vector<int> wrappedRows(const std::vector<float>& widths, float gap, float room);
 // The bar at `top`, `size` high, `eval_white` of it White's: from the bottom, or from the top when flipped.
 void drawEvalBar(ImDrawList* dl, ImVec2 top, float size, float eval_white, bool flipped);
 

@@ -4299,7 +4299,9 @@ class App {
     // The study Board's overlays (#194): their bar over the board (Alt+O), and their marks on its decor; off during an
     // online game (fair play).
     [[nodiscard]] bool overlaysLocked() const;
-    void drawOverlayBar();
+    void drawOverlayBar(float width);
+    [[nodiscard]] static std::vector<std::string> overlayLabels();
+    [[nodiscard]] static std::vector<int> overlayRows(float width);  // the row of each of its buttons
     void boardOverlays(const chess::Board& board, BoardDecor& decor, const std::vector<AnalysisLine>& lines,
                        bool fresh);
     // The evaluation bar beside the Chess space's Board (#246): shown, or hidden from its menu (a right click on it),
@@ -5369,6 +5371,15 @@ class App {
         std::string name;
         std::shared_ptr<const study::Snapshot> snapshot;
         std::unique_ptr<study::Search> search;
+        std::size_t part = 0;                // the search's parts read so far
+        uint64_t found   = 0;                // the games found in them, the Board's own left out
+        std::vector<study::SearchHit> hits;  // the first of them, those listed
+    };
+    // What a likeness asks of the databases: its query, or why there is none; the players a game must have.
+    struct AlikeAsk {
+        std::optional<study::SearchQuery> query;
+        std::string said;
+        std::vector<std::string> players;  // folded
     };
     struct AlikeRow {
         std::filesystem::path folder;
@@ -5383,7 +5394,14 @@ class App {
     std::vector<AlikeRow> alike_rows_;
     std::vector<std::string> alike_players_;  // folded
     std::string alike_said_;
+    std::string alike_of_,
+        alike_next_;  // what the list is of (alikeKey()); what the Board shows now, when not the same
+    double alike_next_since_ = 0;
     void openAlike(int kind);
+    [[nodiscard]] AlikeAsk alikeAsk(int kind) const;
+    [[nodiscard]] std::string alikeKey() const;
+    void followAlike();  // the Board moved: the likeness asked again
+    void readAlike(AlikeJob& job);
     void drawAlikePanel();
     void openAlikeList(std::size_t count, std::size_t row);
     [[nodiscard]] std::string alikeShared(const study::HeaderRow& row, uint32_t ply) const;

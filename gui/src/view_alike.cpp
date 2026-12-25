@@ -22,16 +22,27 @@ namespace {
 
 float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
 
+constexpr int OPENING_PLIES     = 12;   // where the players' likeness takes the opening's position
+constexpr int STRUCTURE_PLIES   = 30;   // where the structure's takes the pawns
+constexpr std::size_t LISTED    = 200;  // the games listed
+constexpr double FOLLOW_SECONDS = 0.4;  // a position shown that long is looked for
+
+// The game's evaluations, White's: those of its moves.
+std::vector<int> whiteEvals(const ReplayGame& game) {
+    std::vector<int> evals;
+    for (const auto& m : game.moves) {
+        if (!m.score || m.score->type != fastchess::ScoreType::CP) continue;
+        const int cp = static_cast<int>(m.score->value);
+        evals.push_back(m.mover == chess::Color::WHITE ? cp : -cp);
+    }
+    return evals;
+}
+
 }  // namespace
 
-void App::openAlike(int kind) {
-    if (variantRefuses(VariantOff::Tree)) return;  // the databases' games are looked for as chess's (#215)
-    auto& b     = board_;
-    alike_open_ = true;
-    alike_kind_ = kind;
-    alike_jobs_.clear();
-    alike_said_.clear();
-    alike_players_.clear();
+App::AlikeAsk App::alikeAsk(int kind) const {
+    const auto& b = board_;
+    AlikeAsk ask;
     // The likeness's query, from the Board's game.
     const auto plies  = static_cast<int>(b.game.moves.size());
     const auto scanAt = [&](int ply) {
@@ -39,58 +50,83 @@ void App::openAlike(int kind) {
         (void)scan.setFen(boardAt(b.game, b.chess960, std::clamp(ply, 0, plies)).getFen(), b.chess960);
         return scan;
     };
-    std::optional<study::SearchQuery> query;
     switch (kind) {
         case 0:
-            query = study::endgameOf(scanAt(b.ply));
+            ask.query = study::endgameOf(scanAt(b.ply));
             break;
         case 1:
             if (const auto attack = study::attackOf(scanAt(b.ply)))
-                query = *attack;
+                ask.query = *attack;
             else
-                alike_said_ =
+                ask.said =
                     TR("No attack here: the kings are not on opposite wings, or no pawn goes up against "
                        "the other king. Show a position of the attack on the board.");
             break;
         case 2: {
             // The opening's position (twelve plies in, or the game's end before), played by one of its players.
-            query = study::PositionQuery{scanAt(std::min(12, plies)), {}};
             for (const char* side : {"White", "Black"}) {
                 const auto name = b.game.header(side);
-                if (!name.empty() && name != "?") alike_players_.push_back(study::foldText(name));
+                if (!name.empty() && name != "?") ask.players.push_back(study::foldText(name));
             }
-            if (alike_players_.empty()) {
-                query.reset();
-                alike_said_ = TR("The game's players are not known: its headers name none.");
-            }
+            if (ask.players.empty())
+                ask.said = TR("The game's players are not known: its headers name none.");
+            else
+                ask.query = study::PositionQuery{scanAt(std::min(OPENING_PLIES, plies)), {}};
             break;
         }
         case 3: {
             // The pawns after the opening: fifteen moves in, or the game's end before.
             study::StructureQuery q;
-            const auto scan = scanAt(std::min(30, plies));
+            const auto scan = scanAt(std::min(STRUCTURE_PLIES, plies));
             q.pawns    = {scan.pieces(study::WHITE_SIDE, study::PAWN), scan.pieces(study::BLACK_SIDE, study::PAWN)};
             q.distance = 1;
             q.plies    = 4;
-            query      = q;
+            ask.query       = q;
             break;
         }
-        default: {
-            // The game's evaluations, White's: those of its moves.
-            std::vector<int> evals;
-            for (const auto& m : b.game.moves) {
-                if (!m.score || m.score->type != fastchess::ScoreType::CP) continue;
-                const int cp = static_cast<int>(m.score->value);
-                evals.push_back(m.mover == chess::Color::WHITE ? cp : -cp);
-            }
-            if (const auto curve = study::curveOf(evals))
-                query = study::CurveQuery{*curve, 60};
+        default:
+            if (const auto curve = study::curveOf(whiteEvals(b.game)))
+                ask.query = study::CurveQuery{*curve, 60};
             else
-                alike_said_ = TR("The game has too few evaluations: analyse it first (Analyse the game).");
+                ask.said = TR("The game has too few evaluations: analyse it first (Analyse the game).");
             break;
-        }
     }
-    if (!query) return;
+    return ask;
+}
+
+std::string App::alikeKey() const {
+    const auto& b    = board_;
+    const auto plies = static_cast<int>(b.game.moves.size());
+    // The game its list leaves out, then what the likeness is taken from.
+    std::string key = fmt::format("{}|", alike_kind_);
+    if (board_origin_) key += fmt::format("{}|{}|", board_origin_->folder.string(), board_origin_->id);
+    const auto position = [&](int ply) {
+        return boardAt(b.game, b.chess960, std::clamp(ply, 0, plies)).getFen(false);  // without its move counters
+    };
+    switch (alike_kind_) {
+        case 0:
+        case 1:
+            return key + position(b.ply);
+        case 2:
+            return key + position(OPENING_PLIES) + "|" + b.game.header("White") + "|" + b.game.header("Black");
+        case 3:
+            return key + position(STRUCTURE_PLIES);
+        default:
+            // Once the game has its evaluations, not again at each one an analysis sharpens.
+            return key + (study::curveOf(whiteEvals(b.game)) ? "curve" : "none");
+    }
+}
+
+void App::openAlike(int kind) {
+    if (variantRefuses(VariantOff::Tree)) return;  // the databases' games are looked for as chess's (#215)
+    alike_open_ = true;
+    alike_kind_ = kind;
+    alike_jobs_.clear();
+    auto ask       = alikeAsk(kind);
+    alike_said_    = std::move(ask.said);
+    alike_players_ = std::move(ask.players);
+    alike_of_ = alike_next_ = alikeKey();
+    if (!ask.query) return;
     // Every database of yours, a search each.
     auto& s = shelf();
     for (std::size_t i = 0; i < s.entries().size(); ++i) {
@@ -101,10 +137,40 @@ void App::openAlike(int kind) {
         job.folder   = s.entries()[i].folder;
         job.name     = s.entries()[i].name;
         job.snapshot = db->snapshot();
-        job.search   = std::make_unique<study::Search>(job.snapshot, *query, 2);
+        job.search   = std::make_unique<study::Search>(job.snapshot, *ask.query, 2);
         alike_jobs_.push_back(std::move(job));
     }
     if (alike_jobs_.empty()) alike_said_ = TR("No database of yours to look in: import games on the Databases page.");
+}
+
+// The likeness follows the Board, once it has stayed on a position a moment: going through a game quickly does not
+// search the databases at each move.
+void App::followAlike() {
+    auto now = alikeKey();
+    if (now != alike_next_) {
+        alike_next_       = std::move(now);
+        alike_next_since_ = ImGui::GetTime();
+    }
+    if (alike_next_ != alike_of_ && ImGui::GetTime() - alike_next_since_ >= FOLLOW_SECONDS) openAlike(alike_kind_);
+}
+
+// The hits that came since the last frame: the Board's own game left out; the players' games only for the players'
+// likeness.
+void App::readAlike(AlikeJob& job) {
+    std::vector<study::SearchHit> more;
+    job.search->hitsFrom(job.part, more);
+    for (const auto& hit : more) {
+        if (board_origin_ && board_origin_->folder == job.folder && board_origin_->id == hit.id) continue;
+        if (alike_kind_ == 2) {
+            const auto row    = job.snapshot->row(hit.id);
+            const auto folded = study::foldText(row.white) + "\n" + study::foldText(row.black);
+            if (std::none_of(alike_players_.begin(), alike_players_.end(),
+                             [&](const std::string& p) { return folded.find(p) != std::string::npos; }))
+                continue;
+        }
+        ++job.found;
+        if (job.hits.size() < LISTED) job.hits.push_back(hit);
+    }
 }
 
 std::string alikeSharedText(int kind, uint32_t ply, std::string_view player) {
@@ -132,7 +198,6 @@ std::string App::alikeShared(const study::HeaderRow& row, uint32_t ply) const {
 }
 
 void App::drawAlikePanel() {
-    auto& b = board_;
     ui::TopicRegion topic(guide::topics::AlikeGames);
     ImGui::TextUnformatted(TR("Games like this one"));
     ImGui::SameLine();
@@ -148,39 +213,38 @@ void App::drawAlikePanel() {
         if (i > 0) ui::sameLineOrWrap(ImGui::CalcTextSize(kinds[i]).x + ImGui::GetFrameHeight() + px(8));
         if (ImGui::RadioButton(kinds[i], alike_kind_ == i) && alike_kind_ != i) openAlike(i);
     }
+    followAlike();
     if (!alike_said_.empty()) {
         ImGui::PushTextWrapPos();
         ImGui::TextDisabled("%s", alike_said_.c_str());
         ImGui::PopTextWrapPos();
     }
-    // The games found so far, those of the Board left out; the players' games only for the players' likeness.
+    // The games found so far, the first ones listed.
     struct Row {
         const AlikeJob* job;
         study::SearchHit hit;
     };
     std::vector<Row> rows;
-    uint64_t looked = 0, total = 0;
+    uint64_t looked = 0, total = 0, found = 0;
     bool going = false;
-    for (const auto& job : alike_jobs_) {
+    for (auto& job : alike_jobs_) {
         looked += job.search->searched();
         total += job.search->total();
-        going = going || !job.search->done();
-        for (const auto& hit : job.search->hits()) {
-            if (board_origin_ && board_origin_->folder == job.folder && board_origin_->id == hit.id) continue;
-            if (alike_kind_ == 2) {
-                const auto row    = job.snapshot->row(hit.id);
-                const auto folded = study::foldText(row.white) + "\n" + study::foldText(row.black);
-                if (std::none_of(alike_players_.begin(), alike_players_.end(),
-                                 [&](const std::string& p) { return folded.find(p) != std::string::npos; }))
-                    continue;
-            }
-            rows.push_back({&job, hit});
-            if (rows.size() >= 200) break;
-        }
+        const bool done = job.search->done();
+        readAlike(job);  // after done(): the last hits are read then
+        going = going || !done;
+        found += job.found;
+        for (const auto& hit : job.hits)
+            if (rows.size() < LISTED) rows.push_back({&job, hit});
     }
     if (going)
         ImGui::ProgressBar(total ? static_cast<float>(looked) / static_cast<float>(total) : 0.0f, ImVec2(-1, 0),
-                           trf("{} found so far", rows.size()).c_str());
+                           trf("{} found so far", ui::exactCount(found)).c_str());
+    else if (found > rows.size())
+        ImGui::TextDisabled("%s",
+                            trf("{} games found, the first {} listed", ui::exactCount(found), rows.size()).c_str());
+    else if (found > 0)
+        ImGui::TextDisabled("%s", trn("{} game found", "{} games found", static_cast<int>(found), found).c_str());
     constexpr auto flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit;
     if (!rows.empty() && ImGui::BeginTable("##alike", 4, flags, ImVec2(0, ImGui::GetContentRegionAvail().y - px(60)))) {
         ImGui::TableSetupScrollFreeze(0, 1);
@@ -217,7 +281,6 @@ void App::drawAlikePanel() {
     for (const auto& r : rows)
         alike_rows_.push_back({r.job->folder, r.job->name, r.job->snapshot, r.hit.id, r.hit.ply});
     if (!rows.empty() && ImGui::Button(TR("Open them as a list"))) openAlikeList(rows.size(), 0);
-    (void)b;
 }
 
 void App::openAlikeList(std::size_t count, std::size_t row) {

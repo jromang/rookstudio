@@ -137,6 +137,7 @@ void App::catalogueSearch() {
     s.parsed   = study::catalogueQuery(text);
     s.shown.clear();
     s.found.clear();
+    s.scroll = true;  // the search cleared too: the variation chosen stays in view (#243)
     if (s.parsed.empty()) return;
     const auto& c = openingsCatalogue();
     s.shown.resize(c.families().size());
@@ -166,7 +167,6 @@ void App::catalogueSearch() {
         const auto& shown = s.shown[s.family];
         s.variation       = static_cast<std::size_t>(std::find(shown.begin(), shown.end(), 2) - shown.begin());
     }
-    s.scroll = true;
 }
 
 void App::catalogueLists() {
@@ -474,6 +474,7 @@ void App::drawCatalogueFamilies(float width) {
         s.scroll        = true;
     }
     catalogueSearch();
+    catalogueLists();  // of this search: what is scrolled to is among them
 
     // The ECO letters.
     if (ui::chip(TR("All"), s.letter == 0, "eco_all")) s.letter = 0;

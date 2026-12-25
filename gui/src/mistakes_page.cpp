@@ -775,6 +775,10 @@ void MistakesPage::drawPart() {
                          "Review your games on the Board page (Alt+G), or below."),
                 true);
     }
+    if (!all.empty()) {
+        if (ImGui::Button(TR("Worksheet…"))) app_.openWorksheet({});
+        tip(TR("These exercises on paper, four to twelve a page, with their solutions."));
+    }
     ImGui::Dummy(ImVec2(0, px(4)));
     drawMistakeReviewsCard();
     ImGui::Dummy(ImVec2(0, px(4)));

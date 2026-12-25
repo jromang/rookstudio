@@ -341,6 +341,7 @@ void CollectionsPage::drawCollection(Collection& c) {
     ImGui::SameLine();
     if (ImGui::Button(TR("Export…"))) ImGui::OpenPopup("##collection_export");
     if (ImGui::BeginPopup("##collection_export")) {
+        if (ImGui::MenuItem(TR("Worksheet…"))) app_.openWorksheet(c.id);
         if (ImGui::MenuItem("EPD")) app_.saveExerciseFile(c.id + ".epd", "EPD", collectionEpd(c));
         if (ImGui::MenuItem("PGN")) app_.saveExerciseFile(c.id + ".pgn", "PGN", pgnOf(c));
         ImGui::TextDisabled("%s", TR("EPD: bm, and c0 the themes · PGN: each game up to the position, the solution as "
@@ -448,6 +449,9 @@ void CollectionsPage::drawTodayCards(TodayCards& cards) {
 }
 
 void CollectionsPage::addCommands(const PaletteAdd& add, const std::string& training_view) {
+    for (const auto& c : puzzles_.collections())
+        if (!c.exercises.empty())
+            add(trf("Worksheet of “{}”…", c.name), training_view, [this, id = c.id] { app_.openWorksheet(id); });
     add(TR("Collections"), training_view, [this] { app_.showTrainingPage(TrainingPart::Collections); });
     add(TR("Import exercises…"), TR("Training"), [this] {
         app_.showTrainingPage(TrainingPart::Collections);
@@ -576,6 +580,7 @@ void CollectionsPage::drawMenu(Collection& c) {
         c.review = !c.review;
         puzzles_.saveCollection(c);
     }
+    if (ImGui::MenuItem(TR("Worksheet…"), nullptr, false, !c.exercises.empty())) app_.openWorksheet(c.id);
     if (ImGui::MenuItem(TR("Export as EPD…"))) app_.saveExerciseFile(c.id + ".epd", "EPD", collectionEpd(c));
     if (ImGui::MenuItem(TR("Export as PGN…"))) app_.saveExerciseFile(c.id + ".pgn", "PGN", pgnOf(c));
     if (ImGui::MenuItem(TR("Reset its results"), nullptr, false, c.done() > 0)) {

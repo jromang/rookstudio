@@ -551,6 +551,14 @@ class ExerciseFiles {
     virtual void saveExerciseFile(const std::string& suggested, const char* format, std::string text) = 0;
 };
 
+// The Export sheet on a worksheet of exercises (#214): a collection's, or the user's mistakes' (an empty id).
+class Worksheets {
+   public:
+    virtual ~Worksheets() = default;
+
+    virtual void openWorksheet(const std::string&) {}
+};
+
 // The user's names (Settings › Your names, #81): a game where one of them plays is the user's; the linked Lichess
 // account's name counts by itself.
 class Names {
@@ -970,6 +978,7 @@ class CollectionsContext : public virtual context::Program,
                            public virtual context::Training,
                            public virtual context::Palette,
                            public virtual context::ExerciseFiles,
+                           public virtual context::Worksheets,
                            public virtual context::GamesOnBoard,
                            public virtual context::ExerciseSearches {};
 
@@ -983,6 +992,7 @@ class MistakesContext : public virtual context::Program,
                         public virtual context::Analysis,
                         public virtual context::Reviews,
                         public virtual context::Repertoires,
+                        public virtual context::Worksheets,
                         public virtual context::GamesOnBoard,
                         public virtual context::Repairs {};
 

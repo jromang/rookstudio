@@ -495,6 +495,7 @@ std::string pdfBytes(const std::vector<Page>& pages, const PieceShapes* pieces, 
                                  pages_n, lang.empty() ? "en" : lang));
     std::string info_dict = "<< /Producer (RookStudio) /Creator (RookStudio)";
     if (!info.title.empty()) info_dict += " /Title " + infoText(info.title);
+    if (!info.license.empty()) info_dict += " /Subject " + infoText(info.license);
     if (!info.date.empty()) info_dict += " /CreationDate (" + info.date + ")";
     info_dict += " >>";
     const int info_n = w.add(info_dict);

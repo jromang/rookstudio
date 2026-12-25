@@ -15,7 +15,8 @@ namespace fcg::publish {
 struct PdfInfo {
     std::string title;
     std::string lang = "en";
-    std::string date;  // "D:20261124103000", empty for none
+    std::string date;     // "D:20261124103000", empty for none
+    std::string license;  // the pieces' license when no page prints it (a worksheet): the file's subject
 };
 
 [[nodiscard]] std::string pdfBytes(const std::vector<Page>& pages, const PieceShapes* pieces, const PdfInfo& info);

@@ -590,6 +590,7 @@ class App::ModulesContext final : public AppContext {
                                {{"zstd", "zst"}, {TR("All files"), "*"}});
     }
 
+    void openWorksheet(const std::string& collection) override { app_.openWorksheet(collection); }  // #214
     // The collections' files (#128).
     void chooseExerciseFile(std::function<void(const std::string&)> chosen) override {
         app_.dialogs_.openFile(
@@ -1685,7 +1686,8 @@ bool App::applyChessFocusWord(const std::string& w) {
         }
     });
     words.on({"export*=*"}, [&] {
-        // The Export sheet (#93) on a format (html, diagram, gif, pdf, pgn): export=FILE[@PLY]@FORMAT, FILE on the
+        // The Export sheet (#93) on a format (html, diagram, diagrams for a game's
+        // every few moves, sheet, gif, pdf, pgn): export=FILE[@PLY]@FORMAT, FILE on the
         // study Board at PLY once read; export-db=FORMAT[@all], the first database's chosen game, or its filter's
         // games; export-repertoire=N[@FORMAT], the Openings page's repertoire N printed;
         // export-dossier=NAME@FORMAT, export-report=FILE@PLY@FORMAT, export-crosstable=WORDS@FORMAT, once the
@@ -1711,14 +1713,23 @@ bool App::applyChessFocusWord(const std::string& w) {
                 spec = spec.substr(0, at);
                 return;
             }
-            format = name == "diagram" ? static_cast<int>(ExportFormat::Diagram)
-                     : name == "gif"   ? static_cast<int>(ExportFormat::Gif)
-                     : name == "pdf"   ? static_cast<int>(ExportFormat::Pdf)
-                     : name == "pgn"   ? static_cast<int>(ExportFormat::Pgn)
-                                       : static_cast<int>(ExportFormat::Html);
-            spec   = spec.substr(0, at);
+            format         = name == "diagram"    ? static_cast<int>(ExportFormat::Diagram)
+                             : name == "diagrams" ? static_cast<int>(ExportFormat::Diagram)
+                             : name == "sheet"    ? static_cast<int>(ExportFormat::Sheet)
+                             : name == "gif"      ? static_cast<int>(ExportFormat::Gif)
+                             : name == "pdf"      ? static_cast<int>(ExportFormat::Pdf)
+                             : name == "pgn"      ? static_cast<int>(ExportFormat::Pgn)
+                                                  : static_cast<int>(ExportFormat::Html);
+            export_series_ = name == "diagrams";
+            spec           = spec.substr(0, at);
         };
-        if (kind == "export-db") {
+        if (kind == "export-worksheet") {  // =NAME: the collection of that name, or "mistakes"
+            page_ = Page::Training;
+            std::string id;
+            for (const auto& c : puzzles_->collections())
+                if (c.name == spec || c.id == spec) id = c.id;
+            openWorksheet(id);
+        } else if (kind == "export-db") {
             if (spec.size() > 4 && spec.substr(spec.size() - 4) == "@all") {
                 all = true;
                 spec.resize(spec.size() - 4);

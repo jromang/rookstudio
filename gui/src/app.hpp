@@ -133,6 +133,7 @@
 #include "profiles.hpp"
 #include "publish_game.hpp"
 #include "publish_gif.hpp"
+#include "publish_sheet.hpp"
 #include "qr.hpp"
 #include "quality_job.hpp"
 #include "rail.hpp"
@@ -3572,7 +3573,7 @@ class App {
     // written in them on request; a repertoire, a dossier, an opening report or a crosstable printed, or as a page.
     // Nothing leaves the machine.
     struct ExportSheet {
-        enum class Subject { Board, Database, Repertoire, Dossier, Report, Crosstable };
+        enum class Subject { Board, Database, Repertoire, Dossier, Report, Crosstable, Exercises };
         Subject subject = Subject::Board;
         Page over       = Page::Board;
         std::string subject_text;  // "Moreau – Lindqvist, Autumn Open 2026, round 9"
@@ -3598,6 +3599,24 @@ class App {
         std::optional<publish::Document> document;  // a report's, made at the opening
         std::array<char, 160> caption{};
         int gif_from = 0, gif_to = -1;
+        // The positions published together (#214, view_export_sheet.cpp): where they may come from, the one chosen for
+        // a worksheet and for the diagrams, and what it gives: all of them, those left out, those kept in their order.
+        struct PositionSource {
+            enum class Kind { Shown, Found, Marked, Every, Collection, Mistakes };
+            Kind kind = Kind::Shown;
+            std::string id;  // a collection's
+            std::string label;
+            std::size_t count = 0;  // 0: said once read
+        };
+        std::vector<PositionSource> sources;
+        std::size_t sheet_source = 0, diagram_source = 0;
+        std::shared_ptr<const std::vector<study::SearchHit>> found;  // the positions the list's search found
+        std::vector<publish::SheetPosition> positions, chosen_positions;
+        std::set<std::size_t> left_out;
+        std::string positions_of, order_of;
+        uint32_t shuffle = 1;
+        bool choosing    = false;  // the positions ticked, in place of the preview
+        std::array<char, 120> sheet_title{};
         // The previews, made again when what they show changes.
         ImTextureID texture = ImTextureID_Invalid;
         int texture_w = 0, texture_h = 0;
@@ -3652,6 +3671,22 @@ class App {
     void pollExport();
     void exportSave();  // Enter, "Save…": the system's dialog, then exportTo()
     void exportTo(const std::filesystem::path& path);
+    void openWorksheet(const std::string& collection);  // a collection's, or the user's mistakes' (empty)
+    void findPositionSources(ExportSheet& sheet);
+    [[nodiscard]] const ExportSheet::PositionSource* positionSource() const;  // the format's
+    [[nodiscard]] bool exportSeries() const;  // the diagrams of several positions, not of the one shown
+    void readExportPositions();
+    [[nodiscard]] publish::SheetOptions sheetOptions(bool captions);
+    [[nodiscard]] std::vector<publish::Page> exportPages();  // a worksheet's, or the document's
+    [[nodiscard]] std::string exportTitle();
+    [[nodiscard]] std::string exportPdf();
+    void saveSeries(const std::filesystem::path& where);  // numbered pictures in a new folder there
+    void saveSeriesPage();                                // one PDF of them: the dialog, then writeSeriesPage()
+    void writeSeriesPage(const std::filesystem::path& file);
+    void drawPositionSources();
+    void drawPositionChoice(float width);
+    void drawSeriesPreview(float width);
+    void drawSheetOptions();
     void exportPrint();  // "Open to print": the PDF in the profile, opened in the system's reader
     void copyDiagram();  // Ctrl+Shift+C: the Board page's position as an image in the clipboard
     [[nodiscard]] publish::DiagramSpec exportDiagramSpec() const;
@@ -6394,6 +6429,7 @@ class App {
     int export_when_listed_ = -1;
     bool export_listed_all_ = false;
     std::pair<int, int> export_when_made_{-1, -1};
+    bool export_series_ = false;  // on the diagrams of the game, every few moves
     std::string export_action_;  // then, once shown: "print" (Open to print), "save:PATH" (saved there, no dialog)
 
     // Console view.

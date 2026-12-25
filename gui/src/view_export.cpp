@@ -54,6 +54,8 @@ const char* formatLabel(ExportFormat f) {
             return TR("Print · PDF");
         case ExportFormat::Pgn:
             return "PGN";
+        case ExportFormat::Sheet:
+            return TR("Worksheet");
     }
     return "";
 }
@@ -70,6 +72,8 @@ ui::Icon formatIcon(ExportFormat f) {
             return ui::Icon::Printer;
         case ExportFormat::Pgn:
             return ui::Icon::FileText;
+        case ExportFormat::Sheet:
+            return ui::Icon::Cap;
     }
     return ui::Icon::File;
 }
@@ -83,6 +87,7 @@ const char* extensionOf(ExportFormat f, bool svg) {
         case ExportFormat::Gif:
             return ".gif";
         case ExportFormat::Pdf:
+        case ExportFormat::Sheet:
             return ".pdf";
         case ExportFormat::Pgn:
             return ".pgn";
@@ -313,6 +318,20 @@ void App::showExport(ExportSheet sheet, int format) {
         boardAt(line, sheet.game.chess960, std::clamp(sheet.game.ply, 0, static_cast<int>(line.moves.size())));
     const std::string caption = board.sideToMove() == chess::Color::WHITE ? TR("White to play") : TR("Black to play");
     std::copy_n(caption.data(), std::min(caption.size(), sheet.caption.size() - 1), sheet.caption.data());
+    // Several positions at once (#214): where they may come from; a worksheet opens on the first that has exercises.
+    if (sheet.sources.empty()) {
+        findPositionSources(sheet);
+        for (std::size_t i = 0; i < sheet.sources.size(); ++i)
+            if (sheet.sources[i].kind != ExportSheet::PositionSource::Kind::Shown) {
+                sheet.sheet_source = i;
+                break;
+            }
+        if (std::exchange(export_series_, false))
+            for (std::size_t i = 0; i < sheet.sources.size(); ++i)
+                if (sheet.sources[i].kind == ExportSheet::PositionSource::Kind::Every) sheet.diagram_source = i;
+    }
+    std::copy_n(sheet.subject_text.data(), std::min(sheet.subject_text.size(), sheet.sheet_title.size() - 1),
+                sheet.sheet_title.data());
     sheet.over = page_;
     closeExport();
     export_ = std::move(sheet);
@@ -388,7 +407,8 @@ void App::openBoardExport(int format) {
                                                    m.header("Black").substr(0, m.header("Black").find(',')),
                                                    m.header("Date").substr(0, 4)));
     if (s.stem.empty()) s.stem = "game";
-    s.formats = {ExportFormat::Html, ExportFormat::Diagram, ExportFormat::Gif, ExportFormat::Pdf};
+    if (board_origin_ && s.snapshot) s.found = board_origin_->found;
+    s.formats = {ExportFormat::Html, ExportFormat::Diagram, ExportFormat::Sheet, ExportFormat::Gif, ExportFormat::Pdf};
     showExport(std::move(s), format);
 }
 
@@ -457,7 +477,14 @@ void App::openDatabaseExport(bool all, int format) {
     }
     e.all_stem  = publish::fileStem(s.entries()[index].name);
     if (e.all_stem.empty()) e.all_stem = "games";
-    e.formats = {ExportFormat::Html, ExportFormat::Gif, ExportFormat::Pdf, ExportFormat::Pgn};
+    if (const auto* job = foundJob(); job && !job->hits->empty()) {
+        e.found       = job->hits;
+        const auto it = std::lower_bound(e.found->begin(), e.found->end(), e.chosen,
+                                         [](const study::SearchHit& h, study::GameId g) { return h.id < g; });
+        if (it != e.found->end() && it->id == e.chosen) e.game.ply = static_cast<int>(it->ply);
+    }
+    e.formats = {ExportFormat::Html, ExportFormat::Diagram, ExportFormat::Sheet,
+                 ExportFormat::Gif,  ExportFormat::Pdf,     ExportFormat::Pgn};
     showExport(std::move(e), format);
 }
 
@@ -652,6 +679,13 @@ void App::exportSave() {
     // Past MAX_GAMES_PER_PAGE games, the page waits for its choice (a page per game, or the first ones): Enter too.
     if (format == ExportFormat::Html && exportAll() && e.ids.size() > publish::MAX_GAMES_PER_PAGE && e.split == 0)
         return;
+    std::error_code ec;
+    fs::path folder = st.folder.empty() ? fs::path() : fs::path(st.folder);
+    if (folder.empty() || !fs::is_directory(folder, ec)) folder = storage_.root();
+    if (exportSeries()) {  // the pictures of several positions: a folder of their own, there
+        dialogs_.openFolder([this](const std::string& path) { saveSeries(path); }, pathText(folder));
+        return;
+    }
     std::vector<std::pair<std::string, std::string>> filters;
     switch (format) {
         case ExportFormat::Html:
@@ -665,15 +699,13 @@ void App::exportSave() {
             filters = {{TR("Animated GIF"), "gif"}};
             break;
         case ExportFormat::Pdf:
+        case ExportFormat::Sheet:
             filters = {{"PDF", "pdf"}};
             break;
         case ExportFormat::Pgn:
             filters = {{"PGN", "pgn"}};
             break;
     }
-    std::error_code ec;
-    fs::path folder = st.folder.empty() ? fs::path() : fs::path(st.folder);
-    if (folder.empty() || !fs::is_directory(folder, ec)) folder = storage_.root();
     dialogs_.saveFile([this](const std::string& path) { exportTo(path); }, filters,
                       pathText(folder / exportFileName(format)));
 }
@@ -683,7 +715,8 @@ void App::exportTo(const fs::path& chosen) {
     auto& e           = *export_;
     auto& st          = exportSettings();
     const auto format = static_cast<ExportFormat>(st.format);
-    fs::path path     = chosen;
+    if (exportSeries()) return saveSeries(chosen);
+    fs::path path = chosen;
     if (path.extension().empty()) path += extensionOf(format, st.svg);
     const auto folder = path.parent_path();
     if (!folderWritable(folder)) {
@@ -831,13 +864,10 @@ void App::exportTo(const fs::path& chosen) {
             });
             break;
         }
-        case ExportFormat::Pdf: {
-            const auto doc = exportDocument();
-            done(
-                writeFile(path, publish::pdfBytes(publish::layOut(doc), look.pieces.get(), {doc.title, look.lang, ""})),
-                path);
+        case ExportFormat::Pdf:
+        case ExportFormat::Sheet:
+            done(writeFile(path, exportPdf()), path);
             break;
-        }
         case ExportFormat::Pgn: {
             if (!e.snapshot) break;
             if (!e.all) {
@@ -873,6 +903,14 @@ void App::exportTo(const fs::path& chosen) {
     }
 }
 
+std::string App::exportPdf() {
+    const auto look   = exportLook();
+    const bool sheet  = exportSettings().format == static_cast<int>(ExportFormat::Sheet);
+    const auto pieces = look.pieces;
+    return publish::pdfBytes(exportPages(), pieces.get(),
+                             {exportTitle(), look.lang, "", sheet ? look.notice.license : std::string()});
+}
+
 void App::exportPrint() {
     if (!export_) return;
     auto& e = *export_;
@@ -884,13 +922,11 @@ void App::exportPrint() {
             return;
         }
     }
-    const auto look   = exportLook();
-    const auto doc    = exportDocument();
     const auto folder = storage_.root() / "prints";
     std::error_code ec;
     fs::create_directories(folder, ec);
     const auto file = folder / (e.stem + ".pdf");
-    if (!writeFile(file, publish::pdfBytes(publish::layOut(doc), look.pieces.get(), {doc.title, look.lang, ""}))) {
+    if (!writeFile(file, exportPdf())) {
         e.problem      = ExportSheet::Problem::Folder;
         e.problem_path = folder;
         return;
@@ -1059,7 +1095,8 @@ void App::drawExport() {
             exportTo(fs::path(action.substr(5)));
     }
     if (export_ && !typing && !popup && !export_->job.valid()) {
-        const bool pdf = st.format == static_cast<int>(ExportFormat::Pdf);
+        const bool pdf =
+            st.format == static_cast<int>(ExportFormat::Pdf) || st.format == static_cast<int>(ExportFormat::Sheet);
         if (enter && !ImGui::GetIO().KeyCtrl) pdf ? exportPrint() : exportSave();
         if (pdf && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_P)) exportPrint();
     }
@@ -1084,11 +1121,18 @@ void App::drawExportPreview(float width) {
     };
     // A page of the document as its PDF will have it.
     const auto pages = [&] {
-        const auto key = fmt::format("{}|{}|{}|{}|{}|{}|{}|{}|{}|{}", static_cast<int>(e.subject), st.paper, st.columns,
-                                     st.diagrams, st.pdf_assistant, st.pdf_evals, st.pdf_headers, st.pdf_all_languages,
-                                     e.repertoire, appearance::current().pieces);
+        auto key = fmt::format("{}|{}|{}|{}|{}|{}|{}|{}|{}|{}", static_cast<int>(e.subject), st.paper, st.columns,
+                               st.diagrams, st.pdf_assistant, st.pdf_evals, st.pdf_headers, st.pdf_all_languages,
+                               e.repertoire, appearance::current().pieces);
+        if (format == ExportFormat::Sheet) {
+            readExportPositions();
+            key +=
+                fmt::format("|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}", e.positions_of, e.order_of, e.sheet_title.data(),
+                            st.sheet_per_page, st.sheet_solutions, st.sheet_name_line, st.sheet_lines, st.sheet_levels,
+                            st.sheet_prompts, st.sheet_solver_below, st.sheet_coordinates, st.sheet_grey);
+        }
         if (key != e.pages_of) {
-            e.pages    = publish::layOut(exportDocument());
+            e.pages    = exportPages();
             e.pages_of = key;
             e.page     = std::clamp(e.page, 0, std::max(0, static_cast<int>(e.pages.size()) - 1));
         }
@@ -1116,6 +1160,10 @@ void App::drawExportPreview(float width) {
             decor.last_move   = d.spec.last_move;
             decor.coordinates = d.spec.coordinates;
             decor.colours     = d.spec.colours;
+            if (d.spec.black_and_white && decor.colours) {
+                decor.colours->light = IM_COL32_WHITE;
+                decor.colours->dark  = IM_COL32(200, 200, 200, 255);
+            }
             for (const auto& q : d.spec.squares)
                 if (q.from >= 0) decor.tints.push_back({chess::Square(q.from), markColour(q.colour, true)});
             for (const auto& a : d.spec.arrows)
@@ -1213,6 +1261,10 @@ void App::drawExportPreview(float width) {
             break;
         }
         case ExportFormat::Diagram: {
+            if (exportSeries()) {
+                drawSeriesPreview(width);
+                break;
+            }
             const auto spec = exportDiagramSpec();
             std::string of  = fmt::format("diagram|{}|{}|{}|{}|{}|{}|{}|{}", spec.caption, spec.coordinates,
                                           spec.side_dot, spec.black_and_white, spec.flipped, spec.last_move.has_value(),
@@ -1266,6 +1318,12 @@ void App::drawExportPreview(float width) {
             }
             break;
         }
+        case ExportFormat::Sheet:
+            if (e.choosing) {
+                drawPositionChoice(width);
+                break;
+            }
+            [[fallthrough]];
         case ExportFormat::Pdf: {
             pages();
             frame(trf("Preview · {}, the exact page", exportFileName(format)));
@@ -1411,8 +1469,13 @@ void App::drawExportOptions() {
             ImGui::EndDisabled();
             break;
         }
+        case ExportFormat::Sheet:
+            drawSheetOptions();
+            break;
         case ExportFormat::Diagram: {
-            int svg = st.svg ? 1 : 0;
+            drawPositionSources();
+            const bool series = exportSeries();
+            int svg           = st.svg ? 1 : 0;
             if (choice("diagram_file", svg, {"PNG", "SVG"})) {
                 st.svg = svg == 1;
                 keepExportSettings();
@@ -1428,10 +1491,15 @@ void App::drawExportOptions() {
             keep(ImGui::Checkbox(TR("The last move marked"), &st.last_move));
             keep(ImGui::Checkbox(TR("The side to move, a dot beside its edge"), &st.side_dot));
             keep(ImGui::Checkbox(TR("Black below when it is Black's move"), &st.black_below));
-            ImGui::AlignTextToFramePadding();
-            ImGui::TextUnformatted(TR("Caption:"));
-            ImGui::SameLine();
-            ImGui::InputTextWithHint("##caption", TR("White to play and win"), e.caption.data(), e.caption.size());
+            if (series) {
+                keep(ImGui::Checkbox(TR("A caption under each: the move played, or the side to move"),
+                                     &st.series_captions));
+            } else {
+                ImGui::AlignTextToFramePadding();
+                ImGui::TextUnformatted(TR("Caption:"));
+                ImGui::SameLine();
+                ImGui::InputTextWithHint("##caption", TR("White to play and win"), e.caption.data(), e.caption.size());
+            }
             ImGui::AlignTextToFramePadding();
             ImGui::TextUnformatted(TR("Colours:"));
             ImGui::SameLine();
@@ -1439,6 +1507,18 @@ void App::drawExportOptions() {
             if (choice("diagram_theme", grey, {TR("the app's"), TR("black and white, for printing")})) {
                 st.grey = grey == 1;
                 keepExportSettings();
+            }
+            if (series) {
+                progress();
+                const auto n = e.chosen_positions.size();
+                ImGui::BeginDisabled(n == 0);
+                save(trn("Save the {} picture…", "Save the {} pictures…", n, ui::exactCount(n)).c_str());
+                if (ImGui::Button(TR("One PDF of them, six a page…"))) saveSeriesPage();
+                ImGui::EndDisabled();
+                note(
+                    TR("A new folder is made where you choose, its pictures numbered in their order: nothing is "
+                       "written over."));
+                break;
             }
             if (primaryButton(TR("Copy the image"))) copyDiagram();
             ImGui::SameLine();

@@ -12,8 +12,8 @@
 
 namespace fcg {
 
-// The sheet's formats, in the order its chips show them.
-enum class ExportFormat : int { Html = 0, Diagram = 1, Gif = 2, Pdf = 3, Pgn = 4 };
+// The sheet's formats, by the numbers export.json keeps (their chips have an order of their own).
+enum class ExportFormat : int { Html = 0, Diagram = 1, Gif = 2, Pdf = 3, Pgn = 4, Sheet = 5 };
 
 struct ExportSettings {
     int format = 0;  // ExportFormat
@@ -37,6 +37,12 @@ struct ExportSettings {
     bool write_names = false;
     unsigned pgn_drop = 0;  // what a PGN leaves out (a bit each, by CleanPart: #184)
     bool pgn_intro    = true;  // the database's introduction first, as a game without moves (#163)
+    // A worksheet of exercises (#214), and the diagrams of a series.
+    int sheet_per_page = 6, sheet_solutions = 0, sheet_order = 0;  // publish::SolutionsAt, publish::SheetOrder
+    bool sheet_name_line = true, sheet_lines = true, sheet_levels = false, sheet_prompts = false,
+         sheet_solver_below = true, sheet_coordinates = false, sheet_grey = true;
+    int series_moves     = 3;  // a game's positions every so many moves
+    bool series_captions = true;
     std::string folder;  // where the last file went
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(ExportSettings, format, html_comments, html_variations, html_marks,
@@ -44,6 +50,9 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(ExportSettings, format, html_com
                                                 diagram_marks, last_move, side_dot, black_below, grey, gif_size,
                                                 gif_delay, gif_last, gif_banner, gif_last_move, gif_arrows, paper,
                                                 columns, diagrams, pdf_assistant, pdf_evals, pdf_headers,
+                                                sheet_per_page, sheet_solutions, sheet_order, sheet_name_line,
+                                                sheet_lines, sheet_levels, sheet_prompts, sheet_solver_below,
+                                                sheet_coordinates, sheet_grey, series_moves, series_captions,
                                                 pdf_all_languages, write_names, pgn_drop, pgn_intro, folder)
 
 // export.json of a profile: the defaults when it has none, or one that cannot be read.

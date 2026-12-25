@@ -543,21 +543,30 @@ struct Layout {
 
 }  // namespace
 
-std::vector<Page> layOut(const Document& document) {
+std::vector<Page> flowPages(const Document& document, bool notice) {
     Layout l(document);
     for (std::size_t i = 0; i < document.blocks.size(); ++i)
         l.block(document.blocks[i], i + 1 < document.blocks.size() ? &document.blocks[i + 1] : nullptr);
     // The pieces' notice where pieces are drawn: not under a crosstable, nor a repertoire without a branching.
-    if (std::any_of(l.pages.begin(), l.pages.end(), [](const Page& p) { return !p.diagrams.empty(); })) l.notice();
-    // The pages' numbers.
-    const auto count = l.pages.size();
+    if (notice || std::any_of(l.pages.begin(), l.pages.end(), [](const Page& p) { return !p.diagrams.empty(); }))
+        l.notice();
+    return std::move(l.pages);
+}
+
+void numberPages(std::vector<Page>& pages) {
+    const auto count = pages.size();
     for (std::size_t i = 0; i < count; ++i) {
-        auto& p           = l.pages[i];
+        auto& p           = pages[i];
         const auto number = fmt::format("{} / {}", i + 1, count);
         const float w     = textWidth(number, FontId::Regular, 7.5f);
         p.texts.push_back({(p.width - w) / 2, p.height - MARGIN / 2 - 2, FontId::Regular, 7.5f, MUTED_COLOUR, number});
     }
-    return l.pages;
+}
+
+std::vector<Page> layOut(const Document& document) {
+    auto pages = flowPages(document, false);
+    numberPages(pages);
+    return pages;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

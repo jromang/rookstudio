@@ -153,6 +153,9 @@ struct Page {
 
 // The document on its pages; each page numbered at its foot, the pieces' notice and license on the last.
 [[nodiscard]] std::vector<Page> layOut(const Document& document);
+// Its pages alone, not numbered yet, for a file made of several parts; the pieces' notice under them when `notice`.
+[[nodiscard]] std::vector<Page> flowPages(const Document& document, bool notice);
+void numberPages(std::vector<Page>& pages);
 
 // A text as the PDF's fonts can write it: a character neither Inter nor the Chinese font has given another way.
 [[nodiscard]] std::string printable(const std::string& text);

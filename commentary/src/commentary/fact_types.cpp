@@ -104,7 +104,14 @@ const char* kindName(const Fact& fact) noexcept {
                                  [](const fact::Philidor&) { return "Philidor"; },
                                  [](const fact::WrongBishop&) { return "WrongBishop"; },
                                  [](const fact::Retakes&) { return "Retakes"; },
-                                 [](const fact::NotRetaken&) { return "NotRetaken"; }},
+                                 [](const fact::NotRetaken&) { return "NotRetaken"; },
+                                 [](const fact::Interference&) { return "Interference"; },
+                                 [](const fact::XRay&) { return "XRay"; },
+                                 [](const fact::Desperado&) { return "Desperado"; },
+                                 [](const fact::TearsShield&) { return "TearsShield"; },
+                                 [](const fact::GreekGift&) { return "GreekGift"; },
+                                 [](const fact::DoubledRooks&) { return "DoubledRooks"; },
+                                 [](const fact::Centralises&) { return "Centralises"; }},
                       fact);
 }
 
@@ -389,6 +396,32 @@ std::string debug(const Fact& fact) {
             [](const fact::NotRetaken& f) {
                 return std::string("NotRetaken { ") + "side: " + debugValue(f.side) + ", " +
                        "square: " + debugValue(f.square) + " }";
+            },
+            [](const fact::Interference& f) {
+                return std::string("Interference { ") + "blocker: " + debugValue(f.blocker) + ", " +
+                       "defender: " + debugValue(f.defender) + ", " + "guarded: " + debugValue(f.guarded) + " }";
+            },
+            [](const fact::XRay& f) {
+                return std::string("XRay { ") + "attacker: " + debugValue(f.attacker) + ", " +
+                       "through: " + debugValue(f.through) + ", " + "square: " + debugValue(f.square) + " }";
+            },
+            [](const fact::Desperado& f) {
+                return std::string("Desperado { ") + "piece: " + debugValue(f.piece) + ", " +
+                       "taken: " + debugValue(f.taken) + " }";
+            },
+            [](const fact::TearsShield& f) {
+                return std::string("TearsShield { ") + "piece: " + debugValue(f.piece) + ", " +
+                       "pawn: " + debugValue(f.pawn) + ", " + "king: " + debugValue(f.king) + " }";
+            },
+            [](const fact::GreekGift& f) {
+                return std::string("GreekGift { ") + "bishop: " + debugValue(f.bishop) + " }";
+            },
+            [](const fact::DoubledRooks& f) {
+                return std::string("DoubledRooks { ") + "color: " + debugValue(f.color) + ", " +
+                       "file: " + debugValue(f.file) + ", " + "open: " + debugValue(f.open) + " }";
+            },
+            [](const fact::Centralises& f) {
+                return std::string("Centralises { ") + "piece: " + debugValue(f.piece) + " }";
             }},
         fact);
 }

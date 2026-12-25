@@ -13,7 +13,12 @@ inline constexpr bool always_false = false;
 template <typename T, typename... U>
 inline constexpr bool is_one_of = (std::is_same_v<T, U> || ...);
 
+bool g_prototype_only = false;
+
 }  // namespace
+
+void prototypeFactsOnly(bool on) noexcept { g_prototype_only = on; }
+bool prototypeFactsOnly() noexcept { return g_prototype_only; }
 
 std::optional<Color> beneficiary(const Fact& fact) {
     using namespace fact;
@@ -121,6 +126,16 @@ std::optional<Color> beneficiary(const Fact& fact) {
                 return !f.side;
             } else if constexpr (std::is_same_v<T, OnlyMoveToKeep>) {
                 return f.side;
+            } else if constexpr (std::is_same_v<T, Interference>) {
+                return !f.defender.color;
+            } else if constexpr (std::is_same_v<T, XRay>) {
+                return f.attacker.color;
+            } else if constexpr (is_one_of<T, Desperado, TearsShield, Centralises>) {
+                return f.piece.color;
+            } else if constexpr (std::is_same_v<T, GreekGift>) {
+                return f.bishop.color;
+            } else if constexpr (std::is_same_v<T, DoubledRooks>) {
+                return f.color;
             } else {
                 static_assert(always_false<T>, "a fact without its beneficiary");
             }
@@ -285,6 +300,18 @@ uint32_t salience(const Fact& fact) {
                 return 26;
             } else if constexpr (std::is_same_v<T, GainsSpace>) {
                 return 21;
+            } else if constexpr (std::is_same_v<T, GreekGift>) {
+                return 71;  // the books' own name says more than the sacrifice, or the king it lures
+            } else if constexpr (std::is_same_v<T, Interference>) {
+                return 69;
+            } else if constexpr (is_one_of<T, TearsShield, XRay>) {
+                return 65;
+            } else if constexpr (std::is_same_v<T, Desperado>) {
+                return 59;
+            } else if constexpr (std::is_same_v<T, DoubledRooks>) {
+                return 25;  // more than one rook on that file
+            } else if constexpr (std::is_same_v<T, Centralises>) {
+                return 22;
             } else {
                 static_assert(always_false<T>, "a fact without its salience");
             }

@@ -1361,6 +1361,9 @@ msgstr "Король: в анти-шахматах пешка может в не
 msgid "A knight on an outpost on {}."
 msgstr "Конь на форпосте на {}."
 
+msgid "A ladder mate"
+msgstr "Линейный мат"
+
 msgid "A language's code is two or three letters, a region after a hyphen: nl, pl, pt-br"
 msgstr "Код языка — две или три буквы, регион — после дефиса: nl, pl, pt-br"
 
@@ -1694,6 +1697,9 @@ msgstr "Изображение…"
 msgid "A piece can be taken for nothing"
 msgstr "Фигуру можно взять даром"
 
+msgid "A piece lost anyway: take what it can"
+msgstr "Фигура всё равно теряется: возьмите, что можно"
+
 msgid "A piece picked up: each square it may go to tinted by the analysis running, green good, yellow playable, red bad."
 msgstr "Поднятая фигура: каждое поле, куда она может пойти, окрашено по идущему анализу: зелёное — хорошо, жёлтое — играбельно, красное — плохо."
 
@@ -1915,6 +1921,9 @@ msgstr "Строка идёт от места, где у вашего сопер
 
 msgid "A sacrifice"
 msgstr "Жертва"
+
+msgid "A sacrifice against the king's pawns"
+msgstr "Жертва против пешек короля"
 
 msgid "A sample of their databases' games is read once, then kept for the next dossiers of the same databases."
 msgstr "Выборка партий этих баз читается один раз и сохраняется для следующих досье по тем же базам."
@@ -4754,6 +4763,9 @@ msgstr "Светлее или темнее, чем даёт освещение, 
 msgid "Brilliant move"
 msgstr "Блестящий ход"
 
+msgid "Bring a piece to the centre"
+msgstr "Поставить фигуру в центр"
+
 msgid "Bring another spelling of their name · N"
 msgstr "Объединить с другим написанием имени · N"
 
@@ -5659,6 +5671,9 @@ msgstr "Требование ничьей"
 
 msgid "Claiming the victory"
 msgstr "Требование победы"
+
+msgid "Classic bishop sacrifice"
+msgstr "Классическая жертва слона"
 
 msgid "Classical"
 msgstr "Классика"
@@ -6782,6 +6797,9 @@ msgstr "Описать"
 msgid "Description"
 msgstr "Описание"
 
+msgid "Desperado"
+msgstr "Десперадо"
+
 msgid "Detach"
 msgstr "Открепить"
 
@@ -6919,6 +6937,9 @@ msgstr "Мат двумя слонами"
 
 msgid "Double check"
 msgstr "Двойной шах"
+
+msgid "Double the rooks"
+msgstr "Сдвоить ладьи"
 
 msgid "Double-click an engine, or select engines and press Enter, to add them; Ctrl or Shift click selects several, Ctrl+A all those shown. Drag them to a place among the participants. Ctrl+F: the filter."
 msgstr "Дважды щёлкните движок или выделите движки и нажмите Enter, чтобы добавить их; щелчок с Ctrl или Shift выделяет несколько, Ctrl+A — все показанные. Перетащите их на место среди участников. Ctrl+F: фильтр."
@@ -11560,6 +11581,9 @@ msgstr "Киргизия"
 
 msgid "LOS {:.1f} %"
 msgstr "LOS {:.1f} %"
+
+msgid "Ladder mate"
+msgstr "Линейный мат"
 
 msgid "Laid over the two squares of the last move: its transparency lets the square's colour through."
 msgstr "Накладывается на два поля последнего хода: его прозрачность пропускает цвет поля."
@@ -19082,6 +19106,9 @@ msgstr "Изображение SVG"
 msgid "Sacrifice"
 msgstr "Жертва"
 
+msgid "Sacrifice against the king's pawns"
+msgstr "Жертва против пешек короля"
+
 msgid "Sacrifice on h7"
 msgstr "Жертва на h7"
 
@@ -21802,6 +21829,9 @@ msgstr "Выбранная партия или партии фильтра — �
 
 msgid "The chosen game: {}"
 msgstr "Выбранная партия: {}"
+
+msgid "The classic bishop sacrifice"
+msgstr "Классическая жертва слона"
 
 msgid "The clipboard"
 msgstr "Буфер обмена"

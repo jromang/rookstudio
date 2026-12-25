@@ -35,6 +35,9 @@ rookstudio-dataset briefs cases-heldout-confirmed.jsonl --out briefs.jsonl --lan
 zstd -19 briefs.jsonl -o briefs-heldout.jsonl.zst
 ```
 
+The facts RookStudio finds beyond the prototype's (#206, `OURS` in `tools/port/gen_facts.py`) are switched off for these
+tests (`prototypeFactsOnly()`), so that the files need not be made again: `motifs_tests.cpp` tests them.
+
 `golden_tests.cpp` holds the port to them: the facts, the template comments, and the prompts, which the port makes with
 the opening names of `commentary/data/openings.tsv` as the prototype's tool does.
 

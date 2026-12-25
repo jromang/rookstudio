@@ -51,8 +51,8 @@ std::vector<const Fact*> allFacts(const MoveFacts& facts) {
 // discovered attack, the capture that overloads a piece or the move that clears a line is its own doing, not the
 // line's as a whole. None for any other fact, and for a tactic no move shown could do.
 std::optional<std::size_t> doneAt(const Fact& fact, const Position& start, std::span<const Move> line) {
-    const bool tactic =
-        is<fact::Fork, fact::Pin, fact::Skewer, fact::DiscoveredAttack, fact::Overloaded, fact::Clearance>(fact);
+    const bool tactic = is<fact::Fork, fact::Pin, fact::Skewer, fact::DiscoveredAttack, fact::Overloaded,
+                           fact::Clearance, fact::Interference, fact::XRay, fact::TearsShield, fact::GreekGift>(fact);
     const auto side = beneficiary(fact);
     auto pos        = start;
     for (std::size_t i = 0; i < line.size() && i < QUOTED_AT_MOST; ++i) {
@@ -726,6 +726,18 @@ std::vector<Placed> factPieces(const Fact& fact) {
                 return {f.defender, f.guarded};
             } else if constexpr (std::is_same_v<T, fact::Unguards>) {
                 return {f.piece, f.left};
+            } else if constexpr (std::is_same_v<T, fact::Interference>) {
+                return {f.blocker, f.defender, f.guarded};
+            } else if constexpr (std::is_same_v<T, fact::XRay>) {
+                return {f.attacker, f.through};
+            } else if constexpr (std::is_same_v<T, fact::Desperado>) {
+                return {f.piece, f.taken};
+            } else if constexpr (std::is_same_v<T, fact::TearsShield>) {
+                return {f.piece, f.pawn, f.king};
+            } else if constexpr (std::is_same_v<T, fact::GreekGift>) {
+                return {f.bishop};
+            } else if constexpr (std::is_same_v<T, fact::Centralises>) {
+                return {f.piece};
             } else {
                 return {};
             }
@@ -740,6 +752,7 @@ std::vector<Square> factSquares(const Fact& fact) {
     if (const auto* f = std::get_if<fact::Covers>(&fact)) out.push_back(f->square);
     if (const auto* f = std::get_if<fact::Retakes>(&fact)) out.push_back(f->square);
     if (const auto* f = std::get_if<fact::NotRetaken>(&fact)) out.push_back(f->square);
+    if (const auto* f = std::get_if<fact::XRay>(&fact)) out.push_back(f->square);
     if (const auto* f = std::get_if<fact::Formation>(&fact)) {
         for (const auto s : formationSquares(f->kind, f->side)) out.push_back(s);
     }

@@ -133,12 +133,14 @@ const char* endingWords(Ending ending) {
 const char* mateKind(std::optional<MatePattern> pattern) {
     if (pattern == MatePattern::BackRank) return "back-rank ";
     if (pattern == MatePattern::Smothered) return "smothered ";
+    if (pattern == MatePattern::Ladder) return "ladder ";
     return "";
 }
 
 std::string mate(uint32_t moves, std::optional<MatePattern> pattern) {
-    if (moves == 1) return fmt::format("an immediate {}mate", mateKind(pattern));
-    return fmt::format("a {}mate in {}", mateKind(pattern), moves);
+    const char* how = pattern == MatePattern::DoubleCheck ? " by double check" : "";
+    if (moves == 1) return fmt::format("an immediate {}mate{}", mateKind(pattern), how);
+    return fmt::format("a {}mate in {}{}", mateKind(pattern), moves, how);
 }
 
 // The tactic that wins something, as a phrase after what it wins: "with a fork".
@@ -162,6 +164,10 @@ std::optional<std::string> by(const Fact& fact) {
     if (const auto* f = as<fact::RemovesDefender>(fact))
         return fmt::format("by removing {}, the defender", piece(f->defender));
     if (as<fact::Intermezzo>(fact)) return "with an in-between move";
+    if (const auto* f = as<fact::Interference>(fact)) return fmt::format("by shutting off {}", piece(f->defender));
+    if (const auto* f = as<fact::XRay>(fact)) return fmt::format("with an x-ray through {}", piece(f->through));
+    if (as<fact::TearsShield>(fact)) return "by tearing open the king's pawn shield";
+    if (as<fact::GreekGift>(fact)) return "with the classic bishop sacrifice";
     return std::nullopt;
 }
 
@@ -211,6 +217,21 @@ std::optional<std::string> would(const Fact& fact) {
         return fmt::format("removes {}, the defender", piece(f->defender));
     }
     if (as<fact::Intermezzo>(fact)) return "slips in a move before taking back";
+    if (const auto* f = as<fact::Interference>(fact)) {
+        if (f->defender.color == f->guarded.color)
+            return fmt::format("shuts {} off from the defence of {}", piece(f->defender), piece(f->guarded));
+        return fmt::format("shuts {} off from the {} square", piece(f->defender), name(f->guarded.square));
+    }
+    if (const auto* f = as<fact::XRay>(fact))
+        return fmt::format("bears on {} through {}", name(f->square), piece(f->through));
+    if (const auto* f = as<fact::Desperado>(fact))
+        return fmt::format("sells {} dearly by taking {}", piece(f->piece), piece(f->taken));
+    if (as<fact::TearsShield>(fact)) return "tears open the enemy king's pawn shield";
+    if (const auto* f = as<fact::GreekGift>(fact))
+        return fmt::format("plays the classic bishop sacrifice on {}", name(f->bishop.square));
+    if (const auto* f = as<fact::DoubledRooks>(fact))
+        return fmt::format("doubles rooks on the {}-file", letter(f->file));
+    if (const auto* f = as<fact::Centralises>(fact)) return fmt::format("centralises {}", nameOf(f->piece.role));
     if (const auto* f = as<fact::Guards>(fact)) return fmt::format("guards {}", piece(f->guarded));
     if (const auto* f = as<fact::Develops>(fact)) return fmt::format("develops {}", nameOf(f->piece.role));
     if (const auto* f = as<fact::Pressure>(fact)) return fmt::format("puts {} under pressure", piece(f->target));
@@ -328,6 +349,18 @@ class English final : public Phrasebook {
         if (const auto* f = as<fact::RemovesDefender>(fact))
             return fmt::format("Allows {}, the defender, to be removed.", piece(f->defender));
         if (as<fact::Intermezzo>(fact)) return "Allows an in-between move.";
+        if (const auto* f = as<fact::Interference>(fact))
+            return fmt::format("Allows {} to be shut off.", piece(f->defender));
+        if (const auto* f = as<fact::XRay>(fact)) return fmt::format("Allows an x-ray through {}.", piece(f->through));
+        if (const auto* f = as<fact::Desperado>(fact))
+            return fmt::format("Lets {} sell itself dearly for {}.", piece(f->piece), piece(f->taken));
+        if (as<fact::TearsShield>(fact)) return "Allows a sacrifice that tears open the king's pawn shield.";
+        if (const auto* f = as<fact::GreekGift>(fact))
+            return fmt::format("Allows the classic bishop sacrifice on {}.", name(f->bishop.square));
+        if (const auto* f = as<fact::DoubledRooks>(fact))
+            return fmt::format("Lets the opponent double rooks on the {}-file.", letter(f->file));
+        if (const auto* f = as<fact::Centralises>(fact))
+            return fmt::format("Leaves {} well placed in the centre.", piece(f->piece));
         if (const auto* f = as<fact::NotRetaken>(fact))
             return fmt::format("Does not take back on {}.", name(f->square));
         if (const auto* f = as<fact::Pressure>(fact))
@@ -497,6 +530,25 @@ class English final : public Phrasebook {
             return fmt::format("After {}, {} loses its defender, {}.", mv, left, piece(f->defender));
         }
         if (as<fact::Intermezzo>(fact)) return fmt::format("Allows the in-between move {}.", mv);
+        if (const auto* f = as<fact::Interference>(fact)) {
+            const auto from = f->defender.color == f->guarded.color
+                                  ? fmt::format("the defence of {}", piece(f->guarded))
+                                  : fmt::format("the {} square", name(f->guarded.square));
+            return fmt::format("After {}, {} is shut off from {}.", mv, piece(f->defender), from);
+        }
+        if (const auto* f = as<fact::XRay>(fact))
+            return fmt::format("After {}, {} bears on {} through {}.", mv, piece(f->attacker), name(f->square),
+                               piece(f->through));
+        if (const auto* f = as<fact::Desperado>(fact); f && at_once)
+            return fmt::format("Allows {}: {}, lost anyway, takes {} first.", mv, piece(f->piece), piece(f->taken));
+        if (as<fact::TearsShield>(fact)) {
+            if (at_once) return fmt::format("Allows {}, a sacrifice that tears open the king's pawn shield.", mv);
+            return fmt::format("After {}, a sacrifice tears open the king's pawn shield.", mv);
+        }
+        if (as<fact::GreekGift>(fact)) {
+            if (at_once) return fmt::format("Allows {}, the classic bishop sacrifice.", mv);
+            return fmt::format("After {}, the classic bishop sacrifice follows.", mv);
+        }
         if (const auto* f = as<fact::Sacrifice>(fact)) {
             if (at_once) return fmt::format("Allows the sacrifice {}.", mv);
             return fmt::format("After {}, a {} sacrifice follows.", mv, noun(f->piece.role));
@@ -651,6 +703,20 @@ class English final : public Phrasebook {
         if (const auto* f = as<fact::RemovesDefender>(fact); f && f->defender.color == f->guarded.color)
             return fmt::format("Removes {}, which guarded {}.", piece(f->defender), piece(f->guarded));
         if (as<fact::Intermezzo>(fact)) return "An in-between move before taking back.";
+        if (const auto* f = as<fact::Interference>(fact)) {
+            const auto from = f->defender.color == f->guarded.color
+                                  ? fmt::format("the defence of {}", piece(f->guarded))
+                                  : fmt::format("the {} square", name(f->guarded.square));
+            return fmt::format("Interference: {} is shut off from {}.", piece(f->defender), from);
+        }
+        if (const auto* f = as<fact::XRay>(fact))
+            return fmt::format("X-ray: {} bears on {} through {}.", piece(f->attacker), name(f->square),
+                               piece(f->through));
+        if (const auto* f = as<fact::Desperado>(fact))
+            return fmt::format("Desperado: {}, lost anyway, takes {} first.", piece(f->piece), piece(f->taken));
+        if (as<fact::TearsShield>(fact)) return "A sacrifice that tears open the king's pawn shield.";
+        if (const auto* f = as<fact::GreekGift>(fact))
+            return fmt::format("The classic bishop sacrifice on {}.", name(f->bishop.square));
         if (const auto* f = as<fact::Fork>(fact))
             return fmt::format("Fork: {} attacks {}.", piece(f->attacker), pieces(f->targets));
         if (const auto* f = as<fact::Skewer>(fact))

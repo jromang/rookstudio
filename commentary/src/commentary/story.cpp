@@ -913,10 +913,12 @@ std::optional<Oversight> oversight(const MoveFacts& facts, bool takes) {
     if (is<fact::Pin>(first)) return motif(Motif::Pin);
     if (is<fact::Skewer>(first)) return motif(Motif::Skewer);
     if (is<fact::DiscoveredAttack, fact::DoubleCheck>(first)) return motif(Motif::Discovery);
-    if (is<fact::Deflection, fact::Overloaded, fact::Attraction, fact::RemovesDefender>(first))
+    if (is<fact::Deflection, fact::Overloaded, fact::Attraction, fact::RemovesDefender, fact::Interference>(first))
         return motif(Motif::Guard);
     if (is<fact::Trapped>(first)) return motif(Motif::Trapped);
-    if (is<fact::Intermezzo, fact::Sacrifice, fact::Clearance, fact::Breakthrough>(first)) return Oversight{K::Tactic};
+    if (is<fact::TearsShield, fact::GreekGift>(first)) return Oversight{K::King};
+    if (is<fact::Intermezzo, fact::Sacrifice, fact::Clearance, fact::Breakthrough, fact::XRay, fact::Desperado>(first))
+        return Oversight{K::Tactic};
     // Material lost to a plain capture was there to be taken; lost to a quiet move, a tactic the facts have no name
     // for.
     if (is<fact::WinsMaterial>(first)) return takes ? Oversight{K::EnPrise} : Oversight{K::Tactic};

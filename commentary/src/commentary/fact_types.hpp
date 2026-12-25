@@ -1,6 +1,7 @@
 #pragma once
 
-// Written by tools/port/gen_facts.py from the Rust prototype's enum Fact (crates/facts/src/lib.rs): do not edit.
+// Written by tools/port/gen_facts.py from the Rust prototype's enum Fact (crates/facts/src/lib.rs) and the facts
+// added since, listed there: do not edit.
 // The facts the detectors find, which the comments may speak of and nothing else.
 
 #include <array>
@@ -642,6 +643,61 @@ struct NotRetaken {
     bool operator==(const NotRetaken&) const = default;
 };
 
+// The line puts `blocker`, named where it lands, between `defender`, a bishop, a rook or a queen, and `guarded`,
+// which it defended and which falls; or the square `guarded` then mates from.
+struct Interference {
+    commentary::Placed blocker{};
+    commentary::Placed defender{};
+    commentary::Placed guarded{};
+    bool operator==(const Interference&) const = default;
+};
+
+// `attacker` works through `through`, an enemy piece on its line: that piece takes on `square`, and `attacker`
+// takes there behind it.
+struct XRay {
+    commentary::Placed attacker{};
+    commentary::Placed through{};
+    commentary::Square square{};
+    bool operator==(const XRay&) const = default;
+};
+
+// `piece`, lost anyway, takes `taken` before it goes.
+struct Desperado {
+    commentary::Placed piece{};
+    commentary::Placed taken{};
+    bool operator==(const Desperado&) const = default;
+};
+
+// `piece`, named where it lands, is given for `pawn`, one of those that sheltered `king`.
+struct TearsShield {
+    commentary::Placed piece{};
+    commentary::Placed pawn{};
+    commentary::Placed king{};
+    bool operator==(const TearsShield&) const = default;
+};
+
+// The classic bishop sacrifice: `bishop`, named where it lands, takes the rook's pawn of the castled king with
+// check, and the knight or the queen follows.
+struct GreekGift {
+    commentary::Placed bishop{};
+    bool operator==(const GreekGift&) const = default;
+};
+
+// `color`'s rooks stand on `file` one behind the other, without a pawn of theirs on it; `open` when it has none
+// at all.
+struct DoubledRooks {
+    commentary::Color color{};
+    commentary::File file{};
+    bool open                                  = false;
+    bool operator==(const DoubledRooks&) const = default;
+};
+
+// The move brings `piece`, named where it lands, to one of the four squares of the centre, where it is safe.
+struct Centralises {
+    commentary::Placed piece{};
+    bool operator==(const Centralises&) const = default;
+};
+
 }  // namespace fact
 
 using Fact = std::variant<
@@ -659,7 +715,8 @@ using Fact = std::variant<
     fact::OutsidePasser, fact::RookBehindPasser, fact::Blockade, fact::Simplifies, fact::PawnStorm,
     fact::MinorityAttack, fact::Space, fact::GainsSpace, fact::Formation, fact::Opposition, fact::Outruns,
     fact::EntersSquare, fact::CutsOff, fact::Majority, fact::WeakColour, fact::Luft, fact::KeySquare, fact::Lucena,
-    fact::Philidor, fact::WrongBishop, fact::Retakes, fact::NotRetaken>;
+    fact::Philidor, fact::WrongBishop, fact::Retakes, fact::NotRetaken, fact::Interference, fact::XRay, fact::Desperado,
+    fact::TearsShield, fact::GreekGift, fact::DoubledRooks, fact::Centralises>;
 
 // The fact's kind, its variant's name in the prototype: "Fork", "WinsMaterial".
 [[nodiscard]] const char* kindName(const Fact& fact) noexcept;

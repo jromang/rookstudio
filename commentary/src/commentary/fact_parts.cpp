@@ -37,7 +37,10 @@ std::string debugValue(Ending e) {
     constexpr const char* names[] = {"Queenless", "Pawn", "Rook", "Queen", "Minor", "OppositeBishops"};
     return names[static_cast<int>(e)];
 }
-std::string debugValue(MatePattern p) { return p == MatePattern::BackRank ? "BackRank" : "Smothered"; }
+std::string debugValue(MatePattern p) {
+    constexpr const char* names[] = {"BackRank", "Smothered", "DoubleCheck", "Ladder"};
+    return names[static_cast<int>(p)];
+}
 std::string debugValue(Wing w) { return w == Wing::Queenside ? "Queenside" : "Kingside"; }
 std::string debugValue(LineKind k) {
     constexpr const char* names[] = {"File", "Rank", "Diagonal"};

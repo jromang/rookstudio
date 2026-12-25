@@ -94,7 +94,7 @@ const std::vector<Motif>& notions() {
              const auto* opens = std::get_if<fact::OpensLine>(&f);
              const auto* cuts  = std::get_if<fact::CutsOff>(&f);
              return along(f) == LineKind::File ||
-                    is<fact::RookOnOpenFile, fact::DoubledPawns, fact::HangingPawns, fact::Pressure,
+                    is<fact::RookOnOpenFile, fact::DoubledPawns, fact::HangingPawns, fact::Pressure, fact::DoubledRooks,
                        fact::RookBehindPasser>(f) ||
                     (opens && opens->line == LineKind::File) || (cuts && cuts->line == LineKind::File) ||
                     formationIs(f, {Formation::Carlsbad});
@@ -117,11 +117,12 @@ const std::vector<Motif>& notions() {
         {{"abri*", "shelter*"},
          [](const Fact& f) {
              return is<fact::ExposedKing, fact::LosesCastling, fact::Castles, fact::Mate, fact::ThreatensMate,
-                       fact::Saves>(f);
+                       fact::Saves, fact::TearsShield, fact::GreekGift>(f);
          }},
         {{"centre", "centr*", "center*"},
          [](const Fact& f) {
-             if (is<fact::PawnCentre, fact::ActiveKing, fact::CentreOpens, fact::CentreLocks, fact::Space>(f) ||
+             if (is<fact::PawnCentre, fact::ActiveKing, fact::CentreOpens, fact::CentreLocks, fact::Space,
+                    fact::Centralises>(f) ||
                  formationIs(f, {Formation::Benoni}))
                  return true;
              std::optional<Square> pawn;
@@ -131,7 +132,8 @@ const std::vector<Motif>& notions() {
          }},
         {{"initiative*"}, [](const Fact& f) { return is<fact::Initiative>(f); }},
         {{"contre-jeu*", "counterplay*", "counter-play*"}, [](const Fact& f) { return is<fact::Counterplay>(f); }},
-        {{"compensation*"}, [](const Fact& f) { return is<fact::Compensation, fact::Sacrifice>(f); }},
+        {{"compensation*"},
+         [](const Fact& f) { return is<fact::Compensation, fact::Sacrifice, fact::TearsShield, fact::GreekGift>(f); }},
         {{"développement*", "development*"},
          [](const Fact& f) { return is<fact::DevelopmentLead, fact::Develops, fact::MovesAgain>(f); }},
         {{"actif", "active", "activ*"},
@@ -170,14 +172,26 @@ const std::vector<Motif>& motifs() {
         {{"enfilade*", "skewer*"}, [](const Fact& f) { return is<fact::Skewer>(f); }},
         {{"découverte", "découvertes", "discovered", "discovery"},
          [](const Fact& f) { return is<fact::DiscoveredAttack>(f); }},
-        {{"sacrifice", "sacrifi*", "sac", "sacs"}, [](const Fact& f) { return is<fact::Sacrifice>(f); }},
+        {{"sacrifice", "sacrifi*", "sac", "sacs"},
+         [](const Fact& f) { return is<fact::Sacrifice, fact::TearsShield, fact::GreekGift>(f); }},
+        // The motifs added since the prototype (#206).
+        {{"interception*", "intercept*", "interfér*", "interfer*"},
+         [](const Fact& f) { return is<fact::Interference>(f); }},
+        {{"rayon", "rayons", "x-ray*", "xray*"}, [](const Fact& f) { return is<fact::XRay>(f); }},
+        {{"desperado*", "désespér*"}, [](const Fact& f) { return is<fact::Desperado>(f); }},
+        {{"escalier", "ladder"},
+         [](const Fact& f) {
+             const auto* mate = std::get_if<fact::Mate>(&f);
+             return mate && mate->pattern == MatePattern::Ladder;
+         }},
+        {{"grec", "grecque", "greek"}, [](const Fact& f) { return is<fact::GreekGift>(f); }},
         {{"mat", "mats", "mater", "matent", "matait", "mate", "mates", "mated", "mating", "checkmate*"},
          [](const Fact& f) { return is<fact::Mate, fact::ThreatensMate>(f); }},
         {{"enfermé", "enferm*", "trap", "traps", "trapped", "trapping"},
          [](const Fact& f) { return is<fact::Trapped>(f); }},
         {{"isolé*", "isole", "isolent", "isolated", "isolani"},
          [](const Fact& f) { return is<fact::IsolatedPawn>(f) || leverIs(f, Lever::Kind::Isolani); }},
-        {{"doublé*", "doubled"}, [](const Fact& f) { return is<fact::DoubledPawns>(f); }},
+        {{"doublé*", "doubled"}, [](const Fact& f) { return is<fact::DoubledPawns, fact::DoubledRooks>(f); }},
         {{"passé", "passés", "passée", "passées", "passed"},
          [](const Fact& f) {
              return is<fact::PassedPawn, fact::ProtectedPasser, fact::ConnectedPassers, fact::OutsidePasser,
@@ -192,7 +206,10 @@ const std::vector<Motif>& motifs() {
          }},
         {{"paire", "pair"}, [](const Fact& f) { return is<fact::BishopPair>(f); }},
         {{"roque", "roqu*", "castl*"},
-         [](const Fact& f) { return is<fact::Castles, fact::LosesCastling, fact::ExposedKing, fact::PawnStorm>(f); }},
+         [](const Fact& f) {
+             return is<fact::Castles, fact::LosesCastling, fact::ExposedKing, fact::PawnStorm, fact::TearsShield,
+                       fact::GreekGift>(f);
+         }},
         {{"promotion", "promot*", "promeut", "promouv*", "promu", "promue", "promus"},
          [](const Fact& f) {
              return is<fact::Promotes, fact::KeySquare, fact::WrongBishop, fact::Outruns, fact::EntersSquare,

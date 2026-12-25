@@ -1344,6 +1344,9 @@ msgstr "Un roi : aux antiéchecs, un pion peut en devenir un."
 msgid "A knight on an outpost on {}."
 msgstr "Un cavalier sur un avant-poste en {}."
 
+msgid "A ladder mate"
+msgstr "Un mat de l'escalier"
+
 msgid "A language's code is two or three letters, a region after a hyphen: nl, pl, pt-br"
 msgstr "Le code d'une langue a deux ou trois lettres, une région après un trait d'union : nl, pl, pt-br"
 
@@ -1677,6 +1680,9 @@ msgstr "Une image…"
 msgid "A piece can be taken for nothing"
 msgstr "Une pièce peut être prise pour rien"
 
+msgid "A piece lost anyway: take what it can"
+msgstr "Une pièce perdue de toute façon : prenez ce qu'elle peut"
+
 msgid "A piece picked up: each square it may go to tinted by the analysis running, green good, yellow playable, red bad."
 msgstr "Une pièce prise en main : chaque case où elle peut aller teintée par l'analyse en cours, vert bon, jaune jouable, rouge mauvais."
 
@@ -1897,6 +1903,9 @@ msgstr "Une ligne va de l'endroit où votre adversaire a plusieurs réponses pr�
 
 msgid "A sacrifice"
 msgstr "Un sacrifice"
+
+msgid "A sacrifice against the king's pawns"
+msgstr "Un sacrifice contre les pions du roi"
 
 msgid "A sample of their databases' games is read once, then kept for the next dossiers of the same databases."
 msgstr "Un échantillon des parties de ces bases est lu une fois, puis gardé pour les prochains dossiers des mêmes bases."
@@ -4712,6 +4721,9 @@ msgstr "Plus clair ou plus sombre que l'éclairage ne le rend, en diaphs : chacu
 msgid "Brilliant move"
 msgstr "Coup brillant"
 
+msgid "Bring a piece to the centre"
+msgstr "Amener une pièce au centre"
+
 msgid "Bring another spelling of their name · N"
 msgstr "Réunir une autre graphie de son nom · N"
 
@@ -5615,6 +5627,9 @@ msgstr "Réclamation de la nulle"
 
 msgid "Claiming the victory"
 msgstr "Revendication de la victoire"
+
+msgid "Classic bishop sacrifice"
+msgstr "Sacrifice classique du fou"
 
 msgid "Classical"
 msgstr "Classique"
@@ -6730,6 +6745,9 @@ msgstr "La décrire"
 msgid "Description"
 msgstr "Description"
 
+msgid "Desperado"
+msgstr "Desperado"
+
 msgid "Detach"
 msgstr "Détacher"
 
@@ -6866,6 +6884,9 @@ msgstr "Mat des deux fous"
 
 msgid "Double check"
 msgstr "Échec double"
+
+msgid "Double the rooks"
+msgstr "Doubler les tours"
 
 msgid "Double-click an engine, or select engines and press Enter, to add them; Ctrl or Shift click selects several, Ctrl+A all those shown. Drag them to a place among the participants. Ctrl+F: the filter."
 msgstr "Double-cliquez un moteur, ou sélectionnez des moteurs et appuyez sur Entrée, pour les ajouter ; Ctrl ou Maj clic en sélectionne plusieurs, Ctrl+A tous ceux affichés. Glissez-les à une place parmi les participants. Ctrl+F : le filtre."
@@ -11472,6 +11493,9 @@ msgstr "Kirghizistan"
 
 msgid "LOS {:.1f} %"
 msgstr "LOS {:.1f} %"
+
+msgid "Ladder mate"
+msgstr "Mat de l'escalier"
 
 msgid "Laid over the two squares of the last move: its transparency lets the square's colour through."
 msgstr "Posée sur les deux cases du dernier coup : sa transparence laisse voir la couleur de la case."
@@ -18946,6 +18970,9 @@ msgstr "Image SVG"
 msgid "Sacrifice"
 msgstr "Sacrifice"
 
+msgid "Sacrifice against the king's pawns"
+msgstr "Sacrifice contre les pions du roi"
+
 msgid "Sacrifice on h7"
 msgstr "Sacrifice en h7"
 
@@ -21634,6 +21661,9 @@ msgstr "La partie choisie, ou les parties du filtre, en page à rejouer, en GIF 
 
 msgid "The chosen game: {}"
 msgstr "La partie choisie : {}"
+
+msgid "The classic bishop sacrifice"
+msgstr "Le sacrifice classique du fou"
 
 msgid "The clipboard"
 msgstr "Le presse-papiers"

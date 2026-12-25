@@ -23,6 +23,7 @@
 #include <commentary/brief.hpp>
 #include <commentary/case.hpp>
 #include <commentary/comment.hpp>
+#include <commentary/facts.hpp>
 #include <commentary/gather.hpp>
 #include <commentary/notation.hpp>
 #include <commentary/openings.hpp>
@@ -71,6 +72,15 @@ struct Corpus {
     }
 };
 
+// The facts of the prototype alone while a test case runs: those added since (#206) are left out, so that the
+// comparison stays the port's. Their own tests are motifs_tests.cpp.
+struct PrototypeOnly {
+    PrototypeOnly() { prototypeFactsOnly(true); }
+    ~PrototypeOnly() { prototypeFactsOnly(false); }
+    PrototypeOnly(const PrototypeOnly&)            = delete;
+    PrototypeOnly& operator=(const PrototypeOnly&) = delete;
+};
+
 const Corpus& goldenCorpus() {
     static const Corpus c = [] {
         Corpus out;
@@ -113,6 +123,7 @@ std::string joined(const std::vector<std::string>& lines) {
 }  // namespace
 
 TEST_CASE("golden: the facts of the prototype's held-out cases, as its briefs list them") {
+    const PrototypeOnly prototype;
     const auto& corpus = goldenCorpus();
     if (corpus.held_out) REQUIRE(corpus.cases.size() == 294);
 
@@ -163,6 +174,7 @@ TEST_CASE("golden: the facts of the prototype's held-out cases, as its briefs li
 }
 
 TEST_CASE("golden: the comments the prototype's templates write on its held-out cases") {
+    const PrototypeOnly prototype;
     const auto& corpus = goldenCorpus();
     std::map<std::string, std::pair<int, int>> counts;  // per language: compared, wrong
     for (const auto& c : corpus.cases) {
@@ -188,6 +200,7 @@ TEST_CASE("golden: the comments the prototype's templates write on its held-out 
 }
 
 TEST_CASE("golden: the prompts the prototype gives its language model on its held-out cases") {
+    const PrototypeOnly prototype;
     const auto& corpus = goldenCorpus();
     std::map<std::string, std::pair<int, int>> counts;  // per language: compared, wrong
     for (const auto& c : corpus.cases) {
@@ -216,6 +229,7 @@ TEST_CASE("golden: the prompts the prototype gives its language model on its hel
 }
 
 TEST_CASE("golden: the review of each case's move, made again from the engine lines it keeps") {
+    const PrototypeOnly prototype;
     // The prototype's `rescore`: each case reviewed again by the present rules, those still worth a comment kept.
     const char* env = std::getenv("FCG_GOLDEN_REVIEWS");
     std::map<std::string, nlohmann::json> rescored;

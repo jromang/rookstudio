@@ -56,6 +56,7 @@ const char* themeOf(const commentary::Fact& fact) {
             if constexpr (std::is_same_v<T, cf::Mate>) {
                 if (f.pattern == commentary::MatePattern::BackRank) return "backRankMate";
                 if (f.pattern == commentary::MatePattern::Smothered) return "smotheredMate";
+                if (f.pattern == commentary::MatePattern::Ladder) return "ladderMate";
                 switch (f.moves) {
                     case 1:
                         return "mateIn1";
@@ -84,6 +85,11 @@ const char* themeOf(const commentary::Fact& fact) {
             if constexpr (std::is_same_v<T, cf::Intermezzo>) return "intermezzo";
             if constexpr (std::is_same_v<T, cf::RemovesDefender>) return "capturingDefender";
             if constexpr (std::is_same_v<T, cf::Overloaded>) return "overloaded";
+            if constexpr (std::is_same_v<T, cf::Interference>) return "interference";
+            if constexpr (std::is_same_v<T, cf::XRay>) return "xRayAttack";
+            if constexpr (std::is_same_v<T, cf::Desperado>) return "desperado";
+            if constexpr (std::is_same_v<T, cf::TearsShield>) return "shieldSacrifice";
+            if constexpr (std::is_same_v<T, cf::GreekGift>) return "classicBishopSacrifice";
             if constexpr (std::is_same_v<T, cf::Promotes>)
                 return f.role == commentary::Role::Queen ? "promotion" : "underPromotion";
             if constexpr (std::is_same_v<T, cf::Zugzwang>) return "zugzwang";
@@ -129,6 +135,10 @@ constexpr ThemeName OWN_THEMES[] = {
     {"materialWon", N_("Material won")},
     {"queenAttacked", N_("Queen attacked")},
     {"kingAttack", N_("King attack")},
+    {"ladderMate", N_("Ladder mate")},
+    {"desperado", N_("Desperado")},
+    {"shieldSacrifice", N_("Sacrifice against the king's pawns")},
+    {"classicBishopSacrifice", N_("Classic bishop sacrifice")},
     {"overloaded", N_("Overloaded piece")},
     {"perpetualCheck", N_("Perpetual check")},
     {"stalemate", N_("Stalemate")},

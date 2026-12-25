@@ -19,4 +19,9 @@ namespace fcg::commentary {
 // How much the fact weighs when choosing what to say: mates first, then won material…
 [[nodiscard]] uint32_t salience(const Fact& fact);
 
+// For the golden tests, which hold the port to the prototype: the detectors then find the facts it knew alone, without
+// those added since (tools/port/gen_facts.py lists them, #206).
+void prototypeFactsOnly(bool on) noexcept;
+[[nodiscard]] bool prototypeFactsOnly() noexcept;
+
 }  // namespace fcg::commentary

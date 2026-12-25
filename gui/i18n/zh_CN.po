@@ -1327,6 +1327,9 @@ msgstr "王：在弃子棋中，兵可以升变为王。"
 msgid "A knight on an outpost on {}."
 msgstr "{} 上的马占据前哨。"
 
+msgid "A ladder mate"
+msgstr "阶梯杀"
+
 msgid "A language's code is two or three letters, a region after a hyphen: nl, pl, pt-br"
 msgstr "语言代码为两个或三个字母，地区写在连字符之后：nl、pl、pt-br"
 
@@ -1660,6 +1663,9 @@ msgstr "图片…"
 msgid "A piece can be taken for nothing"
 msgstr "有一个棋子可以白吃"
 
+msgid "A piece lost anyway: take what it can"
+msgstr "反正要丢的子：能吃什么就吃什么"
+
 msgid "A piece picked up: each square it may go to tinted by the analysis running, green good, yellow playable, red bad."
 msgstr "拿起一个棋子：它可以去的每个格子按正在运行的分析着色，绿色为好，黄色为可行，红色为差。"
 
@@ -1879,6 +1885,9 @@ msgstr "每行从对手有多个已准备应着的局面开始，沿着唯一相
 
 msgid "A sacrifice"
 msgstr "弃子"
+
+msgid "A sacrifice against the king's pawns"
+msgstr "针对王前兵的弃子"
 
 msgid "A sample of their databases' games is read once, then kept for the next dossiers of the same databases."
 msgstr "这些数据库的对局样本只读取一次，之后会保留，供同一组数据库的下一份档案使用。"
@@ -4670,6 +4679,9 @@ msgstr "比该布光更亮或更暗，以档为单位：每一档使光线加倍
 msgid "Brilliant move"
 msgstr "妙着"
 
+msgid "Bring a piece to the centre"
+msgstr "把棋子调到中心"
+
 msgid "Bring another spelling of their name · N"
 msgstr "合并其姓名的另一种拼写 · N"
 
@@ -5571,6 +5583,9 @@ msgstr "宣布和棋"
 
 msgid "Claiming the victory"
 msgstr "宣布胜利"
+
+msgid "Classic bishop sacrifice"
+msgstr "经典弃象"
 
 msgid "Classical"
 msgstr "慢棋"
@@ -6678,6 +6693,9 @@ msgstr "添加描述"
 msgid "Description"
 msgstr "描述"
 
+msgid "Desperado"
+msgstr "自杀式反击"
+
 msgid "Detach"
 msgstr "分离"
 
@@ -6813,6 +6831,9 @@ msgstr "双象杀"
 
 msgid "Double check"
 msgstr "双将"
+
+msgid "Double the rooks"
+msgstr "双车叠线"
 
 msgid "Double-click an engine, or select engines and press Enter, to add them; Ctrl or Shift click selects several, Ctrl+A all those shown. Drag them to a place among the participants. Ctrl+F: the filter."
 msgstr "双击引擎，或选中引擎后按 Enter，即可添加；按住 Ctrl 或 Shift 点击可多选，Ctrl+A 全选显示的引擎。也可把它们拖到参赛者中的某个位置。Ctrl+F：筛选。"
@@ -11384,6 +11405,9 @@ msgstr "吉尔吉斯斯坦"
 
 msgid "LOS {:.1f} %"
 msgstr "LOS {:.1f} %"
+
+msgid "Ladder mate"
+msgstr "阶梯杀"
 
 msgid "Laid over the two squares of the last move: its transparency lets the square's colour through."
 msgstr "覆盖在上一步棋的两个格子上：其透明度让格子的颜色透出来。"
@@ -18810,6 +18834,9 @@ msgstr "SVG 图像"
 msgid "Sacrifice"
 msgstr "弃子"
 
+msgid "Sacrifice against the king's pawns"
+msgstr "针对王前兵的弃子"
+
 msgid "Sacrifice on h7"
 msgstr "h7 弃子"
 
@@ -21466,6 +21493,9 @@ msgstr "将所选对局或筛选出的对局导出为可重放的网页、GIF �
 
 msgid "The chosen game: {}"
 msgstr "所选对局：{}"
+
+msgid "The classic bishop sacrifice"
+msgstr "经典弃象"
 
 msgid "The clipboard"
 msgstr "剪贴板"

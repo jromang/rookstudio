@@ -180,6 +180,13 @@ std::optional<std::string> factSentence(const Fact& fact, Lang lang) {
             return fr ? fmt::format("mat du couloir en {}", f->moves) : fmt::format("back-rank mate in {}", f->moves);
         if (f->pattern == MatePattern::Smothered)
             return fr ? fmt::format("mat étouffé en {}", f->moves) : fmt::format("smothered mate in {}", f->moves);
+        if (f->pattern == MatePattern::Ladder && f->moves == 1)
+            return std::string(fr ? "mat de l'escalier" : "ladder mate");
+        if (f->pattern == MatePattern::Ladder)
+            return fr ? fmt::format("mat de l'escalier en {}", f->moves) : fmt::format("ladder mate in {}", f->moves);
+        if (f->pattern == MatePattern::DoubleCheck)
+            return fr ? fmt::format("mat en {} par échec double", f->moves)
+                      : fmt::format("mate in {} by double check", f->moves);
         return fr ? fmt::format("mat en {}", f->moves) : fmt::format("mate in {}", f->moves);
     }
     if (const auto* f = as<fact::WinsMaterial>(fact)) {
@@ -206,6 +213,47 @@ std::optional<std::string> factSentence(const Fact& fact, Lang lang) {
         if (own)
             return fmt::format("deflection: {} is drawn away from the defence {}", the(f->piece), of_the(f->guarded));
         return fmt::format("deflection: {} is drawn away from the {} square", the(f->piece), name(f->guarded.square));
+    }
+    if (const auto* f = as<fact::Interference>(fact)) {
+        const bool own = f->defender.color == f->guarded.color;
+        if (fr)
+            return fmt::format("interférence : {} coupe {} de {}", the(f->blocker), the(f->defender),
+                               own ? fmt::format("la défense {}", of_the(f->guarded))
+                                   : fmt::format("la case {}", name(f->guarded.square)));
+        return fmt::format("interference: {} shuts {} off from {}", the(f->blocker), the(f->defender),
+                           own ? fmt::format("the defence {}", of_the(f->guarded))
+                               : fmt::format("the {} square", name(f->guarded.square)));
+    }
+    if (const auto* f = as<fact::XRay>(fact)) {
+        if (fr)
+            return fmt::format("rayon X : {} vise la case {} à travers {}", the(f->attacker), name(f->square),
+                               the(f->through));
+        return fmt::format("x-ray: {} bears on the {} square through {}", the(f->attacker), name(f->square),
+                           the(f->through));
+    }
+    if (const auto* f = as<fact::Desperado>(fact)) {
+        if (fr)
+            return fmt::format("desperado : {}, {} de toute façon, prend {}", the(f->piece), agreed(f->piece, "perdu"),
+                               the(f->taken));
+        return fmt::format("desperado: {}, lost anyway, takes {}", the(f->piece), the(f->taken));
+    }
+    if (const auto* f = as<fact::TearsShield>(fact)) {
+        if (fr) return fmt::format("sacrifice {}, qui ouvre l'abri du roi", of_the(f->piece));
+        return fmt::format("sacrifice {}, which tears open the king's pawn shield", of_the(f->piece));
+    }
+    if (const auto* f = as<fact::GreekGift>(fact)) {
+        if (fr) return fmt::format("sacrifice classique du fou en {} contre le roi roqué", name(f->bishop.square));
+        return fmt::format("the classic bishop sacrifice on {} against the castled king", name(f->bishop.square));
+    }
+    if (const auto* f = as<fact::DoubledRooks>(fact)) {
+        const char* kind = fr ? (f->open ? "ouverte " : "") : (f->open ? "open " : "");
+        if (fr)
+            return fmt::format("{} doublent les tours sur la colonne {}{}", side_name(f->color), kind, letter(f->file));
+        return fmt::format("{} doubles rooks on the {}{}-file", side_name(f->color), kind, letter(f->file));
+    }
+    if (const auto* f = as<fact::Centralises>(fact)) {
+        if (fr) return fmt::format("{} s'installe au centre", the(f->piece));
+        return fmt::format("{} is centralised", the(f->piece));
     }
     if (const auto* f = as<fact::Overloaded>(fact)) {
         // A piece of its side, or the square an enemy piece then mates from.

@@ -3,6 +3,7 @@
 #include <algorithm>
 
 #include "attack.hpp"
+#include "facts.hpp"
 #include "material.hpp"
 
 namespace fcg::commentary {
@@ -234,6 +235,24 @@ std::optional<MatePattern> matePattern(const Position& pos) {
     if (rankOf(*king) == back && rankOf(*checker) == back &&
         (checker_role == Role::Rook || checker_role == Role::Queen) && blocked_in)
         return MatePattern::BackRank;
+    if (prototypeFactsOnly()) return std::nullopt;
+    if (pos.checkers().count() >= 2) return MatePattern::DoubleCheck;
+    // On the edge, checked along it, the next rank or file held whole by another rook or queen.
+    const auto heavy = (board.rooks() | board.queens()) & board.byColor(!loser);
+    if (!heavy.contains(*checker)) return std::nullopt;
+    const auto ladder = [&](Bitboard edge, Bitboard next) {
+        if (!edge.contains(*king) || !edge.contains(*checker)) return false;
+        const auto steps = around & next;
+        for (const auto h : heavy& next) {
+            if ((steps & ~board.attacksFrom(h) & ~Bitboard::from(h)).isEmpty()) return true;
+        }
+        return false;
+    };
+    if (ladder(Bitboard::rank(Rank::First), Bitboard::rank(Rank::Second)) ||
+        ladder(Bitboard::rank(Rank::Eighth), Bitboard::rank(Rank::Seventh)) ||
+        ladder(Bitboard::file(File::A), Bitboard::file(File::B)) ||
+        ladder(Bitboard::file(File::H), Bitboard::file(File::G)))
+        return MatePattern::Ladder;
     return std::nullopt;
 }
 

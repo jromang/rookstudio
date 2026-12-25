@@ -5,6 +5,7 @@
 #include <cstdlib>
 
 #include "endgame.hpp"
+#include "facts.hpp"
 #include "material.hpp"
 
 namespace fcg::commentary {
@@ -221,6 +222,16 @@ std::vector<Fact> rooks(const Board& board, Color color) {
         const bool cut_off = enemy_king && rankOf(*enemy_king) == backRank(!color);
         if (rankOf(sq) == rank && (targets.any() || cut_off)) facts.push_back(Fact{fact::RookOnSeventh{rook}});
     }
+    if (prototypeFactsOnly() || !isCrowded(board)) return facts;
+    // Two rooks one behind the other, nothing between them, on a file without a pawn of theirs.
+    for (const auto file : ALL_FILES) {
+        const auto on  = Bitboard::file(file);
+        const auto two = board.rooks() & board.byColor(color) & on;
+        if (two.count() < 2 || (pawns(board, color) & on).any()) continue;
+        const auto first = *two.first(), second = *(two ^ Bitboard::from(first)).first();
+        if ((attacks::between(first, second) & board.occupied()).any()) continue;
+        facts.push_back(Fact{fact::DoubledRooks{color, file, (all_pawns & on).isEmpty()}});
+    }
     return facts;
 }
 
@@ -414,6 +425,8 @@ std::optional<std::pair<uint8_t, Color>> feature(const Fact& fact) {
                 return std::pair{uint8_t{23}, f.piece.color};
             else if constexpr (std::is_same_v<T, WrongBishop>)
                 return std::pair{uint8_t{24}, f.bishop.color};
+            else if constexpr (std::is_same_v<T, DoubledRooks>)
+                return std::pair{uint8_t{25}, f.color};
             else
                 return std::nullopt;
         },

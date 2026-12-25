@@ -1344,6 +1344,9 @@ msgstr ""
 msgid "A knight on an outpost on {}."
 msgstr ""
 
+msgid "A ladder mate"
+msgstr ""
+
 msgid "A language's code is two or three letters, a region after a hyphen: nl, pl, pt-br"
 msgstr ""
 
@@ -1677,6 +1680,9 @@ msgstr ""
 msgid "A piece can be taken for nothing"
 msgstr ""
 
+msgid "A piece lost anyway: take what it can"
+msgstr ""
+
 msgid "A piece picked up: each square it may go to tinted by the analysis running, green good, yellow playable, red bad."
 msgstr ""
 
@@ -1896,6 +1902,9 @@ msgid "A row runs from where your opponent has several replies ready along the m
 msgstr ""
 
 msgid "A sacrifice"
+msgstr ""
+
+msgid "A sacrifice against the king's pawns"
 msgstr ""
 
 msgid "A sample of their databases' games is read once, then kept for the next dossiers of the same databases."
@@ -4712,6 +4721,9 @@ msgstr ""
 msgid "Brilliant move"
 msgstr ""
 
+msgid "Bring a piece to the centre"
+msgstr ""
+
 msgid "Bring another spelling of their name · N"
 msgstr ""
 
@@ -5614,6 +5626,9 @@ msgid "Claiming a draw"
 msgstr ""
 
 msgid "Claiming the victory"
+msgstr ""
+
+msgid "Classic bishop sacrifice"
 msgstr ""
 
 msgid "Classical"
@@ -6730,6 +6745,9 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
+msgid "Desperado"
+msgstr ""
+
 msgid "Detach"
 msgstr ""
 
@@ -6865,6 +6883,9 @@ msgid "Double bishop mate"
 msgstr ""
 
 msgid "Double check"
+msgstr ""
+
+msgid "Double the rooks"
 msgstr ""
 
 msgid "Double-click an engine, or select engines and press Enter, to add them; Ctrl or Shift click selects several, Ctrl+A all those shown. Drag them to a place among the participants. Ctrl+F: the filter."
@@ -11471,6 +11492,9 @@ msgid "Kyrgyzstan"
 msgstr ""
 
 msgid "LOS {:.1f} %"
+msgstr ""
+
+msgid "Ladder mate"
 msgstr ""
 
 msgid "Laid over the two squares of the last move: its transparency lets the square's colour through."
@@ -18946,6 +18970,9 @@ msgstr ""
 msgid "Sacrifice"
 msgstr ""
 
+msgid "Sacrifice against the king's pawns"
+msgstr ""
+
 msgid "Sacrifice on h7"
 msgstr ""
 
@@ -21633,6 +21660,9 @@ msgid "The chosen game, or the filter's games, as a page to replay, an animated 
 msgstr ""
 
 msgid "The chosen game: {}"
+msgstr ""
+
+msgid "The classic bishop sacrifice"
 msgstr ""
 
 msgid "The clipboard"

@@ -104,7 +104,10 @@ std::vector<Fact> weighed(std::vector<Fact> facts, const Position& start, std::s
         return facts;
     }
     const double win = forSide(line->whiteExpected(), side);
-    if (win < 50.0) dropIf(facts, [](const Fact& f) { return is<fact::Sacrifice>(f); });
+    if (win < 50.0)
+        dropIf(facts, [](const Fact& f) {
+            return is<fact::Sacrifice>(f) || is<fact::TearsShield>(f) || is<fact::GreekGift>(f);
+        });
     if (win < HOLDS) {
         for (auto& f : facts) {
             if (const auto* i = std::get_if<fact::Initiative>(&f)) f = Fact{fact::Counterplay{i->side}};
@@ -317,9 +320,10 @@ std::optional<Move> Theory::main() const {
 bool isCause(const Fact& f) { return is<fact::Unguards>(f) || is<fact::Neglects>(f) || is<fact::OpensLine>(f); }
 
 bool isFeature(const Fact& f) {
-    return salience(f) < NOTABLE && !(is<fact::PawnBreak>(f) || is<fact::GainsSpace>(f) || is<fact::WeakColour>(f) ||
-                                      is<fact::Castles>(f) || is<fact::Develops>(f) || is<fact::Simplifies>(f) ||
-                                      is<fact::Endgame>(f) || is<fact::CentreOpens>(f) || is<fact::CentreLocks>(f));
+    return salience(f) < NOTABLE &&
+           !(is<fact::PawnBreak>(f) || is<fact::GainsSpace>(f) || is<fact::WeakColour>(f) || is<fact::Castles>(f) ||
+             is<fact::Develops>(f) || is<fact::Simplifies>(f) || is<fact::Centralises>(f) || is<fact::Endgame>(f) ||
+             is<fact::CentreOpens>(f) || is<fact::CentreLocks>(f));
 }
 
 bool isConcrete(const Fact& f) {
@@ -427,6 +431,10 @@ MoveFacts gather(const MoveContext& ctx) {
                 append(missed, remedies(before, ctx.played, *first, ctx.reply->moves.front(), ctx.previous));
             facts.missed = goodFor(std::move(missed), mover);
         }
+        // Against a tactic, a well placed piece is not what the better move is for.
+        if (std::any_of(facts.punished_by.begin(), facts.punished_by.end(),
+                        [](const Fact& f) { return salience(f) >= TACTIC; }))
+            dropIf(facts.missed, [](const Fact& f) { return is<fact::Centralises>(f); });
         if (auto again = movesAgain(ctx, facts.missed)) {
             facts.punished_by.push_back(std::move(*again));
             bySalience(facts.punished_by);
@@ -453,8 +461,17 @@ bool atOnce(const Fact& fact, const Position& after, const Move& answer) {
                 return f.attacker.square == to;
             } else if constexpr (std::is_same_v<T, Pin>) {
                 return f.pinner.square == to && Placed::at(board, f.pinned.square) == f.pinned;
-            } else if constexpr (std::is_same_v<T, Sacrifice>) {
+            } else if constexpr (std::is_same_v<T, Sacrifice> || std::is_same_v<T, TearsShield> ||
+                                 std::is_same_v<T, Centralises>) {
                 return f.piece.square == to;
+            } else if constexpr (std::is_same_v<T, GreekGift>) {
+                return f.bishop.square == to;
+            } else if constexpr (std::is_same_v<T, Interference>) {
+                return f.blocker.square == to;
+            } else if constexpr (std::is_same_v<T, XRay>) {
+                return answer.isCapture() && f.square == to;
+            } else if constexpr (std::is_same_v<T, Desperado>) {
+                return answer.from() == f.piece.square && f.taken.square == to;
             } else if constexpr (std::is_same_v<T, PawnBreak> || std::is_same_v<T, GainsSpace> ||
                                  std::is_same_v<T, Breakthrough>) {
                 return f.pawn.square == to;

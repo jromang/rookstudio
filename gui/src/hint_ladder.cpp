@@ -98,6 +98,7 @@ FactIdea factIdea(const commentary::Fact& fact) {
             if constexpr (std::is_same_v<T, cf::Mate>) {
                 if (f.pattern == commentary::MatePattern::BackRank) return {N_("A back-rank mate"), 0};
                 if (f.pattern == commentary::MatePattern::Smothered) return {N_("A smothered mate"), 0};
+                if (f.pattern == commentary::MatePattern::Ladder) return {N_("A ladder mate"), 0};
                 return {N_("A mate"), 0};
             }
             if constexpr (std::is_same_v<T, cf::Fork>) return {N_("A fork"), 0, true};
@@ -112,6 +113,13 @@ FactIdea factIdea(const commentary::Fact& fact) {
             if constexpr (std::is_same_v<T, cf::Overloaded>) return {N_("An overloaded defender"), 0};
             if constexpr (std::is_same_v<T, cf::Clearance>) return {N_("A clearance: free a square or a line"), 0};
             if constexpr (std::is_same_v<T, cf::Intermezzo>) return {N_("An in-between move"), 0};
+            if constexpr (std::is_same_v<T, cf::Interference>)
+                return {N_("An interference: cut a defender off"), 0, true};
+            if constexpr (std::is_same_v<T, cf::XRay>) return {N_("An x-ray attack"), 0, true};
+            if constexpr (std::is_same_v<T, cf::Desperado>) return {N_("A piece lost anyway: take what it can"), 0};
+            if constexpr (std::is_same_v<T, cf::TearsShield>)
+                return {N_("A sacrifice against the king's pawns"), 0, true};
+            if constexpr (std::is_same_v<T, cf::GreekGift>) return {N_("The classic bishop sacrifice"), 0};
             if constexpr (std::is_same_v<T, cf::Trapped>) return {N_("A trapped piece"), 0};
             if constexpr (std::is_same_v<T, cf::Sacrifice>) return {N_("A sacrifice"), 0, true};
             if constexpr (std::is_same_v<T, cf::Breakthrough>) return {N_("A pawn breakthrough"), 0};
@@ -139,6 +147,8 @@ FactIdea factIdea(const commentary::Fact& fact) {
             if constexpr (std::is_same_v<T, cf::Outpost>) return {N_("An outpost for the knight"), 3};
             if constexpr (std::is_same_v<T, cf::RookOnOpenFile>) return {N_("A rook on an open file"), 3};
             if constexpr (std::is_same_v<T, cf::RookOnSeventh>) return {N_("A rook on the seventh rank"), 3};
+            if constexpr (std::is_same_v<T, cf::DoubledRooks>) return {N_("Double the rooks"), 3};
+            if constexpr (std::is_same_v<T, cf::Centralises>) return {N_("Bring a piece to the centre"), 3};
             if constexpr (std::is_same_v<T, cf::GainsSpace>) return {N_("Gain space"), 3};
             if constexpr (std::is_same_v<T, cf::PassedPawn>) return {N_("A passed pawn"), 3};
             if constexpr (std::is_same_v<T, cf::ActiveKing>) return {N_("Bring the king forward"), 3};

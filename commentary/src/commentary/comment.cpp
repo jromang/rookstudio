@@ -147,7 +147,8 @@ std::optional<std::string> comment(const MoveContext& ctx, Lang lang, PieceLette
         // the line only comes to later is not the move's own doing.
         const auto later = [&](const Fact& f) {
             return (as<fact::Fork>(f) || as<fact::Pin>(f) || as<fact::Skewer>(f) || as<fact::DiscoveredAttack>(f) ||
-                    as<fact::Overloaded>(f) || as<fact::Clearance>(f)) &&
+                    as<fact::Overloaded>(f) || as<fact::Clearance>(f) || as<fact::Interference>(f) ||
+                    as<fact::XRay>(f) || as<fact::TearsShield>(f) || as<fact::GreekGift>(f)) &&
                    !atOnce(f, before, ctx.played);
         };
         const Fact* telling = nullptr;

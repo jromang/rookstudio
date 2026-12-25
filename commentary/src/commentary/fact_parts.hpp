@@ -36,6 +36,9 @@ enum class Ending : uint8_t {
 enum class MatePattern : uint8_t {
     BackRank,   // the king, walled in by its own pawns, is mated along its first rank
     Smothered,  // a knight mates a king surrounded by its own pieces
+    // Added since the prototype (#206).
+    DoubleCheck,  // two pieces check at once
+    Ladder,       // on the edge: a rook or a queen checks along it, another holds the next rank or file
 };
 
 // A wing of the board: files a to c, or f to h.

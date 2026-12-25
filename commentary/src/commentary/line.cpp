@@ -8,6 +8,7 @@
 #include "attack.hpp"
 #include "cause.hpp"
 #include "endgame.hpp"
+#include "facts.hpp"
 #include "formation.hpp"
 #include "material.hpp"
 #include "structure.hpp"
@@ -32,6 +33,8 @@ constexpr uint32_t THROUGH = 4;
 constexpr uint32_t RACING = 5;
 // What a cleared square or line brings is counted this many plies after it is used.
 constexpr std::size_t CLEARED_PLIES = 3;
+// A mate of the names added since the prototype is called by it when it comes within this many moves.
+constexpr uint32_t NAMED_MATE = 3;
 // The opening is over by this move: a piece leaving its first square later is not being developed.
 constexpr uint32_t OPENING_MOVES = 20;
 
@@ -235,6 +238,152 @@ std::vector<Fact> combinations(const Walk& walk, Color side, bool pays) {
         }
     }
     return found;
+}
+
+// The side's move at ply `i` lands between a bishop, a rook or a queen and what it guards, which the side's next move
+// takes, or mates from. Whatever then stands there, the piece itself or the one that took it, shuts the line.
+std::optional<Fact> interference(const Walk& walk, std::size_t i, Color side) {
+    const auto *answer = walk.get(i + 1), *next = walk.get(i + 2);
+    if (!answer || !next) return std::nullopt;
+    const auto &before = walk.positions[i].board(), &ahead = walk.positions[i + 2].board();
+    const auto on = landing(walk.moves[i], side), target = next->to();
+    const bool mates = walk.positions[i + 3].isCheckmate();
+    if (on == target || on == next->from() || answer->to() == target) return std::nullopt;
+    std::optional<Placed> guarded;
+    if (next->isCapture()) {
+        // A piece there all along, which could not be taken before and can now.
+        guarded = Placed::at(before, target);
+        if (!guarded || guarded->color == side || guarded->role == Role::Pawn || Placed::at(ahead, target) != guarded)
+            return std::nullopt;
+        if (see(before, target, side) > 0 || !(mates || see(ahead, target, side) > 0)) return std::nullopt;
+    } else if (mates) {
+        guarded = Placed::at(walk.positions[i + 3].board(), target);
+    }
+    if (!guarded) return std::nullopt;
+    for (const auto d : before.byColor(!side) & before.sliders()) {
+        if (!guards(before, d, target) || !attacks::between(d, target).contains(on)) continue;
+        const auto defender = Placed::at(before, d);
+        if (!defender || Placed::at(ahead, d) != defender || guards(ahead, d, target)) continue;
+        const auto blocker = Placed::at(walk.positions[i + 1].board(), on);
+        if (blocker) return Fact{fact::Interference{*blocker, *defender, *guarded}};
+    }
+    return std::nullopt;
+}
+
+// The side goes to a square, an enemy piece takes there, and a bishop, a rook or a queen that stood behind that
+// piece on its line takes last: it bore on the square through it.
+std::optional<Fact> xRay(const Walk& walk, std::size_t i, Color side) {
+    const auto *answer = walk.get(i + 1), *next = walk.get(i + 2);
+    if (!answer || !next || !answer->isCapture() || !next->isCapture()) return std::nullopt;
+    const auto square = landing(walk.moves[i], side);
+    if (answer->to() != square || next->to() != square || answer->role() == Role::King) return std::nullopt;
+    if (!attacks::between(next->from(), square).contains(answer->from())) return std::nullopt;
+    const auto& board   = walk.positions[i].board();
+    const auto attacker = Placed::at(board, next->from());
+    const auto through  = Placed::at(board, answer->from());
+    if (!attacker || attacker->color != side || !through) return std::nullopt;
+    return Fact{fact::XRay{*attacker, *through, square}};
+}
+
+// The line's first move takes something with a piece that is lost anyway, and the piece is taken there, nothing taking
+// back: it cost what it could. A piece lost anyway has no way out, or is one of two that cannot both be saved. Not a
+// piece given to mate, nor one that checks: that is a sacrifice.
+std::optional<Fact> desperado(const Walk& walk, Color side) {
+    const auto& first  = walk.moves[0];
+    const auto* answer = walk.get(1);
+    const auto& start  = walk.positions[0];
+    const auto& board  = start.board();
+    if (!answer || !first.isCapture() || answer->to() != first.to() || !answer->isCapture()) return std::nullopt;
+    if (first.role() == Role::Pawn || first.role() == Role::King || start.isCheck()) return std::nullopt;
+    if (value(*first.capture()) >= value(first.role()) || see(board, first.to(), side) > 0) return std::nullopt;
+    const auto* next = walk.get(2);
+    if ((next && next->isCapture() && next->to() == first.to()) || walk.positions[1].isCheck() ||
+        walk.end().isCheckmate())
+        return std::nullopt;
+    const auto lost = [&](Square sq) { return inBadSpot(board, sq) && see(board, sq, !side) > 0; };
+    if (!lost(first.from())) return std::nullopt;
+    bool doomed = false;
+    for (const auto& p : trapped(start, side)) doomed |= p.square == first.from();
+    for (const auto sq : board.byColor(side) & ~board.pawns() & ~board.kings()) {
+        if (sq != first.from() && lost(sq)) doomed = true;
+    }
+    if (!doomed) return std::nullopt;
+    const auto piece = Placed::at(board, first.from()), taken = Placed::at(board, first.to());
+    if (!piece || !taken) return std::nullopt;
+    return Fact{fact::Desperado{*piece, *taken}};
+}
+
+// A piece given for one of the pawns that shelter the enemy king, the queens on: a pawn right in front of it, among two
+// at least. The king itself or another of those pawns takes the piece, and the side checks at once: taken by a piece,
+// it is that piece the sacrifice draws away. Taking the rook's pawn of the castled king with the bishop, the king
+// taking back and the knight or the queen checking next, is the classic bishop sacrifice.
+std::optional<Fact> tearsShield(const Walk& walk, std::size_t i, Color side) {
+    const auto& mv     = walk.moves[i];
+    const auto *answer = walk.get(i + 1), *next = walk.get(i + 2);
+    const auto& board = walk.positions[i].board();
+    const auto square = mv.to();
+    if (!answer || !mv.isCapture() || mv.capture() != Role::Pawn || mv.role() == Role::Pawn || mv.role() == Role::King)
+        return std::nullopt;
+    if (!answer->isCapture() || answer->to() != square || (next && next->isCapture() && next->to() == square))
+        return std::nullopt;
+    const auto king = board.kingOf(!side);
+    if (!king || (board.queens() & board.byColor(side)).isEmpty() || advance(*king, !side) > 1) return std::nullopt;
+    Bitboard front;
+    for (const auto sq : attacks::king(*king) & pawns(board, !side)) {
+        if (advance(sq, !side) > advance(*king, !side)) front = front.with(sq);
+    }
+    if (!front.contains(square) || front.count() < 2) return std::nullopt;
+    if (!next || !walk.positions[i + 3].isCheck()) return std::nullopt;
+    if (answer->role() != Role::King && !(answer->role() == Role::Pawn && front.contains(answer->from())))
+        return std::nullopt;
+    const auto piece = Placed::at(walk.positions[i + 1].board(), square);
+    const auto pawn = Placed::at(board, square), on = Placed::at(board, *king);
+    if (!piece || !pawn || !on) return std::nullopt;
+    const bool castled = fileOf(*king) == File::G && fileOf(square) == File::H && advance(*king, !side) == 0;
+    if (castled && mv.role() == Role::Bishop && answer->role() == Role::King &&
+        (next->role() == Role::Knight || next->role() == Role::Queen))
+        return Fact{fact::GreekGift{*piece}};
+    return Fact{fact::TearsShield{*piece, *pawn, *on}};
+}
+
+// The facts added since the prototype (#206) that a line shows: those that must pay do, or mate.
+std::vector<Fact> laterMotifs(const Walk& walk, Color side, bool pays) {
+    std::vector<Fact> found;
+    append(found, desperado(walk, side));
+    if (!pays) return found;
+    for (std::size_t n = 0, i = 0; i < walk.moves.size() && n < TACTIC_MOVES; i += 2, ++n) {
+        append(found, interference(walk, i, side));
+        append(found, xRay(walk, i, side));
+        append(found, tearsShield(walk, i, side));
+    }
+    return found;
+}
+
+// A knight or a bishop brought, without taking, to one of the four squares of the centre, where nothing takes it at a
+// profit and no pawn can drive it away at once, the middlegame's pieces still on. A knight on an outpost is told as
+// that.
+std::optional<Fact> centralises(const Position& before, const Move& mv, Color side) {
+    const auto to = mv.to(), from = mv.from();
+    const auto centre = [](Square sq) {
+        return sq == Square::D4 || sq == Square::E4 || sq == Square::D5 || sq == Square::E5;
+    };
+    if ((mv.role() != Role::Knight && mv.role() != Role::Bishop) || mv.isCapture()) return std::nullopt;
+    if (!centre(to) || centre(from) || !isCrowded(before.board())) return std::nullopt;
+    auto after = before;
+    after.playUnchecked(mv);
+    const auto& board = after.board();
+    if (inBadSpot(board, to) || see(board, to, !side) > 0) return std::nullopt;
+    // A pawn that hits it, now or a step from now.
+    for (const auto sq : pawns(board, !side)) {
+        if (attacks::pawn(!side, sq).contains(to)) return std::nullopt;
+        const auto step = offset(sq, side == Color::White ? -8 : 8);
+        if (step && !board.occupied().contains(*step) && attacks::pawn(!side, *step).contains(to)) return std::nullopt;
+    }
+    for (const auto& f : positionFacts(after)) {
+        const auto* post = std::get_if<fact::Outpost>(&f);
+        if (post && post->knight.square == to) return std::nullopt;
+    }
+    return Fact{fact::Centralises{Placed{side, mv.role(), to}}};
 }
 
 // The side's move at ply `i` leaves a square that a bishop, a rook or a queen of its own then goes to, or through,
@@ -835,6 +984,10 @@ std::vector<Fact> lineFactsWith(const Position& start, std::span<const Move> lin
     if (const auto piece = sacrificed(walk, side)) facts.push_back(Fact{fact::Sacrifice{side, *piece}});
     append(facts, combinations(walk, side, swing > 0 || mate));
     append(facts, clearances(walk, side, mate));
+    if (!prototypeFactsOnly()) {
+        append(facts, laterMotifs(walk, side, swing > 0 || mate));
+        if (!mate) append(facts, centralises(start, first, side));
+    }
     if (mate) {
         const Color winner   = !walk.end().turn();
         const auto plies     = static_cast<uint32_t>(line.size());
@@ -844,7 +997,11 @@ std::vector<Fact> lineFactsWith(const Position& start, std::span<const Move> lin
             return std::holds_alternative<fact::WinsMaterial>(f) || std::holds_alternative<fact::ThreatensMate>(f) ||
                    std::holds_alternative<fact::ThreatensCapture>(f);
         });
-        facts.push_back(Fact{fact::Mate{winner, moves, matePattern(walk.end())}});
+        // A ladder or a double check at the end of a long line is not what it is about.
+        auto pattern = matePattern(walk.end());
+        if (moves > NAMED_MATE && (pattern == MatePattern::Ladder || pattern == MatePattern::DoubleCheck))
+            pattern.reset();
+        facts.push_back(Fact{fact::Mate{winner, moves, pattern}});
     }
     // A mate makes the rest of the position beside the point.
     if (!mate) {

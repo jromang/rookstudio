@@ -6,6 +6,8 @@
 writes commentary/src/commentary/fact_types.hpp and fact_types.cpp: one struct per fact with its fields and their
 comments, the variant of them all, each fact's kind name, and the debug text Rust's derive(Debug) gives, which the
 reference briefs quote. What the facts mean and weigh (facts.cpp) is ported by hand.
+
+The facts RookStudio added since (OURS below, #206) follow the prototype's, written the same way.
 """
 
 import pathlib
@@ -36,6 +38,52 @@ TYPES = {
     "Role": "Role",
     "Square": "Square",
 }
+
+
+OURS = """pub enum Fact {
+    /// The line puts `blocker`, named where it lands, between `defender`, a bishop, a rook or a queen, and `guarded`,
+    /// which it defended and which falls; or the square `guarded` then mates from.
+    Interference {
+        blocker: Placed,
+        defender: Placed,
+        guarded: Placed,
+    },
+    /// `attacker` works through `through`, an enemy piece on its line: that piece takes on `square`, and `attacker`
+    /// takes there behind it.
+    XRay {
+        attacker: Placed,
+        through: Placed,
+        square: Square,
+    },
+    /// `piece`, lost anyway, takes `taken` before it goes.
+    Desperado {
+        piece: Placed,
+        taken: Placed,
+    },
+    /// `piece`, named where it lands, is given for `pawn`, one of those that sheltered `king`.
+    TearsShield {
+        piece: Placed,
+        pawn: Placed,
+        king: Placed,
+    },
+    /// The classic bishop sacrifice: `bishop`, named where it lands, takes the rook's pawn of the castled king with
+    /// check, and the knight or the queen follows.
+    GreekGift {
+        bishop: Placed,
+    },
+    /// `color`'s rooks stand on `file` one behind the other, without a pawn of theirs on it; `open` when it has none
+    /// at all.
+    DoubledRooks {
+        color: Color,
+        file: File,
+        open: bool,
+    },
+    /// The move brings `piece`, named where it lands, to one of the four squares of the centre, where it is safe.
+    Centralises {
+        piece: Placed,
+    },
+}
+"""
 
 
 def cxx_type(rust: str) -> str:
@@ -96,12 +144,13 @@ def comment(lines, indent):
 def main():
     rust = pathlib.Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else pathlib.Path.home() / "repos/rookstudio-rust"
     lib = (rust / "crates/facts/src/lib.rs").read_text()
-    variants = parse(lib)
+    variants = parse(lib) + parse(OURS)
 
     hpp = [
         "#pragma once\n",
         "\n",
-        "// Written by tools/port/gen_facts.py from the Rust prototype's enum Fact (crates/facts/src/lib.rs): do not edit.\n",
+        "// Written by tools/port/gen_facts.py from the Rust prototype's enum Fact (crates/facts/src/lib.rs) and the facts\n",
+        "// added since, listed there: do not edit.\n",
         "// The facts the detectors find, which the comments may speak of and nothing else.\n",
         "\n",
         "#include <array>\n#include <cstdint>\n#include <optional>\n#include <string>\n#include <variant>\n#include <vector>\n",

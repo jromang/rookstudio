@@ -304,8 +304,9 @@ pages of HTML draw the piece set in use and carry its notice.
 | QR Code generator 1.8.0 by Project Nayuki | MIT, below |
 | md4c 0.5.2 by Martin Mitáš (the guide's Markdown) | MIT, below |
 | hunspell 1.7.6 by Németh László and its contributors, after MySpell by Kevin Hendricks (the spelling of the comments) | Tri-licensed MPL 1.1 / GPL 2 / LGPL 2.1: used under the LGPL 2.1 or later, [licenses/LGPL-2.1.txt](licenses/LGPL-2.1.txt), below |
-| FFmpeg 9.1 by the FFmpeg developers, reduced to decoding (the videos attached to games, the FIDE players' photos) and to writing a lesson's voice in Ogg Opus | LGPL 2.1 or later, [licenses/LGPL-2.1.txt](licenses/LGPL-2.1.txt), below |
+| FFmpeg 9.1 by the FFmpeg developers, reduced to decoding (the videos attached to games, the FIDE players' photos) and to writing a lesson's voice in Ogg Opus and a game's video in MP4 | LGPL 2.1 or later, [licenses/LGPL-2.1.txt](licenses/LGPL-2.1.txt), below |
 | dav1d 1.5.5 by VideoLAN and the dav1d authors (AV1 videos) | BSD-2-Clause, below |
+| OpenH264 2.7.0 by Cisco Systems, its encoder (a game exported as a video) | BSD-2-Clause, below |
 | libopus 1.6.1 by Xiph.Org and the Opus authors (the voice of a lesson recorded on the board) | BSD-3-Clause, below |
 | tinygettext | zlib, below |
 | zstd 1.5.7 (the databases' compressed games; decompression only) | BSD-3-Clause, below |
@@ -396,7 +397,7 @@ copyright their authors (see its sources' CREDITS). RookStudio compiles in, unch
 (libavformat, libavcodec, libavfilter, libswscale, libswresample, libavutil) configured for decoding only: the MP4/MOV,
 MKV/WebM, Ogg, MP3 and WAV demuxers, the H.264, HEVC, VP8, VP9, WebP, AAC, MP3, Opus, Vorbis, FLAC and PCM decoders,
 four audio filters (atempo, aresample, aformat and the buffers) and the file protocol, and to write a lesson's voice,
-its libopus encoder and Ogg muxer, without its GPL or non-free parts. It uses
+its libopus and AAC encoders, its Ogg and MP4 muxers, without its GPL or non-free parts. It uses
 them under the GNU Lesser General Public License version 2.1 or later. Their exact source is FFmpeg's release
 https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz (SHA-256 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433),
 and the options it is built with are in cmake/ffmpeg.cmake of RookStudio's sources, which are public: the program can be
@@ -424,6 +425,33 @@ compiled in unchanged:
     SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
     WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
     OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+OpenH264's license (BSD-2-Clause), its encoder compiled in unchanged from its release
+https://github.com/cisco/openh264/archive/refs/tags/v2.7.0.tar.gz:
+
+    Copyright (c) 2013, Cisco Systems
+    All rights reserved.
+
+    Redistribution and use in source and binary forms, with or without modification,
+    are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright notice, this
+      list of conditions and the following disclaimer.
+
+    * Redistributions in binary form must reproduce the above copyright notice, this
+      list of conditions and the following disclaimer in the documentation and/or
+      other materials provided with the distribution.
+
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+    ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+    WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+    DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+    ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+    (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+    LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+    ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+    (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+    SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 libopus's license (BSD-3-Clause), its release https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz compiled in
 unchanged:

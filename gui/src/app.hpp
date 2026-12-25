@@ -134,6 +134,7 @@
 #include "publish_game.hpp"
 #include "publish_gif.hpp"
 #include "publish_sheet.hpp"
+#include "publish_video.hpp"
 #include "qr.hpp"
 #include "quality_job.hpp"
 #include "rail.hpp"
@@ -3624,7 +3625,6 @@ class App {
         std::array<char, 120> sheet_title{};
         // An event's games for its score sheets (view_export_tables.cpp), a video being made (view_export_video.cpp).
         std::shared_ptr<ScoreSource> score;
-        std::shared_ptr<VideoExport> making;
         int qr = 0;                        // the diagram's QR code: 0 not shown, 1 the position's, 2 the game's
         std::optional<bool> page_details;  // the page's settings unfolded; at first for a document, not a worksheet
         std::array<char, 60> page_name{};  // the name a style is kept under
@@ -3723,6 +3723,11 @@ class App {
     void drawVideoPreview(float width);
     void drawVideoOptions();
     void startVideo(const std::filesystem::path& file);
+    // The video being made, or the last one: it goes on when the sheet closes, and waits while a tournament plays here.
+    std::shared_ptr<VideoExport> video_making_;
+    void pollVideoExport();
+    [[nodiscard]] publish::VideoGame videoGame();
+    [[nodiscard]] publish::VideoOptions videoOptions();
     void exportPrint();  // "Open to print": the PDF in the profile, opened in the system's reader
     void copyDiagram();  // Ctrl+Shift+C: the Board page's position as an image in the clipboard
     [[nodiscard]] publish::DiagramSpec exportDiagramSpec() const;

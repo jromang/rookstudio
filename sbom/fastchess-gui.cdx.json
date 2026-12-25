@@ -832,6 +832,47 @@
         },
         {
             "type": "library",
+            "bom-ref": "fetchcontent:openh264",
+            "name": "OpenH264",
+            "version": "2.7.0",
+            "description": "A game exported as an H.264 video: its encoder alone, compiled from its sources as a static target (CMakeLists.txt).",
+            "purl": "pkg:github/cisco/openh264@v2.7.0",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "BSD-2-Clause"
+                    }
+                }
+            ],
+            "hashes": [
+                {
+                    "alg": "SHA-256",
+                    "content": "5178775c8b440073e70920e97d195efff721c0e56d0a78cc82c919e95d54924d"
+                }
+            ],
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url": "https://github.com/cisco/openh264/archive/refs/tags/v2.7.0.tar.gz"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/cisco/openh264.git"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "fastchess-gui:pin",
+                    "value": "https://github.com/cisco/openh264/archive/refs/tags/v2.7.0.tar.gz"
+                },
+                {
+                    "name": "fastchess-gui:commit",
+                    "value": "1bca62311e447fd9c39fc93de2c4b96cd5ce971c"
+                }
+            ]
+        },
+        {
+            "type": "library",
             "bom-ref": "fetchcontent:mbedtls",
             "name": "Mbed TLS",
             "version": "4.1.2",

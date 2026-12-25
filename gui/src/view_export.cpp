@@ -52,7 +52,7 @@ const char* formatLabel(ExportFormat f) {
         case ExportFormat::Diagram:
             return TR("Diagram, PNG or SVG");
         case ExportFormat::Gif:
-            return TR("Animated GIF");
+            return TR("GIF or video");
         case ExportFormat::Pdf:
             return TR("Print · PDF");
         case ExportFormat::Pgn:
@@ -655,7 +655,8 @@ std::string App::exportFileName(ExportFormat format) const {
     if (!export_) return {};
     const bool all =
         export_->all && !export_->document && (format == ExportFormat::Html || format == ExportFormat::Pgn);
-    return (all ? export_->all_stem : export_->stem) + extensionOf(format, export_settings_.svg);
+    const bool video = format == ExportFormat::Gif && export_settings_.video;
+    return (all ? export_->all_stem : export_->stem) + (video ? ".mp4" : extensionOf(format, export_settings_.svg));
 }
 
 bool App::exportAll() const {
@@ -703,7 +704,10 @@ void App::exportSave() {
                              : std::vector<std::pair<std::string, std::string>>{{TR("PNG image"), "png"}};
             break;
         case ExportFormat::Gif:
-            filters = {{TR("Animated GIF"), "gif"}};
+            if (st.video)
+                filters = {{TR("MP4 video"), "mp4"}};
+            else
+                filters = {{TR("Animated GIF"), "gif"}};
             break;
         case ExportFormat::Pdf:
         case ExportFormat::Sheet:
@@ -727,7 +731,8 @@ void App::exportTo(const fs::path& chosen) {
     const auto format = static_cast<ExportFormat>(st.format);
     if (exportSeries()) return saveSeries(chosen);
     fs::path path = chosen;
-    if (path.extension().empty()) path += extensionOf(format, st.svg);
+    if (path.extension().empty())
+        path += format == ExportFormat::Gif && st.video ? ".mp4" : extensionOf(format, st.svg);
     const auto folder = path.parent_path();
     if (!folderWritable(folder)) {
         e.problem      = ExportSheet::Problem::Folder;
@@ -850,6 +855,10 @@ void App::exportTo(const fs::path& chosen) {
             break;
         }
         case ExportFormat::Gif: {
+            if (st.video) {
+                startVideo(path);
+                break;
+            }
             publish::GifGame g;
             g.game        = lineOf(e.game.tree, e.game.line);
             g.chess960    = e.game.chess960;
@@ -974,6 +983,7 @@ void App::copyDiagram() {
 void App::pollExport() {
     for (const auto t : export_old_textures_) render::destroyTexture(t);
     export_old_textures_.clear();
+    pollVideoExport();
     if (!export_) return;
     auto& e = *export_;
     if (isReady(e.job)) {
@@ -1296,6 +1306,10 @@ void App::drawExportPreview(float width) {
             break;
         }
         case ExportFormat::Gif: {
+            if (st.video) {
+                drawVideoPreview(width);
+                break;
+            }
             publish::GifGame g;
             g.game        = lineOf(e.game.tree, e.game.line);
             g.chess960    = e.game.chess960;
@@ -1555,6 +1569,11 @@ void App::drawExportOptions() {
             break;
         }
         case ExportFormat::Gif: {
+            int video = st.video ? 1 : 0;
+            if (choice("gif_or_video", video, {TR("GIF: short, for a message or a forum"), TR("Video, MP4")})) {
+                st.video = video == 1;
+                keepExportSettings();
+            }
             const auto line  = lineOf(e.game.tree, e.game.line);
             const int count  = static_cast<int>(line.moves.size());
             const auto label = [&](int ply) -> std::string {
@@ -1594,6 +1613,10 @@ void App::drawExportOptions() {
             e.gif_to   = t == count ? -1 : t;
             ImGui::SameLine();
             ImGui::TextDisabled("%s", trn("({} ply)", "({} plies)", std::max(0, t - f), std::max(0, t - f)).c_str());
+            if (st.video) {
+                drawVideoOptions();
+                break;
+            }
             ImGui::AlignTextToFramePadding();
             ImGui::TextUnformatted(TR("A move:"));
             ImGui::SameLine();

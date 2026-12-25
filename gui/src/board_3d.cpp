@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <numbers>
 
 #include <imgui.h>
 
@@ -121,15 +122,15 @@ Board3d::Board3d() : pitch_(DEFAULT_PITCH) {}
 
 Board3d::~Board3d() = default;
 
-bool Board3d::available() {
-    if (renderer_) return true;
-    if (tried_) return false;
-    tried_ = true;
+namespace {
+
+// A renderer with its shaders and pieces, with a current OpenGL context; none and why otherwise.
+std::unique_ptr<board3d::Renderer> makeRenderer(std::string& why) {
     if (render::path() != render::Path::OpenGL) {
-        why_ =
+        why =
             TR("The window is drawn without OpenGL (the software renderer of the Settings page, or a graphics "
                "driver without OpenGL 3.2): the boards stay flat.");
-        return false;
+        return nullptr;
     }
     board3d::ShaderSources shaders{text(assets::board3d_trace, assets::board3d_trace_size),
                                    text(assets::board3d_prepare, assets::board3d_prepare_size),
@@ -139,13 +140,80 @@ bool Board3d::available() {
     std::string reason;
     if (!renderer->init(shaders, assets::board3d_pieces, assets::board3d_pieces_size, reason)) {
         renderer->shutdown();
-        why_ = trf("The graphics driver cannot draw the 3D board ({}): the boards stay flat.", reason);
-        Console::instance().add(why_, true);
-        return false;
+        why = trf("The graphics driver cannot draw the 3D board ({}): the boards stay flat.", reason);
+        Console::instance().add(why, true);
+        return nullptr;
     }
-    renderer_ = std::move(renderer);
-    why_.clear();
-    return true;
+    why.clear();
+    return renderer;
+}
+
+// The board as the settings light and finish it, seen from `yaw` and `pitch`.
+void setScene(board3d::Renderer& r, const std::array<chess::Piece, 64>& pieces, const BoardDecor& decor,
+              std::optional<chess::Square> check, float yaw, float pitch, float zoom, int samples) {
+    board3d::Camera camera;
+    camera.yaw    = yaw;
+    camera.pitch  = pitch;
+    float tallest = 0;
+    for (const auto& s : r.shapes()) tallest = std::max(tallest, s.height);
+    camera          = board3d::framed(camera, 1.0f, tallest);
+    camera.distance = std::min(camera.distance * zoom, MAX_DISTANCE);
+
+    const auto& settings = appearance::current().board3d;
+    board3d::Lighting lighting;
+    lighting.studio = studioIndex(settings.lighting);
+    lighting.exposure =
+        board3d::studios()[static_cast<std::size_t>(lighting.studio)].exposure * std::exp2(settings.exposure);
+
+    const auto colours = decor.colours ? *decor.colours : appearance::boardColours();
+    r.setPieces(placedPieces(pieces));
+    r.setCamera(camera);
+    r.setLighting(lighting);
+    r.setFinish(finishOf(settings));
+    r.setTargetSamples(samples);
+    r.setOverlay(overlayOf(decor, pieces, check, colours));
+}
+
+}  // namespace
+
+bool Board3d::available() {
+    if (renderer_) return true;
+    if (tried_) return false;
+    tried_    = true;
+    renderer_ = makeRenderer(why_);
+    return renderer_ != nullptr;
+}
+
+Board3dPictures::~Board3dPictures() = default;
+
+bool Board3dPictures::available() {
+    if (!renderer_ && !tried_) renderer_ = makeRenderer(why_);
+    tried_ = true;
+    return renderer_ != nullptr;
+}
+
+void Board3dPictures::ask(const Shot& shot) {
+    shot_ = shot;
+    if (!available()) return;
+    const float turn = shot.decor.flipped ? std::numbers::pi_v<float> : 0.0f;
+    setScene(*renderer_, shot.pieces, shot.decor, shot.check, turn + shot.angle.yaw, shot.angle.pitch, shot.angle.zoom,
+             shot.samples);
+}
+
+std::optional<std::vector<std::uint8_t>> Board3dPictures::step(double budget_ms) {
+    if (!shot_ || !available()) return std::nullopt;
+    // A call draws a few samples at most: called again while there is time, what the card did waited for.
+    const auto begun = std::chrono::steady_clock::now();
+    do {
+        renderer_->render(shot_->side, shot_->side, budget_ms / 2);
+        renderer_->finish();
+    } while (!renderer_->converged() &&
+             std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - begun).count() < budget_ms);
+    if (!renderer_->converged()) return std::nullopt;
+    std::vector<std::uint8_t> pixels;
+    renderer_->readPixels(pixels);
+    shot_.reset();
+    return pixels;
 }
 
 void Board3d::release() {
@@ -258,27 +326,7 @@ Board3d::Input Board3d::draw(const std::array<chess::Piece, 64>& pieces, float s
         1.0f);
     yaw_ = yaw_from_ + (yaw_to_ - yaw_from_) * t * t * (3 - 2 * t);
 
-    board3d::Camera camera;
-    camera.yaw    = yaw_ + yaw_offset_;
-    camera.pitch  = pitch_;
-    float tallest = 0;
-    for (const auto& s : r.shapes()) tallest = std::max(tallest, s.height);
-    camera          = board3d::framed(camera, 1.0f, tallest);
-    camera.distance = std::min(camera.distance * zoom_, MAX_DISTANCE);
-
-    const auto& settings = appearance::current().board3d;
-    board3d::Lighting lighting;
-    lighting.studio = studioIndex(settings.lighting);
-    lighting.exposure =
-        board3d::studios()[static_cast<std::size_t>(lighting.studio)].exposure * std::exp2(settings.exposure);
-
-    const auto colours = decor.colours ? *decor.colours : appearance::boardColours();
-    r.setPieces(placedPieces(pieces));
-    r.setCamera(camera);
-    r.setLighting(lighting);
-    r.setFinish(finishOf(settings));
-    r.setTargetSamples(settings.samples);
-    r.setOverlay(overlayOf(decor, pieces, check, colours));
+    setScene(r, pieces, decor, check, yaw_ + yaw_offset_, pitch_, zoom_, appearance::current().board3d.samples);
 
     // The pointer's ray; a piece dragged (decor.lifted) has its ghost where it points, floating over the board.
     const ImVec2 m     = io.MousePos;
@@ -302,8 +350,8 @@ Board3d::Input Board3d::draw(const std::array<chess::Piece, 64>& pieces, float s
 
     // The pixels: a new size is shown as the camera moving is, a whole preview at once, then refined.
     const int pixels = std::max(1, static_cast<int>(std::lround(size * io.DisplayFramebufferScale.x)));
-    if (std::memcmp(&camera, &shown_, sizeof camera) != 0 || pixels != last_pixels_) last_move_ = now;
-    shown_           = camera;
+    if (std::memcmp(&r.camera(), &shown_, sizeof shown_) != 0 || pixels != last_pixels_) last_move_ = now;
+    shown_           = r.camera();
     last_pixels_     = pixels;
     const bool still = now - last_move_ >= STILL_AFTER;
     if (still && r.scale() == 1 && r.passMs() > 0) full_pass_ = r.passMs();

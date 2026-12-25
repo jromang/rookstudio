@@ -298,6 +298,9 @@ function(fcg_ffmpeg_build suffix arch)
                           --enable-protocol=file --enable-demuxer=mov,matroska,ogg,mp3,wav
                           --enable-parser=h264,hevc,vp8,vp9,av1,aac,mpegaudio,opus,vorbis,flac
                           --enable-decoder=${decoders} ${dav1d_args} ${encoder_args}
+                          # A game exported as a video (#222): its sound in AAC, its MP4; its pictures are
+                          # OpenH264's, encoded without FFmpeg.
+                          --enable-encoder=aac --enable-muxer=mp4
                           --enable-bsf=h264_mp4toannexb,hevc_mp4toannexb,vp9_superframe_split,av1_frame_split
         BUILD_COMMAND ${FCG_FFMPEG_ENV} ${CMAKE_COMMAND} -DTOOL=${FCG_MAKE_PROGRAM} -DDIR=<BINARY_DIR>
                       -P ${CMAKE_SOURCE_DIR}/cmake/run_jobs.cmake

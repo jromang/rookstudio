@@ -62,6 +62,13 @@ class Board3d {
     // button's drag, for screenshots (--focus board-3d=YAW,PITCH).
     void setView(float yaw, float pitch);
 
+    // The view as it is turned now, for pictures of it made elsewhere: the turn from the side at the bottom, the
+    // height, the closeness.
+    struct Angle {
+        float yaw = 0, pitch = 0, zoom = 1;
+    };
+    [[nodiscard]] Angle angle() const { return {yaw_offset_, pitch_, zoom_}; }
+
     // While the camera moves: frames wanted at a steadier pace.
     [[nodiscard]] bool moving() const;
     // The graphics card's memory given back while the 3D board is not wanted; made again when drawn.
@@ -89,6 +96,32 @@ class Board3d {
     std::chrono::steady_clock::time_point last_move_{};
     int last_pixels_  = 0;
     double full_pass_ = 0;  // ms of a whole sample at full size, measured while still
+};
+
+// Pictures of the 3D board made one after the other out of the window (#222: a video's), a few milliseconds of the
+// graphics card at a time, from the window's thread; with a renderer of their own.
+class Board3dPictures {
+   public:
+    ~Board3dPictures();  // with the OpenGL context still current
+    [[nodiscard]] bool available();
+    [[nodiscard]] const std::string& why() const { return why_; }
+    struct Shot {
+        std::array<chess::Piece, 64> pieces{};
+        BoardDecor decor;
+        std::optional<chess::Square> check;
+        Board3d::Angle angle;
+        int side    = 960;  // pixels
+        int samples = 96;
+    };
+    void ask(const Shot& shot);
+    // About `budget_ms` of work on what was asked; its RGBA rows from the top once it is ready.
+    [[nodiscard]] std::optional<std::vector<std::uint8_t>> step(double budget_ms);
+
+   private:
+    std::unique_ptr<board3d::Renderer> renderer_;
+    std::string why_;
+    bool tried_ = false;
+    std::optional<Shot> shot_;
 };
 
 // The lightings (board3d::studios()), by the id the settings keep; the first for an unknown one.

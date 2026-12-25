@@ -783,8 +783,26 @@ if(FCG_BUILD_GUI)
             URL https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz
             URL_HASH SHA256=6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
             SOURCE_SUBDIR fcg-no-cmake)
-        FetchContent_MakeAvailable(ffmpeg dav1d opus)
+        # A game exported as a video (#222): Cisco's OpenH264 2.7.0 (BSD-2-Clause), its encoder alone, compiled below as
+        # our own static target; FFmpeg writes its MP4.
+        FetchContent_Declare(openh264
+            URL https://github.com/cisco/openh264/archive/refs/tags/v2.7.0.tar.gz
+            URL_HASH SHA256=5178775c8b440073e70920e97d195efff721c0e56d0a78cc82c919e95d54924d
+            SOURCE_SUBDIR fcg-no-cmake)
+        FetchContent_MakeAvailable(ffmpeg dav1d opus openh264)
         include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/ffmpeg.cmake)
+        # In C++ alone, without its assembly: a board that hardly moves encodes faster than it plays all the same.
+        set(oh ${openh264_SOURCE_DIR}/codec)
+        file(GLOB FCG_OPENH264_SOURCES ${oh}/common/src/*.cpp ${oh}/encoder/core/src/*.cpp ${oh}/processing/src/*/*.cpp)
+        add_library(fcg_openh264 STATIC ${FCG_OPENH264_SOURCES} ${oh}/encoder/plus/src/welsEncoderExt.cpp)
+        target_compile_features(fcg_openh264 PRIVATE cxx_std_11)
+        target_include_directories(fcg_openh264 SYSTEM PUBLIC ${oh}/api/wels)
+        target_include_directories(fcg_openh264 PRIVATE ${oh}/common/inc ${oh}/encoder/core/inc ${oh}/encoder/plus/inc
+            ${oh}/processing/interface ${oh}/processing/src/common ${oh}/processing/src/adaptivequantization
+            ${oh}/processing/src/downsample ${oh}/processing/src/scrolldetection ${oh}/processing/src/vaacalc)
+        target_compile_options(fcg_openh264 PRIVATE $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-w>)
+        find_package(Threads REQUIRED)
+        target_link_libraries(fcg_openh264 PRIVATE Threads::Threads)
     endif()
 
     add_library(imgui_lib STATIC
@@ -1121,7 +1139,7 @@ if(FCG_BUILD_GUI)
     endif()
     if(FCG_VIDEO)
         # The video player (video_player.cpp); FCG_VIDEO=1 for the tests too.
-        target_link_libraries(fcg_lib PUBLIC fcg_ffmpeg)
+        target_link_libraries(fcg_lib PUBLIC fcg_ffmpeg fcg_openh264)
     endif()
     if(WIN32)
         # shell32: the Recycle Bin (trash.cpp).

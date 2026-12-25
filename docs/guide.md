@@ -4440,11 +4440,17 @@ asks for two more permissions, *puzzle:read* and *puzzle:write*: *Allow on Liche
 linked meanwhile, and the token it replaces is revoked.
 
 *Get a batch · 50 puzzles* asks Lichess for fifty puzzles of the theme and the difficulty chosen. The batch is kept on
-your disk: it is solved offline too, over as many series as you like (*Resume · N left*). *Rated* or *Unrated, to
-try* is sent with each answer; a puzzle solved after the moment or the idea of a hint goes unrated. At the batch's
-end, its answers go to Lichess in one request, which brings the next batch; your Lichess rating moves then, and the
-page says when the last answers were taken. Lichess asks programs not to download its collection through these
-requests: the database is there for that.
+your disk: it is solved offline too, over as many series as you like (*Resume · N left*). *Rated* or *Unrated, to try*
+is sent with each answer; a puzzle solved after the moment or the idea of a hint goes unrated. At the batch's end, its
+answers go to Lichess in one request; your Lichess rating moves then, and the page says when the last answers were
+taken. Lichess asks programs not to download its collection through these requests: the database is there for that.
+
+**Several themes.** Each theme keeps a batch of its own, ten at most: choose another theme and get its batch, the others
+wait for you. *Your batches* lists them, each with what is done, *Resume*, and *Send N answers*, which does not wait for
+the batch's end: your rating moves then, and the batch goes on. A batch that is done is not followed by another one by
+itself: *Get another batch* asks for it. The cross (or Del) drops a batch, once you confirm; its answers are sent first.
+In Ctrl+K, “Lichess puzzles: fork” takes that theme's batch up, and “Send my answers to Lichess” sends those of every
+batch.
 
 When Lichess cannot take the answers they stay on the disk, said with what to do: too many requests (429), sent again
 by themselves a minute later, even if RookStudio was closed meanwhile; the network down, sent again a minute later;

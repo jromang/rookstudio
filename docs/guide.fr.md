@@ -5003,7 +5003,7 @@ est gardé dans le dossier `puzzles` du profil (`rating.json`, `results.jsonl` u
 base dans `lichess-puzzles`.
 
 ### Les problèmes Lichess en ligne
-<!-- en: lichess-puzzles-online 106b53df -->
+<!-- en: lichess-puzzles-online 299a9a40 -->
 
 *En ligne* donne des problèmes de votre compte Lichess : des problèmes que vous n'avez jamais vus, à votre classement
 Lichess, dont les résultats retournent à Lichess. Il faut votre compte associé (voir [Associer votre
@@ -5014,9 +5014,16 @@ qu'elle remplace est révoqué.
 *Obtenir un lot · 50 problèmes* demande à Lichess cinquante problèmes du thème et de la difficulté choisis. Le lot est
 gardé sur votre disque : il se résout aussi hors ligne, en autant de séries que vous voulez (*Reprendre · encore N*).
 *Classé* ou *Non classé, pour essayer* est envoyé avec chaque réponse ; un problème résolu après le moment ou l'idée
-d'un indice part non classé. À la fin du lot, ses réponses partent chez Lichess en une requête, qui apporte le lot suivant ; votre classement Lichess bouge alors, et la page dit quand les
-dernières réponses ont été prises. Lichess demande aux programmes de ne pas télécharger sa collection par ces requêtes :
-la base est là pour cela.
+d'un indice part non classé. À la fin du lot, ses réponses partent chez Lichess en une requête ; votre classement
+Lichess bouge alors, et la page dit quand les dernières réponses ont été prises. Lichess demande aux programmes de ne
+pas télécharger sa collection par ces requêtes : la base est là pour cela.
+
+**Plusieurs thèmes.** Chaque thème garde son propre lot, dix au plus : choisissez un autre thème et obtenez son lot, les
+autres vous attendent. *Vos lots* les donne tous, chacun avec ce qui est fait, *Reprendre*, et *Envoyer N réponses*, qui
+n'attend pas la fin du lot : votre classement bouge alors, et le lot continue. Un lot fini n'est pas suivi d'un autre
+tout seul : *Obtenir un autre lot* le demande. La croix (ou Suppr) abandonne un lot, après confirmation ; ses réponses
+sont d'abord envoyées. Dans Ctrl+K, « Problèmes Lichess : fourchette » reprend le lot de ce thème, et « Envoyer mes
+réponses à Lichess » envoie celles de tous les lots.
 
 Quand Lichess ne peut pas prendre les réponses, elles restent sur le disque, avec ce qu'il faut faire : trop de
 requêtes (429), renvoyées d'elles-mêmes une minute plus tard, même si RookStudio a été fermé entre-temps ; le réseau

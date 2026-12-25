@@ -5085,7 +5085,7 @@ Ordner `puzzles` des Profils aufbewahrt (`rating.json`, `results.jsonl` mit eine
 Datenbank in `lichess-puzzles`.
 
 ### Lichess-Aufgaben online
-<!-- en: lichess-puzzles-online 106b53df -->
+<!-- en: lichess-puzzles-online 299a9a40 -->
 
 *Online* gibt Aufgaben von Ihrem Lichess-Konto: Aufgaben, die Sie nie gesehen haben, auf Ihrer Lichess-Wertung, deren
 Ergebnisse an Lichess zurückgehen. Es braucht Ihr verknüpftes Konto (siehe [Ihr Konto
@@ -5097,9 +5097,15 @@ sie ersetzt, wird widerrufen.
 Schwierigkeit. Das Paket wird auf Ihrer Festplatte aufbewahrt: Es wird auch offline gelöst, in beliebig vielen Serien
 (*Fortsetzen · noch N*). *Gewertet* oder *Ungewertet, zum Ausprobieren* wird mit jeder Antwort gesendet; eine nach dem
 Moment oder der Idee eines Hinweises gelöste Aufgabe geht ungewertet. Am Ende des Pakets gehen seine Antworten in einer
-Anfrage an Lichess, die das nächste Paket bringt; dann bewegt sich Ihre Lichess-Wertung, und die Seite sagt, wann die
-letzten Antworten angenommen wurden. Lichess bittet Programme, seine Sammlung nicht über diese Anfragen herunterzuladen:
-Dafür gibt es die Datenbank.
+Anfrage an Lichess; dann bewegt sich Ihre Lichess-Wertung, und die Seite sagt, wann die letzten Antworten angenommen
+wurden. Lichess bittet Programme, seine Sammlung nicht über diese Anfragen herunterzuladen: Dafür gibt es die Datenbank.
+
+**Mehrere Themen.** Jedes Thema behält sein eigenes Paket, höchstens zehn: Wählen Sie ein anderes Thema und holen Sie
+sein Paket, die anderen warten auf Sie. *Ihre Pakete* führt sie auf, jedes mit dem Stand, *Fortsetzen* und *N Antworten
+senden*, das nicht auf das Ende des Pakets wartet: Ihre Wertung bewegt sich dann, und das Paket geht weiter. Auf ein
+fertiges Paket folgt nicht von selbst ein weiteres: *Ein weiteres Paket holen* fragt danach. Das Kreuz (oder Entf) gibt
+ein Paket nach Bestätigung auf; seine Antworten werden zuerst gesendet. In Ctrl+K nimmt „Lichess-Aufgaben: Gabel“ das
+Paket dieses Themas wieder auf, und „Meine Antworten an Lichess senden“ sendet die aller Pakete.
 
 Kann Lichess die Antworten nicht annehmen, bleiben sie auf der Festplatte, und es wird gesagt, was zu tun ist: zu viele
 Anfragen (429), eine Minute später von selbst erneut gesendet, auch wenn RookStudio inzwischen geschlossen wurde; das

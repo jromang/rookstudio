@@ -258,17 +258,15 @@ TEST_CASE("lichess puzzles: the last days' results, by theme, the most played fi
     CHECK(readPuzzleDashboard(nlohmann::json::array()).themes.empty());
 }
 
-TEST_CASE("lichess puzzles: the batch kept in the profile with its answers") {
-    const auto folder = fs::temp_directory_path() / "online-batch";
-    fs::remove_all(folder);
-    CHECK_FALSE(loadOnlineBatch(folder));
+TEST_CASE("lichess puzzles: the batches kept in the profile with their answers (#257)") {
+    const test::ScratchDir folder("online-batches");
+    CHECK(loadOnlineBatches(folder).list.empty());
     OnlineBatch batch;
     batch.angle      = "pin";
     batch.difficulty = "easier";
     batch.rated      = false;
     batch.received   = 1'800'000'000;
     batch.puzzles    = readPuzzleBatch(batchJson(4, 400)).puzzles;
-    batch.glicko     = PuzzleGlicko{1890, 70, false};
     CHECK_FALSE(batch.complete());
     CHECK(batch.left() == 4);
     batch.answer(batch.puzzles[0].id, true);
@@ -280,61 +278,141 @@ TEST_CASE("lichess puzzles: the batch kept in the profile with its answers") {
     CHECK(batch.answered(batch.puzzles[1].id));
     CHECK_FALSE(batch.answered(batch.puzzles[2].id));
     CHECK(batch.left() == 2);
-    batch.sent_at     = 1'800'000'100;
-    batch.sent_count  = 50;
-    batch.sent_status = "accepted";
-    REQUIRE(saveOnlineBatch(folder, batch));
-    auto kept = loadOnlineBatch(folder);
-    REQUIRE(kept);
-    CHECK(kept->angle == "pin");
-    CHECK(kept->difficulty == "easier");
-    CHECK_FALSE(kept->rated);
-    CHECK(kept->received == batch.received);
-    CHECK(kept->puzzles == batch.puzzles);
-    CHECK(kept->results == batch.results);
-    CHECK(kept->glicko == batch.glicko);
-    CHECK(kept->sent_count == 50);
-    CHECK(kept->sent_status == "accepted");
-    for (const auto& p : batch.puzzles) kept->answer(p.id, true);
-    CHECK(kept->complete());
-    forgetOnlineBatch(folder);
-    CHECK_FALSE(loadOnlineBatch(folder));
+    CHECK(batch.waiting() == 2);
+    CHECK_FALSE(batch.to_send);
+    OnlineBatches all;
+    all.glicko = PuzzleGlicko{1890, 70, false};
+    REQUIRE(all.add(batch));
+    // Another theme's batch: without the puzzles of the first; the last one received comes first.
+    OnlineBatch other;
+    other.angle   = "fork";
+    other.puzzles = {batch.puzzles[0], batch.puzzles[3]};
+    CHECK_FALSE(all.add(other));  // nothing left of it
+    other.puzzles.push_back(readPuzzleBatch(batchJson(1, 500)).puzzles[0]);
+    REQUIRE(all.add(other));
+    REQUIRE(all.list.size() == 2);
+    CHECK(all.list[0].angle == "fork");
+    CHECK(all.list[0].puzzles.size() == 1);
+    CHECK(all.open() == 2);
+    // Two answers taken, a third given while they were sent.
+    auto* pin = all.find("pin");
+    REQUIRE(pin);
+    pin->to_send = true;
+    pin->answer(pin->puzzles[2].id, true);
+    all.took("pin", 2, 1'800'000'100);
+    CHECK(pin->taken == 2);
+    CHECK(pin->waiting() == 1);
+    CHECK(pin->unsent()[0].id == pin->puzzles[2].id);
+    CHECK_FALSE(pin->to_send);  // it waits for the batch's end
+    CHECK(all.sent_count == 2);
+
+    REQUIRE(saveOnlineBatches(folder, all));
+    auto kept = loadOnlineBatches(folder);
+    REQUIRE(kept.list.size() == 2);
+    pin = kept.find("pin");
+    REQUIRE(pin);
+    CHECK(pin->difficulty == "easier");
+    CHECK_FALSE(pin->rated);
+    CHECK(pin->received == batch.received);
+    CHECK(pin->puzzles == batch.puzzles);
+    CHECK(pin->results == all.find("pin")->results);
+    CHECK(pin->taken == 2);
+    CHECK(kept.glicko == all.glicko);
+    CHECK(kept.sent_at == 1'800'000'100);
+    CHECK(kept.sent_status == "accepted");
+    // The last answer sends what is left, and the batch is done once it is taken.
+    pin->answer(pin->puzzles[3].id, false);
+    CHECK(pin->complete());
+    CHECK(pin->to_send);
+    kept.took("pin", 2, 1'800'000'200);
+    CHECK(pin->done());
+    CHECK(kept.open() == 1);
+
+    // Left: at once without an answer to send, else once they are taken.
+    kept.leave("pin");
+    CHECK_FALSE(kept.find("pin"));
+    auto* fork = kept.find("fork");
+    fork->answer(fork->puzzles[0].id, true);
+    kept.leave("fork");
+    REQUIRE(kept.find("fork"));
+    CHECK(kept.find("fork")->to_send);
+    kept.took("fork", 1, 1'800'000'300);
+    CHECK(kept.list.empty());
+}
+
+TEST_CASE("lichess puzzles: the one batch of an earlier version taken over, its answers with it (#257)") {
+    const test::ScratchDir folder("online-batch-before");
+    const auto puzzles = readPuzzleBatch(batchJson(2, 136)).puzzles;
+    OnlineBatches all;
+    OnlineBatch batch;
+    batch.angle   = "pin";
+    batch.puzzles = puzzles;
+    all.add(batch);
+    REQUIRE(saveOnlineBatches(folder, all));
+    // As it was written: the batch itself, its last results sent beside its answers.
+    auto j           = nlohmann::json::parse(test::readFile(folder / "batches.json"))["batches"][0];
+    j["results"]     = {{{"id", puzzles[0].id}, {"win", true}, {"rated", true}},
+                        {{"id", puzzles[1].id}, {"win", false}, {"rated", true}}};
+    j["sent_at"]     = 1'800'000'000;
+    j["sent_count"]  = 50;
+    j["sent_status"] = "accepted";
+    j["glicko"]      = {{"rating", 1890.0}, {"deviation", 70.0}, {"provisional", false}};
+    j.erase("to_send");
+    j.erase("leaving");
+    fs::remove(folder / "batches.json");
+    std::ofstream(folder / "online.json", std::ios::binary) << j.dump();
+    const auto taken = loadOnlineBatches(folder);
+    REQUIRE(taken.list.size() == 1);
+    CHECK(taken.list[0].angle == "pin");
+    CHECK(taken.list[0].puzzles == puzzles);
+    CHECK(taken.list[0].waiting() == 2);
+    CHECK(taken.list[0].to_send);  // complete, and not taken yet
+    CHECK(taken.sent_count == 50);
+    REQUIRE(taken.glicko);
+    CHECK(taken.glicko->rating == 1890.0);
+    // Kept in the list from then on: the earlier file gone, its answers are not sent twice.
+    REQUIRE(saveOnlineBatches(folder, taken));
+    CHECK_FALSE(fs::exists(folder / "online.json"));
+    CHECK(loadOnlineBatches(folder).list.size() == 1);
 }
 
 TEST_CASE("lichess puzzles: a batch of the wrong types keeps what reads, the rest said; a file cut short too (#136)") {
     const test::ScratchDir folder("online-batch-types");
+    OnlineBatches all;
     OnlineBatch batch;
     batch.angle    = "pin";
     batch.received = 1'800'000'000;
     batch.puzzles  = readPuzzleBatch(batchJson(3, 136)).puzzles;
     batch.answer(batch.puzzles[0].id, true);
     batch.answer(batch.puzzles[1].id, false);
-    REQUIRE(saveOnlineBatch(folder, batch));
-    const auto file = folder / "online.json";
+    all.add(batch);
+    REQUIRE(saveOnlineBatches(folder, all));
+    const auto file = folder / "batches.json";
     // A text for a boolean, a number for a text (an older or newer version, a hand edit): each used to stop the program
     // as soon as the puzzles' page read the batch.
-    auto j                 = nlohmann::json::parse(test::readFile(file));
-    j["results"][1]["win"] = "no";
-    j["sent_status"]       = 7;
-    const auto written     = j.dump();
+    auto j                               = nlohmann::json::parse(test::readFile(file));
+    j["batches"][0]["results"][1]["win"] = "no";
+    j["sent_status"]                     = 7;
+    const auto written                   = j.dump();
     std::ofstream(file, std::ios::binary) << written;
     const auto before = Console::instance().added();
-    std::optional<OnlineBatch> back;
-    REQUIRE_NOTHROW(back = loadOnlineBatch(folder));
-    REQUIRE(back);
-    CHECK(back->angle == "pin");
-    CHECK(back->puzzles == batch.puzzles);
-    REQUIRE(back->results.size() == 1);
-    CHECK(back->results[0].id == batch.puzzles[0].id);
-    CHECK(back->sent_status.empty());
+    OnlineBatches back;
+    REQUIRE_NOTHROW(back = loadOnlineBatches(folder));
+    REQUIRE(back.list.size() == 1);
+    CHECK(back.list[0].angle == "pin");
+    CHECK(back.list[0].puzzles == batch.puzzles);
+    REQUIRE(back.list[0].results.size() == 1);
+    CHECK(back.list[0].results[0].id == batch.puzzles[0].id);
+    CHECK(back.sent_status.empty());
     auto said = Console::instance().since(before);
     REQUIRE(said.size() == 1);
-    CHECK(said[0].find("2 entries could not be read and were set aside (results/2, sent_status)") != std::string::npos);
+    CHECK(said[0].find("2 entries could not be read and were set aside") != std::string::npos);
+    CHECK(said[0].find("batches/1/results/2") != std::string::npos);
     CHECK(test::readFile(fs::path(file).concat(".unreadable")) == written);
-    // A file cut short: kept aside, said; a new batch is asked for.
-    std::ofstream(file, std::ios::binary) << "{\"angle\": \"pin\", \"puzzles\": [{\"id\": ";
+    // A file cut short: kept aside, said; new batches are asked for.
+    std::ofstream(file, std::ios::binary) << "{\"batches\": [{\"angle\": \"pin\", \"puzzles\": [{\"id\": ";
     const auto cut = Console::instance().added();
-    CHECK_FALSE(loadOnlineBatch(folder));
+    CHECK(loadOnlineBatches(folder).list.empty());
     said = Console::instance().since(cut);
     REQUIRE(said.size() == 1);
     CHECK(said[0].find("could not be read: kept as") != std::string::npos);

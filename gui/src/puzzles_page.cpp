@@ -58,6 +58,41 @@ namespace fs = std::filesystem;
 
 namespace {
 
+// A batch's theme or opening, as the API names it (OnlineBatch::angle).
+std::string angleName(const std::string& angle) {
+    if (angle == "mix") return TR("Random");
+    const auto themes = puzzleThemesShown();
+    return std::find(themes.begin(), themes.end(), angle) != themes.end() ? puzzleThemeName(angle)
+                                                                          : puzzleOpeningName(angle);
+}
+
+// A batch's difficulty, of the API's names.
+std::string levelName(const std::string& level) {
+    return level == "easiest"   ? TR("Easiest")
+           : level == "easier"  ? TR("Easier")
+           : level == "harder"  ? TR("Harder")
+           : level == "hardest" ? TR("Hardest")
+                                : TR("Your rating");
+}
+
+// "received at 09:14" today, "received yesterday" and the like else.
+std::string timeOrDay(int64_t at, int64_t now);
+std::string receivedText(int64_t at, int64_t now) {
+    const auto when = timeOrDay(at, now);
+    return when.find(':') != std::string::npos && when.size() == 5 ? trf("received at {}", when)
+                                                                   : trf("received {}", when);
+}
+
+// "09:14" for a moment of today, else its day.
+std::string timeOrDay(int64_t at, int64_t now) {
+    const auto tt = static_cast<std::time_t>(at), tn = static_cast<std::time_t>(now);
+    const auto tm = localTime(tt), today = localTime(tn);
+    if (tm.tm_year != today.tm_year || tm.tm_yday != today.tm_yday) return ui::dayText(tt);
+    char text[16] = "";
+    std::strftime(text, sizeof text, "%H:%M", &tm);
+    return text;
+}
+
 float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
 
 using Clock       = std::chrono::steady_clock;
@@ -227,8 +262,7 @@ PuzzleRecord& PuzzlesPage::puzzleRecord() {
 }
 
 std::optional<int> PuzzlesPage::lichessPuzzleRating() const {
-    if (online_batch_ && online_batch_->glicko && online_batch_->glicko->rating > 0)
-        return static_cast<int>(std::lround(online_batch_->glicko->rating));
+    if (const auto& g = online_batches_.glicko; g && g->rating > 0) return static_cast<int>(std::lround(g->rating));
     const auto* profile = app_.lichessProfile();
     if (app_.lichessAccount() && profile && profile->puzzle_rating > 0) return profile->puzzle_rating;
     return std::nullopt;
@@ -253,19 +287,19 @@ void PuzzlesPage::startOffline(std::string source) {
     offline_puzzles_->start(std::move(source));
 }
 
-lichess::OnlineBatch* PuzzlesPage::onlineBatch() {
-    if (!online_batch_loaded_) {
-        online_batch_loaded_ = true;
-        online_batch_        = lichess::loadOnlineBatch(puzzlesFolder());
+lichess::OnlineBatches& PuzzlesPage::onlineBatches() {
+    if (!online_batches_loaded_) {
+        online_batches_loaded_ = true;
+        online_batches_        = lichess::loadOnlineBatches(puzzlesFolder());
     }
-    return online_batch_ ? &*online_batch_ : nullptr;
+    return online_batches_;
 }
 
-void PuzzlesPage::saveOnlineBatch() {
-    if (app_.scripted() || !online_batch_) return;
-    if (!lichess::saveOnlineBatch(puzzlesFolder(), *online_batch_))
-        Console::instance().add(trf("The puzzles of Lichess's batch could not be kept in {}", puzzlesFolder().string()),
-                                true);
+void PuzzlesPage::saveOnlineBatches() {
+    if (app_.scripted()) return;
+    if (!lichess::saveOnlineBatches(puzzlesFolder(), online_batches_))
+        Console::instance().add(
+            trf("The puzzles of Lichess's batches could not be kept in {}", puzzlesFolder().string()), true);
 }
 
 std::optional<Notice> PuzzlesPage::onlineNotice() const {
@@ -284,12 +318,14 @@ void PuzzlesPage::repair(const Fix& fix) {
 
 void PuzzlesPage::askAgain(Retry what) {
     if (what != Retry::PuzzleBatch) return;
-    // As "Try again now" did: the answers of a batch done sent again, else a batch asked.
+    // As "Try again now" did: the answers that were to go sent again, else a batch asked.
     online_retry_ = {};
+    online_refused_token_.clear();
     online_error_.clear();
-    online_failure_ = {};
-    if (const auto* batch = onlineBatch(); batch && batch->complete())
-        sendOnlineResults();
+    online_failure_  = {};
+    const auto& list = onlineBatches().list;
+    if (std::any_of(list.begin(), list.end(), [](const auto& b) { return b.to_send; }))
+        sendNextAnswers();
     else
         askOnlineBatch();
 }
@@ -311,33 +347,61 @@ void PuzzlesPage::askPuzzleScopes() {
     app_.startLichessLink(scopes, account->username);
 }
 
+std::string PuzzlesPage::onlineAngle() const {
+    if (puzzles_theme_.empty()) return "mix";
+    return puzzles_theme_.rfind(OPENING_PREFIX, 0) == 0 ? puzzles_theme_.substr(OPENING_PREFIX.size()) : puzzles_theme_;
+}
+
 void PuzzlesPage::askOnlineBatch() {
     if (online_ask_.valid() || online_send_.valid() || !puzzleScopes()) return;
+    auto& batches       = onlineBatches();
+    online_asked_       = onlineAngle();
+    online_asked_level_ = difficultyKey(puzzles_difficulty_);
+    const auto* own     = batches.find(online_asked_);
+    if (own && !own->done()) return;  // never in place of puzzles to solve or of answers to send
+    if (batches.open() >= lichess::PUZZLE_BATCHES) return;
     online_error_.clear();
-    online_failure_   = {};
-    std::string angle = puzzles_theme_.empty() ? std::string("mix") : puzzles_theme_;
-    if (angle.rfind(OPENING_PREFIX, 0) == 0) angle = angle.substr(OPENING_PREFIX.size());
-    online_ask_ = std::async(std::launch::async, [token      = app_.lichessAccount()->token, angle,
-                                                  difficulty = std::string(difficultyKey(puzzles_difficulty_)),
-                                                  stop       = app_.jobs().cancelFlag()] {
+    online_error_of_.clear();
+    online_failure_ = {};
+    online_ask_ = std::async(std::launch::async, [token = app_.lichessAccount()->token, angle = online_asked_,
+                                                  difficulty = online_asked_level_, stop = app_.jobs().cancelFlag()] {
         return lichess::puzzleBatch(token, angle, lichess::PUZZLE_BATCH, difficulty, stop.get());
     });
 }
 
-void PuzzlesPage::sendOnlineResults() {
-    auto* batch = onlineBatch();
-    if (!batch || batch->results.empty() || online_send_.valid() || online_ask_.valid() || !puzzleScopes()) return;
+void PuzzlesPage::sendAnswers(const std::string& angle) {
+    auto* batch = onlineBatches().find(angle);
+    if (!batch || batch->waiting() == 0) return;
+    batch->to_send = true;
+    saveOnlineBatches();
+    online_retry_ = {};  // the user asks: at once, whatever the last one said
+    online_refused_token_.clear();
+    sendNextAnswers();
+}
+
+void PuzzlesPage::sendNextAnswers() {
+    if (online_send_.valid() || online_ask_.valid() || !puzzleScopes()) return;
+    auto& list    = onlineBatches().list;
+    const auto it = std::find_if(list.begin(), list.end(), [](const auto& b) { return b.to_send && b.waiting() > 0; });
+    if (it == list.end()) return;
     online_error_.clear();
-    online_failure_ = {};
-    // The next batch in the same answer, unless another theme or difficulty was chosen since: then asked after.
-    std::string angle = puzzles_theme_.empty() ? std::string("mix") : puzzles_theme_;
-    if (angle.rfind(OPENING_PREFIX, 0) == 0) angle = angle.substr(OPENING_PREFIX.size());
-    const std::string difficulty = difficultyKey(puzzles_difficulty_);
-    const bool same              = angle == batch->angle && difficulty == batch->difficulty;
-    online_send_ = std::async(std::launch::async, [token = app_.lichessAccount()->token, angle = batch->angle,
-                                                   solutions = batch->results, difficulty = batch->difficulty, same] {
-        return lichess::solvePuzzles(token, angle, solutions, same ? lichess::PUZZLE_BATCH : 0, difficulty);
+    online_error_of_.clear();
+    online_failure_    = {};
+    online_sent_       = it->angle;
+    auto solutions     = it->unsent();
+    online_sent_count_ = solutions.size();
+    // No batch in the same answer: the next one is the user's to ask for (#257).
+    online_send_ = std::async(std::launch::async, [token = app_.lichessAccount()->token, angle = it->angle,
+                                                   difficulty = it->difficulty, solutions = std::move(solutions)] {
+        return lichess::solvePuzzles(token, angle, solutions, 0, difficulty);
     });
+}
+
+void PuzzlesPage::leaveBatch(const std::string& angle) {
+    online_leaving_.clear();
+    onlineBatches().leave(angle);
+    saveOnlineBatches();
+    if (onlineBatches().find(angle)) sendAnswers(angle);
 }
 
 void PuzzlesPage::poll() {
@@ -382,54 +446,38 @@ void PuzzlesPage::poll() {
     if (isReady(online_ask_)) {
         auto answer     = online_ask_.get();
         online_failure_ = answer.value ? lichess::Failure{} : static_cast<const lichess::Failure&>(answer);
-        if (answer.value && !answer.value->puzzles.empty()) {
-            lichess::OnlineBatch b;
-            std::string angle = puzzles_theme_.empty() ? std::string("mix") : puzzles_theme_;
-            if (angle.rfind(OPENING_PREFIX, 0) == 0) angle = angle.substr(OPENING_PREFIX.size());
-            b.angle      = angle;
-            b.difficulty = difficultyKey(puzzles_difficulty_);
-            b.rated      = onlineBatch() ? onlineBatch()->rated : true;
-            b.received   = app_.now();
-            b.puzzles    = std::move(answer.value->puzzles);
-            b.glicko     = answer.value->glicko;
-            if (const auto* old = onlineBatch()) {  // what the last send said stays shown
-                b.sent_at     = old->sent_at;
-                b.sent_count  = old->sent_count;
-                b.sent_status = old->sent_status;
-            }
-            online_batch_ = std::move(b);
-            saveOnlineBatch();
-            if (std::exchange(online_start_after_, false)) startPuzzles();
+        auto& batches   = onlineBatches();
+        lichess::OnlineBatch b;
+        b.angle      = online_asked_;
+        b.difficulty = online_asked_level_;
+        if (const auto* before = batches.find(b.angle)) b.rated = before->rated;
+        b.received = app_.now();
+        if (answer.value) {
+            b.puzzles = std::move(answer.value->puzzles);
+            if (answer.value->glicko) batches.glicko = answer.value->glicko;
+        }
+        const bool start = std::exchange(online_start_after_, false) && onlineAngle() == b.angle && !puzzle_;
+        if (batches.add(std::move(b))) {
+            saveOnlineBatches();
+            if (start) startPuzzles();
         } else {
-            online_start_after_ = false;
-            online_error_       = answer.value ? std::string(TR("Lichess has no puzzle of this theme for you now."))
-                                               : lichess::describe(answer);
+            online_error_ = answer.value ? std::string(TR("Lichess has no puzzle of this theme for you now."))
+                                         : lichess::describe(answer);
         }
     }
     if (isReady(online_send_)) {
         auto answer     = online_send_.get();
         online_failure_ = answer.value ? lichess::Failure{} : static_cast<const lichess::Failure&>(answer);
-        auto* batch     = onlineBatch();
-        if (answer.value && batch) {
-            const auto count = batch->results.size();
-            lichess::OnlineBatch b;
-            b.angle       = batch->angle;
-            b.difficulty  = batch->difficulty;
-            b.rated       = batch->rated;
-            b.received    = app_.now();
-            b.puzzles     = std::move(answer.value->next.puzzles);
-            b.glicko      = answer.value->next.glicko ? answer.value->next.glicko : batch->glicko;
-            b.sent_at     = app_.now();
-            b.sent_count  = static_cast<int>(count);
-            b.sent_status = "accepted";
-            online_batch_ = std::move(b);
+        if (answer.value) {
+            auto& batches = onlineBatches();
+            if (answer.value->next.glicko) batches.glicko = answer.value->next.glicko;
+            batches.took(online_sent_, online_sent_count_, app_.now());
             online_retry_ = {};
-            saveOnlineBatch();
-            Console::instance().add(trf("Lichess's puzzles: {} answers sent and taken", count));
-            // Another theme chosen since: its batch asked for now.
-            if (online_batch_->puzzles.empty()) askOnlineBatch();
+            saveOnlineBatches();
+            Console::instance().add(trf("Lichess's puzzles: {} answers sent and taken", online_sent_count_));
         } else {
-            online_error_ = lichess::describe(answer);
+            online_error_    = lichess::describe(answer);
+            online_error_of_ = online_sent_;
             // Kept: sent again by itself in a minute, unless Lichess refused the token. The last send that went
             // through stays said as it was.
             if (answer.net != lichess::NetError::Unauthorized && answer.net != lichess::NetError::Forbidden)
@@ -446,15 +494,13 @@ void PuzzlesPage::poll() {
         online_error_.clear();
         online_failure_ = {};
     }
-    // A batch done and not taken yet (a 429, a cut, the program closed meanwhile): sent again.
-    if (app_.lichessAccount() && puzzleScopes() && !online_ask_.valid() && !online_send_.valid()) {
-        auto* batch    = onlineBatch();
-        const bool due = online_retry_ == Clock::time_point{} ? batch && batch->complete() && online_error_.empty()
-                                                              : Clock::now() >= online_retry_;
-        if (batch && batch->complete() && due) {
-            online_retry_ = {};
-            sendOnlineResults();
-        }
+    // Answers to send, one batch after the other; those not taken yet (a 429, a cut, the program closed meanwhile) sent
+    // again. Not with a token Lichess refused.
+    if (app_.lichessAccount() && online_refused_token_.empty() &&
+        (online_retry_ == Clock::time_point{} || Clock::now() >= online_retry_)) {
+        onlineBatches();
+        sendNextAnswers();
+        if (online_send_.valid()) online_retry_ = {};
     }
 }
 
@@ -647,6 +693,37 @@ void PuzzlesPage::addCommands(const PaletteAdd& add, const std::string& training
                 startOffline(lichess::puzzlesUrl());
             });
         }
+    }
+    // The batches (#257): one taken up or asked for by its theme, the answers sent.
+    if (puzzleScopes() && puzzleLock().empty()) {
+        auto& batches    = onlineBatches();
+        const auto start = [&](const std::string& angle, const std::string& theme) {
+            const auto* b = batches.find(angle);
+            auto label    = trf("Lichess puzzles: {}", angleName(angle));
+            if (b && b->left() > 0) label += " · " + trn("{} puzzle left", "{} puzzles left", b->left(), b->left());
+            add(label, "Lichess", [this, theme] {
+                app_.showTrainingPage(TrainingPart::Puzzles);
+                puzzles_online_  = true;
+                from_collection_ = false;
+                puzzles_theme_   = theme;
+                startPuzzles();
+            });
+        };
+        start("mix", {});
+        for (const auto key : puzzleThemesShown()) start(std::string(key), std::string(key));
+        std::size_t waiting = 0;
+        for (const auto& b : batches.list) waiting += b.waiting();
+        if (waiting > 0)
+            add(trn("Send my {} answer to Lichess", "Send my {} answers to Lichess", waiting, waiting), "Lichess",
+                [this] {
+                    app_.showTrainingPage(TrainingPart::Puzzles);
+                    puzzles_online_ = true;
+                    for (auto& b : onlineBatches().list) b.to_send = b.waiting() > 0;
+                    saveOnlineBatches();
+                    online_retry_ = {};
+                    online_refused_token_.clear();
+                    sendNextAnswers();
+                });
     }
     add(TR("Puzzles online, from my Lichess account"), "Lichess", [this] {
         app_.showTrainingPage(TrainingPart::Puzzles);
@@ -862,15 +939,17 @@ void PuzzlesPage::startPuzzles() {
     saveChoice();
     auto run = std::make_unique<PuzzleRun>();
     if (puzzles_online_) {
-        auto* batch = onlineBatch();
         if (!puzzleScopes()) return;
-        if (!batch || batch->left() == 0) {
-            online_start_after_ = true;
+        auto* batch = onlineBatches().find(onlineAngle());
+        if (!batch || batch->done()) {
             askOnlineBatch();
+            online_start_after_ = online_ask_.valid();
             return;
         }
+        if (batch->left() == 0) return sendAnswers(batch->angle);
         run->source = PuzzleRun::Source::Online;
-        run->title  = batch->angle == "mix" ? std::string(TR("Random")) : puzzleThemeName(batch->angle);
+        run->angle  = batch->angle;
+        run->title  = angleName(batch->angle);
         for (const auto& p : batch->puzzles)
             if (!batch->answered(p.id)) run->puzzles.push_back(p);
     } else {
@@ -1098,10 +1177,10 @@ void PuzzlesPage::puzzleGrade(bool win) {
         }
         case PuzzleRun::Source::Online:
             result.online = true;
-            if (auto* batch = onlineBatch()) {
-                batch->answer(puzzle.id, win, rated);
-                saveOnlineBatch();
-                if (batch->complete()) sendOnlineResults();  // the batch done: its results go in one request
+            if (auto* batch = onlineBatches().find(p.angle)) {
+                batch->answer(puzzle.id, win, rated);  // the last one sends them all, in one request
+                saveOnlineBatches();
+                if (batch->complete()) sendNextAnswers();
             }
             break;
         case PuzzleRun::Source::Review: {
@@ -2867,7 +2946,7 @@ void PuzzlesPage::drawPuzzleColumn() {
                                                         "as it is."))
                                        : trf("Your rating {}", ratingChange(p.rating_before, p.rating_after));
             else if (p.source == PuzzleRun::Source::Online)
-                after = TR("Its result goes to Lichess at the batch's end.");
+                after = TR("Its result goes to Lichess at the batch's end, or when you send your answers.");
             else if (p.source == PuzzleRun::Source::Collection)
                 after = TR("Its result is kept with the collection; your rating stays as it is.");
             else if (p.source == PuzzleRun::Source::Woodpecker)
@@ -2928,9 +3007,9 @@ void PuzzlesPage::drawPuzzleColumn() {
                     what = trf("Missed: your rating {}. It comes back tomorrow in “To review today”.",
                                ratingChange(p.rating_before, p.rating_after));
                 else if (p.source == PuzzleRun::Source::Online)
-                    what = TR(
-                        "Missed: its result goes to Lichess at the batch's end; it comes back tomorrow in “To review "
-                        "today”.");
+                    what =
+                        TR("Missed: its result goes to Lichess with the batch's others; it comes back tomorrow in “To "
+                           "review today”.");
                 else if (p.source == PuzzleRun::Source::Woodpecker)
                     what = TR("Missed: it comes back at the next cycle.");
                 else if (p.source == PuzzleRun::Source::Collection)
@@ -3019,10 +3098,10 @@ void PuzzlesPage::drawPuzzleEnd() {
     // Online: where the batch's results are.
     if (p.source == PuzzleRun::Source::Online) {
         ImGui::Dummy(ImVec2(0, px(4)));
-        const auto* batch = onlineBatch();
-        if (online_send_.valid()) {
+        const auto* batch = onlineBatches().find(p.angle);
+        if (online_send_.valid() && online_sent_ == p.angle) {
             wrapped(TR("Sending the batch's answers to Lichess…"), true);
-        } else if (!online_error_.empty()) {
+        } else if (!online_error_.empty() && online_error_of_ == p.angle) {
             wrapped(trf("Lichess has not taken the batch's answers yet ({}): they are kept, and sent again by "
                         "themselves.",
                         online_error_),
@@ -3030,15 +3109,16 @@ void PuzzlesPage::drawPuzzleEnd() {
             // Its repair under the words (#146), as the Puzzles part offers it.
             if (const auto notice = onlineNotice())
                 if (const auto* fix = drawFixes(*notice, "puzzle_send_fixes")) repair(*fix);
-        } else if (batch && batch->sent_status == "accepted" && batch->results.empty() && batch->sent_at > 0)
-            wrapped(trf("Lichess took your {} answers; the next batch is here: {} puzzles.", batch->sent_count,
-                        batch->puzzles.size()),
+        } else if (batch && batch->done()) {
+            wrapped(TR("The batch is done, and Lichess took its answers. The Training page offers another one."), true);
+        } else if (batch && !batch->complete()) {
+            wrapped(trn("{} puzzle of the batch left: its answers go to Lichess once it is done, or when you send "
+                        "them.",
+                        "{} puzzles of the batch left: its answers go to Lichess once it is done, or when you send "
+                        "them.",
+                        batch->left(), batch->left()),
                     true);
-        else if (batch && !batch->complete())
-            wrapped(trn("{} puzzle of the batch left: its answers go to Lichess once it is done.",
-                        "{} puzzles of the batch left: their answers go to Lichess once it is done.", batch->left(),
-                        batch->left()),
-                    true);
+        }
     }
     ImGui::Dummy(ImVec2(0, px(6)));
     if (app_.reviewRunning()) {  // the day's review: the next kind, or back to the Training page
@@ -3059,7 +3139,7 @@ void PuzzlesPage::drawPuzzleEnd() {
     }
     ImGui::Dummy(ImVec2(0, px(4)));
     wrapped(p.source == PuzzleRun::Source::Online
-                ? TR("A series stopped midway keeps its answers; the batch's results go to Lichess at its end.")
+                ? TR("A series stopped midway keeps its answers, and its batch waits for you beside the others.")
                 : TR("A series stopped midway keeps its answers. The missed ones come back in “To review today” "
                      "(FSRS): tomorrow, then further apart when they are right."),
             true);
@@ -3262,8 +3342,14 @@ void PuzzlesPage::drawChooser(bool& enter) {
         puzzles_theme_ = std::move(key);
         app_.setEnterStartsPuzzles(true);
     };
-    const bool batch_under_way = puzzles_online_ && onlineBatch() && onlineBatch()->left() > 0 &&
-                                 onlineBatch()->left() < onlineBatch()->puzzles.size();
+    // Online, what is left of the batch of a theme (#257), on its chip.
+    const auto left_of = [&](std::string_view key) -> std::string {
+        if (!puzzles_online_) return {};
+        if (key.empty()) key = "mix";
+        if (key.rfind(OPENING_PREFIX, 0) == 0) key.remove_prefix(OPENING_PREFIX.size());
+        const auto* batch = onlineBatches().find(key);
+        return batch && batch->left() > 0 && !batch->leaving ? fmt::format(" · {}", batch->left()) : std::string();
+    };
     // What the user's games say (#81): the kinds of their mistakes of the last month ("To work on" of their reviews),
     // as puzzle themes, come first.
     std::vector<std::pair<std::string, std::size_t>> said;
@@ -3276,7 +3362,7 @@ void PuzzlesPage::drawChooser(bool& enter) {
         std::stable_sort(said.begin(), said.end(), [](const auto& a, const auto& b) { return a.second > b.second; });
         if (said.size() > 3) said.resize(3);
     }
-    if (chip(TR("Random"), puzzles_theme_.empty(), "theme_mix")) choose({});
+    if (chip((TR("Random") + left_of({})).c_str(), puzzles_theme_.empty(), "theme_mix")) choose({});
     std::vector<std::string_view> chips(std::begin(FIRST_THEMES), std::end(FIRST_THEMES));
     for (auto it = said.rbegin(); it != said.rend(); ++it) {
         const auto theme = mistakeKindTheme(it->first);
@@ -3288,7 +3374,8 @@ void PuzzlesPage::drawChooser(bool& enter) {
     for (const auto key : chips) {
         std::string name = key.rfind(OPENING_PREFIX, 0) == 0 ? puzzleOpeningName(key.substr(OPENING_PREFIX.size()))
                                                              : puzzleThemeName(key);
-        name += rate(key);
+        const auto left  = left_of(key);
+        name += left.empty() ? rate(key) : left;
         ui::sameLineOrWrap(name.c_str());
         if (chip(name.c_str(), puzzles_theme_ == key, std::string(key).c_str())) choose(std::string(key));
     }
@@ -3353,12 +3440,6 @@ void PuzzlesPage::drawChooser(bool& enter) {
                                 list)
                                 .c_str());
     }
-    if (batch_under_way)
-        ImGui::TextDisabled(
-            "%s", trf("The batch under way is of “{}”: the next one takes the theme chosen.",
-                      onlineBatch()->angle == "mix" ? std::string(TR("Random")) : puzzleThemeName(onlineBatch()->angle))
-                      .c_str());
-
     // A race: its clock, its records and its rules, then what starts (#128).
     if (!puzzles_online_ && raceKindOf(how_)) {
         drawRaceChoice(enter, state, lock);
@@ -3640,6 +3721,140 @@ std::optional<std::size_t> PuzzlesPage::drawRange(bool& enter, const study::Puzz
     return left;
 }
 
+void PuzzlesPage::drawOnlineProblem() {
+    // What went wrong, with its repair (#146), and what is kept.
+    const auto notice = onlineNotice();
+    if (!notice) return;
+    ImGui::PushTextWrapPos();
+    if (const auto* fix = drawNotice(*notice, "puzzle_online_error")) repair(*fix);
+    const auto net     = online_failure_.net;
+    const bool refused = net == lichess::NetError::Unauthorized || net == lichess::NetError::Forbidden;
+    if (!online_error_of_.empty() && refused) {
+        wrapped(TR("Your answers are kept. Link the account again (Lichess page), then they are sent."), true);
+    } else if (!online_error_of_.empty()) {
+        wrapped(net == lichess::NetError::RateLimited
+                    ? TR("Too many requests: sent again by itself in a minute; your answers are kept, even if "
+                         "RookStudio is closed meanwhile.")
+                    : TR("Your answers are kept, and sent again by themselves in a minute."),
+                true);
+    }
+    ImGui::PopTextWrapPos();
+}
+
+// A batch's line (#257): its theme, what is done, what one does with it. The theme chosen's is tinted.
+void PuzzlesPage::drawOnlineBatch(lichess::OnlineBatch& batch, const std::string& lock) {
+    const auto angle   = batch.angle;  // the batch may go before the line's end
+    const bool chosen  = angle == onlineAngle();
+    const bool sending = online_send_.valid() && online_sent_ == angle;
+    const auto choose  = [&] {
+        const auto themes = puzzleThemesShown();
+        const bool theme  = std::find(themes.begin(), themes.end(), angle) != themes.end();
+        puzzles_theme_    = angle == "mix" ? std::string() : theme ? angle : std::string(OPENING_PREFIX) + angle;
+        app_.setEnterStartsPuzzles(true);
+    };
+    const ui::Id id(angle.c_str());
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(px(12), px(7)));
+    ImGui::PushStyleColor(ImGuiCol_Border, chosen ? ui::ACCENT : ImGui::GetColorU32(ImGuiCol_Border));
+    if (chosen)
+        ImGui::PushStyleColor(ImGuiCol_ChildBg, ui::mix(ImGui::GetColorU32(ImGuiCol_ChildBg), ui::ACCENT, 0.08f));
+    ImGui::BeginChild("##batch", ImVec2(0, 0),
+                      ImGuiChildFlags_Borders | ImGuiChildFlags_AutoResizeY | ImGuiChildFlags_AlwaysUseWindowPadding);
+    if (chosen) ImGui::PopStyleColor();
+    ImGui::PopStyleColor();
+    ImGui::PopStyleVar();
+
+    // Three columns, the last one at the right; under the second in a narrow window.
+    const float wide  = ImGui::GetContentRegionAvail().x;
+    const bool narrow = wide < px(780);
+    const float start = ImGui::GetCursorPosX(), second = start + px(270);
+    const float actions = px(355);
+    // The theme, a click chooses it.
+    ImGui::BeginGroup();
+    if (ImGui::Selectable(angleName(angle).c_str(), false, 0, ImVec2(px(250), 0))) choose();
+    ImGui::TextDisabled("%s", (levelName(batch.difficulty) + " · " + receivedText(batch.received, app_.now())).c_str());
+    ImGui::EndGroup();
+    // How far.
+    const auto right = std::count_if(batch.results.begin(), batch.results.end(), [](const auto& x) { return x.win; });
+    ImGui::SameLine(second);
+    ImGui::BeginGroup();
+    ImGui::Dummy(ImVec2(0, px(4)));
+    ImGui::PushStyleColor(ImGuiCol_PlotHistogram, ImGui::ColorConvertU32ToFloat4(ui::ACCENT));
+    ImGui::ProgressBar(static_cast<float>(batch.results.size()) / static_cast<float>(batch.puzzles.size()),
+                       ImVec2(narrow ? -1.0f : wide - px(270) - actions - px(20), px(6)), "");
+    ImGui::PopStyleColor();
+    std::string far = trf("{} done of {} · {} right", batch.results.size(), batch.puzzles.size(), right);
+    if (batch.taken > 0) far += " · " + trf("{} sent", batch.taken);
+    ImGui::TextDisabled("%s", far.c_str());
+    ImGui::EndGroup();
+    // What one does.
+    const float tall = ImGui::GetItemRectSize().y;
+    if (narrow)
+        ImGui::SetCursorPosX(second);
+    else
+        ImGui::SameLine(start + wide - actions);
+    ImGui::BeginGroup();
+    if (!narrow) ImGui::Dummy(ImVec2(0, std::max(0.0f, (tall - ImGui::GetFrameHeight()) * 0.5f - px(4))));
+    ImGui::AlignTextToFramePadding();
+    bool gone          = false;
+    const auto answers = [](std::size_t n) { return trn("{} answer", "{} answers", n, n); };
+    if (sending) {
+        ImGui::TextDisabled("%s", trf("Sending your {} answers to Lichess…", online_sent_count_).c_str());
+    } else if (batch.leaving) {
+        ImGui::TextDisabled("%s", TR("Dropped once its answers are sent."));
+    } else if (batch.done()) {
+        const bool can = lock.empty() && !online_ask_.valid();
+        if (chosen ? primaryButton(TR("Get another batch"), can) : can && ImGui::Button(TR("Get another batch"))) {
+            choose();
+            startPuzzles();
+            gone = true;
+        }
+        ImGui::SameLine();
+        if (!gone && ImGui::Button(TR("Remove##batch"))) {
+            leaveBatch(angle);
+            gone = true;
+        }
+    } else {
+        if (batch.waiting() > 0) {
+            if (ImGui::Button(trf("Send {}", answers(batch.waiting())).c_str())) sendAnswers(angle);
+            tip(
+                std::string(TR("Without waiting for the batch's end: your Lichess rating moves now, and the batch goes "
+                               "on.")));
+            ImGui::SameLine();
+        }
+        if (batch.left() > 0) {
+            const auto label = batch.results.empty()
+                                   ? trn("Start · {} puzzle", "Start · {} puzzles", batch.left(), batch.left())
+                                   : trn("Resume · {} left", "Resume · {} left", batch.left(), batch.left());
+            const bool go =
+                chosen ? primaryButton(label.c_str(), lock.empty()) : lock.empty() && ImGui::Button(label.c_str());
+            if (!lock.empty()) tip(lock);
+            if (go) {
+                choose();
+                startPuzzles();
+            }
+            ImGui::SameLine();
+        }
+        if (ui::iconOnlyButton("##leave_batch", ui::Icon::Close, TR("Drop this batch…"))) online_leaving_ = angle;
+        if (ImGui::IsItemFocused() && ImGui::IsKeyPressed(ImGuiKey_Delete)) online_leaving_ = angle;
+    }
+    ImGui::EndGroup();
+    if (!gone && !sending && online_leaving_ == angle) {  // asked first: its puzzles left are lost
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(batch.waiting() > 0
+                                   ? trf("Send {}, then drop the batch?", answers(batch.waiting())).c_str()
+                                   : TR("Drop this batch?"));
+        ImGui::SameLine();
+        if (primaryButton(TR("Drop the batch")) || keyboard::enterPressed()) {
+            leaveBatch(angle);
+            gone = true;
+        }
+        ImGui::SameLine();
+        if (ImGui::Button(TR("Keep the batch")) || ImGui::IsKeyPressed(ImGuiKey_Escape)) online_leaving_.clear();
+    }
+    if (!gone && online_error_of_ == angle && !online_error_.empty()) drawOnlineProblem();
+    ImGui::EndChild();
+}
+
 void PuzzlesPage::drawOnlinePuzzles(bool& enter) {
     const auto* account = app_.lichessAccount();
     if (!account) {
@@ -3674,84 +3889,84 @@ void PuzzlesPage::drawOnlinePuzzles(bool& enter) {
         endTinted();
         return;
     }
-    auto* batch     = onlineBatch();
-    const auto lock = puzzleLock();
+    auto& batches    = onlineBatches();
+    const auto lock  = puzzleLock();
+    const auto angle = onlineAngle();
     {
         const auto rating = lichessPuzzleRating();
         ImGui::TextDisabled("%s", (rating ? trf("{} · Lichess puzzle rating {}", account->username, *rating)
                                           : std::string(account->username))
                                       .c_str());
     }
-    // The batch: how far, solved offline too; at its end, the results sent in one request.
-    if (batch && !batch->puzzles.empty()) {
-        const auto done = batch->results.size();
-        const auto right =
-            std::count_if(batch->results.begin(), batch->results.end(), [](const auto& r) { return r.win; });
-        const auto when = [](int64_t t) {
-            char text[16] = "";
-            const auto tt = static_cast<std::time_t>(t);
-            const auto tm = localTime(tt);
-            std::strftime(text, sizeof text, "%H:%M", &tm);
-            return std::string(text);
-        };
-        ImGui::TextUnformatted(TR("The batch under way"));
-        ImGui::SameLine();
-        const char* difficulty = batch->difficulty == "easier"   ? TR("Easier")
-                                 : batch->difficulty == "harder" ? TR("Harder")
-                                                                 : TR("Your rating");
-        ImGui::TextDisabled("%s", trf("· {} · {} · received at {}",
-                                      batch->angle == "mix" ? std::string(TR("Random")) : puzzleThemeName(batch->angle),
-                                      difficulty, when(batch->received))
-                                      .c_str());
-        ImGui::PushStyleColor(ImGuiCol_PlotHistogram, ImGui::ColorConvertU32ToFloat4(ui::ACCENT));
-        ImGui::ProgressBar(static_cast<float>(done) / static_cast<float>(batch->puzzles.size()), ImVec2(-1, px(6)), "");
-        ImGui::PopStyleColor();
-        ImGui::TextUnformatted(trf("{} done of {} · {} right · it is on the disk: it is solved offline too.", done,
-                                   batch->puzzles.size(), right)
-                                   .c_str());
-        wrapped(trf("At the batch's end, your {} answers go to Lichess in one request, which brings the next batch; "
-                    "your Lichess rating moves then.",
-                    batch->puzzles.size()),
-                true);
-        if (ImGui::RadioButton(TR("Rated"), batch->rated)) {
-            batch->rated = true;
-            saveOnlineBatch();
-        }
-        ImGui::SameLine();
-        if (ImGui::RadioButton(TR("Unrated, to try"), !batch->rated)) {
-            batch->rated = false;
-            saveOnlineBatch();
-        }
-        ImGui::SameLine(0, px(12));
-        if (batch->left() > 0) {
-            const auto label = trn("Resume · {} left", "Resume · {} left", batch->left(), batch->left());
-            if (primaryButton(label.c_str(), lock.empty()) || (enter && lock.empty())) {
-                enter = false;
-                startPuzzles();
-            }
-            if (!lock.empty()) tip(lock);
-        } else if (online_send_.valid()) {
-            ImGui::TextDisabled("%s", trf("Sending your {} answers to Lichess…", done).c_str());
-        } else {
-            if (primaryButton(TR("Send them now")) || enter) {
-                enter = false;
-                sendOnlineResults();
-            }
-        }
-    } else if (online_ask_.valid()) {
+    // What starts: the theme's batch, under it, or a batch to ask for. Enter does it.
+    const auto* chosen = batches.find(angle);
+    if (online_ask_.valid()) {
         ImGui::TextDisabled("%s", TR("Asking Lichess for a batch…"));
-    } else {
+    } else if (chosen && !chosen->done()) {
+        std::string text = trf("The batch of “{}” is below.", angleName(angle));
+        if (const std::string level = difficultyKey(puzzles_difficulty_); level != chosen->difficulty)
+            text += " " + trf("“{}” is for the next one.", levelName(level));
+        ImGui::TextDisabled("%s", text.c_str());
+    } else if (batches.open() >= lichess::PUZZLE_BATCHES) {
+        ImGui::PushStyleColor(ImGuiCol_Text, ImGui::ColorConvertU32ToFloat4(ui::WARN));
+        wrapped(trf("{} batches are under way: finish one, or leave one, before you ask for another.",
+                    lichess::PUZZLE_BATCHES));
+        ImGui::PopStyleColor();
+    } else if (!chosen) {
         const auto label =
             trn("Get a batch · {} puzzle", "Get a batch · {} puzzles", lichess::PUZZLE_BATCH, lichess::PUZZLE_BATCH);
-        if (primaryButton(label.c_str(), lock.empty()) || (enter && lock.empty())) {
-            enter               = false;
-            online_start_after_ = true;
-            askOnlineBatch();
-        }
+        if (primaryButton(label.c_str(), lock.empty())) enter = true;
         tip(lock.empty() ? std::string(TR("Fifty puzzles you never saw, at your Lichess rating, of the theme chosen; "
                                           "kept on the disk until their results are sent."))
                          : lock);
     }
+    if (enter && online_leaving_.empty() && lock.empty() && !online_ask_.valid()) {
+        enter = false;
+        startPuzzles();
+    }
+    // The batches, a line each (#257).
+    if (!batches.list.empty()) {
+        std::size_t waiting = 0, several = 0;
+        for (const auto& b : batches.list) {
+            waiting += b.waiting();
+            several += b.waiting() > 0;
+        }
+        ImGui::Spacing();
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(TR("Your batches"));
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s", TR("· on the disk, solved offline too"));
+        if (several > 1) {
+            ImGui::SameLine(0, px(16));
+            if (ImGui::SmallButton(trn("Send all {} answer", "Send all {} answers", waiting, waiting).c_str())) {
+                for (auto& b : batches.list) b.to_send = b.waiting() > 0;
+                saveOnlineBatches();
+                online_retry_ = {};
+                online_refused_token_.clear();
+                sendNextAnswers();
+            }
+        }
+        // By their themes: a line may take its batch away.
+        std::vector<std::string> angles;
+        for (const auto& b : batches.list) angles.push_back(b.angle);
+        for (const auto& a : angles)
+            if (auto* b = batches.find(a)) drawOnlineBatch(*b, lock);
+        if (auto* b = batches.find(angle); b && b->left() > 0) {
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextDisabled("%s", trf("The answers of “{}”:", angleName(angle)).c_str());
+            ImGui::SameLine();
+            if (ImGui::RadioButton(TR("Rated"), b->rated)) {
+                b->rated = true;
+                saveOnlineBatches();
+            }
+            ImGui::SameLine();
+            if (ImGui::RadioButton(TR("Unrated, to try"), !b->rated)) {
+                b->rated = false;
+                saveOnlineBatches();
+            }
+        }
+    }
+    if (!online_error_.empty() && !batches.find(online_error_of_)) drawOnlineProblem();
     // The last 30 days on Lichess, by theme: asked once a session.
     if (!online_dashboard_asked_) {
         online_dashboard_asked_ = true;
@@ -3786,33 +4001,13 @@ void PuzzlesPage::drawOnlinePuzzles(bool& enter) {
             if (++shown == 4) break;
         }
     }
-    if (batch && batch->sent_at > 0) {
-        const auto tt = static_cast<std::time_t>(batch->sent_at);
-        const auto tm = localTime(tt);
-        char text[32];
-        std::strftime(text, sizeof text, "%H:%M", &tm);
-        ImGui::TextDisabled("%s", (batch->sent_status == "accepted"
-                                       ? trf("The last results sent: {}, {} answers, taken.", text, batch->sent_count)
-                                       : trf("The last results sent: {}, {} answers.", text, batch->sent_count))
-                                      .c_str());
-    }
-    // What went wrong, in place of its line with its repair (#146), and what is kept.
-    if (const auto notice = onlineNotice()) {
-        ImGui::PushTextWrapPos();
-        if (const auto* fix = drawNotice(*notice, "puzzle_online_error")) repair(*fix);
-        const bool kept    = batch && !batch->results.empty();
-        const auto net     = online_failure_.net;
-        const bool refused = net == lichess::NetError::Unauthorized || net == lichess::NetError::Forbidden;
-        if (kept && refused) {
-            wrapped(TR("Your answers are kept. Link the account again (Lichess page), then they are sent."), true);
-        } else if (kept) {
-            wrapped(net == lichess::NetError::RateLimited
-                        ? TR("Too many requests: sent again by itself in a minute; your answers are kept, even if "
-                             "RookStudio is closed meanwhile.")
-                        : TR("Your answers are kept, and sent again by themselves in a minute."),
-                    true);
-        }
-        ImGui::PopTextWrapPos();
+    if (batches.sent_at > 0) {
+        const auto when  = timeOrDay(batches.sent_at, app_.now());
+        const bool taken = batches.sent_status == "accepted";
+        ImGui::TextDisabled("%s",
+                            (taken ? trf("The last results sent: {}, {} answers, taken.", when, batches.sent_count)
+                                   : trf("The last results sent: {}, {} answers.", when, batches.sent_count))
+                                .c_str());
     }
     ImGui::TextDisabled("%s", TR("What leaves the machine: the batch asked for (its theme, its difficulty), then each "
                                  "puzzle's id with right or wrong, rated or not; your last 30 days are asked once a "

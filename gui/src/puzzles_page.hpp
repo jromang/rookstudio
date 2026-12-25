@@ -240,13 +240,18 @@ class PuzzlesPage final : public TrainingKind {
     void drawOnlinePuzzles(bool& enter);
     void replayPuzzle(const study::Puzzle& puzzle);
     void analysePuzzle(const study::Puzzle& puzzle);
-    // Online (lichess_puzzles.hpp): the batch kept in the profile, its requests one at a time.
-    lichess::OnlineBatch* onlineBatch();  // read from the profile once; null when none
-    void saveOnlineBatch();
+    // Online (lichess_puzzles.hpp): the batches kept in the profile, a theme each (#257), their requests one at a time.
+    lichess::OnlineBatches& onlineBatches();  // read from the profile once
+    void saveOnlineBatches();
     void askPuzzleScopes();
-    void askOnlineBatch();
-    void sendOnlineResults();
+    [[nodiscard]] std::string onlineAngle() const;  // the theme chosen, as Lichess's API names it
+    void askOnlineBatch();                          // of the theme and the difficulty chosen
+    void sendAnswers(const std::string& angle);     // the ones given so far, before the batch's end
+    void sendNextAnswers();                         // the first batch whose answers go
+    void leaveBatch(const std::string& angle);
     void askAgain(Retry what);  // its own Try again: the answers sent again, else a batch asked
+    void drawOnlineBatch(lichess::OnlineBatch& batch, const std::string& lock);
+    void drawOnlineProblem();
 
     PuzzlesContext& app_;
     OwnRetries retries_;
@@ -306,12 +311,17 @@ class PuzzlesPage final : public TrainingKind {
     std::array<char, 48> puzzles_filter_{};
     // A series on the Board page.
     std::unique_ptr<PuzzleRun> puzzle_;
-    // Online: the batch, its requests, why the last one gave nothing.
-    std::optional<lichess::OnlineBatch> online_batch_;
-    bool online_batch_loaded_ = false;
+    // Online: the batches, their requests, why the last one gave nothing.
+    lichess::OnlineBatches online_batches_;
+    bool online_batches_loaded_ = false;
     std::future<lichess::Answer<lichess::PuzzleBatch>> online_ask_;
     std::future<lichess::Answer<lichess::PuzzleSolved>> online_send_;
+    std::string online_asked_, online_asked_level_;         // the theme and the difficulty of the batch being asked
+    std::string online_sent_;                               // the theme whose answers are being sent
+    std::size_t online_sent_count_ = 0;                     // how many
     std::string online_error_;                              // why the last request gave nothing
+    std::string online_error_of_;                           // the batch whose answers it is about; empty: a batch asked
+    std::string online_leaving_;                            // the batch whose ✕ was clicked: asked first
     lichess::Failure online_failure_;                       // the failure it says (none: nothing Lichess refused)
     std::string online_refused_token_;  // the token Lichess refused: once another is linked, the answers go with it
     std::chrono::steady_clock::time_point online_retry_{};  // a send that failed tried again then

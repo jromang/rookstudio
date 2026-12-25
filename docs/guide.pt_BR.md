@@ -4845,7 +4845,7 @@ que você o resolve; errado de novo, mais tarde na mesma série, depois no dia s
 `lichess-puzzles`.
 
 ### Problemas do Lichess online
-<!-- en: lichess-puzzles-online 106b53df -->
+<!-- en: lichess-puzzles-online 299a9a40 -->
 
 *Online* dá problemas da sua conta do Lichess: problemas que você nunca viu, no seu rating do Lichess, cujos
 resultados voltam para o Lichess. Isso precisa da sua conta vinculada (veja [Vincular sua conta](#vincular-sua-conta));
@@ -4853,11 +4853,18 @@ na primeira vez, o Lichess pede mais duas permissões, *puzzle:read* e *puzzle:w
 página dele, sua conta continua vinculada nesse meio-tempo, e o token substituído é revogado.
 
 *Pedir um lote · 50 problemas* pede ao Lichess cinquenta problemas do tema e da dificuldade escolhidos. O lote fica
-guardado no seu disco: ele também é resolvido offline, em quantas séries você quiser (*Retomar · restam N*).
-*Ranqueada* ou *Não ranqueada, para experimentar* é enviado com cada resposta; um problema resolvido depois do momento
-ou da ideia de uma dica vai como não ranqueado. No fim do lote, as respostas dele vão para o Lichess num só pedido, que traz o próximo lote; seu rating do Lichess muda então, e a página diz quando as
-últimas respostas foram aceitas. O Lichess pede que os programas não baixem a coleção dele por esses pedidos: a base
-existe para isso.
+guardado no seu disco: ele também é resolvido offline, em quantas séries você quiser (*Retomar · restam N*). *Ranqueada*
+ou *Não ranqueada, para experimentar* é enviado com cada resposta; um problema resolvido depois do momento ou da ideia
+de uma dica vai como não ranqueado. No fim do lote, as respostas dele vão para o Lichess num só pedido; seu rating do
+Lichess muda então, e a página diz quando as últimas respostas foram aceitas. O Lichess pede que os programas não baixem
+a coleção dele por esses pedidos: a base existe para isso.
+
+**Vários temas.** Cada tema guarda o seu próprio lote, dez no máximo: escolha outro tema e peça o lote dele, os outros
+esperam por você. *Seus lotes* mostra todos, cada um com o que foi feito, *Retomar* e *Enviar N respostas*, que não
+espera o fim do lote: seu rating muda então, e o lote continua. Um lote terminado não é seguido de outro sozinho: *Pedir
+outro lote* o solicita. A cruz (ou Del) abandona um lote, depois de confirmar; as respostas dele são enviadas antes. Em
+Ctrl+K, “Problemas do Lichess: garfo” retoma o lote desse tema, e “Enviar minhas respostas ao Lichess” envia as de todos
+os lotes.
 
 Quando o Lichess não consegue aceitar as respostas, elas ficam no disco, informadas com o que fazer: pedidos demais
 (429), enviadas de novo sozinhas um minuto depois, mesmo que o RookStudio tenha sido fechado nesse meio-tempo; a rede

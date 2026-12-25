@@ -4961,7 +4961,7 @@ nella cartella `puzzles` del profilo (`rating.json`, `results.jsonl` una riga pe
 in `lichess-puzzles`.
 
 ### Problemi di Lichess online
-<!-- en: lichess-puzzles-online 106b53df -->
+<!-- en: lichess-puzzles-online 299a9a40 -->
 
 *Online* dà problemi dal suo account Lichess: problemi che non ha mai visto, al suo rating Lichess, i cui risultati
 tornano a Lichess. Richiede il suo account collegato (si veda [Collegare il suo account](#collegare-il-suo-account)); la
@@ -4971,10 +4971,16 @@ pagina, nel frattempo il suo account resta collegato, e il token che sostituisce
 *Chiedi un lotto · 50 problemi* chiede a Lichess cinquanta problemi del tema e della difficoltà scelti. Il lotto viene
 conservato sul suo disco: si risolve anche offline, in quante serie vuole (*Riprendi · ne restano N*). *Classificata* o
 *Non classificata, per provare* viene inviato con ogni risposta; un problema risolto dopo il momento o l'idea di un
-suggerimento va come non classificato. Alla fine del lotto, le sue risposte vanno a Lichess con una sola richiesta, che
-porta il lotto successivo; il suo rating Lichess si muove allora, e la pagina dice quando sono state accettate le ultime
-risposte. Lichess chiede ai programmi di non scaricare la sua raccolta tramite queste richieste: per questo c'è il
-database.
+suggerimento va come non classificato. Alla fine del lotto, le sue risposte vanno a Lichess con una sola richiesta; il
+suo rating Lichess si muove allora, e la pagina dice quando sono state accettate le ultime risposte. Lichess chiede ai
+programmi di non scaricare la sua raccolta tramite queste richieste: per questo c'è il database.
+
+**Più temi.** Ogni tema conserva il proprio lotto, dieci al massimo: scelga un altro tema e chieda il suo lotto, gli
+altri La aspettano. *I Suoi lotti* li elenca, ciascuno con ciò che è fatto, *Riprendi* e *Invia N risposte*, che non
+aspetta la fine del lotto: il rating si muove allora, e il lotto continua. A un lotto finito non ne segue un altro da
+solo: *Chiedi un altro lotto* lo richiede. La croce (o Canc) abbandona un lotto, dopo conferma; le sue risposte vengono
+prima inviate. In Ctrl+K, «Problemi di Lichess: forchetta» riprende il lotto di quel tema, e «Invia le mie risposte a
+Lichess» invia quelle di tutti i lotti.
 
 Quando Lichess non può accettare le risposte, restano sul disco, con l'indicazione di cosa fare: troppe richieste
 (429), reinviate da sole un minuto dopo, anche se nel frattempo RookStudio è stato chiuso; la rete assente, reinviate

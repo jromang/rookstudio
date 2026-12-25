@@ -119,4 +119,8 @@ puzzle answered: the puzzle, when, right or not, the ratings before and after, i
 and `review.json` (the puzzles missed, each with its FSRS card and the puzzle itself, so that the day's review needs no
 store). A missed puzzle is graded Again and comes back once the training day ends (4 a.m.); in the review, right
 Good, after a hint Hard, wrong Again (the time does not count, unlike a repertoire's move: a puzzle of several moves
-takes its time). `online.json` keeps the batch online and its answers until Lichess took them.
+takes its time). `batches.json` keeps the batches online, a theme each
+(#257), and their answers until Lichess took them: the ones it took are marked, the others go at the batch's end or
+when the user sends them, one batch after the other. A puzzle that Lichess gives again in another theme's batch, not
+being told of it yet, is left out there. Before #257 `online.json` kept one batch: it is read when there is no
+`batches.json`, and removed once the list is written.

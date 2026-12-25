@@ -1946,11 +1946,11 @@ msgstr "Серия"
 msgid "A series offline or a Lichess batch solved here counts; the day's review, races, Woodpecker cycles and collections keep figures of their own."
 msgstr "Учитываются офлайн-серии и пакеты Lichess, решённые здесь; у повторения дня, забегов, циклов Woodpecker и коллекций свои показатели."
 
+msgid "A series stopped midway keeps its answers, and its batch waits for you beside the others."
+msgstr "Прерванная серия сохраняет свои ответы, а её пакет ждёт вас рядом с другими."
+
 msgid "A series stopped midway keeps its answers. The missed ones come back in “To review today” (FSRS): tomorrow, then further apart when they are right."
 msgstr "Прерванная серия сохраняет свои ответы. Нерешённые возвращаются в «К повторению сегодня» (FSRS): завтра, а затем, если решены верно, всё реже."
-
-msgid "A series stopped midway keeps its answers; the batch's results go to Lichess at its end."
-msgstr "Прерванная серия сохраняет свои ответы; результаты пакета уйдут на Lichess в его конце."
 
 msgid "A server that lets the user in without a key or a password (authentication \"none\"): a service of that kind, or a server of yours."
 msgstr "Сервер, пускающий пользователя без ключа и пароля (аутентификация «none»): такой сервис или ваш собственный сервер."
@@ -3796,9 +3796,6 @@ msgstr "Случайно"
 
 msgid "At some moment"
 msgstr "В какой-то момент"
-
-msgid "At the batch's end, your {} answers go to Lichess in one request, which brings the next batch; your Lichess rating moves then."
-msgstr "В конце пакета ваши ответы ({}) уходят на Lichess одним запросом, который приносит следующий пакет; тогда меняется ваш рейтинг на Lichess."
 
 msgid "At the end"
 msgstr "В конце"
@@ -7178,11 +7175,23 @@ msgstr "Перетащите сюда файл PGN, .zst, .gz, .zip или .7z �
 msgid "Drop an annotated PGN here: its notes will show in the Tree tab, at each position it comments."
 msgstr "Перетащите сюда аннотированный PGN: его заметки появятся на вкладке «Дерево» в каждой позиции, которую он комментирует."
 
+msgid "Drop the batch"
+msgstr "Отказаться от пакета"
+
+msgid "Drop this batch?"
+msgstr "Отказаться от этого пакета?"
+
+msgid "Drop this batch…"
+msgstr "Отказаться от этого пакета…"
+
 msgid "Drop {} {}"
 msgstr "Убрать {} {}"
 
 msgid "Dropped from the library with the option: the engine no longer has it. Set it again on the option that replaces it, if one does."
 msgstr "Удалено из библиотеки вместе с опцией: у движка её больше нет. Задайте его снова для опции, которая её заменяет, если такая есть."
+
+msgid "Dropped once its answers are sent."
+msgstr "Будет удалён, как только его ответы отправятся."
 
 msgid "Dubious"
 msgstr "Сомнительная"
@@ -9263,6 +9272,9 @@ msgstr[0] "Получить пакет · {} задача"
 msgstr[1] "Получить пакет · {} задачи"
 msgstr[2] "Получить пакет · {} задач"
 
+msgid "Get another batch"
+msgstr "Получить ещё один пакет"
+
 msgid "Getting started"
 msgstr "Первые шаги"
 
@@ -11033,8 +11045,8 @@ msgstr "Его реплики, последние три:"
 msgid "Its remarks: none so far; one every three of your moves at most."
 msgstr "Его реплики: пока ни одной; не чаще одной на три ваших хода."
 
-msgid "Its result goes to Lichess at the batch's end."
-msgstr "Её результат уйдёт на Lichess в конце пакета."
+msgid "Its result goes to Lichess at the batch's end, or when you send your answers."
+msgstr "Результат уйдёт на Lichess в конце пакета или когда вы отправите свои ответы."
 
 msgid "Its result is kept with the collection; your rating stays as it is."
 msgstr "Результат сохраняется в коллекции; ваш рейтинг не меняется."
@@ -11287,6 +11299,9 @@ msgstr "Сохранить швейцарский турнир в базе…"
 
 msgid "Keep the advantage"
 msgstr "Сохранить преимущество"
+
+msgid "Keep the batch"
+msgstr "Оставить пакет"
 
 msgid "Keep the draw"
 msgstr "Сохранить ничью"
@@ -12032,6 +12047,9 @@ msgstr "Lichess заново публикует файл каждый месяц
 msgid "Lichess puzzles of 3 moves or more"
 msgstr "Задачи Lichess от 3 ходов"
 
+msgid "Lichess puzzles: {}"
+msgstr "Задачи Lichess: {}"
+
 msgid "Lichess refused the bot's token: link its account again."
 msgstr "Lichess отклонил токен бота: привяжите его учётную запись снова."
 
@@ -12097,9 +12115,6 @@ msgstr "Lichess принимает это только от учётной за�
 
 msgid "Lichess tells your opponent, who takes it or not."
 msgstr "Lichess сообщит сопернику, а он согласится или нет."
-
-msgid "Lichess took your {} answers; the next batch is here: {} puzzles."
-msgstr "Lichess принял ваши ответы ({}); следующий пакет готов: задач — {}."
 
 msgid "Lichess tournaments"
 msgstr "Турниры Lichess"
@@ -13496,8 +13511,8 @@ msgstr "Не решено: задача вернётся в следующем �
 msgid "Missed: it comes back tomorrow in “To review today”, as its collection asks."
 msgstr "Не решено: упражнение вернётся завтра в «К повторению сегодня», как просит его коллекция."
 
-msgid "Missed: its result goes to Lichess at the batch's end; it comes back tomorrow in “To review today”."
-msgstr "Не решено: результат уйдёт на Lichess в конце пакета; задача вернётся завтра в «К повторению сегодня»."
+msgid "Missed: its result goes to Lichess with the batch's others; it comes back tomorrow in “To review today”."
+msgstr "Не решено: результат уйдёт на Lichess вместе с остальными из пакета; задача вернётся завтра в «К повторению сегодня»."
 
 msgid "Missed: kept with the collection's results."
 msgstr "Не решено: сохранено в результатах коллекции."
@@ -19448,6 +19463,12 @@ msgstr "Полуфинал"
 msgid "Send"
 msgstr "Отправить"
 
+msgid "Send all {} answer"
+msgid_plural "Send all {} answers"
+msgstr[0] "Отправить всё · {} ответ"
+msgstr[1] "Отправить всё · {} ответа"
+msgstr[2] "Отправить всё · {} ответов"
+
 msgid "Send it casual"
 msgstr "Отправить товарищеским"
 
@@ -19456,6 +19477,12 @@ msgstr "Отправить рейтинговым"
 
 msgid "Send its options"
 msgstr "Отправка его параметров"
+
+msgid "Send my {} answer to Lichess"
+msgid_plural "Send my {} answers to Lichess"
+msgstr[0] "Отправить {} мой ответ на Lichess"
+msgstr[1] "Отправить {} моих ответа на Lichess"
+msgstr[2] "Отправить {} моих ответов на Lichess"
 
 msgid "Send the challenge"
 msgstr "Отправить вызов"
@@ -19472,8 +19499,11 @@ msgstr "Отправить партию в исследование Lichess"
 msgid "Send the game to a Lichess study…"
 msgstr "Отправить партию в исследование Lichess…"
 
-msgid "Send them now"
-msgstr "Отправить сейчас"
+msgid "Send {}"
+msgstr "Отправить {}"
+
+msgid "Send {}, then drop the batch?"
+msgstr "Отправить {} и отказаться от пакета?"
 
 msgid "Send · Enter"
 msgstr "Отправить · Enter"
@@ -21335,6 +21365,9 @@ msgstr "Теперь ответ засчитывается как трудный
 msgid "The answer is in the notation already"
 msgstr "Ответ уже есть в нотации"
 
+msgid "The answers of “{}”:"
+msgstr "Ответы по теме «{}»:"
+
 msgid "The archive's password"
 msgstr "Пароль архива"
 
@@ -21476,11 +21509,11 @@ msgstr "Резервное копирование отменено."
 msgid "The bar at the left of the Board: the analysis's score, else that of the last move that has one. Hidden, its room goes to the board; the Analysis tab, the graph and the arrows stay. The Engines space keeps its bar. Also from a right click on the bar, and in Ctrl+K."
 msgstr "Шкала слева от доски: оценка анализа, иначе оценка последнего хода, у которого она есть. Когда шкала скрыта, её место отдаётся доске; вкладка «Анализ», график и стрелки остаются. Пространство «Движки» сохраняет свою шкалу. Также щелчком правой кнопкой по шкале и через Ctrl+K."
 
-msgid "The batch under way"
-msgstr "Текущий пакет"
+msgid "The batch is done, and Lichess took its answers. The Training page offers another one."
+msgstr "Пакет решён, и Lichess принял его ответы. Страница «Тренировка» предлагает ещё один."
 
-msgid "The batch under way is of “{}”: the next one takes the theme chosen."
-msgstr "Текущий пакет — «{}»: следующий будет по выбранной теме."
+msgid "The batch of “{}” is below."
+msgstr "Пакет по теме «{}» ниже."
 
 msgid "The best defence is a check."
 msgstr "Лучшая защита — шах."
@@ -24443,8 +24476,8 @@ msgstr "Задачи усложняются: первая на {} ниже ва�
 msgid "The puzzles kept stay: {}."
 msgstr "Сохранённые задачи остаются: {}."
 
-msgid "The puzzles of Lichess's batch could not be kept in {}"
-msgstr "Не удалось сохранить задачи пакета Lichess в {}"
+msgid "The puzzles of Lichess's batches could not be kept in {}"
+msgstr "Не удалось сохранить задачи пакетов Lichess в {}"
 
 msgid "The puzzles of Lichess's database on your disk whose solution has 3 moves or more, near your puzzle rating, their themes kept; your collections' exercises; your mistakes."
 msgstr "Задачи базы Lichess на вашем диске с решением от 3 ходов, рядом с вашим рейтингом в задачах, с сохранением тем; упражнения ваших коллекций; ваши ошибки."
@@ -28355,6 +28388,9 @@ msgstr "Без неравных"
 msgid "Without this move"
 msgstr "Без этого хода"
 
+msgid "Without waiting for the batch's end: your Lichess rating moves now, and the batch goes on."
+msgstr "Не дожидаясь конца пакета: ваш рейтинг Lichess изменится сейчас, а пакет продолжится."
+
 msgid "Woman"
 msgstr "Женский"
 
@@ -28843,6 +28879,9 @@ msgstr "Ваши ответы сохранены и будут отправле�
 
 msgid "Your answers are kept. Link the account again (Lichess page), then they are sent."
 msgstr "Ваши ответы сохранены. Привяжите учётную запись снова (страница Lichess), и тогда они будут отправлены."
+
+msgid "Your batches"
+msgstr "Ваши пакеты"
 
 msgid "Your bookmarked games"
 msgstr "Ваши партии в закладках"
@@ -32669,6 +32708,12 @@ msgstr "чтение вывода программы"
 msgid "reading the tournaments…"
 msgstr "чтение турниров…"
 
+msgid "received at {}"
+msgstr "получен в {}"
+
+msgid "received {}"
+msgstr "получен {}"
+
 msgid "recent"
 msgstr "недавняя"
 
@@ -34742,6 +34787,12 @@ msgstr "{} и {}"
 msgid "{} and {} games"
 msgstr "{} и {} партий"
 
+msgid "{} answer"
+msgid_plural "{} answers"
+msgstr[0] "{} ответ"
+msgstr[1] "{} ответа"
+msgstr[2] "{} ответов"
+
 msgid "{} answer kept in your profile"
 msgid_plural "{} answers kept in your profile"
 msgstr[0] "{} ответ сохранён в вашем профиле"
@@ -34795,6 +34846,9 @@ msgstr "{} на {}"
 
 msgid "{} back in place of the book, which is kept as {} in turn: a second click gives it back."
 msgstr "{} возвращается на место книги, а она в свою очередь сохраняется как {}: второй щелчок возвращает её."
+
+msgid "{} batches are under way: finish one, or leave one, before you ask for another."
+msgstr "Начато пакетов: {}. Закончите один или откажитесь от одного, прежде чем запрашивать новый."
 
 msgid "{} being played"
 msgid_plural "{} being played"
@@ -35291,8 +35345,8 @@ msgstr "{} не запускается на {}: {}"
 msgid "{} does not take: {}."
 msgstr "{} не берут: {}."
 
-msgid "{} done of {} · {} right · it is on the disk: it is solved offline too."
-msgstr "решено {} из {} · верно {} · пакет на диске: решается и офлайн."
+msgid "{} done of {} · {} right"
+msgstr "решено {} из {} · верно {}"
 
 msgid "{} downloaded again: its hash checked, it answered uci."
 msgstr "Загружено заново: {} — хеш проверен, ответ на uci получен."
@@ -37658,11 +37712,17 @@ msgstr[0] "{} задача за {}"
 msgstr[1] "{} задачи за {}"
 msgstr[2] "{} задач за {}"
 
-msgid "{} puzzle of the batch left: its answers go to Lichess once it is done."
-msgid_plural "{} puzzles of the batch left: their answers go to Lichess once it is done."
-msgstr[0] "Осталась {} задача пакета: ответы уйдут на Lichess, когда пакет будет решён."
-msgstr[1] "Осталось {} задачи пакета: ответы уйдут на Lichess, когда пакет будет решён."
-msgstr[2] "Осталось {} задач пакета: ответы уйдут на Lichess, когда пакет будет решён."
+msgid "{} puzzle left"
+msgid_plural "{} puzzles left"
+msgstr[0] "осталась {} задача"
+msgstr[1] "осталось {} задачи"
+msgstr[2] "осталось {} задач"
+
+msgid "{} puzzle of the batch left: its answers go to Lichess once it is done, or when you send them."
+msgid_plural "{} puzzles of the batch left: its answers go to Lichess once it is done, or when you send them."
+msgstr[0] "Осталась {} задача пакета: ответы уйдут на Lichess, когда пакет будет решён или когда вы их отправите."
+msgstr[1] "Осталось {} задачи пакета: ответы уйдут на Lichess, когда пакет будет решён или когда вы их отправите."
+msgstr[2] "Осталось {} задач пакета: ответы уйдут на Lichess, когда пакет будет решён или когда вы их отправите."
 
 msgid "{} puzzle of this range that you have not seen."
 msgid_plural "{} puzzles of this range that you have not seen."
@@ -37921,6 +37981,9 @@ msgid_plural "{} selected"
 msgstr[0] "Выбран {}"
 msgstr[1] "Выбрано {}"
 msgstr[2] "Выбрано {}"
+
+msgid "{} sent"
+msgstr "отправлено {}"
 
 msgid "{} shared by the tournaments"
 msgid_plural "{} shared by the tournaments"
@@ -39689,6 +39752,9 @@ msgstr "· нет в списке ФИДЕ"
 msgid "· not sent yet"
 msgstr "· ещё не отправлен"
 
+msgid "· on the disk, solved offline too"
+msgstr "· на диске, решаются и без сети"
+
 msgid "· one more kind of analysis project · Escape goes back without starting anything"
 msgstr "· ещё один вид проекта анализа · Esc возвращает, ничего не запуская"
 
@@ -39820,9 +39886,6 @@ msgstr "· задач: {}, верно с первой попытки: {} % · п
 
 msgid "· {} under way · Escape closes, Stop ends them"
 msgstr "· идут: {} · Esc закрывает, «Остановить» завершает их"
-
-msgid "· {} · {} · received at {}"
-msgstr "· {} · {} · получен в {}"
 
 msgid "· {}, depth {} · {} s · then back to its lines"
 msgstr "· {}, глубина {} · {} с · затем обратно к своим линиям"
@@ -40051,6 +40114,9 @@ msgstr "«{}» импортируется"
 
 msgid "“{}” is deleted."
 msgstr "«{}» удалена."
+
+msgid "“{}” is for the next one."
+msgstr "«{}» — для следующего."
 
 msgid "“{}” is in the game's media folder again"
 msgstr "«{}» снова в папке медиафайлов партии"

@@ -277,6 +277,7 @@ struct PuzzleRun {
     enum class Phase { Asking, Reply, Checking, Right, Wrong, End };
     Source source = Source::Offline;
     std::string title;  // "Fork", "Puzzles to review"…
+    std::string angle;  // Online: the theme of the batch it is of (OnlineBatch::angle)
     std::vector<study::Puzzle> puzzles;
     std::deque<std::size_t> queue;  // the puzzles still to ask, the one asked first
     std::size_t total = 0;          // asked in all, those asked again in a review counted once

@@ -1928,11 +1928,11 @@ msgstr "Una serie"
 msgid "A series offline or a Lichess batch solved here counts; the day's review, races, Woodpecker cycles and collections keep figures of their own."
 msgstr "Conta una serie offline o un lotto Lichess risolto qui; il ripasso del giorno, le corse, i cicli Woodpecker e le collezioni hanno numeri propri."
 
+msgid "A series stopped midway keeps its answers, and its batch waits for you beside the others."
+msgstr "Una serie interrotta a metà conserva le sue risposte, e il suo lotto La aspetta accanto agli altri."
+
 msgid "A series stopped midway keeps its answers. The missed ones come back in “To review today” (FSRS): tomorrow, then further apart when they are right."
 msgstr "Una serie interrotta a metà conserva le sue risposte. Gli sbagliati tornano in «Da ripassare oggi» (FSRS): domani, poi a intervalli più lunghi quando sono giusti."
-
-msgid "A series stopped midway keeps its answers; the batch's results go to Lichess at its end."
-msgstr "Una serie interrotta a metà conserva le sue risposte; i risultati del lotto vanno a Lichess alla sua fine."
 
 msgid "A server that lets the user in without a key or a password (authentication \"none\"): a service of that kind, or a server of yours."
 msgstr "Un server che fa entrare l'utente senza chiave né password (autenticazione «none»): un servizio di quel tipo, o un suo server."
@@ -3757,9 +3757,6 @@ msgstr "A caso"
 
 msgid "At some moment"
 msgstr "A un certo punto"
-
-msgid "At the batch's end, your {} answers go to Lichess in one request, which brings the next batch; your Lichess rating moves then."
-msgstr "Alla fine del lotto, le sue {} risposte vanno a Lichess con una sola richiesta, che porta il lotto successivo; allora il suo rating Lichess si muove."
 
 msgid "At the end"
 msgstr "Alla fine"
@@ -7122,11 +7119,23 @@ msgstr "Trascini qui un file PGN, .zst, .gz, .zip o .7z, o un database o un arch
 msgid "Drop an annotated PGN here: its notes will show in the Tree tab, at each position it comments."
 msgstr "Trascini qui un PGN annotato: le sue note compariranno nella scheda Albero, in ogni posizione che commenta."
 
+msgid "Drop the batch"
+msgstr "Abbandona il lotto"
+
+msgid "Drop this batch?"
+msgstr "Abbandonare questo lotto?"
+
+msgid "Drop this batch…"
+msgstr "Abbandona questo lotto…"
+
 msgid "Drop {} {}"
 msgstr "Togli {} {}"
 
 msgid "Dropped from the library with the option: the engine no longer has it. Set it again on the option that replaces it, if one does."
 msgstr "Tolto dalla libreria con l'opzione: il motore non ce l'ha più. Lo imposti di nuovo sull'opzione che la sostituisce, se ce n'è una."
+
+msgid "Dropped once its answers are sent."
+msgstr "Abbandonato non appena le sue risposte saranno inviate."
 
 msgid "Dubious"
 msgstr "Dubbia"
@@ -9192,6 +9201,9 @@ msgid_plural "Get a batch · {} puzzles"
 msgstr[0] "Chiedi un lotto · {} problema"
 msgstr[1] "Chiedi un lotto · {} problemi"
 
+msgid "Get another batch"
+msgstr "Chiedi un altro lotto"
+
 msgid "Getting started"
 msgstr "Per iniziare"
 
@@ -10948,8 +10960,8 @@ msgstr "Le sue osservazioni, le ultime tre:"
 msgid "Its remarks: none so far; one every three of your moves at most."
 msgstr "Le sue osservazioni: nessuna finora; al massimo una ogni tre sue mosse."
 
-msgid "Its result goes to Lichess at the batch's end."
-msgstr "Il suo risultato va a Lichess alla fine del lotto."
+msgid "Its result goes to Lichess at the batch's end, or when you send your answers."
+msgstr "Il risultato va a Lichess alla fine del lotto, o quando invia le Sue risposte."
 
 msgid "Its result is kept with the collection; your rating stays as it is."
 msgstr "Il risultato viene conservato con la collezione; il suo rating resta com'è."
@@ -11200,6 +11212,9 @@ msgstr "Conserva lo svizzero in un database…"
 
 msgid "Keep the advantage"
 msgstr "Mantenere il vantaggio"
+
+msgid "Keep the batch"
+msgstr "Tieni il lotto"
 
 msgid "Keep the draw"
 msgstr "Patta mantenuta"
@@ -11943,6 +11958,9 @@ msgstr "Lichess ripubblica il file ogni mese: Aggiorna legge quello nuovo, mentr
 msgid "Lichess puzzles of 3 moves or more"
 msgstr "Problemi di Lichess di 3 mosse o più"
 
+msgid "Lichess puzzles: {}"
+msgstr "Problemi di Lichess: {}"
+
 msgid "Lichess refused the bot's token: link its account again."
 msgstr "Lichess ha rifiutato il token del bot: colleghi di nuovo l'account del bot."
 
@@ -12007,9 +12025,6 @@ msgstr "Lichess lo accetta solo da un account che non ha mai giocato."
 
 msgid "Lichess tells your opponent, who takes it or not."
 msgstr "Lichess lo dice al suo avversario, che accetta o no."
-
-msgid "Lichess took your {} answers; the next batch is here: {} puzzles."
-msgstr "Lichess ha accettato le sue {} risposte; il lotto successivo è qui: {} problemi."
 
 msgid "Lichess tournaments"
 msgstr "Tornei Lichess"
@@ -13399,8 +13414,8 @@ msgstr "Sbagliato: torna al ciclo successivo."
 msgid "Missed: it comes back tomorrow in “To review today”, as its collection asks."
 msgstr "Sbagliato: torna domani in «Da ripassare oggi», come chiede la sua collezione."
 
-msgid "Missed: its result goes to Lichess at the batch's end; it comes back tomorrow in “To review today”."
-msgstr "Sbagliato: il risultato va a Lichess alla fine del lotto; torna domani in «Da ripassare oggi»."
+msgid "Missed: its result goes to Lichess with the batch's others; it comes back tomorrow in “To review today”."
+msgstr "Sbagliato: il risultato va a Lichess con gli altri del lotto; torna domani in «Da ripassare oggi»."
 
 msgid "Missed: kept with the collection's results."
 msgstr "Sbagliato: conservato con i risultati della collezione."
@@ -19311,6 +19326,11 @@ msgstr "Semifinali"
 msgid "Send"
 msgstr "Invia"
 
+msgid "Send all {} answer"
+msgid_plural "Send all {} answers"
+msgstr[0] "Invia tutto · {} risposta"
+msgstr[1] "Invia tutto · {} risposte"
+
 msgid "Send it casual"
 msgstr "Inviala amichevole"
 
@@ -19319,6 +19339,11 @@ msgstr "Inviala classificata"
 
 msgid "Send its options"
 msgstr "Invia le sue opzioni"
+
+msgid "Send my {} answer to Lichess"
+msgid_plural "Send my {} answers to Lichess"
+msgstr[0] "Invia la mia {} risposta a Lichess"
+msgstr[1] "Invia le mie {} risposte a Lichess"
 
 msgid "Send the challenge"
 msgstr "Invia la sfida"
@@ -19335,8 +19360,11 @@ msgstr "Invia la partita a uno studio Lichess"
 msgid "Send the game to a Lichess study…"
 msgstr "Invia la partita a uno studio Lichess…"
 
-msgid "Send them now"
-msgstr "Inviale ora"
+msgid "Send {}"
+msgstr "Invia {}"
+
+msgid "Send {}, then drop the batch?"
+msgstr "Inviare {} e poi abbandonare il lotto?"
 
 msgid "Send · Enter"
 msgstr "Invia · Invio"
@@ -21172,6 +21200,9 @@ msgstr "Ora la risposta conta come difficile; la mossa la farebbe tornare presto
 msgid "The answer is in the notation already"
 msgstr "La risposta è già nella notazione"
 
+msgid "The answers of “{}”:"
+msgstr "Le risposte di «{}»:"
+
 msgid "The archive's password"
 msgstr "La password dell'archivio"
 
@@ -21312,11 +21343,11 @@ msgstr "Il backup è annullato."
 msgid "The bar at the left of the Board: the analysis's score, else that of the last move that has one. Hidden, its room goes to the board; the Analysis tab, the graph and the arrows stay. The Engines space keeps its bar. Also from a right click on the bar, and in Ctrl+K."
 msgstr "La barra a sinistra della Scacchiera: la valutazione dell'analisi, altrimenti quella dell'ultima mossa che ne ha una. Nascosta, il suo spazio va alla scacchiera; la scheda Analisi, il grafico e le frecce restano. Lo spazio Motori mantiene la sua barra. Anche con un clic destro sulla barra, e in Ctrl+K."
 
-msgid "The batch under way"
-msgstr "Il lotto in corso"
+msgid "The batch is done, and Lichess took its answers. The Training page offers another one."
+msgstr "Il lotto è finito e Lichess ha preso le sue risposte. La pagina Allenamento ne propone un altro."
 
-msgid "The batch under way is of “{}”: the next one takes the theme chosen."
-msgstr "Il lotto in corso è di «{}»: il prossimo prende il tema scelto."
+msgid "The batch of “{}” is below."
+msgstr "Il lotto di «{}» è qui sotto."
 
 msgid "The best defence is a check."
 msgstr "La difesa migliore è uno scacco."
@@ -24262,8 +24293,8 @@ msgstr "I problemi diventano più difficili: il primo {} sotto il suo rating, po
 msgid "The puzzles kept stay: {}."
 msgstr "I problemi conservati restano: {}."
 
-msgid "The puzzles of Lichess's batch could not be kept in {}"
-msgstr "Impossibile conservare i problemi del lotto di Lichess in {}"
+msgid "The puzzles of Lichess's batches could not be kept in {}"
+msgstr "Impossibile conservare i problemi dei lotti di Lichess in {}"
 
 msgid "The puzzles of Lichess's database on your disk whose solution has 3 moves or more, near your puzzle rating, their themes kept; your collections' exercises; your mistakes."
 msgstr "I problemi del database di Lichess sul suo disco la cui soluzione ha 3 mosse o più, vicini al suo rating dei problemi, con i loro temi; gli esercizi delle sue collezioni; i suoi errori."
@@ -28141,6 +28172,9 @@ msgstr "Senza le sbilanciate"
 msgid "Without this move"
 msgstr "Senza questa mossa"
 
+msgid "Without waiting for the batch's end: your Lichess rating moves now, and the batch goes on."
+msgstr "Senza aspettare la fine del lotto: il Suo punteggio Lichess cambia ora, e il lotto continua."
+
 msgid "Woman"
 msgstr "Femminile"
 
@@ -28623,6 +28657,9 @@ msgstr "Le sue risposte vengono conservate, e reinviate da sole tra un minuto."
 
 msgid "Your answers are kept. Link the account again (Lichess page), then they are sent."
 msgstr "Le sue risposte vengono conservate. Colleghi di nuovo l'account (pagina Lichess), poi vengono inviate."
+
+msgid "Your batches"
+msgstr "I Suoi lotti"
 
 msgid "Your bookmarked games"
 msgstr "Le sue partite nei preferiti"
@@ -32385,6 +32422,12 @@ msgstr "lettura da un programma"
 msgid "reading the tournaments…"
 msgstr "lettura dei tornei…"
 
+msgid "received at {}"
+msgstr "ricevuto alle {}"
+
+msgid "received {}"
+msgstr "ricevuto {}"
+
 msgid "recent"
 msgstr "recente"
 
@@ -34430,6 +34473,11 @@ msgstr "{} e {}"
 msgid "{} and {} games"
 msgstr "{} e {} partite"
 
+msgid "{} answer"
+msgid_plural "{} answers"
+msgstr[0] "{} risposta"
+msgstr[1] "{} risposte"
+
 msgid "{} answer kept in your profile"
 msgid_plural "{} answers kept in your profile"
 msgstr[0] "{} risposta conservata nel suo profilo"
@@ -34480,6 +34528,9 @@ msgstr "{} a {}"
 
 msgid "{} back in place of the book, which is kept as {} in turn: a second click gives it back."
 msgstr "{} di nuovo al posto del libro, che a sua volta è conservato come {}: un secondo clic lo restituisce."
+
+msgid "{} batches are under way: finish one, or leave one, before you ask for another."
+msgstr "{} lotti sono in corso: ne finisca uno, o ne abbandoni uno, prima di chiederne un altro."
 
 msgid "{} being played"
 msgid_plural "{} being played"
@@ -34932,8 +34983,8 @@ msgstr "{} non si avvia su {}: {}"
 msgid "{} does not take: {}."
 msgstr "Il {} non prende: {}."
 
-msgid "{} done of {} · {} right · it is on the disk: it is solved offline too."
-msgstr "{} fatti su {} · {} giusti · è sul disco: si risolve anche offline."
+msgid "{} done of {} · {} right"
+msgstr "{} fatti su {} · {} giusti"
 
 msgid "{} downloaded again: its hash checked, it answered uci."
 msgstr "{} scaricato di nuovo: hash verificato, ha risposto a uci."
@@ -37036,10 +37087,15 @@ msgid_plural "{} puzzles in {}"
 msgstr[0] "{} problema in {}"
 msgstr[1] "{} problemi in {}"
 
-msgid "{} puzzle of the batch left: its answers go to Lichess once it is done."
-msgid_plural "{} puzzles of the batch left: their answers go to Lichess once it is done."
-msgstr[0] "{} problema rimasto nel lotto: le risposte del lotto vanno a Lichess quando è finito."
-msgstr[1] "{} problemi rimasti nel lotto: le risposte del lotto vanno a Lichess quando è finito."
+msgid "{} puzzle left"
+msgid_plural "{} puzzles left"
+msgstr[0] "ancora {} problema"
+msgstr[1] "ancora {} problemi"
+
+msgid "{} puzzle of the batch left: its answers go to Lichess once it is done, or when you send them."
+msgid_plural "{} puzzles of the batch left: its answers go to Lichess once it is done, or when you send them."
+msgstr[0] "{} problema rimasto nel lotto: le risposte vanno a Lichess quando è finito, o quando Lei le invia."
+msgstr[1] "{} problemi rimasti nel lotto: le risposte vanno a Lichess quando è finito, o quando Lei le invia."
 
 msgid "{} puzzle of this range that you have not seen."
 msgid_plural "{} puzzles of this range that you have not seen."
@@ -37273,6 +37329,9 @@ msgid "{} selected"
 msgid_plural "{} selected"
 msgstr[0] "{} selezionato"
 msgstr[1] "{} selezionati"
+
+msgid "{} sent"
+msgstr "{} inviati"
 
 msgid "{} shared by the tournaments"
 msgid_plural "{} shared by the tournaments"
@@ -38974,6 +39033,9 @@ msgstr "· non nella lista FIDE"
 msgid "· not sent yet"
 msgstr "· non ancora inviata"
 
+msgid "· on the disk, solved offline too"
+msgstr "· sul disco, da risolvere anche offline"
+
 msgid "· one more kind of analysis project · Escape goes back without starting anything"
 msgstr "· un altro tipo di progetto di analisi · Esc torna indietro senza avviare nulla"
 
@@ -39098,9 +39160,6 @@ msgstr "· {} problemi, {} % giusti al primo tentativo · per tema, letti con pu
 
 msgid "· {} under way · Escape closes, Stop ends them"
 msgstr "· {} in corso · Esc chiude, Ferma le termina"
-
-msgid "· {} · {} · received at {}"
-msgstr "· {} · {} · ricevuto: {}"
 
 msgid "· {}, depth {} · {} s · then back to its lines"
 msgstr "· {}, profondità {} · {} s · poi torna alle sue linee"
@@ -39327,6 +39386,9 @@ msgstr "«{}» è in importazione"
 
 msgid "“{}” is deleted."
 msgstr "«{}» è eliminato."
+
+msgid "“{}” is for the next one."
+msgstr "«{}» varrà per il prossimo."
 
 msgid "“{}” is in the game's media folder again"
 msgstr "«{}» è di nuovo nella cartella dei media della partita"

@@ -199,77 +199,170 @@ Answer<PuzzleDashboard> puzzleDashboard(const std::string& token, int days, cons
         objectOf<PuzzleDashboard>(readPuzzleDashboard), cancel);
 }
 
+std::vector<PuzzleSolution> OnlineBatch::unsent() const {
+    return {results.begin() + static_cast<std::ptrdiff_t>(std::min(taken, results.size())), results.end()};
+}
+
 void OnlineBatch::answer(const std::string& id, bool win, bool rated_now) {
     if (answered(id)) return;
     results.push_back({id, win, rated && rated_now});
+    if (complete()) to_send = true;
 }
 
 bool OnlineBatch::answered(const std::string& id) const {
     return std::any_of(results.begin(), results.end(), [&](const auto& r) { return r.id == id; });
 }
 
-std::optional<OnlineBatch> loadOnlineBatch(const fs::path& folder) {
-    // Read with its types checked (#136): a value of another type than written (another version, a hand edit) is set
-    // aside, the readable ones kept, said in the console with the file as it was kept beside it; a file cut short is
-    // kept aside and said, a new batch then asked of Lichess.
-    const auto file = folder / "online.json";
-    const auto read = readProfileJson(file);
-    if (!read) return std::nullopt;
-    const auto& j = *read;
-    ProfileEntries entries(file);
+OnlineBatch* OnlineBatches::find(std::string_view angle) {
+    const auto it = std::find_if(list.begin(), list.end(), [&](const auto& b) { return b.angle == angle; });
+    return it == list.end() ? nullptr : &*it;
+}
+
+std::size_t OnlineBatches::open() const {
+    return static_cast<std::size_t>(std::count_if(list.begin(), list.end(), [](const auto& b) { return !b.done(); }));
+}
+
+bool OnlineBatches::add(OnlineBatch batch) {
+    std::erase_if(batch.puzzles, [&](const study::Puzzle& p) {
+        return std::any_of(list.begin(), list.end(), [&](const OnlineBatch& b) {
+            return b.angle != batch.angle &&
+                   std::any_of(b.puzzles.begin(), b.puzzles.end(), [&](const auto& q) { return q.id == p.id; });
+        });
+    });
+    if (batch.puzzles.empty()) return false;
+    std::erase_if(list, [&](const OnlineBatch& b) { return b.angle == batch.angle; });
+    list.insert(list.begin(), std::move(batch));
+    return true;
+}
+
+void OnlineBatches::took(std::string_view angle, std::size_t count, int64_t now) {
+    sent_at     = now;
+    sent_count  = static_cast<int>(count);
+    sent_status = "accepted";
+    auto* b     = find(angle);
+    if (!b) return;
+    b->taken = std::min(b->results.size(), b->taken + count);
+    // An answer given meanwhile waits for the batch's end, or goes now when it is the last.
+    b->to_send = b->waiting() > 0 && (b->complete() || b->leaving);
+    if (b->leaving && b->waiting() == 0) std::erase_if(list, [&](const OnlineBatch& x) { return x.angle == angle; });
+}
+
+void OnlineBatches::leave(std::string_view angle) {
+    auto* b = find(angle);
+    if (!b) return;
+    b->leaving = true;
+    b->to_send = b->waiting() > 0;
+    if (!b->to_send) std::erase_if(list, [&](const OnlineBatch& x) { return x.angle == angle; });
+}
+
+namespace {
+
+// A batch of the file, its types checked: what does not read is set aside and said by `entries`, under `at`.
+OnlineBatch batchFromJson(const nlohmann::json& j, ProfileEntries& entries, const std::string& at) {
     OnlineBatch b;
-    entries.entry("angle", [&] { b.angle = j.value("angle", "mix"); });
-    entries.entry("difficulty", [&] { b.difficulty = j.value("difficulty", "normal"); });
-    entries.entry("rated", [&] { b.rated = j.value("rated", true); });
-    entries.entry("received", [&] { b.received = j.value("received", int64_t{0}); });
+    entries.entry(at + "angle", [&] { b.angle = j.value("angle", "mix"); });
+    entries.entry(at + "difficulty", [&] { b.difficulty = j.value("difficulty", "normal"); });
+    entries.entry(at + "rated", [&] { b.rated = j.value("rated", true); });
+    entries.entry(at + "received", [&] { b.received = j.value("received", int64_t{0}); });
+    entries.entry(at + "to_send", [&] { b.to_send = j.value("to_send", false); });
+    entries.entry(at + "leaving", [&] { b.leaving = j.value("leaving", false); });
     if (const auto it = j.find("puzzles"); it != j.end() && it->is_array())
         for (const auto& p : *it) {
             auto puzzle = puzzleFromJson(p);
             if (!puzzle.id.empty() && puzzle.moves.size() >= 2) b.puzzles.push_back(std::move(puzzle));
         }
+    std::vector<PuzzleSolution> unsent;
     if (const auto it = j.find("results"); it != j.end() && it->is_array())
         for (std::size_t i = 0; i < it->size(); ++i) {
             const auto& r = (*it)[i];
             if (!r.is_object()) continue;
-            entries.entry(fmt::format("results/{}", i + 1), [&] {
+            entries.entry(fmt::format("{}results/{}", at, i + 1), [&] {
                 PuzzleSolution s;
-                s.id    = textOf(r, "id");
-                s.win   = r.value("win", false);
-                s.rated = r.value("rated", true);
-                if (!s.id.empty()) b.results.push_back(std::move(s));
+                s.id           = textOf(r, "id");
+                s.win          = r.value("win", false);
+                s.rated        = r.value("rated", true);
+                const bool own = r.value("sent", false);
+                if (!s.id.empty()) (own ? b.results : unsent).push_back(std::move(s));
             });
         }
-    if (const auto it = j.find("glicko"); it != j.end() && it->is_object())
-        entries.entry("glicko", [&] {
-            b.glicko =
-                PuzzleGlicko{it->value("rating", 0.0), it->value("deviation", 0.0), it->value("provisional", false)};
-        });
-    entries.entry("sent_at", [&] { b.sent_at = j.value("sent_at", int64_t{0}); });
-    entries.entry("sent_count", [&] { b.sent_count = j.value("sent_count", 0); });
-    entries.entry("sent_status", [&] { b.sent_status = j.value("sent_status", ""); });
-    entries.sayUnread();
+    b.taken = b.results.size();
+    b.results.insert(b.results.end(), unsent.begin(), unsent.end());
+    if (b.complete() && b.waiting() > 0) b.to_send = true;
     return b;
 }
 
-bool saveOnlineBatch(const fs::path& folder, const OnlineBatch& b) {
-    std::error_code ec;
-    fs::create_directories(folder, ec);
-    auto puzzles = nlohmann::json::array();
-    for (const auto& p : b.puzzles) puzzles.push_back(puzzleJson(p));
-    auto results = nlohmann::json::array();
-    for (const auto& r : b.results) results.push_back({{"id", r.id}, {"win", r.win}, {"rated", r.rated}});
-    nlohmann::json j = {{"angle", b.angle},       {"difficulty", b.difficulty},    {"rated", b.rated},
-                        {"received", b.received}, {"puzzles", std::move(puzzles)}, {"results", std::move(results)},
-                        {"sent_at", b.sent_at},   {"sent_count", b.sent_count},    {"sent_status", b.sent_status}};
-    if (b.glicko)
-        j["glicko"] = {
-            {"rating", b.glicko->rating}, {"deviation", b.glicko->deviation}, {"provisional", b.glicko->provisional}};
-    return writeJson(folder / "online.json", j);
+void sentFromJson(const nlohmann::json& j, ProfileEntries& entries, OnlineBatches& out) {
+    if (const auto it = j.find("glicko"); it != j.end() && it->is_object())
+        entries.entry("glicko", [&] {
+            out.glicko =
+                PuzzleGlicko{it->value("rating", 0.0), it->value("deviation", 0.0), it->value("provisional", false)};
+        });
+    entries.entry("sent_at", [&] { out.sent_at = j.value("sent_at", int64_t{0}); });
+    entries.entry("sent_count", [&] { out.sent_count = j.value("sent_count", 0); });
+    entries.entry("sent_status", [&] { out.sent_status = j.value("sent_status", ""); });
 }
 
-void forgetOnlineBatch(const fs::path& folder) {
+constexpr const char* BATCHES   = "batches.json";
+constexpr const char* ONE_BATCH = "online.json";  // before #257
+
+}  // namespace
+
+OnlineBatches loadOnlineBatches(const fs::path& folder) {
+    // Read with its types checked (#136): a value of another type than written (another version, a hand edit) is set
+    // aside, the readable ones kept, said in the console with the file as it was kept beside it; a file cut short is
+    // kept aside and said, new batches then asked of Lichess.
+    OnlineBatches out;
     std::error_code ec;
-    fs::remove(folder / "online.json", ec);
+    const bool list = fs::exists(folder / BATCHES, ec);
+    const auto file = folder / (list ? BATCHES : ONE_BATCH);
+    const auto read = readProfileJson(file);
+    if (!read) return out;
+    ProfileEntries entries(file);
+    sentFromJson(*read, entries, out);
+    if (!list) {
+        if (auto b = batchFromJson(*read, entries, {}); !b.puzzles.empty()) out.list.push_back(std::move(b));
+    } else if (const auto it = read->find("batches"); it != read->end() && it->is_array()) {
+        for (std::size_t i = 0; i < it->size(); ++i) {
+            if (!(*it)[i].is_object()) continue;
+            auto b = batchFromJson((*it)[i], entries, fmt::format("batches/{}/", i + 1));
+            if (!b.puzzles.empty() && !out.find(b.angle)) out.list.push_back(std::move(b));
+        }
+    }
+    entries.sayUnread();
+    return out;
+}
+
+bool saveOnlineBatches(const fs::path& folder, const OnlineBatches& batches) {
+    std::error_code ec;
+    fs::create_directories(folder, ec);
+    auto list = nlohmann::json::array();
+    for (const auto& b : batches.list) {
+        auto puzzles = nlohmann::json::array();
+        for (const auto& p : b.puzzles) puzzles.push_back(puzzleJson(p));
+        auto results = nlohmann::json::array();
+        for (std::size_t i = 0; i < b.results.size(); ++i) {
+            const auto& r = b.results[i];
+            results.push_back({{"id", r.id}, {"win", r.win}, {"rated", r.rated}, {"sent", i < b.taken}});
+        }
+        list.push_back({{"angle", b.angle},
+                        {"difficulty", b.difficulty},
+                        {"rated", b.rated},
+                        {"received", b.received},
+                        {"to_send", b.to_send},
+                        {"leaving", b.leaving},
+                        {"puzzles", std::move(puzzles)},
+                        {"results", std::move(results)}});
+    }
+    nlohmann::json j = {{"batches", std::move(list)},
+                        {"sent_at", batches.sent_at},
+                        {"sent_count", batches.sent_count},
+                        {"sent_status", batches.sent_status}};
+    if (const auto& g = batches.glicko)
+        j["glicko"] = {{"rating", g->rating}, {"deviation", g->deviation}, {"provisional", g->provisional}};
+    if (!writeJson(folder / BATCHES, j)) return false;
+    // The one batch of before is in the list: an earlier version, gone back to, must not send its answers again.
+    fs::remove(folder / ONE_BATCH, ec);
+    return true;
 }
 
 }  // namespace fcg::lichess

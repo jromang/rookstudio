@@ -380,9 +380,9 @@ std::string reply(int status, const std::string& body) {
         body.size(), body);
 }
 
-// Lichess on this machine, for the user's token: a batch of two puzzles of our own asked for, its results taken in one
-// request that brings the next batch, or refused as a revoked token's while the test says so; the last 30 days by
-// theme. Every name invented.
+// Lichess on this machine, for the user's token: a batch of two puzzles of our own a theme, one of them in two themes'
+// batches ("mix" and "fork", as Lichess gives again a puzzle it was not told of), its results taken in one request, or
+// refused as a revoked token's while the test says so; the last 30 days by theme. Every name invented.
 class FakeLichess {
    public:
     FakeLichess() : server_(0, [this](const std::string& head, net::TcpConnection& c) { serve(head, c); }) {
@@ -461,14 +461,15 @@ class FakeLichess {
             c.sendAll(reply(200, R"({"days": 30, "global": {"nb": 40, "firstWins": 30},
                 "themes": {"fork": {"results": {"nb": 12, "firstWins": 9}}}})"));
         } else if (s.path.rfind("/api/puzzle/batch/", 0) == 0 && s.method == "GET") {
-            c.sendAll(reply(200, batch(100)));
+            const auto theme = s.path.substr(18, s.path.find('?') - 18);
+            c.sendAll(reply(200, batch(theme == "mix" ? 100 : theme == "fork" ? 101 : 300)));
         } else if (s.path.rfind("/api/puzzle/batch/", 0) == 0 && s.method == "POST") {
             if (refused == 401)
                 c.sendAll(reply(401, R"({"error": "No such token"})"));
             else if (refused != 0)
                 c.sendAll(reply(refused, "{}"));
             else
-                c.sendAll(reply(200, batch(200)));
+                c.sendAll(reply(200, R"({"puzzles": [], "glicko": {"rating": 1911.6, "deviation": 61.0}})"));
         } else {
             c.sendAll(reply(404, R"({"error": "Not found"})"));
         }
@@ -507,11 +508,17 @@ bool has(const std::vector<std::string>& labels, const std::string& label) {
     return std::find(labels.begin(), labels.end(), label) != labels.end();
 }
 
-// The batch online as the profile keeps it (an empty object while there is none).
-nlohmann::json keptBatch(const fs::path& profile) {
-    std::ifstream in(profile / "puzzles" / "online.json", std::ios::binary);
+// The batches online as the profile keeps them (an empty object while there is none), and one of them.
+nlohmann::json keptBatches(const fs::path& profile) {
+    std::ifstream in(profile / "puzzles" / "batches.json", std::ios::binary);
     auto j = nlohmann::json::parse(in, nullptr, false);
     return j.is_object() ? j : nlohmann::json::object();
+}
+nlohmann::json keptBatch(const fs::path& profile, const std::string& angle = "mix") {
+    const auto all = keptBatches(profile);
+    for (const auto& b : all.value("batches", nlohmann::json::array()))
+        if (b["angle"] == angle) return b;
+    return nlohmann::json::object();
 }
 
 // The online choice (puzzles-online), then Enter on the Training page's Puzzles part: a batch asked for, its series
@@ -1363,10 +1370,10 @@ TEST_CASE("puzzles page: a batch of the Lichess account solved, its answers sent
     REQUIRE(asked.size() == 1);
     CHECK(asked[0].path == "/api/puzzle/batch/mix?nb=50&difficulty=normal");
     CHECK(asked[0].authorization == "Bearer tok-puzzles");
-    // Complete: its two answers sent in one request, which brings the next batch.
+    // Complete: its two answers sent in one request.
     REQUIRE(waitUntil([&] {
         page.poll();
-        return keptBatch(profile).value("sent_status", "") == "accepted";
+        return keptBatches(profile).value("sent_status", "") == "accepted";
     }));
     const auto sent = lichess.seen("POST", "/api/puzzle/batch/mix");
     REQUIRE(sent.size() == 1);
@@ -1376,11 +1383,16 @@ TEST_CASE("puzzles page: a batch of the Lichess account solved, its answers sent
     CHECK(body["solutions"][0]["win"] == true);
     CHECK(body["solutions"][1]["win"] == false);
     CHECK(body["solutions"][0]["rated"] == true);
+    CHECK_FALSE(body.contains("nb"));  // no other batch with it: the user asks for it (#257)
+    CHECK(keptBatches(profile)["sent_count"] == 2);
+    CHECK(keptBatches(profile)["glicko"]["rating"] == 1911.6);
     const auto kept = keptBatch(profile);
-    CHECK(kept["sent_count"] == 2);
-    CHECK(kept["results"].empty());
-    CHECK(kept["puzzles"].size() == 2);  // the next batch
+    REQUIRE(kept["results"].size() == 2);
+    CHECK(kept["results"][1]["sent"] == true);
+    CHECK(kept["to_send"] == false);
     CHECK(page.onlineError().empty());
+    for (int i = 0; i < 5; ++i) page.poll();
+    CHECK(lichess.seen("GET", "/api/puzzle/batch/").size() == 1);
     // The answers are the user's too, online ones, without a RookStudio rating.
     const auto& record = page.puzzleRecord();
     REQUIRE(record.results.size() == 2);
@@ -1414,19 +1426,104 @@ TEST_CASE("puzzles page: a token Lichess refuses, the batch's answers kept and s
     for (int i = 0; i < 3; ++i) page.poll();
     auto kept = keptBatch(profile);
     CHECK(kept["results"].size() == 2);
-    CHECK(kept.value("sent_status", "") == "");
+    CHECK(kept["results"][0]["sent"] == false);
+    CHECK(keptBatches(profile).value("sent_status", "") == "");
     CHECK(lichess.seen("POST", "/api/puzzle/batch/").size() == 1);
-    // Lichess takes the token again; Enter on the Training page's Puzzles part: "Send them now".
+    // Lichess takes the token again; Enter on the Training page's Puzzles part, the batch chosen: its answers go.
     lichess.refuse(false);
     frames.draw(app, [&] { page.drawPart(); }, ImGuiKey_Enter);
     REQUIRE(waitUntil([&] {
         page.poll();
-        return keptBatch(profile).value("sent_status", "") == "accepted";
+        return keptBatches(profile).value("sent_status", "") == "accepted";
     }));
     CHECK(lichess.seen("POST", "/api/puzzle/batch/").size() == 2);
     kept = keptBatch(profile);
-    CHECK(kept["sent_count"] == 2);
-    CHECK(kept["results"].empty());
+    CHECK(keptBatches(profile)["sent_count"] == 2);
+    CHECK(kept["results"][0]["sent"] == true);
+}
+
+TEST_CASE("puzzles page: a batch a theme side by side, left and taken up, its answers sent before its end (#257)") {
+    FakeLichess lichess;
+    REQUIRE(lichess.ok());
+    ScratchDir profile("puzzles-page-batches");
+    FakeApp app(profile);
+    app.own = puzzleAccount();
+    std::vector<std::pair<std::string, std::function<void()>>> offered;
+    const auto run = [&](PuzzlesPage& page, const std::string& start) {
+        offered.clear();
+        page.addCommands(
+            [&](std::string label, std::string, std::function<void()> f) { offered.emplace_back(label, f); }, "Study");
+        const auto it =
+            std::find_if(offered.begin(), offered.end(), [&](const auto& o) { return o.first.rfind(start, 0) == 0; });
+        REQUIRE_MESSAGE(it != offered.end(), start);
+        const auto label = it->first;
+        it->second();
+        return label;
+    };
+    const auto onBoard = [&](PuzzlesPage& page) {
+        return waitUntil([&] {
+            page.poll();
+            return page.onBoard();
+        });
+    };
+    const auto gets  = [&] { return lichess.seen("GET", "/api/puzzle/batch/").size(); };
+    const auto posts = [&] { return lichess.seen("POST", "/api/puzzle/batch/"); };
+    {
+        PuzzlesPage page(app);
+        Frames frames;
+        // A batch at random, its first puzzle solved, then left for a batch of forks.
+        CHECK(run(page, "Lichess puzzles: Random") == "Lichess puzzles: Random");
+        REQUIRE(onBoard(page));
+        page.sessionMove(moveAt(app, page.series()->puzzles[page.series()->current].moves[1]));
+        page.sessionDropped();
+        CHECK(run(page, "Lichess puzzles: Fork") == "Lichess puzzles: Fork");
+        REQUIRE(onBoard(page));
+        CHECK(gets() == 2);
+        CHECK(lichess.seen("GET", "/api/puzzle/batch/fork").size() == 1);
+        // The puzzle the first batch has too is left out.
+        CHECK(page.series()->total == 1);
+        CHECK(page.series()->angle == "fork");
+        page.sessionDropped();
+        CHECK(keptBatches(profile)["batches"].size() == 2);
+        CHECK(posts().empty());  // nothing goes before its batch's end, or the user's word
+        frames.draw(app, [&] { page.drawPart(); });
+    }
+    // The program closed and opened: both are there, the first one's answer kept, taken up without asking Lichess.
+    PuzzlesPage page(app);
+    Frames frames;
+    CHECK(run(page, "Lichess puzzles: Random") == "Lichess puzzles: Random · 1 puzzle left");
+    REQUIRE(page.onBoard());
+    CHECK(page.series()->total == 1);
+    CHECK(gets() == 2);
+    page.sessionDropped();
+    // Its one answer sent now: taken, the batch goes on.
+    CHECK(run(page, "Send my") == "Send my 1 answer to Lichess");
+    REQUIRE(waitUntil([&] {
+        page.poll();
+        return keptBatches(profile).value("sent_status", "") == "accepted";
+    }));
+    REQUIRE(posts().size() == 1);
+    CHECK(posts()[0].path.rfind("/api/puzzle/batch/mix", 0) == 0);
+    CHECK(nlohmann::json::parse(posts()[0].body)["solutions"].size() == 1);
+    CHECK(keptBatch(profile)["results"][0]["sent"] == true);
+    // Its last puzzle: that answer alone goes, and no other batch is asked for.
+    run(page, "Lichess puzzles: Random");
+    REQUIRE(page.onBoard());
+    page.sessionMove(wrongMove(app, page.series()->puzzles[page.series()->current].moves[1]));
+    REQUIRE(waitUntil([&] {
+        page.poll();
+        return posts().size() == 2 && keptBatch(profile)["results"][1]["sent"] == true;
+    }));
+    CHECK(nlohmann::json::parse(posts()[1].body)["solutions"].size() == 1);
+    CHECK(gets() == 2);
+    page.sessionDropped();
+    frames.draw(app, [&] { page.drawPart(); });
+    // Asked for again: another batch in its place, the forks' untouched.
+    CHECK(run(page, "Lichess puzzles: Random") == "Lichess puzzles: Random");
+    REQUIRE(onBoard(page));
+    CHECK(gets() == 3);
+    CHECK(keptBatch(profile)["results"].empty());
+    CHECK(keptBatch(profile, "fork")["puzzles"].size() == 1);
 }
 
 TEST_CASE("puzzles page: a token refused offers Link Lichess again…, the answers sent once it is linked again (#146)") {
@@ -1459,14 +1556,14 @@ TEST_CASE("puzzles page: a token refused offers Link Lichess again…, the answe
     CHECK(app.repairs[0].kind == Fix::Kind::LinkLichess);
     for (int i = 0; i < 3; ++i) page.poll();
     CHECK(lichess.seen("POST", "/api/puzzle/batch/").size() == 1);
-    CHECK(keptBatch(profile)["results"].size() == 2);
+    CHECK(keptBatch(profile)["results"][1]["sent"] == false);
 
     // The account linked again, another token: the answers go by themselves, with it, and are taken.
     lichess.refuse(false);
     app.own->token = "tok-puzzles-again";
     REQUIRE(waitUntil([&] {
         page.poll();
-        return keptBatch(profile).value("sent_status", "") == "accepted";
+        return keptBatches(profile).value("sent_status", "") == "accepted";
     }));
     const auto sent = lichess.seen("POST", "/api/puzzle/batch/");
     REQUIRE(sent.size() == 2);
@@ -1532,7 +1629,7 @@ TEST_CASE("puzzles page: Lichess in trouble or its pause offer Try again, queued
     lichess.refuseWith(0);
     REQUIRE(waitUntil([&] {
         page.poll();
-        return keptBatch(profile).value("sent_status", "") == "accepted";
+        return keptBatches(profile).value("sent_status", "") == "accepted";
     }));
     for (int i = 0; i < 20; ++i) page.poll();
     CHECK(sent() == 3);

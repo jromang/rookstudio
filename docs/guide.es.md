@@ -4970,7 +4970,7 @@ carpeta `puzzles` del perfil (`rating.json`, `results.jsonl` con una línea por 
 datos en `lichess-puzzles`.
 
 ### Los ejercicios de Lichess en línea
-<!-- en: lichess-puzzles-online 106b53df -->
+<!-- en: lichess-puzzles-online 299a9a40 -->
 
 *En línea* da ejercicios de su cuenta de Lichess: ejercicios que nunca vio, a su rating de Lichess, cuyos resultados
 vuelven a Lichess. Necesita su cuenta vinculada (consulte [Vincular su cuenta](#vincular-su-cuenta)); la primera vez,
@@ -4978,11 +4978,18 @@ Lichess pide dos permisos más, *puzzle:read* y *puzzle:write*: *Autorizar en Li
 vinculada mientras tanto, y el token que sustituye se revoca.
 
 *Pedir una tanda · 50 ejercicios* pide a Lichess cincuenta ejercicios del tema y la dificultad elegidos. La tanda se
-guarda en su disco: también se resuelve sin conexión, en tantas series como quiera (*Reanudar · quedan N*). *Por
-puntos* o *Sin puntuar, para probar* se envía con cada respuesta; un ejercicio resuelto tras el momento o la idea de una
-pista va sin puntuar. Al final de la tanda, sus respuestas van a Lichess en una sola petición, que trae la siguiente
-tanda; su rating de Lichess se mueve entonces, y la página dice cuándo se aceptaron las últimas respuestas. Lichess pide
-a los programas que no descarguen su colección con estas peticiones: para eso está la base de datos.
+guarda en su disco: también se resuelve sin conexión, en tantas series como quiera (*Reanudar · quedan N*). *Por puntos*
+o *Sin puntuar, para probar* se envía con cada respuesta; un ejercicio resuelto tras el momento o la idea de una pista
+va sin puntuar. Al final de la tanda, sus respuestas van a Lichess en una sola petición; su rating de Lichess se mueve
+entonces, y la página dice cuándo se aceptaron las últimas respuestas. Lichess pide a los programas que no descarguen su
+colección con estas peticiones: para eso está la base de datos.
+
+**Varios temas.** Cada tema conserva su propia tanda, diez como máximo: elija otro tema y pida su tanda, las demás le
+esperan. *Sus tandas* las muestra todas, cada una con lo hecho, *Reanudar* y *Enviar N respuestas*, que no espera al
+final de la tanda: su rating se mueve entonces, y la tanda continúa. A una tanda terminada no le sigue otra por sí sola:
+*Pedir otra tanda* la solicita. La cruz (o Supr) abandona una tanda, tras confirmarlo; antes se envían sus respuestas.
+En Ctrl+K, «Ejercicios de Lichess: ataque doble» retoma la tanda de ese tema, y «Enviar mis respuestas a Lichess» envía
+las de todas las tandas.
 
 Cuando Lichess no puede aceptar las respuestas, se quedan en el disco, indicando lo que hay que hacer: demasiadas
 peticiones (429), se vuelven a enviar solas un minuto después, aunque RookStudio se haya cerrado mientras tanto; la red

@@ -1910,11 +1910,11 @@ msgstr "一组"
 msgid "A series offline or a Lichess batch solved here counts; the day's review, races, Woodpecker cycles and collections keep figures of their own."
 msgstr "计入的是离线的一组和在此完成的 Lichess 一批；今日复习、竞速、Woodpecker 轮次和题集各有各的数据。"
 
+msgid "A series stopped midway keeps its answers, and its batch waits for you beside the others."
+msgstr "中途停止的一组会保留已作答的结果，它所属的一批会与其他批次一起等着您。"
+
 msgid "A series stopped midway keeps its answers. The missed ones come back in “To review today” (FSRS): tomorrow, then further apart when they are right."
 msgstr "中途停止的一组会保留已作答的结果。答错的会出现在“今天待复习”中（FSRS）：明天出现，之后答对时间隔会更长。"
-
-msgid "A series stopped midway keeps its answers; the batch's results go to Lichess at its end."
-msgstr "中途停止的一组会保留已作答的结果；这一批的结果会在其结束时发送给 Lichess。"
 
 msgid "A server that lets the user in without a key or a password (authentication \"none\"): a service of that kind, or a server of yours."
 msgstr "无需密钥或密码即可让该用户登录的服务器（\"none\" 认证）：此类服务，或您自己的服务器。"
@@ -3718,9 +3718,6 @@ msgstr "随机"
 
 msgid "At some moment"
 msgstr "某一时刻"
-
-msgid "At the batch's end, your {} answers go to Lichess in one request, which brings the next batch; your Lichess rating moves then."
-msgstr "这一批结束时，您的 {} 个答案会在一次请求中发送给 Lichess，同时取回下一批；届时您的 Lichess 等级分会随之变化。"
 
 msgid "At the end"
 msgstr "终局时"
@@ -7066,11 +7063,23 @@ msgstr "把 PGN、.zst、.gz、.zip 或 .7z 文件，或者 ChessBase 数据库�
 msgid "Drop an annotated PGN here: its notes will show in the Tree tab, at each position it comments."
 msgstr "把带注解的 PGN 拖放到这里：其注解会显示在“开局树”标签页中，位于它所注解的每个局面。"
 
+msgid "Drop the batch"
+msgstr "放弃这一批"
+
+msgid "Drop this batch?"
+msgstr "要放弃这一批吗？"
+
+msgid "Drop this batch…"
+msgstr "放弃这一批…"
+
 msgid "Drop {} {}"
 msgstr "删去 {} {}"
 
 msgid "Dropped from the library with the option: the engine no longer has it. Set it again on the option that replaces it, if one does."
 msgstr "已随该选项从引擎库中移除：引擎已不再有此选项。如有替代它的选项，请在那里重新设置。"
+
+msgid "Dropped once its answers are sent."
+msgstr "答案发送后即放弃。"
 
 msgid "Dubious"
 msgstr "可疑"
@@ -9121,6 +9130,9 @@ msgid "Get a batch · {} puzzle"
 msgid_plural "Get a batch · {} puzzles"
 msgstr[0] "获取一批 · {} 道谜题"
 
+msgid "Get another batch"
+msgstr "再获取一批"
+
 msgid "Getting started"
 msgstr "开始使用"
 
@@ -10863,8 +10875,8 @@ msgstr "它的评论，最近三条："
 msgid "Its remarks: none so far; one every three of your moves at most."
 msgstr "它的评论：目前还没有；最多每您走三步说一次。"
 
-msgid "Its result goes to Lichess at the batch's end."
-msgstr "其结果会在这一批结束时发送给 Lichess。"
+msgid "Its result goes to Lichess at the batch's end, or when you send your answers."
+msgstr "其结果会在这一批结束时，或在您发送答案时发送给 Lichess。"
 
 msgid "Its result is kept with the collection; your rating stays as it is."
 msgstr "其结果随题集保存；您的等级分保持不变。"
@@ -11113,6 +11125,9 @@ msgstr "将瑞士制锦标赛保存到数据库…"
 
 msgid "Keep the advantage"
 msgstr "保持优势"
+
+msgid "Keep the batch"
+msgstr "保留这一批"
 
 msgid "Keep the draw"
 msgstr "保持和局"
@@ -11854,6 +11869,9 @@ msgstr "Lichess 每月重新发布该文件：“更新”会读取新文件，�
 msgid "Lichess puzzles of 3 moves or more"
 msgstr "3 步或以上的 Lichess 谜题"
 
+msgid "Lichess puzzles: {}"
+msgstr "Lichess 谜题：{}"
+
 msgid "Lichess refused the bot's token: link its account again."
 msgstr "Lichess 拒绝了机器人的令牌：请重新关联其账户。"
 
@@ -11917,9 +11935,6 @@ msgstr "Lichess 只接受从未下过棋的账户。"
 
 msgid "Lichess tells your opponent, who takes it or not."
 msgstr "Lichess 会通知您的对手，由对方决定是否接受。"
-
-msgid "Lichess took your {} answers; the next batch is here: {} puzzles."
-msgstr "Lichess 已接收您的 {} 个答案；下一批已到：{} 道谜题。"
 
 msgid "Lichess tournaments"
 msgstr "Lichess 锦标赛"
@@ -13302,8 +13317,8 @@ msgstr "答错：它会在下一轮再出现。"
 msgid "Missed: it comes back tomorrow in “To review today”, as its collection asks."
 msgstr "答错：按其题集的设置，它会在明天出现在“今天待复习”中。"
 
-msgid "Missed: its result goes to Lichess at the batch's end; it comes back tomorrow in “To review today”."
-msgstr "答错：其结果会在这一批结束时发送给 Lichess；它会在明天出现在“今天待复习”中。"
+msgid "Missed: its result goes to Lichess with the batch's others; it comes back tomorrow in “To review today”."
+msgstr "答错：其结果会与这一批的其他结果一起发送给 Lichess；它会在明天出现在“今天待复习”中。"
 
 msgid "Missed: kept with the collection's results."
 msgstr "答错：随题集的结果保存。"
@@ -19174,6 +19189,10 @@ msgstr "半决赛"
 msgid "Send"
 msgstr "发送"
 
+msgid "Send all {} answer"
+msgid_plural "Send all {} answers"
+msgstr[0] "全部发送 · {} 个答案"
+
 msgid "Send it casual"
 msgstr "改为休闲对局发出"
 
@@ -19182,6 +19201,10 @@ msgstr "改为计分对局发出"
 
 msgid "Send its options"
 msgstr "发送其选项"
+
+msgid "Send my {} answer to Lichess"
+msgid_plural "Send my {} answers to Lichess"
+msgstr[0] "把我的 {} 个答案发送给 Lichess"
 
 msgid "Send the challenge"
 msgstr "发出挑战"
@@ -19198,8 +19221,11 @@ msgstr "将对局发送到 Lichess 研究"
 msgid "Send the game to a Lichess study…"
 msgstr "将对局发送到 Lichess 研究…"
 
-msgid "Send them now"
-msgstr "立即发送"
+msgid "Send {}"
+msgstr "发送 {}"
+
+msgid "Send {}, then drop the batch?"
+msgstr "发送 {}，然后放弃这一批？"
 
 msgid "Send · Enter"
 msgstr "发出 · Enter"
@@ -21009,6 +21035,9 @@ msgstr "这次作答现在计为困难；再显示着法会让它很快再出现
 msgid "The answer is in the notation already"
 msgstr "回答已在棋谱中"
 
+msgid "The answers of “{}”:"
+msgstr "“{}”的答案："
+
 msgid "The archive's password"
 msgstr "归档文件的密码"
 
@@ -21148,11 +21177,11 @@ msgstr "备份已取消。"
 msgid "The bar at the left of the Board: the analysis's score, else that of the last move that has one. Hidden, its room goes to the board; the Analysis tab, the graph and the arrows stay. The Engines space keeps its bar. Also from a right click on the bar, and in Ctrl+K."
 msgstr "棋盘左侧的评估条：显示分析的评分，没有分析时显示最近一个带评分的着法的评分。隐藏后，它的位置让给棋盘；“分析”标签页、图表和箭头保持不变。用于引擎分析的棋盘保留评估条。也可以右键点击评估条，或在 Ctrl+K 中操作。"
 
-msgid "The batch under way"
-msgstr "进行中的这一批"
+msgid "The batch is done, and Lichess took its answers. The Training page offers another one."
+msgstr "这一批已完成，Lichess 已接收其答案。训练页面可再获取一批。"
 
-msgid "The batch under way is of “{}”: the next one takes the theme chosen."
-msgstr "进行中的这一批是“{}”：下一批将采用所选的主题。"
+msgid "The batch of “{}” is below."
+msgstr "“{}”的一批在下方。"
 
 msgid "The best defence is a check."
 msgstr "最佳防守是将军。"
@@ -24081,8 +24110,8 @@ msgstr "谜题会越来越难：第一道比您的等级分低 {}，之后每道
 msgid "The puzzles kept stay: {}."
 msgstr "已保存的谜题仍然保留：{}。"
 
-msgid "The puzzles of Lichess's batch could not be kept in {}"
-msgstr "无法将 Lichess 这一批谜题保存到 {}"
+msgid "The puzzles of Lichess's batches could not be kept in {}"
+msgstr "无法将 Lichess 各批谜题保存到 {}"
 
 msgid "The puzzles of Lichess's database on your disk whose solution has 3 moves or more, near your puzzle rating, their themes kept; your collections' exercises; your mistakes."
 msgstr "您磁盘上 Lichess 数据库中解答有 3 步或以上的谜题，接近您的谜题等级分，保留其主题；您题集中的练习；您的错误。"
@@ -27927,6 +27956,9 @@ msgstr "不含失衡的"
 msgid "Without this move"
 msgstr "排除此着法"
 
+msgid "Without waiting for the batch's end: your Lichess rating moves now, and the batch goes on."
+msgstr "不必等这一批结束：您的 Lichess 等级分现在就会变动，这一批继续进行。"
+
 msgid "Woman"
 msgstr "女声"
 
@@ -28403,6 +28435,9 @@ msgstr "您的答案已保存，一分钟后会自动重新发送。"
 
 msgid "Your answers are kept. Link the account again (Lichess page), then they are sent."
 msgstr "您的答案已保存。请重新关联账户（Lichess 页面），之后就会发送。"
+
+msgid "Your batches"
+msgstr "您的批次"
 
 msgid "Your bookmarked games"
 msgstr "您收藏的对局"
@@ -32101,6 +32136,12 @@ msgstr "读取程序输出"
 msgid "reading the tournaments…"
 msgstr "正在读取锦标赛…"
 
+msgid "received at {}"
+msgstr "{} 收到"
+
+msgid "received {}"
+msgstr "{}收到"
+
 msgid "recent"
 msgstr "最近"
 
@@ -34118,6 +34159,10 @@ msgstr "{} 和 {}"
 msgid "{} and {} games"
 msgstr "{} 局和 {} 局对局"
 
+msgid "{} answer"
+msgid_plural "{} answers"
+msgstr[0] "{} 个答案"
+
 msgid "{} answer kept in your profile"
 msgid_plural "{} answers kept in your profile"
 msgstr[0] "{} 个保存在您配置文件夹中的答复"
@@ -34165,6 +34210,9 @@ msgstr "{}：{}"
 
 msgid "{} back in place of the book, which is kept as {} in turn: a second click gives it back."
 msgstr "{} 恢复为开局库，当前的开局库则保存为 {}：再点一次即可换回。"
+
+msgid "{} batches are under way: finish one, or leave one, before you ask for another."
+msgstr "已有 {} 批正在进行：请先完成或放弃一批，再获取新的一批。"
 
 msgid "{} being played"
 msgid_plural "{} being played"
@@ -34573,8 +34621,8 @@ msgstr "{} 无法在 {} 上启动：{}"
 msgid "{} does not take: {}."
 msgstr "{} 没有吃子：{}。"
 
-msgid "{} done of {} · {} right · it is on the disk: it is solved offline too."
-msgstr "已完成 {} / {} · 答对 {} · 已保存在磁盘上：离线也能解。"
+msgid "{} done of {} · {} right"
+msgstr "已做 {} / {} · 答对 {}"
 
 msgid "{} downloaded again: its hash checked, it answered uci."
 msgstr "已重新下载 {}：哈希已校验，它响应了 uci。"
@@ -36414,9 +36462,13 @@ msgid "{} puzzle in {}"
 msgid_plural "{} puzzles in {}"
 msgstr[0] "{} 道谜题，用时 {}"
 
-msgid "{} puzzle of the batch left: its answers go to Lichess once it is done."
-msgid_plural "{} puzzles of the batch left: their answers go to Lichess once it is done."
-msgstr[0] "这一批还剩 {} 道谜题：全部做完后答案会发送给 Lichess。"
+msgid "{} puzzle left"
+msgid_plural "{} puzzles left"
+msgstr[0] "还剩 {} 道谜题"
+
+msgid "{} puzzle of the batch left: its answers go to Lichess once it is done, or when you send them."
+msgid_plural "{} puzzles of the batch left: its answers go to Lichess once it is done, or when you send them."
+msgstr[0] "这一批还剩 {} 道谜题：全部做完后，或在您发送时，答案会发送给 Lichess。"
 
 msgid "{} puzzle of this range that you have not seen."
 msgid_plural "{} puzzles of this range that you have not seen."
@@ -36625,6 +36677,9 @@ msgstr[0] "{} 看到 {}"
 msgid "{} selected"
 msgid_plural "{} selected"
 msgstr[0] "已选 {} 个"
+
+msgid "{} sent"
+msgstr "已发送 {}"
 
 msgid "{} shared by the tournaments"
 msgid_plural "{} shared by the tournaments"
@@ -38259,6 +38314,9 @@ msgstr "· 不在 FIDE 名单中"
 msgid "· not sent yet"
 msgstr "· 尚未发出"
 
+msgid "· on the disk, solved offline too"
+msgstr "· 已在磁盘上，也可离线解答"
+
 msgid "· one more kind of analysis project · Escape goes back without starting anything"
 msgstr "· 分析项目的又一种形式 · 按 Esc 返回，不开始任何内容"
 
@@ -38376,9 +38434,6 @@ msgstr "· {} 道谜题，一次答对率 {} % · 按主题，通过 puzzle:read
 
 msgid "· {} under way · Escape closes, Stop ends them"
 msgstr "· {} 局进行中 · Esc 关闭，“停止”结束它们"
-
-msgid "· {} · {} · received at {}"
-msgstr "· {} · {} · 于 {} 收到"
 
 msgid "· {}, depth {} · {} s · then back to its lines"
 msgstr "· {}，深度 {} · {} 秒 · 之后回到其变化"
@@ -38603,6 +38658,9 @@ msgstr "“{}”正在导入"
 
 msgid "“{}” is deleted."
 msgstr "“{}”已删除。"
+
+msgid "“{}” is for the next one."
+msgstr "“{}”将用于下一批。"
 
 msgid "“{}” is in the game's media folder again"
 msgstr "“{}”已重新放回对局的媒体文件夹"

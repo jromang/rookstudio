@@ -1,5 +1,6 @@
 #include "export_sheet.hpp"
 
+#include <algorithm>
 #include <fstream>
 #include <system_error>
 
@@ -15,6 +16,49 @@
 namespace fcg {
 
 namespace fs = std::filesystem;
+
+const std::vector<PageStyle>& readyPageStyles() {
+    static const std::vector<PageStyle> ready{
+        {"normal", 2, 1, false, false, PAGE_TEXT_SIZE},
+        {"compact", 2, 0, false, false, 8.0f},
+        {"large", 1, 1, false, false, 14.0f},
+    };
+    return ready;
+}
+
+const PageStyle* keptPageStyle(const ExportSettings& settings, const std::string& name) {
+    for (const auto* list : {&readyPageStyles(), &settings.page_styles})
+        for (const auto& s : *list)
+            if (s.name == name) return &s;
+    return nullptr;
+}
+
+PageStyle pageStyle(const ExportSettings& settings, const std::string& kind) {
+    PageStyle style;
+    if (const auto it = settings.pages.find(kind); it != settings.pages.end())
+        style = it->second;
+    else
+        style.columns = settings.columns;
+    // A file written by hand, or by another version.
+    style.columns = std::clamp(style.columns, 1, 2);
+    style.margins = std::clamp(style.margins, 0, 2);
+    style.size    = std::clamp(style.size, 7.0f, 18.0f);
+    return style;
+}
+
+bool keepPageStyle(ExportSettings& settings, PageStyle style, const std::string& name) {
+    if (name.empty()) return false;
+    for (const auto& s : readyPageStyles())
+        if (s.name == name) return false;
+    style.name = name;
+    for (auto& s : settings.page_styles)
+        if (s.name == name) {
+            s = style;
+            return true;
+        }
+    settings.page_styles.push_back(std::move(style));
+    return true;
+}
 
 ExportSettings loadExportSettings(const fs::path& profile) {
     std::ifstream in(profile / "export.json");

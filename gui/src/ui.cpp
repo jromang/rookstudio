@@ -1,6 +1,7 @@
 #include "ui.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <climits>
 #include <cmath>
@@ -285,6 +286,7 @@ namespace {
 ImFont* g_title_font  = nullptr;
 ImFont* g_icon_font   = nullptr;
 ImFont* g_italic_font = nullptr;
+std::array<ImFont*, 3> g_page_fonts{};
 ImFont* g_serif_font  = nullptr;
 ImFont* g_mono_font   = nullptr;
 
@@ -464,6 +466,12 @@ const char* glyph(Icon icon) {
 ImFont* titleFont() { return g_title_font; }
 ImFont* italicFont() { return g_italic_font ? g_italic_font : ImGui::GetIO().FontDefault; }
 ImFont* monoFont() { return g_mono_font ? g_mono_font : ImGui::GetIO().FontDefault; }
+
+void setPageFonts(ImFont* serif, ImFont* semibold, ImFont* italic) { g_page_fonts = {serif, semibold, italic}; }
+ImFont* pageSerifFont(bool bold, bool italic) {
+    ImFont* font = g_page_fonts[bold ? 1 : italic ? 2 : 0];
+    return font ? font : ImGui::GetIO().FontDefault;
+}
 
 void setSerifFont(ImFont* serif) { g_serif_font = serif; }
 ImFont* serifFont() { return g_serif_font; }

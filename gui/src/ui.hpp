@@ -174,7 +174,10 @@ void setFonts(ImFont* text, ImFont* titles, ImFont* icons);
 void setGuideFonts(ImFont* italic, ImFont* mono);
 [[nodiscard]] ImFont* italicFont();
 [[nodiscard]] ImFont* monoFont();
-// A font with serifs found on the system for the Chess space's notation (#192); null when none was found.
+// The fonts of a PDF's pages set in Source Serif (#221): their look of `bold` or `italic`.
+void setPageFonts(ImFont* serif, ImFont* semibold, ImFont* italic);
+[[nodiscard]] ImFont* pageSerifFont(bool bold, bool italic);
+// A font with serifs for the Chess space's notation (#192): the system's, else Source Serif; null before the fonts.
 void setSerifFont(ImFont* serif);
 [[nodiscard]] ImFont* serifFont();
 

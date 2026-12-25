@@ -276,12 +276,15 @@ $1 to $6; the scans' and transcribers' texts are not reproduced.
 - **Inter** 4.1 by Rasmus Andersson (https://rsms.me/inter/), the text and titles (Regular, SemiBold, and Italic
   for the guide),
   under the SIL Open Font License 1.1: [licenses/Inter-OFL-1.1.txt](licenses/Inter-OFL-1.1.txt).
+- **Source Serif 4** 4.005 by Frank Grießhammer, Adobe (https://github.com/adobe-fonts/source-serif), the text of the
+  PDFs that ask for serifs (Regular, Semibold and Italic), under the SIL Open Font License 1.1:
+  [licenses/SourceSerif-OFL-1.1.txt](licenses/SourceSerif-OFL-1.1.txt).
 - **Lucide** 1.59 icon font (https://lucide.dev), the icons, under the ISC license:
   [licenses/Lucide-ISC.txt](licenses/Lucide-ISC.txt).
 
 A system font (DejaVu Sans or Segoe UI Symbol) is merged in when present, for the few signs Inter lacks.
 
-The PDFs RookStudio makes (Export, Print…) embed the glyphs of Inter they use, as its license allows, and those of the
+The PDFs RookStudio makes (Export, Print…) embed the glyphs of Inter or Source Serif they use, as their license allows, and those of the
 system's Chinese font (the one the window shows Chinese with) when a page has Chinese characters; the diagrams, GIFs and
 pages of HTML draw the piece set in use and carry its notice.
 

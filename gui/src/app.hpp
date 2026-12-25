@@ -3617,6 +3617,9 @@ class App {
         uint32_t shuffle = 1;
         bool choosing    = false;  // the positions ticked, in place of the preview
         std::array<char, 120> sheet_title{};
+        std::optional<bool> page_details;  // the page's settings unfolded; at first for a document, not a worksheet
+        std::array<char, 60> page_name{};  // the name a style is kept under
+        bool naming = false;
         // The previews, made again when what they show changes.
         ImTextureID texture = ImTextureID_Invalid;
         int texture_w = 0, texture_h = 0;
@@ -3687,6 +3690,12 @@ class App {
     void drawPositionChoice(float width);
     void drawSeriesPreview(float width);
     void drawSheetOptions();
+    // How the pages are laid out (#221, view_export_pages.cpp): each kind of document its own style, the header and
+    // the paper everyone's.
+    [[nodiscard]] std::string pageKind() const;
+    [[nodiscard]] publish::PageSetup pageSetup(const std::string& title);
+    [[nodiscard]] std::string pageStyleKey();  // what the preview was made with
+    void drawPageStyle();
     void exportPrint();  // "Open to print": the PDF in the profile, opened in the system's reader
     void copyDiagram();  // Ctrl+Shift+C: the Board page's position as an image in the clipboard
     [[nodiscard]] publish::DiagramSpec exportDiagramSpec() const;

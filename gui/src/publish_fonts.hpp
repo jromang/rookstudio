@@ -23,8 +23,9 @@ struct PathCmd {
 };
 using Path = std::vector<PathCmd>;
 
-enum class FontId : uint8_t { Regular, SemiBold, Italic, Cjk };
-inline constexpr int FONT_COUNT = 4;
+enum class FontId : uint8_t { Regular, SemiBold, Italic, Cjk, Serif, SerifSemiBold, SerifItalic };
+inline constexpr int FONT_COUNT = 7;
+[[nodiscard]] FontId withSerifs(FontId font);  // Source Serif's of the same look (#221)
 
 class Font {
    public:

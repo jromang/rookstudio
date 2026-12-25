@@ -147,6 +147,10 @@ ImFont* pageFont(publish::FontId id) {
             return ui::titleFont() ? ui::titleFont() : ImGui::GetIO().FontDefault;
         case publish::FontId::Italic:
             return ui::italicFont();
+        case publish::FontId::Serif:
+        case publish::FontId::SerifSemiBold:
+        case publish::FontId::SerifItalic:
+            return ui::pageSerifFont(id == publish::FontId::SerifSemiBold, id == publish::FontId::SerifItalic);
         default:
             return ImGui::GetIO().FontDefault;
     }
@@ -611,19 +615,20 @@ publish::GifOptions App::exportGifOptions() const {
 publish::Document App::exportDocument() {
     auto& e           = *export_;
     const auto& st    = exportSettings();
-    const bool letter = st.paper < 0 ? publish::systemLetter() : st.paper == 1;
-    if (e.document) {
-        auto d   = *e.document;
-        d.letter = letter;
+    const bool letter = false;  // the setup's paper, below
+    const auto laid   = [this](publish::Document d) {
+        d.letter = false;
+        d.setup  = pageSetup(d.title);
         return d;
-    }
+    };
+    if (e.document) return laid(*e.document);
     if (e.subject == ExportSheet::Subject::Repertoire) {
         auto& r = repertoires();
         if (e.repertoire < 0 || static_cast<std::size_t>(e.repertoire) >= r.entries().size()) return {};
         const auto& file = r.entries()[static_cast<std::size_t>(e.repertoire)];
         std::optional<study::Coverage> cover;
         if (coverage_ && r.active() == e.repertoire) cover = *coverage_;
-        return publish::repertoireDocument(file.name, file.side, file.lines, cover, letter, exportLook());
+        return laid(publish::repertoireDocument(file.name, file.side, file.lines, cover, letter, exportLook()));
     }
     publish::PrintGame g;
     g.tree        = e.game.tree;
@@ -635,13 +640,13 @@ publish::Document App::exportDocument() {
     g.media       = e.media_folder;  // the comments' pictures (#186)
     publish::GamePrintOptions o;
     o.letter    = letter;
-    o.columns   = st.columns;
+    o.columns       = pageStyle(st, "game").columns;
     o.diagrams  = static_cast<publish::DiagramsAt>(std::clamp(st.diagrams, 0, 3));
     o.assistant = st.pdf_assistant;
     o.evals     = st.pdf_evals;
     o.headers       = st.pdf_headers;
     o.all_languages = st.pdf_all_languages;
-    return publish::gameDocument(g, o, exportLook());
+    return laid(publish::gameDocument(g, o, exportLook()));
 }
 
 std::string App::exportFileName(ExportFormat format) const {
@@ -1121,7 +1126,7 @@ void App::drawExportPreview(float width) {
     };
     // A page of the document as its PDF will have it.
     const auto pages = [&] {
-        auto key = fmt::format("{}|{}|{}|{}|{}|{}|{}|{}|{}|{}", static_cast<int>(e.subject), st.paper, st.columns,
+        auto key = fmt::format("{}|{}|{}|{}|{}|{}|{}|{}|{}|{}", static_cast<int>(e.subject), st.paper, pageStyleKey(),
                                st.diagrams, st.pdf_assistant, st.pdf_evals, st.pdf_headers, st.pdf_all_languages,
                                e.repertoire, appearance::current().pieces);
         if (format == ExportFormat::Sheet) {
@@ -1174,10 +1179,9 @@ void App::drawExportPreview(float width) {
             drawBoard(atlas_, d.spec.pieces, d.board * scale, decor, d.spec.check);
         }
         ImGui::SetCursorScreenPos(cursor);
-        const auto& font = publish::Fonts::get().font(publish::FontId::Regular);
-        const float line = font.ascent() - font.descent();
         for (const auto& t : page.texts) {
-            const float size = t.size * scale * line;
+            const auto& font = publish::Fonts::get().font(t.font);
+            const float size = t.size * scale * (font.ascent() - font.descent());
             dl->AddText(pageFont(t.font), size, ImVec2(o.x + t.x * scale, o.y + (t.y - font.ascent() * t.size) * scale),
                         imColour(t.colour), t.text.c_str());
         }
@@ -1626,27 +1630,7 @@ void App::drawExportOptions() {
             break;
         }
         case ExportFormat::Pdf: {
-            ImGui::AlignTextToFramePadding();
-            ImGui::TextUnformatted(TR("Paper:"));
-            ImGui::SameLine();
-            int paper = st.paper < 0 ? (publish::systemLetter() ? 1 : 0) : st.paper;
-            if (choice("pdf_paper", paper, {"A4", "Letter"})) {
-                st.paper = paper;
-                keepExportSettings();
-            }
-            if (st.paper < 0) {
-                ImGui::SameLine();
-                ImGui::TextDisabled("%s", TR("(by the system's language)"));
-            }
             if (game) {
-                ImGui::AlignTextToFramePadding();
-                ImGui::TextUnformatted(TR("Columns:"));
-                ImGui::SameLine();
-                int columns = st.columns == 1 ? 0 : 1;
-                if (choice("pdf_columns", columns, {"1", "2"})) {
-                    st.columns = columns + 1;
-                    keepExportSettings();
-                }
                 ImGui::TextUnformatted(TR("Diagrams:"));
                 publish::PrintGame g;
                 g.tree         = e.game.tree;
@@ -1680,6 +1664,7 @@ void App::drawExportOptions() {
             } else if (e.subject == ExportSheet::Subject::Crosstable) {
                 ImGui::TextDisabled("%s", TR("Landscape, every player listed."));
             }
+            drawPageStyle();
             if (primaryButton(TR("Open to print"))) exportPrint();
             ImGui::SameLine();
             ImGui::TextDisabled("%s", TR("Enter · Ctrl+P"));

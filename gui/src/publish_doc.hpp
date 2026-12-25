@@ -5,6 +5,7 @@
 // PDF is written from (publish_pdf.hpp) and the preview of the Export sheet draws, the same. The same document is also
 // a page of HTML (the reports' "HTML page"), its lines replayable on a board when it has some.
 
+#include <array>
 #include <filesystem>
 #include <memory>
 #include <optional>
@@ -94,12 +95,29 @@ struct Block {
     bool keep_with_next = false;  // a heading: never alone at the bottom of a column
 };
 
+// How the pages are laid out, whatever is on them (#221): the paper, the margins, the font, the text's size, and what
+// each page says at its top and its foot.
+inline constexpr float PAGE_MARGIN = 42;  // 15 mm, in points
+inline constexpr float PAGE_BIND   = 28;  // 10 mm more at the inner edge
+struct PageSetup {
+    enum class Paper : int { A4 = 0, Letter, A5 };
+    Paper paper  = Paper::A4;
+    float margin = PAGE_MARGIN;
+    bool binding = false;  // more room at the inner edge: the left of an odd page, the right of an even one
+    bool serif   = false;  // Source Serif, else Inter
+    float scale  = 1;      // of the document's own text size
+    std::string head_left, head_right;  // at the top of every page; empty both: the document's own header
+    bool numbers = true;
+};
+[[nodiscard]] std::array<float, 2> paperSize(PageSetup::Paper paper);  // its width and height, in points
+
 struct Document {
     std::string title;   // its name: the PDF's title, the HTML page's
     std::string header;  // a line at the top of each page after the first ("Moreau – Lindqvist · Autumn Open 2026")
     std::string lang = "en";
     bool letter      = false;  // Letter, else A4
     bool landscape   = false;
+    PageSetup setup;  // its paper is Letter when `letter`
     int columns      = 1;
     float size       = 9.5f;  // the text, in points
     std::vector<Block> blocks;
@@ -153,9 +171,10 @@ struct Page {
 
 // The document on its pages; each page numbered at its foot, the pieces' notice and license on the last.
 [[nodiscard]] std::vector<Page> layOut(const Document& document);
-// Its pages alone, not numbered yet, for a file made of several parts; the pieces' notice under them when `notice`.
-[[nodiscard]] std::vector<Page> flowPages(const Document& document, bool notice);
-void numberPages(std::vector<Page>& pages);
+// Its pages alone, for a file made of several parts, `before` pages before them; the pieces' notice under them when
+// `notice`; then what every page of the file says at its top and its foot.
+[[nodiscard]] std::vector<Page> flowPages(const Document& document, bool notice, std::size_t before = 0);
+void finishPages(std::vector<Page>& pages, const PageSetup& setup);
 
 // A text as the PDF's fonts can write it: a character neither Inter nor the Chinese font has given another way.
 [[nodiscard]] std::string printable(const std::string& text);

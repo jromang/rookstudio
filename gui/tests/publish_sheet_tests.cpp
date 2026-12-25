@@ -10,6 +10,7 @@
 #include <study/pgn_reader.hpp>
 
 #include "collections.hpp"
+#include "export_sheet.hpp"
 #include "publish_pdf.hpp"
 #include "publish_sheet.hpp"
 #include "test_support.hpp"
@@ -139,7 +140,7 @@ TEST_CASE("worksheet: its pages: every position once, nothing outside the page o
                 CAPTURE(static_cast<int>(solutions));
                 SheetOptions o;
                 o.title     = "Wednesday, second group";
-                o.letter    = letter;
+                o.setup.paper = letter ? PageSetup::Paper::Letter : PageSetup::Paper::A4;
                 o.per_page  = per_page;
                 o.solutions = solutions;
                 o.levels = o.prompts = true;
@@ -202,4 +203,110 @@ TEST_CASE("worksheet: a page of diagrams says where each comes from and asks not
     CHECK(pdf.rfind("%PDF-", 0) == 0);
     // No position: a page that says its title.
     CHECK(sheetPages({}, o, look()).size() == 1);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The pages' layout (#221)
+
+namespace {
+
+Document story(int paragraphs) {
+    Document d;
+    d.title  = "Morphy – Brunswick";
+    d.header = "Morphy – Brunswick · Paris 1858";
+    d.blocks.push_back(title(d.title));
+    for (int i = 0; i < paragraphs; ++i)
+        d.blocks.push_back(
+            paragraph("Un comentario sobre la partida, y luego otro: Ефим, Ł, ♘f3 and a few words more."));
+    return d;
+}
+
+}  // namespace
+
+TEST_CASE("page layout: the papers, the margins, the binding at the inner edge, nothing outside them") {
+    for (const auto paper : {PageSetup::Paper::A4, PageSetup::Paper::Letter, PageSetup::Paper::A5})
+        for (const float margin : {28.0f, 42.0f, 62.0f})
+            for (const bool binding : {false, true})
+                for (const bool serif : {false, true}) {
+                    auto d           = story(60);
+                    d.columns        = 2;
+                    d.setup.paper    = paper;
+                    d.setup.margin   = margin;
+                    d.setup.binding  = binding;
+                    d.setup.serif    = serif;
+                    const auto pages = layOut(d);
+                    REQUIRE(pages.size() > 1);
+                    for (std::size_t i = 0; i < pages.size(); ++i) {
+                        const auto& p   = pages[i];
+                        const auto size = paperSize(paper);
+                        CHECK(p.width == size[0]);
+                        const float left  = margin + (binding && i % 2 == 0 ? PAGE_BIND : 0.0f);
+                        const float right = p.width - margin - (binding && i % 2 == 1 ? PAGE_BIND : 0.0f);
+                        for (const auto& t : p.texts) {
+                            CHECK(t.x >= left - 0.5f);
+                            CHECK(t.x + textWidth(t.text, t.font, t.size) <= right + 0.5f);
+                            CHECK((t.font >= FontId::Serif) == serif);
+                            CHECK(t.y < p.height);
+                        }
+                    }
+                }
+}
+
+TEST_CASE("page layout: a header and the page numbers on every page, the text's size, large print longer") {
+    auto d             = story(30);
+    const auto normal  = layOut(d);
+    d.setup.head_left  = "Club d'échecs";
+    d.setup.head_right = "2026.12.25";
+    const auto headed  = layOut(d);
+    REQUIRE(headed.size() == normal.size());  // in the margin: the text keeps its room
+    for (const auto& p : headed) {
+        CHECK(textOf(p).find("Club d'échecs") != std::string::npos);
+        CHECK(textOf(p).find("2026.12.25") != std::string::npos);
+        CHECK(textOf(p).find("Paris 1858") == std::string::npos);  // in place of the document's own
+    }
+    CHECK(textOf(normal[0]).find("1 / ") != std::string::npos);
+    d.setup.numbers = false;
+    CHECK(textOf(layOut(d)[0]).find("1 / ") == std::string::npos);
+    d.setup.scale = 14.0f / 9.5f;
+    CHECK(layOut(d).size() > normal.size());
+}
+
+TEST_CASE("page layout: a PDF set in Source Serif embeds it, a sign it lacks taken from Inter; worksheets too") {
+    auto d         = story(3);
+    d.setup.serif  = true;
+    const auto pdf = pdfBytes(layOut(d), nullptr, {d.title, "en", "", ""});
+    CHECK(pdf.find("+SourceSerif4-Regular") != std::string::npos);
+    CHECK(pdf.find("+SourceSerif4-Semibold") != std::string::npos);
+    SheetOptions o;
+    o.title          = "Exercises";
+    o.setup.serif    = true;
+    o.setup.paper    = PageSetup::Paper::A5;
+    o.setup.binding  = true;
+    const auto pages = sheetPages(exercises(8), o, look());
+    for (const auto& p : pages)
+        for (const auto& t : p.texts) CHECK(t.x + textWidth(t.text, t.font, t.size) <= p.width - 20);
+}
+
+TEST_CASE("page layout: each kind of document keeps its style; one of the user's under its name") {
+    ExportSettings s;
+    s.columns = 1;  // chosen before there were styles
+    CHECK(pageStyle(s, "game").columns == 1);
+    auto style  = pageStyle(s, "game");
+    style.serif = true;
+    CHECK_FALSE(keepPageStyle(s, style, "normal"));
+    CHECK_FALSE(keepPageStyle(s, style, ""));
+    CHECK(keepPageStyle(s, style, "Club"));
+    style.size = 11;
+    CHECK(keepPageStyle(s, style, "Club"));
+    REQUIRE(s.page_styles.size() == 1);
+    CHECK(keptPageStyle(s, "Club")->size == 11);
+    s.pages["game"]  = *keptPageStyle(s, "Club");
+    s.pages["sheet"] = readyPageStyles()[2];
+    const auto back  = nlohmann::json::parse(nlohmann::json(s).dump()).get<ExportSettings>();
+    CHECK(back.pages == s.pages);
+    CHECK(back.page_styles == s.page_styles);
+    CHECK(pageStyle(back, "sheet").name == "large");
+    // What a file written by hand may hold.
+    s.pages["game"].size = 900;
+    CHECK(pageStyle(s, "game").size <= 18);
 }

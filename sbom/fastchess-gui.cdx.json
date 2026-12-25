@@ -256,6 +256,49 @@
         },
         {
             "type": "library",
+            "bom-ref": "fetchcontent:source_serif",
+            "name": "Source Serif 4",
+            "version": "4.005",
+            "description": "Font of the PDFs that ask for serifs, embedded.",
+            "purl": "pkg:github/adobe-fonts/source-serif@4.005R",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "OFL-1.1"
+                    }
+                }
+            ],
+            "hashes": [
+                {
+                    "alg": "SHA-256",
+                    "content": "549fdb8f9a682bd06944298621404969f6de77c2e422ff3b8244a1dcd6a0c425"
+                }
+            ],
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url":
+                        "https://github.com/adobe-fonts/source-serif/releases/download/4.005R/source-serif-4.005_Desktop.zip"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/adobe-fonts/source-serif.git"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "fastchess-gui:pin",
+                    "value":
+                        "https://github.com/adobe-fonts/source-serif/releases/download/4.005R/source-serif-4.005_Desktop.zip"
+                },
+                {
+                    "name": "fastchess-gui:commit",
+                    "value": "2823e993c53fca27c5c8749f529b56a5a7c77b6b"
+                }
+            ]
+        },
+        {
+            "type": "library",
             "bom-ref": "fetchcontent:zstd",
             "name": "zstd",
             "version": "1.5.7",

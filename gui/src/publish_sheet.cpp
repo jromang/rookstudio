@@ -19,9 +19,8 @@ namespace fcg::publish {
 
 namespace {
 
-constexpr float MARGIN = 42;  // 15 mm, as the documents'
-constexpr float FOOT   = 16;
-constexpr float GAP    = 18;
+constexpr float FOOT = 16;
+constexpr float GAP  = 18;
 
 const Rgba INK{31, 35, 41, 255};
 const Rgba RULED{130, 136, 145, 255};
@@ -81,24 +80,31 @@ struct Sheet {
     const std::vector<SheetPosition>& positions;
     const SheetOptions& o;
     Page page;
-    float left = MARGIN, top = MARGIN, width = 0, bottom = 0;
+    float left = 0, top = 0, width = 0, bottom = 0;
+
+    // The words' size as the page's setup scales it: larger for large print, never too small to read.
+    [[nodiscard]] float sized(float size) const { return size * std::clamp(o.setup.scale, 0.9f, 1.5f); }
+    [[nodiscard]] FontId face(FontId font) const { return o.setup.serif ? withSerifs(font) : font; }
+    [[nodiscard]] float wide(const std::string& text, FontId font, float size) const {
+        return textWidth(printable(text), face(font), size);
+    }
 
     float say(const std::string& text, FontId font, float size, float x, float y, Rgba colour) {
         const auto t = printable(text);
-        page.texts.push_back({x, y, font, size, colour, t});
-        return textWidth(t, font, size);
+        page.texts.push_back({x, y, face(font), size, colour, t});
+        return textWidth(t, face(font), size);
     }
     void rule(float x0, float x1, float y, float w, Rgba colour) { page.lines.push_back({x0, y, x1, y, w, colour}); }
 
     // The title, and a line for the pupil's name and the date at its right.
     float head(bool first) {
-        const float size = 14;
+        const float size = sized(14);
         float right      = left + width;
         const float base = top + size;
         if (o.name_line && !o.captions && first) {
-            const float small = 9;
+            const float small = sized(9);
             const auto blank  = [&](const std::string& label, float room) {
-                const float w = textWidth(printable(label), FontId::Regular, small);
+                const float w = wide(label, FontId::Regular, small);
                 right -= room;
                 rule(right, right + room, base + 1, 0.5f, RULED);
                 right -= w + 5;
@@ -111,7 +117,7 @@ struct Sheet {
         // The title takes what is left of the line.
         auto chars = utf32(o.title);
         auto shown = o.title;
-        while (!chars.empty() && textWidth(printable(shown), FontId::SemiBold, size) > right - left) {
+        while (!chars.empty() && wide(shown, FontId::SemiBold, size) > right - left) {
             chars.pop_back();
             shown = utf8(chars) + "…";
         }
@@ -141,7 +147,7 @@ struct Sheet {
         const bool exercise = !o.captions;
         const bool coded    = exercise && o.solutions == SolutionsAt::Qr && !p.solution.empty();
         const float answers = !exercise ? 0 : o.solutions == SolutionsAt::Qr ? 44 : o.lines ? 32 : 0;
-        const float label = 9, over = label + 5;
+        const float label = sized(o.per_page > 9 ? 8 : 9), over = label + 5;
         const float board = std::min(w, h - over - answers - 12);
         // Its number, who plays, its level, what to find.
         float at = x;
@@ -154,8 +160,7 @@ struct Sheet {
                 for (int k = 0; k < p.level; ++k, at += 6)
                     page.rects.push_back({at, y + label - 5.5f, 4, 4, MUTED_COLOUR});
             if (o.levels && p.level > 0) at += 4;
-            if (o.prompts && !p.prompt.empty() &&
-                at + textWidth(printable(p.prompt), FontId::Regular, label) <= x + std::max(w, board))
+            if (o.prompts && !p.prompt.empty() && at + wide(p.prompt, FontId::Regular, label) <= x + std::max(w, board))
                 (void)say(p.prompt, FontId::Regular, label, at, y + label, MUTED_COLOUR);
         } else {
             (void)say(p.caption, FontId::Regular, label, x, y + label, INK);
@@ -305,10 +310,15 @@ std::vector<Page> sheetPages(const std::vector<SheetPosition>& positions, const 
     std::vector<Page> pages;
     for (std::size_t from = 0; from == 0 || from < positions.size(); from += static_cast<std::size_t>(per_page)) {
         Sheet s{positions, options, {}};
-        s.page.width  = options.letter ? 612.0f : 595.28f;
-        s.page.height = options.letter ? 792.0f : 841.89f;
-        s.width       = s.page.width - 2 * MARGIN;
-        s.bottom      = s.page.height - MARGIN - FOOT;
+        const auto& setup             = options.setup;
+        const auto [paper_w, paper_h] = paperSize(setup.paper);
+        const float bind              = setup.binding ? PAGE_BIND : 0.0f;
+        s.page.width                  = paper_w;
+        s.page.height                 = paper_h;
+        s.left                        = setup.margin + (pages.size() % 2 == 0 ? bind : 0.0f);
+        s.top                         = setup.margin;
+        s.width                       = paper_w - 2 * setup.margin - bind;
+        s.bottom                      = paper_h - setup.margin - FOOT;
         const float y = s.head(from == 0);
         const float w = (s.width - GAP * static_cast<float>(columns - 1)) / static_cast<float>(columns);
         const float h = (s.bottom - y) / static_cast<float>(rows);
@@ -321,7 +331,7 @@ std::vector<Page> sheetPages(const std::vector<SheetPosition>& positions, const 
     if (solutions) {
         // On pages of their own, for the teacher to keep or give later; the pieces' notice under them.
         Document d;
-        d.letter  = options.letter;
+        d.setup   = options.setup;
         d.columns = positions.size() > 12 ? 2 : 1;
         d.notice  = look.notice;
         d.size    = 10.5f;
@@ -337,15 +347,15 @@ std::vector<Page> sheetPages(const std::vector<SheetPosition>& positions, const 
                 b.spans.push_back({p.solution});
             d.blocks.push_back(std::move(b));
         }
-        auto more = flowPages(d, !positions.empty());
+        auto more = flowPages(d, true, pages.size());
         pages.insert(pages.end(), std::make_move_iterator(more.begin()), std::make_move_iterator(more.end()));
     } else if (!positions.empty() && !look.notice.line.empty()) {
         // No page of text to carry it: the notice alone at the last page's foot, its license in the file's properties.
         auto& last = pages.back();
-        last.texts.push_back(
-            {MARGIN, last.height - MARGIN + 2, FontId::Regular, 5.6f, MUTED_COLOUR, printable(look.notice.line)});
+        last.texts.push_back({options.setup.margin, last.height - options.setup.margin + 2, FontId::Regular, 5.6f,
+                              MUTED_COLOUR, printable(look.notice.line)});
     }
-    numberPages(pages);
+    finishPages(pages, options.setup);
     return pages;
 }
 

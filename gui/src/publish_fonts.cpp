@@ -23,6 +23,12 @@ extern const unsigned char inter_semibold[];
 extern const std::size_t inter_semibold_size;
 extern const unsigned char inter_italic[];
 extern const std::size_t inter_italic_size;
+extern const unsigned char serif_regular[];
+extern const std::size_t serif_regular_size;
+extern const unsigned char serif_semibold[];
+extern const std::size_t serif_semibold_size;
+extern const unsigned char serif_italic[];
+extern const std::size_t serif_italic_size;
 }  // namespace fcg::assets
 
 namespace fcg::publish {
@@ -877,6 +883,9 @@ Fonts::Fonts() {
     (void)fonts_[0].init({assets::inter_regular, assets::inter_regular_size}, 0);
     (void)fonts_[1].init({assets::inter_semibold, assets::inter_semibold_size}, 0);
     (void)fonts_[2].init({assets::inter_italic, assets::inter_italic_size}, 0);
+    (void)fonts_[4].init({assets::serif_regular, assets::serif_regular_size}, 0);
+    (void)fonts_[5].init({assets::serif_semibold, assets::serif_semibold_size}, 0);
+    (void)fonts_[6].init({assets::serif_italic, assets::serif_italic_size}, 0);
 }
 
 const Fonts& Fonts::get() {
@@ -962,6 +971,19 @@ std::string utf8(std::u32string_view text) {
     return out;
 }
 
+FontId withSerifs(FontId font) {
+    switch (font) {
+        case FontId::Regular:
+            return FontId::Serif;
+        case FontId::SemiBold:
+            return FontId::SerifSemiBold;
+        case FontId::Italic:
+            return FontId::SerifItalic;
+        default:
+            return font;
+    }
+}
+
 std::vector<GlyphRun> shapeText(std::string_view text, FontId font) {
     const auto& fonts = Fonts::get();
     std::vector<GlyphRun> runs;
@@ -969,6 +991,12 @@ std::vector<GlyphRun> shapeText(std::string_view text, FontId font) {
         if (c == U'\t' || c == U'\n' || c == U'\r') c = U' ';
         FontId use = font;
         int g      = fonts.font(font).glyph(c);
+        // A sign Source Serif lacks, taken from Inter.
+        if (g == 0 && font >= FontId::Serif)
+            if (const int k = fonts.font(FontId::Regular).glyph(c); k != 0) {
+                use = FontId::Regular;
+                g   = k;
+            }
         if (g == 0 && c > 0x7f && fonts.cjk()) {
             if (const int k = fonts.font(FontId::Cjk).glyph(c); k != 0) {
                 use = FontId::Cjk;

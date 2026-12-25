@@ -53,7 +53,7 @@ enum class SolutionsAt : int { End = 0, Qr, None };
 
 struct SheetOptions {
     std::string title;
-    bool letter           = false;
+    PageSetup setup;            // the paper, its margins, the font
     int per_page          = 6;  // 4, 6, 9 or 12
     SolutionsAt solutions = SolutionsAt::End;
     bool name_line        = true;  // a line for the pupil's name and the date

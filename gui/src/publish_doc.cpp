@@ -5,6 +5,7 @@
 #include <fstream>
 #include <iterator>
 #include <map>
+#include <optional>
 
 #include <SDL3/SDL_locale.h>
 #include <SDL3/SDL_stdinc.h>
@@ -125,41 +126,48 @@ std::string printable(const std::string& text) {
 
 namespace {
 
-constexpr float MARGIN = 42;  // 15 mm
 constexpr float FOOT   = 16;  // the page number's room
 constexpr float GAP    = 18;  // between two columns
-
-float fontWidth(const std::string& text, FontId font, float size) { return textWidth(printable(text), font, size); }
-
-// The longest start of `text` that fits `width` with "…" after it; the text itself when it fits.
-std::string fitted(const std::string& text, FontId font, float size, float width) {
-    if (fontWidth(text, font, size) <= width) return text;
-    auto chars = utf32(text);
-    while (!chars.empty()) {
-        chars.pop_back();
-        const auto s = utf8(chars) + "…";
-        if (fontWidth(s, font, size) <= width) return s;
-    }
-    return "…";
-}
 
 struct Layout {
     const Document& doc;
     std::vector<Page> pages;
     float pw = 0, ph = 0;
-    float left = MARGIN, top = MARGIN, bottom = 0, width = 0;
+    float margin = PAGE_MARGIN;
+    float left = 0, top = 0, bottom = 0, width = 0;
+    std::size_t before = 0;  // the file's pages before these
     int col       = 0;
     float col_top = 0;  // where the columns start on this page (under a title)
     float y       = 0;
     std::vector<float> col_bottoms;  // how far each column of the page went
 
-    explicit Layout(const Document& d) : doc(d) {
-        pw = d.letter ? 612.0f : 595.28f;
-        ph = d.letter ? 792.0f : 841.89f;
-        if (d.landscape) std::swap(pw, ph);
-        width  = pw - 2 * MARGIN;
-        bottom = ph - MARGIN - FOOT;
+    explicit Layout(const Document& d, std::size_t pages_before = 0) : doc(d), margin(d.setup.margin) {
+        const auto [w, h] = paperSize(d.letter ? PageSetup::Paper::Letter : d.setup.paper);
+        pw                = d.landscape ? h : w;
+        ph                = d.landscape ? w : h;
+        before            = pages_before;
+        top               = margin;
+        width             = pw - 2 * margin - (d.setup.binding ? PAGE_BIND : 0.0f);
+        bottom            = ph - margin - FOOT;
         newPage();
+    }
+
+    // Text in the document's font: Inter, or Source Serif.
+    [[nodiscard]] FontId face(FontId font) const { return doc.setup.serif ? withSerifs(font) : font; }
+    [[nodiscard]] float fontWidth(const std::string& text, FontId font, float size) const {
+        return textWidth(printable(text), face(font), size);
+    }
+
+    // The longest start of `text` that fits `width` with "…" after it; the text itself when it fits.
+    [[nodiscard]] std::string fitted(const std::string& text, FontId font, float size, float width) const {
+        if (fontWidth(text, font, size) <= width) return text;
+        auto chars = utf32(text);
+        while (!chars.empty()) {
+            chars.pop_back();
+            const auto s = utf8(chars) + "…";
+            if (fontWidth(s, font, size) <= width) return s;
+        }
+        return "…";
     }
 
     [[nodiscard]] int columns() const { return std::max(1, doc.columns); }
@@ -174,12 +182,14 @@ struct Layout {
         p.width  = pw;
         p.height = ph;
         pages.push_back(std::move(p));
+        left    = margin + (doc.setup.binding && (before + pages.size()) % 2 == 1 ? PAGE_BIND : 0.0f);
         col     = 0;
         col_top = top;
         y       = top;
         col_bottoms.assign(static_cast<std::size_t>(columns()), top);
-        if (pages.size() > 1 && !doc.header.empty()) {
-            page().texts.push_back({left, top - 14, FontId::Regular, 7.5f, MUTED_COLOUR,
+        const bool own = doc.setup.head_left.empty() && doc.setup.head_right.empty();
+        if (own && pages.size() > 1 && !doc.header.empty()) {
+            page().texts.push_back({left, top - 14, face(FontId::Regular), 7.5f, MUTED_COLOUR,
                                     printable(fitted(doc.header, FontId::Regular, 7.5f, width))});
             page().lines.push_back({left, top - 9, left + width, top - 9, 0.4f, {200, 204, 210, 255}});
         }
@@ -200,7 +210,7 @@ struct Layout {
     void text(float x, float baseline, const Span& span, float size, const std::string& t) {
         if (t.empty()) return;
         auto& texts = page().texts;
-        texts.push_back({x, baseline, span.font, size, span.colour, printable(t)});
+        texts.push_back({x, baseline, face(span.font), size, span.colour, printable(t)});
     }
 
     // A paragraph's spans broken into lines `w` wide from `x`.
@@ -375,7 +385,8 @@ struct Layout {
     }
 
     void diagram(const Block& b) {
-        const float board   = b.diagram_size > 0 ? std::min(b.diagram_size, colWidth()) : std::min(colWidth(), 180.0f);
+        const float board   = b.diagram_size > 0 ? std::min(b.diagram_size, colWidth())
+                                                 : std::min(colWidth(), 180.0f * std::min(doc.setup.scale, 1.3f));
         const auto probe    = diagramLayers(b.diagram, board);
         const float caption = b.caption.empty() ? 0 : doc.size * 1.6f;
         need(probe.height + caption + 8);
@@ -543,29 +554,69 @@ struct Layout {
 
 }  // namespace
 
-std::vector<Page> flowPages(const Document& document, bool notice) {
-    Layout l(document);
-    for (std::size_t i = 0; i < document.blocks.size(); ++i)
-        l.block(document.blocks[i], i + 1 < document.blocks.size() ? &document.blocks[i + 1] : nullptr);
+std::array<float, 2> paperSize(PageSetup::Paper paper) {
+    switch (paper) {
+        case PageSetup::Paper::Letter:
+            return {612.0f, 792.0f};
+        case PageSetup::Paper::A5:
+            return {419.53f, 595.28f};
+        default:
+            return {595.28f, 841.89f};
+    }
+}
+
+std::vector<Page> flowPages(const Document& document, bool notice, std::size_t before) {
+    // The text's sizes as the setup scales them.
+    std::optional<Document> scaled;
+    if (const float k = document.setup.scale; k != 1.0f) {
+        scaled = document;
+        scaled->size *= k;
+        for (auto& b : scaled->blocks) {
+            b.table.size *= k;
+            if (b.diagram_size > 0) b.diagram_size *= std::min(k, 1.3f);
+        }
+    }
+    Layout l(scaled ? *scaled : document, before);
+    const auto& blocks = scaled ? scaled->blocks : document.blocks;
+    for (std::size_t i = 0; i < blocks.size(); ++i)
+        l.block(blocks[i], i + 1 < blocks.size() ? &blocks[i + 1] : nullptr);
     // The pieces' notice where pieces are drawn: not under a crosstable, nor a repertoire without a branching.
     if (notice || std::any_of(l.pages.begin(), l.pages.end(), [](const Page& p) { return !p.diagrams.empty(); }))
         l.notice();
     return std::move(l.pages);
 }
 
-void numberPages(std::vector<Page>& pages) {
+void finishPages(std::vector<Page>& pages, const PageSetup& setup) {
+    const auto font  = setup.serif ? FontId::Serif : FontId::Regular;
     const auto count = pages.size();
     for (std::size_t i = 0; i < count; ++i) {
-        auto& p           = pages[i];
+        auto& p          = pages[i];
+        const float left = setup.margin + (setup.binding && i % 2 == 0 ? PAGE_BIND : 0.0f);
+        const float w    = p.width - 2 * setup.margin - (setup.binding ? PAGE_BIND : 0.0f);
+        if (!setup.head_left.empty() || !setup.head_right.empty()) {
+            const float y       = setup.margin - 14;
+            const auto right    = printable(setup.head_right);
+            const float right_w = textWidth(right, font, 7.5f);
+            auto chars          = utf32(printable(setup.head_left));
+            auto text           = utf8(chars);
+            while (!chars.empty() && textWidth(text, font, 7.5f) > w - right_w - 12) {
+                chars.pop_back();
+                text = utf8(chars) + "…";
+            }
+            if (!text.empty()) p.texts.push_back({left, y, font, 7.5f, MUTED_COLOUR, text});
+            if (!right.empty()) p.texts.push_back({left + w - right_w, y, font, 7.5f, MUTED_COLOUR, right});
+            p.lines.push_back({left, y + 5, left + w, y + 5, 0.4f, {200, 204, 210, 255}});
+        }
+        if (!setup.numbers) continue;
         const auto number = fmt::format("{} / {}", i + 1, count);
-        const float w     = textWidth(number, FontId::Regular, 7.5f);
-        p.texts.push_back({(p.width - w) / 2, p.height - MARGIN / 2 - 2, FontId::Regular, 7.5f, MUTED_COLOUR, number});
+        const float nw    = textWidth(number, font, 7.5f);
+        p.texts.push_back({left + (w - nw) / 2, p.height - setup.margin / 2 - 2, font, 7.5f, MUTED_COLOUR, number});
     }
 }
 
 std::vector<Page> layOut(const Document& document) {
     auto pages = flowPages(document, false);
-    numberPages(pages);
+    finishPages(pages, document.setup);
     return pages;
 }
 

@@ -646,10 +646,15 @@ if(FCG_BUILD_GUI)
         GIT_TAG 2c980bb59875b0d32144a71867fbdebb2f77cd20
         SOURCE_SUBDIR fcg-no-cmake)
 
-    # Fonts: Inter for the text (SIL OFL 1.1), Lucide for the icons (ISC).
+    # Fonts: Inter for the text (SIL OFL 1.1), Source Serif 4 for the PDFs that ask for it (SIL OFL 1.1, #221), Lucide
+    # for the icons (ISC).
     FetchContent_Declare(inter
         URL https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
         URL_HASH SHA256=9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e
+        SOURCE_SUBDIR fcg-no-cmake)
+    FetchContent_Declare(source_serif
+        URL https://github.com/adobe-fonts/source-serif/releases/download/4.005R/source-serif-4.005_Desktop.zip
+        URL_HASH SHA256=549fdb8f9a682bd06944298621404969f6de77c2e422ff3b8244a1dcd6a0c425
         SOURCE_SUBDIR fcg-no-cmake)
     FetchContent_Declare(lucide
         URL https://registry.npmjs.org/lucide-static/-/lucide-static-1.59.0.tgz
@@ -672,7 +677,7 @@ if(FCG_BUILD_GUI)
 
     # SOURCE_SUBDIR points nowhere for the header/source-only dependencies,
     # so MakeAvailable only downloads them.
-    FetchContent_MakeAvailable(sdl3 imgui implot nanosvg stb inter lucide md4c hunspell)
+    FetchContent_MakeAvailable(sdl3 imgui implot nanosvg stb inter source_serif lucide md4c hunspell)
     # SDL's sources are not ours: the warnings a newer compiler finds in them (clang's unused-but-set-global) are left
     # out of the build's output.
     if(NOT MSVC)
@@ -874,11 +879,18 @@ if(FCG_BUILD_GUI)
         COMMENT "Embedding piece SVGs"
         VERBATIM)
 
-    # The fonts, embedded as byte arrays.
+    # The fonts, embedded as byte arrays. Source Serif's archive holds a folder beside macOS's own: it is not stripped.
+    file(GLOB_RECURSE FCG_SERIF_REGULAR ${source_serif_SOURCE_DIR}/*/TTF/SourceSerif4-Regular.ttf
+         ${source_serif_SOURCE_DIR}/TTF/SourceSerif4-Regular.ttf)
+    list(GET FCG_SERIF_REGULAR 0 FCG_SERIF_REGULAR)
+    get_filename_component(FCG_SERIF_DIR ${FCG_SERIF_REGULAR} DIRECTORY)
     set(FCG_FONT_CPPS)
     foreach(font IN ITEMS "inter_regular|${inter_SOURCE_DIR}/extras/ttf/Inter-Regular.ttf"
                           "inter_semibold|${inter_SOURCE_DIR}/extras/ttf/Inter-SemiBold.ttf"
                           "inter_italic|${inter_SOURCE_DIR}/extras/ttf/Inter-Italic.ttf"
+                          "serif_regular|${FCG_SERIF_DIR}/SourceSerif4-Regular.ttf"
+                          "serif_semibold|${FCG_SERIF_DIR}/SourceSerif4-Semibold.ttf"
+                          "serif_italic|${FCG_SERIF_DIR}/SourceSerif4-It.ttf"
                           "lucide_icons|${lucide_SOURCE_DIR}/font/lucide.ttf")
         string(REPLACE "|" ";" font "${font}")
         list(GET font 0 symbol)

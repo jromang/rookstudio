@@ -81,6 +81,12 @@ extern const unsigned char inter_semibold[];
 extern const std::size_t inter_semibold_size;
 extern const unsigned char inter_italic[];
 extern const std::size_t inter_italic_size;
+extern const unsigned char serif_regular[];
+extern const std::size_t serif_regular_size;
+extern const unsigned char serif_semibold[];
+extern const std::size_t serif_semibold_size;
+extern const unsigned char serif_italic[];
+extern const std::size_t serif_italic_size;
 extern const unsigned char lucide_icons[];
 extern const std::size_t lucide_icons_size;
 }  // namespace fcg::assets
@@ -263,7 +269,13 @@ void loadFonts(float size) {
     }
     add_symbols();
     fcg::ui::setGuideFonts(italic, mono);
-    // A font with serifs for the notation, if the system has one (#192): none is shipped.
+    // The pages of a PDF set in Source Serif, in their preview (#221).
+    ImFont* page_serif = addEmbedded(serif_regular, serif_regular_size, size);
+    add_symbols();
+    fcg::ui::setPageFonts(page_serif, addEmbedded(serif_semibold, serif_semibold_size, size),
+                          addEmbedded(serif_italic, serif_italic_size, size));
+    // A font with serifs for the notation (#192): the system's, else that one.
+    fcg::ui::setSerifFont(page_serif);
 #ifdef _WIN32
     const char* serif_fonts[] = {"C:\\Windows\\Fonts\\georgia.ttf", "C:\\Windows\\Fonts\\times.ttf"};
 #elif defined(__APPLE__)

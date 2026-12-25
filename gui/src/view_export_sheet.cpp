@@ -195,7 +195,7 @@ publish::SheetOptions App::sheetOptions(bool captions) {
     const auto& st = exportSettings();
     publish::SheetOptions o;
     o.title           = export_ ? std::string(export_->sheet_title.data()) : std::string();
-    o.letter          = st.paper < 0 ? publish::systemLetter() : st.paper == 1;
+    o.setup           = pageSetup(o.title);
     o.per_page        = st.sheet_per_page;
     o.solutions       = static_cast<publish::SolutionsAt>(std::clamp(st.sheet_solutions, 0, 2));
     o.name_line       = st.sheet_name_line;
@@ -209,6 +209,7 @@ publish::SheetOptions App::sheetOptions(bool captions) {
         // A page of diagrams: the Diagram format's own settings, the subject for its title.
         o.captions        = true;
         o.title           = export_ ? export_->subject_text : std::string();
+        o.setup           = pageSetup(o.title);
         o.per_page        = 6;
         o.coordinates     = st.coordinates;
         o.black_and_white = st.grey;
@@ -478,6 +479,7 @@ void App::drawSheetOptions() {
     keep(ImGui::Checkbox(TR("The board from the side that plays"), &st.sheet_solver_below));
     keep(ImGui::Checkbox(TR("The coordinates"), &st.sheet_coordinates));
     keep(ImGui::Checkbox(TR("Black and white, for a photocopier"), &st.sheet_grey));
+    drawPageStyle();
     ImGui::Dummy(ImVec2(0, px(4)));
     const ui::Disabled none(e.chosen_positions.empty());
     if (ui::primaryButton(TR("Open to print"), true, 0, ui::PrimaryHover::Translucent)) exportPrint();

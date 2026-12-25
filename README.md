@@ -183,7 +183,7 @@ Everything here is optional, and each request is said where you choose it.
   repertoires, the mistakes of your own games turned into exercises from their review, the puzzles and the endgames
   you missed.
 - Lichess's puzzles: its whole database kept on your disk and solved without a network, by theme, opening and rating,
-  with a rating of your own; or batches of your Lichess account, whose results go back to it. Races against the clock
+  with a rating of your own; or batches of your Lichess account, one a theme, whose results go back to it. Races against the clock
   or against mistakes, with their records; Woodpecker sets solved in cycles, each aimed at half the time of the last.
 - Your own collections of exercises: EPD suites (bm, am), PGN files of positions with their solution, lists of FEN
   judged by the engine; solved in a series, in a race or in Woodpecker cycles.
@@ -431,7 +431,7 @@ you draw or hide a part, can go with it.
 
 The programs are on the [releases page](https://github.com/jromang/rookstudio/releases), each version
 with its notes: `rookstudio-<version>-linux-x86_64.tar.gz`, `rookstudio-<version>-windows-x86_64.zip` and
-`rookstudio-<version>-macos-universal.zip`, with `SHA256SUMS.txt` to check them. Unpack the archive and keep its files
+`rookstudio-<version>-macos-universal.zip`, with `SHA256SUMS.txt`, signed, to check them. Unpack the archive and keep its files
 together: the assistant's runtime (llama.cpp) is in libraries beside the program.
 RookStudio then finds, downloads and installs its next versions itself, if you ask it to.
 
@@ -589,6 +589,8 @@ RookStudio comes in previews, each a step of the plan:
   mouse, a shown line gone through with the arrows, and a tournament's stop that starts no other game.
 - Preview 20: export (worksheets of exercises, the page layout, Word, QR codes, score sheets, a game as a video), a
   problem reported with a picture of the window, and Lichess's monthly files imported with their dates.
+- Preview 21: RookStudio finds, downloads and installs its new versions itself, for those who ask it to; and a batch of
+  Lichess's puzzles for each theme.
 
 Next, the Chess space's other batches of features, a preview every few batches: the assistant, then events,
 more electronic boards, voice input and the commentary read aloud. Alongside, what testers report; the

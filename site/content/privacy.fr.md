@@ -15,7 +15,7 @@ RookStudio n'envoie rien de lui-même : ce qui quitte votre ordinateur est dit l
 - Les téléchargements se font quand vous les demandez : le modèle de l'assistant, les problèmes et les évaluations de
   Lichess, The Week in Chess, les parties d'un joueur de chess.com, la liste Elo de la FIDE, les tables de finales,
   un moteur.
-- *Me prévenir quand une nouvelle version sort* est désactivé par défaut. *Signaler un problème…* ouvre un rapport prérempli
+- RookStudio ne cherche ses nouvelles versions que si vous le demandez : une fois par jour au plus, il demande la dernière à GitHub, et n'envoie rien d'autre. *Signaler un problème…* ouvre un rapport prérempli
   dans votre navigateur, à relire avant de l'envoyer : le programme n'envoie rien lui-même.
 - L'analyse, l'assistant, les revues, les rapports et les exports tournent sur votre ordinateur.
 

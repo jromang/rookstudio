@@ -106,6 +106,9 @@ struct GameMoves {
 };
 
 [[nodiscard]] uint32_t packDate(std::string_view pgn_date);
+// The date of a game whose tags are Date and UTCDate: Date, or UTCDate when Date's year is not known and UTCDate is a
+// whole date (Lichess's monthly files give their games' dates there only).
+[[nodiscard]] std::string_view knownDate(std::string_view date, std::string_view utc_date);
 // A game's key for finding duplicates: a hash of its event, site, round, players, date, start, moves and result.
 // Two rounds of a tournament with the same moves are two games.
 [[nodiscard]] uint64_t duplicateKey(const ImportedGame& game);

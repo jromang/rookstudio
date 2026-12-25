@@ -22,6 +22,7 @@
 #include <commentary/theory.hpp>
 #include <commentary/writing.hpp>
 #include <study/game_tree.hpp>
+#include <study/merge_games.hpp>
 
 #include "app.hpp"
 #include "assistant_notes.hpp"
@@ -164,7 +165,7 @@ std::shared_ptr<const CommentaryReview> App::boardCommentaryReview() {
                 // The game itself, when it came from that database, is not counted.
                 if (board_origin_ && board_origin_->folder == s.entries()[*base].folder)
                     options.itself = board_origin_->id;
-                const auto date = b.tree.main.header("Date");
+                const auto date = study::gameDate(b.tree.main);
                 if (date.size() >= 4 && std::isdigit(static_cast<unsigned char>(date[0])))
                     options.year = std::atoi(date.substr(0, 4).c_str());
                 TheoryJob job;

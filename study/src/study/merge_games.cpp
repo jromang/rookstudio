@@ -12,6 +12,7 @@
 #include "game_tree.hpp"
 #include "nags.hpp"
 #include "result_char.hpp"
+#include "store.hpp"
 
 namespace fcg::study {
 
@@ -314,10 +315,12 @@ std::string gameLabel(std::string_view white, std::string_view black, int year, 
     return out;
 }
 
+std::string gameDate(const ReplayGame& game) {
+    return std::string(knownDate(game.header("Date"), game.header("UTCDate")));
+}
+
 std::string gameLabel(const ReplayGame& game) {
-    auto date = game.header("Date");
-    if (yearOf(date) == 0) date = game.header("UTCDate");
-    return gameLabel(game.header("White"), game.header("Black"), yearOf(date),
+    return gameLabel(game.header("White"), game.header("Black"), yearOf(gameDate(game)),
                      resultChar(game.result.empty() ? game.header("Result") : game.result));
 }
 

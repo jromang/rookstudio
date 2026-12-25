@@ -117,6 +117,70 @@ TEST_CASE("store: games written, read back as they were imported, and again once
     CHECK_THROWS(Database::create(dir));
 }
 
+TEST_CASE("store: a game dated by its UTCDate alone has that date, its tags as they were (#242)") {
+    CHECK(knownDate("2024.01.02", "2024.01.01") == "2024.01.02");
+    CHECK(knownDate("2024.??.??", "2024.01.01") == "2024.??.??");
+    CHECK(knownDate("????.??.??", "2024.02.29") == "2024.02.29");
+    CHECK(knownDate("", "2024.02.29") == "2024.02.29");
+    CHECK(knownDate("????.??.??", "2023.02.29") == "????.??.??");  // a day that month does not have
+    CHECK(knownDate("????.??.??", "2024.02.??") == "????.??.??");
+    CHECK(knownDate("????.??.??", "").substr(0, 4) == "????");
+
+    const auto pgn = [](const std::string& dates, std::size_t i) {
+        return "[Event \"Rated Blitz game\"]\n[Site \"https://lichess.org/abcdefgh\"]\n" + dates + "[White \"player" +
+               std::to_string(i) +
+               "\"]\n[Black \"bruno\"]\n[Result \"1-0\"]\n[UTCTime \"10:11:12\"]\n\n1. e4 e5 2. Nf3 1-0\n";
+    };
+    const std::string utc = "[UTCDate \"2013.01.31\"]\n";
+    const std::vector<std::pair<std::string, uint32_t>> cases{
+        {"[Date \"????.??.??\"]\n" + utc, packDate("2013.01.31")},
+        {utc, packDate("2013.01.31")},
+        {"[Date \"????.11.??\"]\n" + utc, packDate("2013.01.31")},
+        {"[Date \"2013.02.01\"]\n" + utc, packDate("2013.02.01")},
+        {"[Date \"2013.01.31\"]\n" + utc, packDate("2013.01.31")},
+        {"[Date \"2013.??.??\"]\n" + utc, packDate("2013")},
+        {"[Date \"????.??.??\"]\n[UTCDate \"2013.02.31\"]\n", 0},
+        {"[Date \"????.??.??\"]\n", 0},
+    };
+    std::vector<ImportedGame> games;
+    for (const auto& [dates, packed] : cases) {
+        ImportedGame g;
+        REQUIRE(readImportedGame(pgn(dates, games.size()), g));
+        games.push_back(std::move(g));
+    }
+    const ScratchDir dir("store-utc-date.fcgdb");
+    auto db = Database::create(dir);
+    REQUIRE(db->append(games).added == games.size());
+    const auto check = [&](const Snapshot& snap) {
+        for (std::size_t i = 0; i < cases.size(); ++i) {
+            CAPTURE(cases[i].first);
+            CHECK(snap.row(i).date == cases[i].second);
+            const auto game = snap.game(i);
+            auto a = game.tags, b = games[i].tags;
+            std::sort(a.begin(), a.end());
+            std::sort(b.begin(), b.end());
+            CHECK(a == b);  // no Date added, none lost
+            CHECK(duplicateKey(game) == duplicateKey(games[i]));
+        }
+    };
+    check(*db->snapshot());
+    // The database is sound, and the same games are its duplicates.
+    CheckProgress progress;
+    std::atomic<bool> cancel{false};
+    CHECK(db->check(progress, cancel).damaged.empty());
+    CHECK(db->append(games).added == 0);
+    // Written again as it was read: the same.
+    const auto again = [&] {
+        std::vector<ImportedGame> read;
+        for (std::size_t i = 0; i < cases.size(); ++i) read.push_back(db->snapshot()->game(i));
+        return read;
+    }();
+    const ScratchDir copy_dir("store-utc-date-copy.fcgdb");
+    auto copy = Database::create(copy_dir);
+    REQUIRE(copy->append(again).added == again.size());
+    check(*copy->snapshot());
+}
+
 TEST_CASE("store: a reader's snapshot outlives the commits after it; names shared across segments") {
     const auto games = fixtureGames();
     const ScratchDir dir("store-snapshots.fcgdb");

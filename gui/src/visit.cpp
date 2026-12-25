@@ -6,6 +6,7 @@
 #include <fmt/include/fmt/format.h>
 
 #include <study/game_tree.hpp>
+#include <study/merge_games.hpp>
 #include <study/store.hpp>
 
 #include "board_text.hpp"
@@ -65,7 +66,7 @@ std::optional<MistakeExercise> visitExercise(const ReplayGame& game, const GameR
     e.black        = game.header("Black");
     e.event        = game.header("Event");
     e.site         = game.header("Site");
-    e.date         = game.header("Date");
+    e.date         = study::gameDate(game);
     e.time_control = game.header("TimeControl");
     e.packed_date  = study::packDate(e.date);
     e.played       = chess::uci::moveToUci(game.moves[ply - 1].move);
@@ -128,7 +129,7 @@ std::optional<MistakeExercise> guessExercise(const ReplayGame& game, bool chess9
     e.black        = game.header("Black");
     e.event        = game.header("Event");
     e.site         = game.header("Site");
-    e.date         = game.header("Date");
+    e.date         = study::gameDate(game);
     e.time_control = game.header("TimeControl");
     e.packed_date  = study::packDate(e.date);
     e.played       = guess;

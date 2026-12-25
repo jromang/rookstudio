@@ -5,6 +5,7 @@
 #include <bit>
 #include <cerrno>
 #include <charconv>
+#include <chrono>
 #include <cstdio>
 #include <cstring>
 #include <fstream>
@@ -43,6 +44,12 @@ uint16_t number16(std::string_view s) {
     return ok ? static_cast<uint16_t>(v) : uint16_t{0};
 }
 
+// The value of the first tag of this name, empty when there is none.
+std::string_view firstTag(const std::vector<std::pair<std::string, std::string>>& tags, std::string_view name) {
+    const auto it = std::find_if(tags.begin(), tags.end(), [&](const auto& t) { return t.first == name; });
+    return it == tags.end() ? std::string_view() : std::string_view(it->second);
+}
+
 // Game `g` as record k of a new segment: the ids of its names (`name_id`, which adds those the database has not), its
 // numbers, its moves and its signature (made from its moves when the import has not), and in its annex the tags the
 // columns do not hold, its start position, text, clocks and evaluations.
@@ -51,7 +58,16 @@ void putGame(SegmentBytes& segment, std::size_t k, const ImportedGame& g, uint64
     std::array<std::string, NAME_COLUMNS> names;
     std::string date, white_elo, black_elo, eco;
     std::vector<std::pair<std::string, std::string>> others;
+    // Dated by its UTCDate: its Date stays in the annex as it was written, empty when it has none, which tells
+    // recordGame() that the column's date is no Date tag.
+    const auto date_tag = firstTag(g.tags, "Date"), utc_date = firstTag(g.tags, "UTCDate");
+    const bool by_utc = knownDate(date_tag, utc_date) != date_tag;
+    if (by_utc) {
+        date = utc_date;
+        if (date_tag.empty()) others.emplace_back("Date", "");
+    }
     for (const auto& [tag, value] : g.tags) {
+        if (by_utc && tag == "Date" && value.empty()) continue;
         const auto column = std::find(NAME_TAGS.begin(), NAME_TAGS.end(), tag);
         // A site that is the game's own address (Lichess's) would add a name for each game: kept in the annex with the
         // other tags.
@@ -399,6 +415,14 @@ uint32_t packDate(std::string_view s) {
     return year << 9 | month << 5 | day;
 }
 
+std::string_view knownDate(std::string_view date, std::string_view utc_date) {
+    if (packDate(date) >> 9) return date;
+    const auto utc = packDate(utc_date);
+    using namespace std::chrono;
+    const year_month_day day{year(static_cast<int>(utc >> 9)), month((utc >> 5) & 15), std::chrono::day(utc & 31)};
+    return utc >> 9 && day.ok() && dateText(utc) == utc_date ? utc_date : date;
+}
+
 std::string dateText(uint32_t date) {
     const auto year = date >> 9, month = (date >> 5) & 15, day = date & 31;
     std::string out = year ? std::to_string(year) : "????";
@@ -604,6 +628,22 @@ ImportedGame store::recordGame(const Snapshot& snap, const Segment& segment, std
                 auto name  = getText(p, end);
                 auto value = getText(p, end);
                 g.tags.emplace_back(std::move(name), std::move(value));
+            }
+            // Dated by its UTCDate (putGame()): its Date as it was written, or none.
+            if (r.date && dateText(r.date) == firstTag(g.tags, "UTCDate")) {
+                const auto isDate = [](const auto& t) { return t.first == "Date"; };
+                const auto column = std::find_if(g.tags.begin(), g.tags.end(), isDate);
+                const auto own    = std::find_if(column + 1, g.tags.end(), isDate);
+                if (own != g.tags.end() && packDate(own->second) >> 9 == 0) {
+                    if (own->second.empty()) {
+                        g.tags.erase(own);
+                        g.tags.erase(column);
+                        fen_at -= 1;
+                    } else {
+                        column->second = std::move(own->second);
+                        g.tags.erase(own);
+                    }
+                }
             }
             // A site kept in the annex (an address) back in its place, after the event.
             if (r.site.empty()) {

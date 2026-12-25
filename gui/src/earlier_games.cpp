@@ -6,6 +6,7 @@
 #include <chess.hpp>
 
 #include <study/game_tree.hpp>
+#include <study/merge_games.hpp>
 #include <study/pgn_reader.hpp>
 #include <study/store.hpp>
 
@@ -57,7 +58,7 @@ commentary::EarlierOptions earlierOptions(const EarlierSettings& s, const Replay
     o.mode       = s.mode == 1 ? commentary::EarlierMode::Followed : commentary::EarlierMode::Departures;
     o.book_games = static_cast<uint32_t>(std::clamp(s.book_games, EARLIER_BOOK_MIN, EARLIER_BOOK_MAX));
     o.plies      = static_cast<std::size_t>(std::clamp(s.plies, EARLIER_PLIES_MIN, EARLIER_PLIES_MAX));
-    o.date       = study::packDate(game.header("Date"));
+    o.date       = study::packDate(study::gameDate(game));
     o.rating     = meanRating(number(game.header("WhiteElo")), number(game.header("BlackElo")));
     o.white      = game.header("White");
     o.black      = game.header("Black");

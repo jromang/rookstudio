@@ -93,7 +93,7 @@ Name.fcgdb/
 | Column | Bytes a game |
 |---|---|
 | White, Black, Event, Site, Round, Annotator, TimeControl | 4 each: a name's id |
-| Date (year << 9, month << 5, day; 0 for a part not known) | 4 |
+| Date (year << 9, month << 5, day; 0 for a part not known; UTCDate's when Date has no year, the tags given back as they were) | 4 |
 | Plies | 4 |
 | White's rating, Black's rating, ECO (1 + A00..E99), flags | 2 each |
 | Result | 1 |

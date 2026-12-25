@@ -95,6 +95,8 @@ struct MergeResult {
 [[nodiscard]] std::string playerSurname(std::string_view name);
 // A date's year ("2019.03.04", "2019.??.??"); 0 when not known.
 [[nodiscard]] int yearOf(std::string_view date);
+// A game's date as its database keeps it (knownDate()): Date, or UTCDate when Date's year is not known.
+[[nodiscard]] std::string gameDate(const ReplayGame& game);
 
 // Whether two games start from the same position (their FEN's placement, side, castling and en passant square).
 [[nodiscard]] bool sameStart(const ReplayGame& a, const ReplayGame& b);

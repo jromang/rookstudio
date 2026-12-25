@@ -347,6 +347,10 @@ TEST_CASE("merge: a game that follows a line to its end and goes on is added aft
 TEST_CASE("merge: a game's label and a copy told apart from another game") {
     CHECK(gameLabel("Sorel, Anne", "Vidal, Marc", 2019, '=') == "Sorel – Vidal, 2019, ½-½");
     CHECK(gameLabel("Sorel", "?", 0, '*') == "Sorel – ?");
+    ReplayGame lichess;
+    lichess.headers = {{"White", "Sorel"}, {"Black", "Vidal"}, {"Date", "????.??.??"}, {"UTCDate", "2019.03.04"}};
+    CHECK(gameDate(lichess) == "2019.03.04");
+    CHECK(gameLabel(lichess).find("2019") != std::string::npos);
     CHECK(gameLabel("?", "", 0, '1').empty());
     CHECK(yearOf("2019.??.??") == 2019);
     CHECK(yearOf("????.??.??") == 0);

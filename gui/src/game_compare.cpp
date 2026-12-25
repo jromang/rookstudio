@@ -125,9 +125,8 @@ std::string numberedPly(const ReplayGame& game, bool chess960, std::size_t ply) 
 }
 
 std::string mergeName(const ReplayGame& game, const std::string& fallback) {
-    auto date = game.header("Date");
-    if (study::yearOf(date) == 0) date = game.header("UTCDate");
-    const auto name = study::gameLabel(game.header("White"), game.header("Black"), study::yearOf(date), '*');
+    const auto year = study::yearOf(study::gameDate(game));
+    const auto name = study::gameLabel(game.header("White"), game.header("Black"), year, '*');
     return name.empty() ? fallback : name;
 }
 

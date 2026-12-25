@@ -3782,9 +3782,9 @@ void PuzzlesPage::drawOnlineBatch(lichess::OnlineBatch& batch, const std::string
     ImGui::ProgressBar(static_cast<float>(batch.results.size()) / static_cast<float>(batch.puzzles.size()),
                        ImVec2(narrow ? -1.0f : wide - px(270) - actions - px(20), px(6)), "");
     ImGui::PopStyleColor();
-    std::string far = trf("{} done of {} · {} right", batch.results.size(), batch.puzzles.size(), right);
-    if (batch.taken > 0) far += " · " + trf("{} sent", batch.taken);
-    ImGui::TextDisabled("%s", far.c_str());
+    std::string progress = trf("{} done of {} · {} right", batch.results.size(), batch.puzzles.size(), right);
+    if (batch.taken > 0) progress += " · " + trf("{} sent", batch.taken);
+    ImGui::TextDisabled("%s", progress.c_str());
     ImGui::EndGroup();
     // What one does.
     const float tall = ImGui::GetItemRectSize().y;

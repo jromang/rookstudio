@@ -278,6 +278,15 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         db_list_ = false;
         startFindDatabases({});
     });
+    // A chess.com player's games (#239), and the new ones of those followed.
+    add(TR("Games of a chess.com player…"), where(Page::Databases), [this] { openChesscomSheet({}); });
+    loadChesscom();
+    for (const auto& f : chesscom_followed_)
+        add(trf("New chess.com games of {}", f.name), where(Page::Databases), [this, player = f.name] {
+            page_    = Page::Databases;
+            db_list_ = false;
+            startChesscomNew(player);
+        });
     // An event's games prepared, then typed one after the other (#166, M24, board 2).
     add(TR("Prepare an event's games…"), where(Page::Databases), [this, go = page(Page::Databases)] {
         go();

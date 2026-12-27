@@ -80,7 +80,20 @@ void App::retryNow(Retry what) {
             if (endgame_check_) endgame_check_->failure = {};
             break;
         case Retry::FileAdd: {
-            // The same files into the same database, while the report that failed still shows.
+            // The same files into the same database, while the report that failed still shows; a chess.com player's:
+            // the months that did not come, a followed player's asked for as their new games are.
+            if (twic_done_ && twic_done_->chesscom) {
+                if (!twic_done_->download.failed() || twic_add_) break;
+                if (twic_done_->chesscom->follow) {
+                    startChesscomNew(std::string(twic_done_->chesscom->player));
+                } else {
+                    auto ask      = std::move(*twic_done_->chesscom);
+                    ask.left      = {};
+                    ask.unchanged = 0;
+                    startChesscomAdd(std::move(ask), static_cast<int>(twic_done_->index), nullptr);
+                }
+                break;
+            }
             if (!twic_done_ || !twic_done_->download.failed() || twic_done_->urls.empty() || twic_add_) break;
             const auto& d = *twic_done_;
             TwicAdd add;
@@ -88,8 +101,6 @@ void App::retryNow(Retry what) {
             add.issues         = d.issues;
             add.urls           = d.urls;
             add.wanted         = d.wanted;
-            add.player         = d.player;
-            add.months         = d.months;
             const auto title   = d.title;
             const int database = static_cast<int>(d.index);
             startFileAdd(std::move(add), database, title, nullptr);

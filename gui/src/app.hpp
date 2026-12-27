@@ -549,13 +549,26 @@ class App {
     // Why the page of issues gave none (#141): its kind (an outage, a status, the host's pause after a 429, a page the
     // program cannot read), worded where the sheet says it.
     NetFailure twic_error_;
+    // A chess.com player's months to add (#74, #239): what is asked, then what came.
+    struct ChesscomAsk {
+        std::string player;
+        chesscom::Choice choice;
+        std::vector<std::string> months;
+        bool follow = false;    // the followed player's months kept as they come
+        bool news   = false;    // "Look for new games": a followed player's, in one click
+        std::string list_etag;  // the list's, kept once every month is in
+        std::future<chesscom::MonthAnswer> asked;
+        chesscom::MonthAnswer answer;  // the month being imported
+        chesscom::LeftOut left;
+        std::size_t unchanged = 0;  // months chess.com said unchanged
+        std::string newest;         // the report's: the last month asked
+    };
     struct TwicAdd {
         std::string title;                          // what is added, said by the report: "TWIC 1671", "…broadcasts of…"
         std::vector<twic::Issue> issues;            // TWIC's; empty for another source
         std::vector<std::string> urls;              // the files to download, one after the other
         std::vector<std::filesystem::path> wanted;  // where each goes
-        std::string player;                         // chess.com's: the player followed, when followed
-        std::vector<std::string> months;            // chess.com's: each file's month
+        std::optional<ChesscomAsk> chesscom;        // a chess.com player's months, asked for as they are imported
         std::size_t index = 0;  // the database
         std::filesystem::path folder;
         std::shared_ptr<std::atomic<bool>> cancel;
@@ -584,8 +597,8 @@ class App {
         std::vector<twic::Issue> issues;
         std::vector<std::string> urls;
         std::vector<std::filesystem::path> wanted;
-        std::string player;
-        std::vector<std::string> months;
+        std::optional<ChesscomAsk> chesscom;        // a chess.com player's: `months`, those that did not come
+        bool cancelled = false;                     // chess.com's, by the user: what came stays
         std::vector<study::DuplicateGroup> others;  // the games already there from another source
         study::GameId from = 0;
         [[nodiscard]] bool failed() const noexcept { return !error.empty() || download.failed(); }
@@ -597,25 +610,44 @@ class App {
     void startLichessMonths();
     // The downloads, then the imports; `target`, the sheet's choice of database, set to the new one when it is made.
     void startFileAdd(TwicAdd add, int database, const std::string& new_name, int* target);
+    bool readyFileAdd(TwicAdd& add, int database, const std::string& new_name, int* target);  // its database
+    void drawOtherSources();  // the report's: the games already there from another source, merged on a click
     bool broadcast_sheet_ = false;
     int broadcast_pick_   = 0;
     int broadcast_target_ = -2;                                                           // as twic_target_
     std::optional<std::future<lichess::Answer<std::string>>> lichess_months_job_;         // the page, or why not
     std::vector<lichess::Month> lichess_broadcast_months_, lichess_standard_months_;
     lichess::Failure lichess_months_error_;  // Lichess's, or a page without a month the program reads
-    // A chess.com player's games (#74): their months asked for, then each month's PGN; a followed player under the
-    // list of databases, looked at again when the user asks.
+    // A chess.com player's games (#74, #239; view_chesscom.cpp): their months asked for, then each month's games,
+    // imported as they come; a followed player under the list of databases, their new games asked for in one click.
     void drawChesscomSheet();
+    void openChesscomSheet(const std::string& player);  // on the Databases page, the player looked up when given
     void startChesscomLookup(const std::string& player);
-    void loadChesscom();
+    void startChesscomNew(const std::string& player);  // a followed player's new games
+    void startChesscomAdd(ChesscomAsk ask, int database, int* target);
+    void chesscomMonthIn();  // the month asked is in the database
+    void endChesscomAdd(NetFailure failure, bool cancelled);
+    void pollChesscom();
+    // The games on their way, with Cancel, of `player` or of any; false when there are none. `words`: a sentence.
+    bool drawChesscomWork(const std::string& player, bool words);
+    void drawChesscomReport();
+    void loadChesscom();  // once
     void saveChesscom();
+    [[nodiscard]] chesscom::Followed* chesscomFollowed(const std::string& player);
+    [[nodiscard]] int databaseAt(const std::string& folder);  // the user's database there, -1 without
     bool chesscom_sheet_ = false;
     std::array<char, 64> chesscom_name_{};
-    std::string chesscom_player_;  // the name looked up
-    std::vector<std::string> chesscom_months_;
-    std::optional<std::future<std::pair<std::vector<std::string>, NetFailure>>> chesscom_job_;
-    NetFailure chesscom_error_;     // why the player's months could not be had (#141): an outage, a status, a pause
-    bool chesscom_none_   = false;  // they could: the player has none
+    std::string chesscom_player_;       // the name looked up
+    chesscom::Months chesscom_months_;  // theirs, or why they could not be had (#141)
+    bool chesscom_asked_ = false;       // the lookup has its answer
+    std::optional<std::future<chesscom::Months>> chesscom_job_;
+    struct ChesscomNew {
+        std::string player;
+        std::shared_ptr<std::atomic<bool>> cancel;
+        std::future<chesscom::Months> months;
+    };
+    std::optional<ChesscomNew> chesscom_new_;  // a followed player's list being asked for, before what changed
+    chesscom::Choice chesscom_choice_;
     int chesscom_target_  = -2;
     bool chesscom_follow_ = true;
     bool chesscom_loaded_ = false;

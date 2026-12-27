@@ -277,10 +277,7 @@ void App::databaseMoved(const fs::path& from, const fs::path& to) {
         twic           = true;
     }
     if (twic) saveTwic();
-    if (!chesscom_loaded_) {
-        loadChesscom();
-        chesscom_loaded_ = true;
-    }
+    loadChesscom();
     bool followed = false;
     for (auto& f : chesscom_followed_)
         if (f.database == a) {

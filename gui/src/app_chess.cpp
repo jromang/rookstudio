@@ -2354,6 +2354,9 @@ bool App::applyChessFocusWord(const std::string& w) {
         page_           = Page::Databases;
         chesscom_sheet_ = true;
     });
+    words.on({"chesscom-player=*"}, [&] {  // the sheet, that player looked up
+        openChesscomSheet(chesscom::playerKey(w.substr(16)));
+    });
     words.on({"databases-broadcasts"}, [&] {  // the sheet of Lichess's broadcasts by month
         page_            = Page::Databases;
         broadcast_sheet_ = true;

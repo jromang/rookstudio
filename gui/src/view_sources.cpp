@@ -18,7 +18,6 @@
 #include <tour/util.hpp>
 
 #include "app.hpp"
-#include "chesscom.hpp"
 #include "i18n.hpp"
 #include "lichess_month.hpp"
 #include "lichess_months.hpp"
@@ -86,7 +85,7 @@ void App::startTwicAdd(std::vector<twic::Issue> issues, int database) {
     startFileAdd(std::move(add), database, "TWIC", &twic_target_);
 }
 
-void App::startFileAdd(TwicAdd add, int database, const std::string& new_name, int* target) {
+bool App::readyFileAdd(TwicAdd& add, int database, const std::string& new_name, int* target) {
     auto& s = shelf();
     if (database < 0 || database >= static_cast<int>(s.entries().size())) {
         try {
@@ -95,14 +94,19 @@ void App::startFileAdd(TwicAdd add, int database, const std::string& new_name, i
         } catch (const std::exception& e) {
             twic_done_        = TwicDone{};
             twic_done_->error = {e.what(), study::errorCode(e)};
-            return;
+            return false;
         }
     }
     add.index    = static_cast<std::size_t>(database);
     add.folder   = s.entries()[add.index].folder;
-    add.cancel   = std::make_shared<std::atomic<bool>>(false);
+    add.cancel   = jobs_.cancelFlag();  // set too as the program quits
     add.progress = std::make_shared<DownloadProgress>();
     if (const auto db = s.open(add.index)) add.from = static_cast<study::GameId>(db->snapshot()->games());
+    return true;
+}
+
+void App::startFileAdd(TwicAdd add, int database, const std::string& new_name, int* target) {
+    if (!readyFileAdd(add, database, new_name, target)) return;
     add.downloads = std::async(std::launch::async,
                                [urls = add.urls, wanted = add.wanted, cancel = add.cancel, progress = add.progress] {
                                    std::vector<std::pair<fs::path, NetFailure>> out;
@@ -132,16 +136,16 @@ bool App::twicImportEnded(const fs::path& file, const study::DatabaseImport& rep
     add.others.insert(add.others.end(), others.begin(), others.end());
     if (report.error.empty() && !report.read.cancelled) {
         if (add.next < add.issues.size()) twic_.added[add.folder.string()].insert(add.issues[add.next].number);
-        if (!add.player.empty() && add.next < add.months.size()) {  // a followed chess.com player's month
-            for (auto& f : chesscom_followed_)
-                if (f.name == add.player) f.months.insert(add.months[add.next]);
-            saveChesscom();
-        }
+        if (add.chesscom) chesscomMonthIn();
         std::error_code ec;
         fs::remove(file, ec);  // its games are in the database now
+    } else if (add.chesscom && report.error.empty()) {
+        add.cancel->store(true);  // its report says what came before
     } else {
         add.cancel->store(true);
         twic_done_        = TwicDone{};
+        twic_done_->title = add.title;
+        twic_done_->index = add.index;
         twic_done_->error =
             report.error.empty() ? StoreFailure{TR("Cancelled.")} : StoreFailure{report.error, report.error_code};
     }
@@ -188,7 +192,8 @@ void App::pollTwic() {
         }
     }
     pollMonthReading();
-    if (!twic_add_ || !shelf_) return;
+    pollChesscom();
+    if (!twic_add_ || !shelf_ || twic_add_->chesscom) return;
     auto& add = *twic_add_;
     // The downloads, then the imports one after the other.
     if (!add.downloaded) {
@@ -208,8 +213,6 @@ void App::pollTwic() {
                     d.issues = add.issues;
                     d.urls   = add.urls;
                     d.wanted = add.wanted;
-                    d.player = add.player;
-                    d.months = add.months;
                 }
                 twic_add_.reset();
                 return;
@@ -420,11 +423,46 @@ void App::drawTwicSheet() {
     ui::endCard();
 }
 
+// The same games from another source, headers written differently (M13, board 1): merged on a click.
+void App::drawOtherSources() {
+    const auto& d = *twic_done_;
+    if (d.others.empty()) return;
+    ImGui::TextDisabled("%s", trn("{} game already there from another source, its headers written differently.",
+                                  "{} games already there from another source, their headers written "
+                                  "differently.",
+                                  d.others.size(), ui::exactCount(d.others.size()))
+                                  .c_str());
+    ImGui::SameLine();
+    if (ImGui::SmallButton(TR("Merge them"))) {
+        std::vector<study::DuplicateGroup> merge;
+        for (const auto& g : d.others)
+            if (g.kind != study::DuplicateKind::Results) merge.push_back(g);
+        openCare(static_cast<int>(d.index), CarePart::Duplicates);
+        if (care_) care_->since = d.from;
+        startCareMerges(d.index, std::move(merge), {});
+        twic_done_->others.clear();
+    }
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("%s", TR("Each kept once, with the fullest of each field; the other marked deleted. "
+                                   "Ctrl+Z undoes, on the maintenance page that opens."));
+}
+
 void App::drawTwicReport() {
+    if (chesscom_new_ || (twic_add_ && twic_add_->chesscom)) {  // a chess.com player's games on their way
+        ui::beginCard("chesscom_work");
+        ImGui::TextUnformatted(
+            fmt::format("chess.com · {}", chesscom_new_ ? chesscom_new_->player : twic_add_->chesscom->player).c_str());
+        drawChesscomWork({}, true);
+        ui::endCard();
+        return;
+    }
     if (!twic_done_) return;
     const auto& d = *twic_done_;
     ui::beginCard("twic_report");
-    if (d.failed()) {
+    if (d.chesscom) {
+        drawChesscomReport();
+        if (twic_done_) drawOtherSources();
+    } else if (d.failed()) {
         // A download's: Try again, and the folder of the file concerned, out of the sentence; the database's: its
         // check for a damaged file, its folder for a full disk (#141).
         ImGui::PushTextWrapPos();
@@ -448,27 +486,7 @@ void App::drawTwicReport() {
                                    trn("{} game", "{} games", many(d.added), ui::exactCount(d.added)),
                                    ui::exactCount(d.duplicates))
                                    .c_str());
-        // The same games from another source, headers written differently (M13, board 1): merged on a click.
-        if (!d.others.empty()) {
-            ImGui::TextDisabled("%s", trn("{} game already there from another source, its headers written differently.",
-                                          "{} games already there from another source, their headers written "
-                                          "differently.",
-                                          d.others.size(), ui::exactCount(d.others.size()))
-                                          .c_str());
-            ImGui::SameLine();
-            if (ImGui::SmallButton(TR("Merge them"))) {
-                std::vector<study::DuplicateGroup> merge;
-                for (const auto& g : d.others)
-                    if (g.kind != study::DuplicateKind::Results) merge.push_back(g);
-                openCare(static_cast<int>(d.index), CarePart::Duplicates);
-                if (care_) care_->since = d.from;
-                startCareMerges(d.index, std::move(merge), {});
-                twic_done_->others.clear();
-            }
-            if (ImGui::IsItemHovered())
-                ImGui::SetTooltip("%s", TR("Each kept once, with the fullest of each field; the other marked deleted. "
-                                           "Ctrl+Z undoes, on the maintenance page that opens."));
-        }
+        drawOtherSources();
         if (!d.report.events.empty()) {
             ImGui::Spacing();
             ImGui::TextUnformatted(TR("The strongest tournaments"));
@@ -508,30 +526,27 @@ void App::drawTwicReport() {
 }
 
 void App::drawFollowedSources() {
-    if (!chesscom_loaded_) {
-        loadChesscom();
-        chesscom_loaded_ = true;
-    }
+    loadChesscom();
     if (!twic_.weekly && chesscom_followed_.empty()) return;
     ImGui::Dummy(ImVec2(0, px(6)));
     ImGui::TextDisabled("%s", TR("Followed sources"));
     ImGui::Separator();
+    std::string look;  // the player whose new games are asked for
     for (const auto& f : chesscom_followed_) {
         ImGui::PushID(f.name.c_str());
         ImGui::TextUnformatted(fmt::format("chess.com · {}", f.name).c_str());
-        ImGui::TextDisabled(
-            "%s", f.months.empty() ? TR("no month added yet") : trf("added up to {}", *f.months.rbegin()).c_str());
-        ImGui::SameLine();
-        if (ImGui::SmallButton(TR("Look for new games"))) {
-            chesscom_name_.fill(0);
-            std::copy_n(f.name.begin(), std::min(f.name.size(), chesscom_name_.size() - 1), chesscom_name_.begin());
-            chesscom_sheet_ = true;
-            for (std::size_t i = 0; i < shelf().entries().size(); ++i)
-                if (shelf().entries()[i].folder.string() == f.database) chesscom_target_ = static_cast<int>(i);
-            startChesscomLookup(f.name);
+        ImGui::TextDisabled("%s", (f.looked > 0       ? trf("up to date: {}", ui::dayText(f.looked))
+                                   : f.months.empty() ? std::string(TR("no month added yet"))
+                                                      : trf("added up to {}", *f.months.rbegin()))
+                                      .c_str());
+        if (!drawChesscomWork(f.name, false)) {
+            ImGui::BeginDisabled(chesscom_new_.has_value() || twic_add_.has_value());
+            if (ImGui::SmallButton(TR("Look for new games"))) look = f.name;
+            ImGui::EndDisabled();
         }
         ImGui::PopID();
     }
+    if (!look.empty()) startChesscomNew(look);
     if (!twic_.weekly) return;
     ImGui::TextUnformatted(TR("TWIC, every Monday"));
     if (const auto next = twic::newIssue(twic_, twic_.database)) {
@@ -570,7 +585,7 @@ void App::drawTwicHomeNotice() {
 }
 
 void App::drawFileAddProgress() {
-    if (!twic_add_) return;
+    if (!twic_add_ || twic_add_->chesscom) return;
     auto& add = *twic_add_;
     std::string doing;
     if (!add.downloaded) {
@@ -698,152 +713,6 @@ void App::drawBroadcastSheet() {
     ImGui::PushTextWrapPos();
     ImGui::TextDisabled("%s", TR("What leaves the machine: the request for database.lichess.org's page, then for the "
                                  "month's file, nothing else."));
-    ImGui::PopTextWrapPos();
-    ui::endCard();
-}
-
-void App::loadChesscom() {
-    std::ifstream in(storage_.root() / "chesscom.json", std::ios::binary);
-    if (!in) return;
-    const std::string text((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
-    chesscom_followed_ = chesscom::fromJson(text);
-}
-
-void App::saveChesscom() {
-    try {
-        tour::replaceFile(storage_.root() / "chesscom.json", chesscom::toJson(chesscom_followed_));
-    } catch (const std::exception& e) {
-        Console::instance().add(e.what(), true);
-    }
-}
-
-void App::startChesscomLookup(const std::string& player) {
-    if (chesscom_job_ || player.empty()) return;
-    chesscom_error_ = {};
-    chesscom_none_  = false;
-    chesscom_months_.clear();
-    chesscom_player_ = player;
-    chesscom_job_    = std::async(
-        std::launch::async, [player, stop = jobs_.cancelFlag()] { return chesscom::fetchMonths(player, stop.get()); });
-}
-
-void App::drawChesscomSheet() {
-    auto& s = shelf();
-    if (!chesscom_loaded_) {
-        loadChesscom();
-        chesscom_loaded_ = true;
-    }
-    if (chesscom_job_ && isReady(*chesscom_job_)) {
-        auto [months, error] = chesscom_job_->get();
-        chesscom_job_.reset();
-        chesscom_months_ = months;
-        chesscom_none_   = !error.failed() && months.empty();
-        chesscom_error_  = std::move(error);
-    }
-    ui::beginCard("chesscom_sheet");
-    ImGui::TextUnformatted("chess.com");
-    ImGui::SameLine(0, px(10));
-    ImGui::TextDisabled("%s", TR("a player's games, from its public API, without an account"));
-    ui::topic(guide::topics::ChessCom);
-    ImGui::SetNextItemWidth(px(260));
-    const bool enter =
-        ImGui::InputTextWithHint("##chesscom_name", TR("The player's name on chess.com"), chesscom_name_.data(),
-                                 chesscom_name_.size(), ImGuiInputTextFlags_EnterReturnsTrue);
-    ImGui::SameLine();
-    const auto key = chesscom::playerKey(chesscom_name_.data());
-    ImGui::BeginDisabled(key.empty() || chesscom_job_.has_value());
-    if (ImGui::Button(TR("Look up")) || (enter && !key.empty())) startChesscomLookup(key);
-    ImGui::EndDisabled();
-    if (chesscom_job_) {
-        ImGui::TextDisabled("%s", TR("Asking chess.com for the player's months…"));
-    } else if (chesscom_none_) {
-        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::BAD), "%s", TR("This player has no game on chess.com."));
-    } else if (chesscom_error_.failed()) {
-        // A 404 (no such player) has nothing to try again; an outage or the pause, the same lookup (#141).
-        ImGui::PushTextWrapPos();
-        drawRepairNotice(netNotice(chesscom_error_, chesscom::monthsSaid(chesscom_error_),
-                                   retryState(Retry::ChesscomMonths, chesscom_error_.host),
-                                   chesscom_error_.kind == NetFailure::Kind::NotFound ? Notice::Level::Warning
-                                                                                      : Notice::Level::Error),
-                         "chesscom_months");
-        ImGui::PopTextWrapPos();
-    } else if (!chesscom_months_.empty()) {
-        const auto followed = std::find_if(chesscom_followed_.begin(), chesscom_followed_.end(),
-                                           [&](const auto& f) { return f.name == chesscom_player_; });
-        const std::set<std::string> added =
-            followed != chesscom_followed_.end() ? followed->months : std::set<std::string>{};
-        const auto wanted = chesscom::monthsToAsk(chesscom_months_, added);
-        ImGui::TextUnformatted(trn("{}: {} month of games, from {} to {}", "{}: {} months of games, from {} to {}",
-                                   static_cast<int>(chesscom_months_.size()), chesscom_player_, chesscom_months_.size(),
-                                   chesscom_months_.front(), chesscom_months_.back())
-                                   .c_str());
-        if (!added.empty())
-            ImGui::TextDisabled("%s", trn("{} month added before; the newest is asked for again, it may have grown.",
-                                          "{} months added before; the newest is asked for again, it may have grown.",
-                                          static_cast<int>(added.size()), added.size())
-                                          .c_str());
-        // Into which database: the followed player's, or one of their name.
-        const auto& entries = s.entries();
-        const auto new_name = fmt::format("chess.com · {}", chesscom_player_);
-        if (chesscom_target_ == -2 || chesscom_target_ >= static_cast<int>(entries.size())) {
-            chesscom_target_ = -1;
-            for (std::size_t i = 0; i < entries.size(); ++i)
-                if (!entries[i].source &&
-                    (entries[i].name == new_name ||
-                     (followed != chesscom_followed_.end() && entries[i].folder.string() == followed->database)))
-                    chesscom_target_ = static_cast<int>(i);
-        }
-        ImGui::AlignTextToFramePadding();
-        ImGui::TextUnformatted(TR("Into"));
-        ImGui::SameLine();
-        ImGui::SetNextItemWidth(px(260));
-        const auto offer   = trf("A new database, “{}”", new_name);
-        const auto current = chesscom_target_ >= 0 ? entries[static_cast<std::size_t>(chesscom_target_)].name : offer;
-        if (ImGui::BeginCombo("##chesscom_into", current.c_str())) {
-            if (ImGui::Selectable(offer.c_str(), chesscom_target_ < 0)) chesscom_target_ = -1;
-            for (std::size_t i = 0; i < entries.size(); ++i) {
-                if (entries[i].source) continue;
-                if (ImGui::Selectable(fmt::format("{}##chesscom_db{}", entries[i].name, i).c_str(),
-                                      chesscom_target_ == static_cast<int>(i)))
-                    chesscom_target_ = static_cast<int>(i);
-            }
-            ImGui::EndCombo();
-        }
-        ImGui::Checkbox(
-            trf("Follow {}: under the list of databases, to look for their new games", chesscom_player_).c_str(),
-            &chesscom_follow_);
-        ImGui::BeginDisabled(wanted.empty() || twic_add_.has_value() || s.import() != nullptr);
-        if (ImGui::Button(trn("Download and add {} month", "Download and add {} months",
-                              static_cast<int>(wanted.size()), wanted.size())
-                              .c_str())) {
-            TwicAdd add;
-            add.title = new_name;
-            for (const auto& month : wanted) {
-                add.urls.push_back(chesscom::monthPgnUrl(chesscom_player_, month));
-                auto file = month;
-                std::replace(file.begin(), file.end(), '/', '-');
-                add.wanted.push_back(storage_.root() / "sources" / "chesscom" /
-                                     (chesscom_player_ + "-" + file + ".pgn"));
-                add.months.push_back(month);
-            }
-            if (chesscom_follow_) {
-                add.player = chesscom_player_;
-                if (followed == chesscom_followed_.end()) chesscom_followed_.push_back({chesscom_player_, {}, {}});
-            }
-            startFileAdd(std::move(add), chesscom_target_, new_name, &chesscom_target_);
-            if (chesscom_follow_ && twic_add_)  // the followed player's database, once known
-                for (auto& f : chesscom_followed_)
-                    if (f.name == chesscom_player_) f.database = twic_add_->folder.string();
-            saveChesscom();
-        }
-        ImGui::EndDisabled();
-    }
-    ImGui::SameLine();
-    if (ImGui::Button(TR("Close##chesscom"))) chesscom_sheet_ = false;
-    drawFileAddProgress();
-    ImGui::PushTextWrapPos();
-    ImGui::TextDisabled("%s", TR("What leaves the machine: the player's name and the requests for their months, to "
-                                 "api.chess.com, one at a time; no account, nothing of you."));
     ImGui::PopTextWrapPos();
     ui::endCard();
 }

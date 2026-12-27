@@ -4223,16 +4223,25 @@ und *Fortsetzen* macht dort weiter, wo es aufhörte, mit denselben Filtern; die 
 doppelt hinzugefügt.
 
 ### Ein Spieler von chess.com
-<!-- en: a-chesscom-player 39157248 -->
+<!-- en: a-chesscom-player d48f28fd -->
 
 *Aus einer Quelle… › chess.com* fügt die Partien eines Spielers über die öffentliche API von chess.com hinzu, ohne
-Konto: Tippen Sie seinen Namen ein, und *Nachschlagen* fragt nach den Monaten, in denen er gespielt hat; *Herunterladen
-und hinzufügen* fragt nach den Partien jedes Monats, ein Monat nach dem anderen, und importiert sie in die gewählte
-Datenbank (anfangs *Eine neue Datenbank, „chess.com · Name“*), mit demselben Bericht. Ist *Folgen* angehakt, erscheint
-der Spieler unter der Liste der Datenbanken in *Verfolgte Quellen*: *Nach neuen Partien suchen* fragt erneut nach den
-noch nicht hinzugefügten Monaten und nach dem neuesten (seine Partien sind vielleicht mehr geworden); eine schon
-vorhandene Partie wird nicht doppelt hinzugefügt. Was den Computer verlässt: der Name des Spielers und die Anfragen nach
-seinen Monaten, an api.chess.com.
+Konto: Tippen Sie seinen Namen ein, und *Nachschlagen* fragt nach den Monaten, in denen er gespielt hat. Haken Sie *Das
+bin ich* an, wenn Sie dieser Spieler sind: Seine Partien zählen dann als Ihre (siehe [Ihre Namen](#ihre-namen)). Wählen
+Sie die gewünschten Bedenkzeiten, Bullet, Blitz, Schnellschach und Fernschach (Tage pro Zug), und ob auch die Varianten
+kommen, die RookStudio lesen kann. *Herunterladen und hinzufügen* fragt nach den Partien jedes Monats, ein Monat nach dem
+anderen, und fügt sie nach und nach in die gewählte Datenbank ein (anfangs *Eine neue Datenbank, „chess.com · Name“*):
+*Abbrechen* oder ein Netzausfall behält die schon vorhandenen. Der Bericht zählt die hinzugefügten und die ausgelassenen
+Partien; Bughouse-Partien werden immer ausgelassen, weil chess.com ihre Züge nicht angibt. Die Genauigkeit, die chess.com
+für eine Partie berechnet hat, steht, falls vorhanden, in ihren Tags *WhiteAccuracy* und *BlackAccuracy*; die von
+RookStudio wird anders berechnet.
+
+Ist *Folgen* angehakt, erscheint der Spieler unter der Liste der Datenbanken in *Verfolgte Quellen*: Ein Klick auf *Nach
+neuen Partien suchen* (oder Strg+K, *Neue chess.com-Partien von …*) fügt die seither gespielten Partien hinzu. Angefragt
+werden die noch nicht hinzugefügten Monate und der neueste, den chess.com nicht erneut sendet, wenn sich nichts geändert
+hat. Eine schon vorhandene Partie wird nicht doppelt hinzugefügt. Haken Sie später eine Bedenkzeit wieder an, fragt
+*Herunterladen und hinzufügen* erneut nach allen Monaten. Was den Computer verlässt: der Name des Spielers und die
+Anfragen nach seinen Monaten, an api.chess.com, nur wenn Sie klicken.
 
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
@@ -5418,14 +5427,20 @@ Antwort); Ihre Partien ändern sich nicht, und nichts verlässt den Computer. Wa
 Themen der Aufgaben: Die Arten Ihrer Fehler des letzten Monats kommen unter ihnen zuerst, unter den Chips genannt.
 
 ### Ihre Namen
-<!-- en: your-names 4a0ddfdd -->
+<!-- en: your-names 439f57d6 -->
 
 *Einstellungen › Ihre Namen* (oder der Teil *Meine Fehler*, solange es keinen Namen gibt) listet die Namen auf, unter
 denen Sie spielen, so wie Ihre Datenbanken sie schreiben: Eine Partie, in der einer von ihnen spielt, ist Ihre. Ein Name
 passt über seine ganzen Wörter, Groß- und Kleinschreibung und Akzente außer Acht gelassen: *Tester* ist *Tester, Sam*
-und *TESTER, S.*, *Sam Tester* ist *Tester, Sam*, aber *Test* ist niemand. Der Name Ihres verknüpften Lichess-Kontos
-zählt von selbst. Klicken Sie auf einen Namen, um ihn zu entfernen: Die Übungen seiner Partien gehen, aber ihre Karten
-bleiben erhalten und kommen mit ihnen zurück, wenn Sie den Namen wieder hinzufügen.
+und *TESTER, S.*, *Sam Tester* ist *Tester, Sam*, aber *Test* ist niemand. Klicken Sie auf einen Namen, um ihn zu
+entfernen: Die Übungen seiner Partien gehen, aber ihre Karten bleiben erhalten und kommen mit ihnen zurück, wenn Sie den
+Namen wieder hinzufügen.
+
+Auch die Namen Ihrer Konten zählen, und zwar ganz: *erik* ist der Spieler *Erik*, nicht *Erikson, Erik*. Der Ihres
+verknüpften Lichess-Kontos zählt von selbst. Ihren Namen auf chess.com tippen Sie in das zweite Feld ein, oder Sie haken
+*Das bin ich* auf dem Blatt [eines Spielers von chess.com](#ein-spieler-von-chesscom) an; es können mehrere sein.
+Daneben öffnet *Seine Partien importieren…* dieses Blatt und *Seine Partien ›* ihre Datenbank, sobald sie da sind. Das
+Eintippen des Namens fragt bei chess.com nichts an.
 
 ### Züge erraten
 <!-- en: guessing-the-moves 2f61c9e2 -->

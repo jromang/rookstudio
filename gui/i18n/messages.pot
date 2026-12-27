@@ -3683,6 +3683,9 @@ msgstr ""
 msgid "Asking chess.com for the player's months…"
 msgstr ""
 
+msgid "Asking chess.com…"
+msgstr ""
+
 msgid "Asking database.lichess.org for its months…"
 msgstr ""
 
@@ -3708,6 +3711,9 @@ msgid "Asks again in {}"
 msgstr ""
 
 msgid "Asks again once the pause is over; nothing is sent before."
+msgstr ""
+
+msgid "Asks chess.com for the months you played, then shows what to import."
 msgstr ""
 
 msgid "Asks database.lichess.org for its file's date; a newer file is read while it downloads, the evaluations kept answering until it is ready."
@@ -5014,6 +5020,9 @@ msgstr ""
 msgid "Cancelled: the games merged so far only."
 msgstr ""
 
+msgid "Cancelled: the games that came stay in the database."
+msgstr ""
+
 msgid "Cancelled: what was found is kept."
 msgstr ""
 
@@ -5434,6 +5443,9 @@ msgid "Chess960 · a position at random"
 msgstr ""
 
 msgid "Chess960 · position {}"
+msgstr ""
+
+msgid "Chess960, crazyhouse, king of the hill, three-check"
 msgstr ""
 
 msgid "Chess960, the 960 positions"
@@ -6570,6 +6582,12 @@ msgstr ""
 msgid "DTZ {}: half-moves to a capture or a pawn move"
 msgstr ""
 
+msgid "Daily"
+msgstr ""
+
+msgid "Daily: the games played at days a move."
+msgstr ""
+
 msgid "Damaged games only"
 msgstr ""
 
@@ -7016,6 +7034,9 @@ msgid "Downloading the {} dictionary… {} %"
 msgstr ""
 
 msgid "Downloading the {} spelling dictionary ({}) from GitHub"
+msgstr ""
+
+msgid "Downloading: month {} of {}. The games go into the database as they come."
 msgstr ""
 
 msgid "Downloading: {}"
@@ -7997,6 +8018,9 @@ msgid "Every line exchanged with the engines during this game:\n{}"
 msgstr ""
 
 msgid "Every line exchanged with the engines, in logs/ in the tournament folder, opened from the Games tab. Always kept for the games lost on time, by a crash, a stall or an illegal move."
+msgstr ""
+
+msgid "Every month is asked for again; a game already there is not added twice."
 msgstr ""
 
 msgid "Every move"
@@ -9166,6 +9190,9 @@ msgstr ""
 msgid "Games of Guess the moves with 70 % of their points or more: Strong club player, Expert or Master."
 msgstr ""
 
+msgid "Games of a chess.com player…"
+msgstr ""
+
 msgid "Games of a course whose every question has its answer, the endgame lessons' too."
 msgstr ""
 
@@ -9915,6 +9942,9 @@ msgstr ""
 msgid "Import into this database…"
 msgstr ""
 
+msgid "Import its games…"
+msgstr ""
+
 msgid "Import of {}"
 msgstr ""
 
@@ -10441,6 +10471,9 @@ msgstr ""
 msgid "It is marked important."
 msgstr ""
 
+msgid "It is me: these games count as mine (reviews, exercises, repertoire)"
+msgstr ""
+
 msgid "It is not a PNG or JPEG picture the program can read."
 msgstr ""
 
@@ -10766,6 +10799,9 @@ msgid "Its games stop counting and are played again by the new engine."
 msgstr ""
 
 msgid "Its games · Enter"
+msgstr ""
+
+msgid "Its games ›"
 msgstr ""
 
 msgid "Its games, as many as it has."
@@ -11642,6 +11678,9 @@ msgid "Left out, the comments the assistant wrote stay here only."
 msgstr ""
 
 msgid "Left out: a recapture on the square just taken; an escape from check with three legal moves or fewer."
+msgstr ""
+
+msgid "Left out: {}."
 msgstr ""
 
 msgid "Length"
@@ -13489,6 +13528,9 @@ msgstr ""
 msgid "Month"
 msgstr ""
 
+msgid "Month {} of {}…"
+msgstr ""
+
 msgid "More charts"
 msgstr ""
 
@@ -13658,6 +13700,9 @@ msgstr ""
 msgid "My mistakes"
 msgstr ""
 
+msgid "My mistakes as exercises ›"
+msgstr ""
+
 msgid "My mistakes understood"
 msgstr ""
 
@@ -13767,6 +13812,9 @@ msgid "New achievement: {}, {} ({})"
 msgstr ""
 
 msgid "New chapter"
+msgstr ""
+
+msgid "New chess.com games of {}"
 msgstr ""
 
 msgid "New database"
@@ -15451,7 +15499,13 @@ msgstr ""
 msgid "Nothing more today."
 msgstr ""
 
+msgid "Nothing new: the database has these games already."
+msgstr ""
+
 msgid "Nothing new: your lines have these moves already."
+msgstr ""
+
+msgid "Nothing new: {} has not changed."
 msgstr ""
 
 msgid "Nothing of its games stayed out."
@@ -22785,6 +22839,9 @@ msgstr ""
 msgid "The games"
 msgstr ""
 
+msgid "The games already added are untouched."
+msgstr ""
+
 msgid "The games arrived lately: your databases imported these two weeks."
 msgstr ""
 
@@ -22819,6 +22876,9 @@ msgid "The games could not be added to “{}”: {}."
 msgstr ""
 
 msgid "The games could not be added: {}"
+msgstr ""
+
+msgid "The games could not be added: {}."
 msgstr ""
 
 msgid "The games could not be pushed to Lichess: {}"
@@ -25820,6 +25880,9 @@ msgstr ""
 msgid "There: {}."
 msgstr ""
 
+msgid "These are your games: once reviewed, their mistakes become exercises."
+msgstr ""
+
 msgid "These databases have no opening tree yet: it is built after an import."
 msgstr ""
 
@@ -26191,6 +26254,9 @@ msgstr ""
 msgid "Thursday"
 msgstr ""
 
+msgid "Tick a time control at least."
+msgstr ""
+
 msgid "Tick an issue"
 msgstr ""
 
@@ -26231,6 +26297,9 @@ msgid "Time / move"
 msgstr ""
 
 msgid "Time control"
+msgstr ""
+
+msgid "Time controls"
 msgstr ""
 
 msgid "Time is up · played: {}"
@@ -28712,6 +28781,9 @@ msgstr ""
 msgid "Your challenge to {} stopped: {}."
 msgstr ""
 
+msgid "Your chess.com account. Click to take it away: its games stay in their database."
+msgstr ""
+
 msgid "Your clock is already running on Lichess."
 msgstr ""
 
@@ -29074,6 +29146,9 @@ msgid "Your moves typed, or on the board; Shift held shows the pieces 2 s, three
 msgstr ""
 
 msgid "Your moves up to this one"
+msgstr ""
+
+msgid "Your name on chess.com"
 msgstr ""
 
 msgid "Your names"
@@ -30180,6 +30255,9 @@ msgstr ""
 msgid "brought together at once: a FIDE id in the games, or a single player of that name"
 msgstr ""
 
+msgid "bullet"
+msgstr ""
+
 msgid "bullet {}"
 msgstr ""
 
@@ -30370,6 +30448,9 @@ msgid "cycles finished"
 msgstr ""
 
 msgid "d4 against d5, the side without its c-pawn (its e-pawn at home or a step up) against the side without its e-pawn (its c-pawn at home or a step up), for five moves in a row."
+msgstr ""
+
+msgid "daily"
 msgstr ""
 
 msgid "damaged games"
@@ -31904,6 +31985,9 @@ msgid "nothing changes before Clean · Escape goes back"
 msgstr ""
 
 msgid "nothing changes before Enter · Escape goes back"
+msgstr ""
+
+msgid "nothing is asked of chess.com yet"
 msgstr ""
 
 msgid "nothing left of the horde"
@@ -33922,6 +34006,9 @@ msgstr ""
 msgid "up to date"
 msgstr ""
 
+msgid "up to date: {}"
+msgstr ""
+
 msgid "up to move (0: the end)"
 msgstr ""
 
@@ -34129,6 +34216,9 @@ msgstr ""
 msgid "yesterday"
 msgstr ""
 
+msgid "you"
+msgstr ""
+
 msgid "you are Black"
 msgstr ""
 
@@ -34333,6 +34423,9 @@ msgid "{} (analysis)"
 msgstr ""
 
 msgid "{} (changed)"
+msgstr ""
+
+msgid "{} (chess.com)"
 msgstr ""
 
 msgid "{} (from Lichess's TRF file)"
@@ -34592,6 +34685,11 @@ msgstr ""
 
 msgid "{} book"
 msgid_plural "{} books"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} bughouse game, whose moves chess.com does not give"
+msgid_plural "{} bughouse games, whose moves chess.com does not give"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -35275,6 +35373,16 @@ msgid_plural "{} games ({})"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "{} game RookStudio cannot read"
+msgid_plural "{} games RookStudio cannot read"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} game added."
+msgid_plural "{} games added."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{} game adjudicated"
 msgid_plural "{} games adjudicated"
 msgstr[0] ""
@@ -35517,6 +35625,11 @@ msgstr[1] ""
 
 msgid "{} game of a source not known"
 msgid_plural "{} games of a source not known"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} game of a variant"
+msgid_plural "{} games of variants"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -36512,6 +36625,11 @@ msgstr[1] ""
 
 msgid "{} new game"
 msgid_plural "{} new games"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} new game added."
+msgid_plural "{} new games added."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -37667,6 +37785,11 @@ msgstr ""
 
 msgid "{} was running when the program ended: it resumes."
 msgstr ""
+
+msgid "{} was there already."
+msgid_plural "{} were there already."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "{} web link"
 msgid_plural "{} web links"

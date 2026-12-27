@@ -4124,15 +4124,23 @@ corte de red o el cierre del programa conservan lo añadido, y *Continuar* sigue
 filtros; las partidas leídas de nuevo no se añaden dos veces.
 
 ### Un jugador de chess.com
-<!-- en: a-chesscom-player 39157248 -->
+<!-- en: a-chesscom-player d48f28fd -->
 
 *Desde una fuente… › chess.com* añade las partidas de un jugador desde la API pública de chess.com, sin cuenta: escriba
-su nombre y *Buscar* pide los meses en que jugó; *Descargar y añadir* pide las partidas de cada mes, un mes tras otro, y
-las importa en la base de datos elegida (*Una base de datos nueva, «chess.com · nombre»* al principio), con el mismo
-informe. Con *Seguir* marcado, el jugador aparece bajo la lista de bases de datos, en *Fuentes seguidas*: *Buscar
-partidas nuevas* pide de nuevo los meses aún no añadidos y el más reciente (sus partidas pueden haber aumentado); una
-partida que ya está no se añade dos veces. Lo que sale de la máquina: el nombre del jugador y las peticiones de sus
-meses, a api.chess.com.
+su nombre y *Buscar* pide los meses en que jugó. Marque *Soy yo* si ese jugador es usted: sus partidas cuentan entonces
+como suyas (vea [Sus nombres](#sus-nombres)). Elija los ritmos de juego deseados, bullet, blitz, rápida y por
+correspondencia (días por jugada), y si vienen también las variantes que RookStudio sabe leer. *Descargar y añadir* pide
+las partidas de cada mes, un mes tras otro, y las añade a la base de datos elegida (*Una base de datos nueva, «chess.com ·
+nombre»* al principio) a medida que llegan: *Cancelar*, o un corte de la red, conserva las que ya están. El informe
+cuenta las partidas añadidas y las excluidas; las de bughouse lo están siempre, porque chess.com no da sus jugadas. La
+precisión que chess.com calculó para una partida, cuando la hay, se guarda en sus etiquetas *WhiteAccuracy* y
+*BlackAccuracy*; la de RookStudio se calcula de otro modo.
+
+Con *Seguir* marcado, el jugador aparece bajo la lista de bases de datos, en *Fuentes seguidas*: un clic en *Buscar
+partidas nuevas* (o Ctrl+K, *Partidas nuevas de chess.com de …*) añade las partidas jugadas desde entonces. Se piden los
+meses aún no añadidos y el más reciente, que chess.com no vuelve a enviar si nada ha cambiado. Una partida que ya está no
+se añade dos veces. Si más tarde vuelve a marcar un ritmo de juego, *Descargar y añadir* pide de nuevo todos los meses.
+Lo que sale de la máquina: el nombre del jugador y las peticiones de sus meses, a api.chess.com, solo cuando hace clic.
 
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
@@ -5295,14 +5303,18 @@ también ordena los temas de los ejercicios de Lichess: los tipos de sus errores
 indicados bajo los botones.
 
 ### Sus nombres
-<!-- en: your-names 4a0ddfdd -->
+<!-- en: your-names 439f57d6 -->
 
-*Ajustes › Sus nombres* (o la parte *Mis errores*, antes de ningún nombre) lista los nombres con los que juega, tal
-como los escriben sus bases de datos: una partida en la que juega uno de ellos es suya. Un nombre coincide por sus
-palabras enteras, sin contar mayúsculas ni acentos: *Tester* es *Tester, Sam* y *TESTER, S.*, *Sam Tester* es *Tester,
-Sam*, pero *Test* no es nadie. El nombre de su cuenta de Lichess vinculada cuenta por sí solo. Haga clic en un nombre
-para quitarlo: los ejercicios de sus partidas se van, pero sus tarjetas se conservan, y vuelven con ellos si añade de
-nuevo el nombre.
+*Ajustes › Sus nombres* (o la parte *Mis errores*, antes de ningún nombre) lista los nombres con los que juega, tal como
+los escriben sus bases de datos: una partida en la que juega uno de ellos es suya. Un nombre coincide por sus palabras
+enteras, sin contar mayúsculas ni acentos: *Tester* es *Tester, Sam* y *TESTER, S.*, *Sam Tester* es *Tester, Sam*, pero
+*Test* no es nadie. Haga clic en un nombre para quitarlo: los ejercicios de sus partidas se van, pero sus tarjetas se
+conservan, y vuelven con ellos si añade de nuevo el nombre.
+
+Los nombres de sus cuentas también cuentan, enteros: *erik* es el jugador *Erik*, no *Erikson, Erik*. El de su cuenta de
+Lichess vinculada cuenta por sí solo. Su nombre en chess.com se escribe en el segundo campo, o se dice con *Soy yo* en la
+ficha de [un jugador de chess.com](#un-jugador-de-chesscom); puede tener varios. Al lado, *Importar sus partidas…* abre
+esa ficha, y *Sus partidas ›* su base de datos una vez que están. Escribir el nombre no pide nada a chess.com.
 
 ### Adivinar las jugadas
 <!-- en: guessing-the-moves 2f61c9e2 -->

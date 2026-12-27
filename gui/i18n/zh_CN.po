@@ -3644,6 +3644,9 @@ msgstr "正在重新请求…"
 msgid "Asking chess.com for the player's months…"
 msgstr "正在向 chess.com 查询该棋手的月份…"
 
+msgid "Asking chess.com…"
+msgstr "正在向 chess.com 请求…"
+
 msgid "Asking database.lichess.org for its months…"
 msgstr "正在向 database.lichess.org 查询可用月份…"
 
@@ -3670,6 +3673,9 @@ msgstr "{} 后自动重试"
 
 msgid "Asks again once the pause is over; nothing is sent before."
 msgstr "暂停结束后再次请求；在此之前不会发送任何内容。"
+
+msgid "Asks chess.com for the months you played, then shows what to import."
+msgstr "向 chess.com 请求您下过棋的月份，然后显示可导入的内容。"
 
 msgid "Asks database.lichess.org for its file's date; a newer file is read while it downloads, the evaluations kept answering until it is ready."
 msgstr "向 database.lichess.org 查询其文件的日期；更新的文件会边下载边读取，在其就绪之前已保存的评估照常可用。"
@@ -4971,6 +4977,9 @@ msgstr "已取消：此前已复制的对局保留。"
 msgid "Cancelled: the games merged so far only."
 msgstr "已取消：只保留了此前已合并的对局。"
 
+msgid "Cancelled: the games that came stay in the database."
+msgstr "已取消：已收到的对局保留在数据库中。"
+
 msgid "Cancelled: what was found is kept."
 msgstr "已取消：已发现的内容会保留。"
 
@@ -5391,6 +5400,9 @@ msgstr "Chess960 · 随机局面"
 
 msgid "Chess960 · position {}"
 msgstr "Chess960 · 局面 {}"
+
+msgid "Chess960, crazyhouse, king of the hill, three-check"
+msgstr "Chess960、Crazyhouse、山丘之王、三次将军"
 
 msgid "Chess960, the 960 positions"
 msgstr "Chess960，全部 960 个局面"
@@ -6520,6 +6532,12 @@ msgstr "刚果（金）"
 msgid "DTZ {}: half-moves to a capture or a pawn move"
 msgstr "DTZ {}：距吃子或兵步的半回合数"
 
+msgid "Daily"
+msgstr "通信棋"
+
+msgid "Daily: the games played at days a move."
+msgstr "通信棋：以天计每步用时的对局（chess.com 上的 Daily）。"
+
 msgid "Damaged games only"
 msgstr "仅损坏的对局"
 
@@ -6962,6 +6980,9 @@ msgstr "正在下载{}词典… {} %"
 
 msgid "Downloading the {} spelling dictionary ({}) from GitHub"
 msgstr "正在从 GitHub 下载{}拼写词典（{}）"
+
+msgid "Downloading: month {} of {}. The games go into the database as they come."
+msgstr "正在下载：第 {} 个月，共 {} 个月。对局随到随存入数据库。"
 
 msgid "Downloading: {}"
 msgstr "正在下载：{}"
@@ -7934,6 +7955,9 @@ msgstr "本局对局中与引擎交换的每一行：\n{}"
 
 msgid "Every line exchanged with the engines, in logs/ in the tournament folder, opened from the Games tab. Always kept for the games lost on time, by a crash, a stall or an illegal move."
 msgstr "与引擎交换的每一行，保存在锦标赛文件夹的 logs/ 中，可从“对局”页打开。超时判负、崩溃、无响应或非法着法而输掉的对局总会保留。"
+
+msgid "Every month is asked for again; a game already there is not added twice."
+msgstr "所有月份都会重新请求；已有的对局不会重复添加。"
 
 msgid "Every move"
 msgstr "全部着法"
@@ -9096,6 +9120,9 @@ msgstr "超时判负、崩溃或非法着法而输掉的对局"
 msgid "Games of Guess the moves with 70 % of their points or more: Strong club player, Expert or Master."
 msgstr "得分达到 70% 或以上的“猜着法”对局：强俱乐部棋手、专家或大师。"
 
+msgid "Games of a chess.com player…"
+msgstr "chess.com 棋手的对局…"
+
 msgid "Games of a course whose every question has its answer, the endgame lessons' too."
 msgstr "每个问题都已作答的课程对局，残局讲解中的也计入。"
 
@@ -9841,6 +9868,9 @@ msgstr "导入到新数据库"
 msgid "Import into this database…"
 msgstr "导入到此数据库…"
 
+msgid "Import its games…"
+msgstr "导入其对局…"
+
 msgid "Import of {}"
 msgstr "导入 {}"
 
@@ -10359,6 +10389,9 @@ msgstr "本局保存在“{}”中，竞技场结束时会提供复盘。"
 msgid "It is marked important."
 msgstr "它被标为重要着法。"
 
+msgid "It is me: these games count as mine (reviews, exercises, repertoire)"
+msgstr "这是我：这些对局算作我的（复盘、练习、开局库）"
+
 msgid "It is not a PNG or JPEG picture the program can read."
 msgstr "这不是程序能够读取的 PNG 或 JPEG 图片。"
 
@@ -10682,6 +10715,9 @@ msgstr "它的对局不再计分，由新引擎重新下。"
 
 msgid "Its games · Enter"
 msgstr "其对局 · Enter"
+
+msgid "Its games ›"
+msgstr "其对局 ›"
 
 msgid "Its games, as many as it has."
 msgstr "其所有对局。"
@@ -11555,6 +11591,9 @@ msgstr "不包含时，助手写的注释只保留在这里。"
 
 msgid "Left out: a recapture on the square just taken; an escape from check with three legal moves or fewer."
 msgstr "排除：在刚被吃子的格子上回吃；合法着法不超过三步时的应将。"
+
+msgid "Left out: {}."
+msgstr "未纳入：{}。"
 
 msgid "Length"
 msgstr "长度"
@@ -13392,6 +13431,9 @@ msgstr "黑山"
 msgid "Month"
 msgstr "月份"
 
+msgid "Month {} of {}…"
+msgstr "第 {} 个月，共 {} 个月…"
+
 msgid "More charts"
 msgstr "更多图表"
 
@@ -13559,6 +13601,9 @@ msgstr "我在 {} 的马位置很好。"
 msgid "My mistakes"
 msgstr "我的错误"
 
+msgid "My mistakes as exercises ›"
+msgstr "我的错误练习 ›"
+
 msgid "My mistakes understood"
 msgstr "弄懂的错误"
 
@@ -13669,6 +13714,9 @@ msgstr "新成就：{}，{}（{}）"
 
 msgid "New chapter"
 msgstr "新章节"
+
+msgid "New chess.com games of {}"
+msgstr "{} 在 chess.com 的新对局"
 
 msgid "New database"
 msgstr "新建数据库"
@@ -15342,8 +15390,14 @@ msgstr "今天没有其他要做的了：每个练习会在其到期日再次出
 msgid "Nothing more today."
 msgstr "今天没有其他内容了。"
 
+msgid "Nothing new: the database has these games already."
+msgstr "没有新内容：数据库中已有这些对局。"
+
 msgid "Nothing new: your lines have these moves already."
 msgstr "没有新内容：您的变化中已有这些着法。"
+
+msgid "Nothing new: {} has not changed."
+msgstr "没有新内容：{} 没有变化。"
 
 msgid "Nothing of its games stayed out."
 msgstr "其对局中没有任何内容被排除。"
@@ -22612,6 +22666,9 @@ msgstr "对局：{}! · 您：{}"
 msgid "The games"
 msgstr "对局"
 
+msgid "The games already added are untouched."
+msgstr "已添加的对局不受影响。"
+
 msgid "The games arrived lately: your databases imported these two weeks."
 msgstr "最近到来的对局：您的数据库在这两周内导入的对局。"
 
@@ -22647,6 +22704,9 @@ msgstr "无法把对局加入“{}”：{}。"
 
 msgid "The games could not be added: {}"
 msgstr "无法添加这些对局：{}"
+
+msgid "The games could not be added: {}."
+msgstr "无法添加对局：{}。"
 
 msgid "The games could not be pushed to Lichess: {}"
 msgstr "无法将对局推送到 Lichess：{}"
@@ -25622,6 +25682,9 @@ msgstr "没有可撤销的更改。"
 msgid "There: {}."
 msgstr "此处：{}。"
 
+msgid "These are your games: once reviewed, their mistakes become exercises."
+msgstr "这些是您的对局：复盘之后，其中的错误会变成练习。"
+
 msgid "These databases have no opening tree yet: it is built after an import."
 msgstr "这些数据库还没有开局树：导入之后才会构建。"
 
@@ -25992,6 +26055,9 @@ msgstr "葬送胜局：和棋"
 msgid "Thursday"
 msgstr "周四"
 
+msgid "Tick a time control at least."
+msgstr "请至少勾选一种时限。"
+
 msgid "Tick an issue"
 msgstr "请勾选一期"
 
@@ -26032,6 +26098,9 @@ msgid "Time / move"
 msgstr "时间 / 步"
 
 msgid "Time control"
+msgstr "时限"
+
+msgid "Time controls"
 msgstr "时限"
 
 msgid "Time is up · played: {}"
@@ -28490,6 +28559,9 @@ msgstr "您向 {} 发出的挑战已撤回。"
 msgid "Your challenge to {} stopped: {}."
 msgstr "您向 {} 发出的挑战已停止：{}。"
 
+msgid "Your chess.com account. Click to take it away: its games stay in their database."
+msgstr "您的 chess.com 账户。单击即可移除：其对局保留在数据库中。"
+
 msgid "Your clock is already running on Lichess."
 msgstr "您的棋钟已在 Lichess 上走。"
 
@@ -28848,6 +28920,9 @@ msgstr "输入您的着法，或在棋盘上走出；按住 Shift 可显示棋�
 
 msgid "Your moves up to this one"
 msgstr "您的着法截至这一回合"
+
+msgid "Your name on chess.com"
+msgstr "您在 chess.com 上的名称"
 
 msgid "Your names"
 msgstr "您的名称"
@@ -29935,6 +30010,9 @@ msgstr "已合并"
 msgid "brought together at once: a FIDE id in the games, or a single player of that name"
 msgstr "立即合并：对局中有 FIDE ID，或只有一位同名棋手"
 
+msgid "bullet"
+msgstr "子弹棋"
+
 msgid "bullet {}"
 msgstr "子弹棋 {}"
 
@@ -30123,6 +30201,9 @@ msgstr "完成的轮次"
 
 msgid "d4 against d5, the side without its c-pawn (its e-pawn at home or a step up) against the side without its e-pawn (its c-pawn at home or a step up), for five moves in a row."
 msgstr "d4 对 d5，没有 c 兵的一方（其 e 兵在原位或只前进了一格）对没有 e 兵的一方（其 c 兵在原位或只前进了一格），连续保持五步。"
+
+msgid "daily"
+msgstr "通信棋"
 
 msgid "damaged games"
 msgstr "损坏的对局"
@@ -31631,6 +31712,9 @@ msgstr "点击“清理”之前不会有任何改变 · Esc 返回"
 
 msgid "nothing changes before Enter · Escape goes back"
 msgstr "按 Enter 之前不做任何更改 · Esc 返回"
+
+msgid "nothing is asked of chess.com yet"
+msgstr "此时不会向 chess.com 发出任何请求"
 
 msgid "nothing left of the horde"
 msgstr "部落已全军覆没"
@@ -33618,6 +33702,9 @@ msgstr "截至"
 msgid "up to date"
 msgstr "已是最新"
 
+msgid "up to date: {}"
+msgstr "最后更新：{}"
+
 msgid "up to move (0: the end)"
 msgstr "截至回合（0：到对局结束）"
 
@@ -33825,6 +33912,9 @@ msgstr "由模型撰写，严格依据这些事实；没有更好的内容时使
 msgid "yesterday"
 msgstr "昨天"
 
+msgid "you"
+msgstr "您"
+
 msgid "you are Black"
 msgstr "您执黑"
 
@@ -34026,6 +34116,9 @@ msgstr "{}（分析）"
 
 msgid "{} (changed)"
 msgstr "{}（已修改）"
+
+msgid "{} (chess.com)"
+msgstr "{}（chess.com）"
 
 msgid "{} (from Lichess's TRF file)"
 msgstr "{}（来自 Lichess 的 TRF 文件）"
@@ -34270,6 +34363,10 @@ msgstr "{} 台 × 2 局 × {} 个循环"
 msgid "{} book"
 msgid_plural "{} books"
 msgstr[0] "{} 个开局库"
+
+msgid "{} bughouse game, whose moves chess.com does not give"
+msgid_plural "{} bughouse games, whose moves chess.com does not give"
+msgstr[0] "{} 局 bughouse 对局，chess.com 不提供其着法"
 
 msgid "{} bye, one point"
 msgid_plural "{} byes, a point each"
@@ -34878,6 +34975,14 @@ msgid "{} game ({})"
 msgid_plural "{} games ({})"
 msgstr[0] "{} 局（{}）"
 
+msgid "{} game RookStudio cannot read"
+msgid_plural "{} games RookStudio cannot read"
+msgstr[0] "{} 局 RookStudio 无法读取"
+
+msgid "{} game added."
+msgid_plural "{} games added."
+msgstr[0] "已添加 {} 局。"
+
 msgid "{} game adjudicated"
 msgid_plural "{} games adjudicated"
 msgstr[0] "已裁定 {} 局"
@@ -35073,6 +35178,10 @@ msgstr[0] "{} 盘等级分 2000 及以上的 Lichess 棋手对局，来自其开
 msgid "{} game of a source not known"
 msgid_plural "{} games of a source not known"
 msgstr[0] "{} 局来源未知的对局"
+
+msgid "{} game of a variant"
+msgid_plural "{} games of variants"
+msgstr[0] "{} 局变体对局"
 
 msgid "{} game of the last year"
 msgid_plural "{} games of the last year"
@@ -35956,6 +36065,10 @@ msgstr[0] "{} 个新练习已添加到“{}”。"
 msgid "{} new game"
 msgid_plural "{} new games"
 msgstr[0] "{} 局新对局"
+
+msgid "{} new game added."
+msgid_plural "{} new games added."
+msgstr[0] "已添加 {} 局新对局。"
 
 msgid "{} new in all, {} a day at most"
 msgstr "共 {} 个新局面，每天最多 {} 个"
@@ -36978,6 +37091,10 @@ msgstr "{} 是新着：唯一到达此局面的对局走了另一步"
 
 msgid "{} was running when the program ended: it resumes."
 msgstr "程序结束时 {} 正在进行：现在恢复。"
+
+msgid "{} was there already."
+msgid_plural "{} were there already."
+msgstr[0] "{} 局原已存在。"
 
 msgid "{} web link"
 msgid_plural "{} web links"

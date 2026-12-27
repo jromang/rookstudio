@@ -4115,15 +4115,23 @@ disco. *Annulla*, un'interruzione di rete o la chiusura del programma conservano
 riprende da dove si era fermato, con gli stessi filtri; le partite rilette non vengono aggiunte due volte.
 
 ### Un giocatore di chess.com
-<!-- en: a-chesscom-player 39157248 -->
+<!-- en: a-chesscom-player d48f28fd -->
 
 *Da una fonte… › chess.com* aggiunge le partite di un giocatore dall'API pubblica di chess.com, senza account: scriva
-il suo nome e *Cerca* chiede i mesi in cui ha giocato; *Scarica e aggiungi* chiede le partite di ogni mese, un mese
-alla volta, e le importa nel database scelto (*Un nuovo database, «chess.com · nome»* all'inizio), con lo stesso
-rapporto. Con *Segui* spuntato, il giocatore compare sotto l'elenco dei database, in *Fonti seguite*: *Cerca nuove
-partite* chiede di nuovo i mesi non ancora aggiunti e il più recente (le sue partite possono essere aumentate); una
-partita già presente non viene aggiunta due volte. Cosa esce dalla macchina: il nome del giocatore e le richieste dei
-suoi mesi, a api.chess.com.
+il suo nome e *Cerca* chiede i mesi in cui ha giocato. Spunti *Sono io* se quel giocatore è lei: le sue partite contano
+allora come sue (veda [I suoi nomi](#i-suoi-nomi)). Scelga le cadenze volute, bullet, blitz, rapida e per corrispondenza
+(giorni per mossa), e se vengono anche le varianti che RookStudio sa leggere. *Scarica e aggiungi* chiede le partite di
+ogni mese, un mese alla volta, e le aggiunge al database scelto (*Un nuovo database, «chess.com · nome»* all'inizio) man
+mano che arrivano: *Annulla*, o un'interruzione della rete, conserva quelle già presenti. Il rapporto conta le partite
+aggiunte e quelle escluse; quelle di bughouse lo sono sempre, perché chess.com non ne dà le mosse. La precisione che
+chess.com ha calcolato per una partita, quando c'è, è conservata nei suoi tag *WhiteAccuracy* e *BlackAccuracy*; quella
+di RookStudio si calcola in altro modo.
+
+Con *Segui* spuntato, il giocatore compare sotto l'elenco dei database, in *Fonti seguite*: un clic su *Cerca nuove
+partite* (o Ctrl+K, *Nuove partite chess.com di …*) aggiunge le partite giocate da allora. Si chiedono i mesi non ancora
+aggiunti e il più recente, che chess.com non rimanda se nulla è cambiato. Una partita già presente non viene aggiunta due
+volte. Se più tardi spunta di nuovo una cadenza, *Scarica e aggiungi* chiede di nuovo tutti i mesi. Cosa esce dalla
+macchina: il nome del giocatore e le richieste dei suoi mesi, a api.chess.com, solo quando fa clic.
 
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
@@ -5282,13 +5290,19 @@ Ciò che dicono le sue partite ordina anche i temi dei problemi: i tipi dei suoi
 primi tra essi, indicati sotto i chip.
 
 ### I suoi nomi
-<!-- en: your-names 4a0ddfdd -->
+<!-- en: your-names 439f57d6 -->
 
-*Impostazioni › I suoi nomi* (o la parte *I miei errori*, prima di qualsiasi nome) elenca i nomi con cui gioca, come
-li scrivono i suoi database: una partita in cui gioca uno di essi è sua. Un nome corrisponde per parole intere, senza
+*Impostazioni › I suoi nomi* (o la parte *I miei errori*, prima di qualsiasi nome) elenca i nomi con cui gioca, come li
+scrivono i suoi database: una partita in cui gioca uno di essi è sua. Un nome corrisponde per parole intere, senza
 badare a maiuscole e accenti: *Tester* è *Tester, Sam* e *TESTER, S.*, *Sam Tester* è *Tester, Sam*, ma *Test* non è
-nessuno. Il nome del suo account Lichess collegato conta da solo. Clicchi un nome per toglierlo: gli esercizi delle sue
-partite se ne vanno, ma le loro schede vengono conservate, e tornano con essi se aggiunge di nuovo il nome.
+nessuno. Clicchi un nome per toglierlo: gli esercizi delle sue partite se ne vanno, ma le loro schede vengono
+conservate, e tornano con essi se aggiunge di nuovo il nome.
+
+Contano anche i nomi dei suoi account, per intero: *erik* è il giocatore *Erik*, non *Erikson, Erik*. Quello del suo
+account Lichess collegato conta da solo. Il suo nome su chess.com si scrive nel secondo campo, o si dice con *Sono io*
+nella scheda di [un giocatore di chess.com](#un-giocatore-di-chesscom); può averne più d'uno. Accanto, *Importa le sue
+partite…* apre quella scheda, e *Le sue partite ›* il loro database una volta che ci sono. Scrivere il nome non chiede
+nulla a chess.com.
 
 ### Indovinare le mosse
 <!-- en: guessing-the-moves 2f61c9e2 -->

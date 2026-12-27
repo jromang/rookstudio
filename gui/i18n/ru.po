@@ -3722,6 +3722,9 @@ msgstr "Повторный запрос…"
 msgid "Asking chess.com for the player's months…"
 msgstr "Запрос месяцев игрока у chess.com…"
 
+msgid "Asking chess.com…"
+msgstr "Запрос к chess.com…"
+
 msgid "Asking database.lichess.org for its months…"
 msgstr "Запрос месяцев у database.lichess.org…"
 
@@ -3748,6 +3751,9 @@ msgstr "Повторный запрос через {}"
 
 msgid "Asks again once the pause is over; nothing is sent before."
 msgstr "Повторит запрос, когда пауза закончится; до этого ничего не отправляется."
+
+msgid "Asks chess.com for the months you played, then shows what to import."
+msgstr "Запрашивает у chess.com месяцы, в которые вы играли, затем показывает, что импортировать."
 
 msgid "Asks database.lichess.org for its file's date; a newer file is read while it downloads, the evaluations kept answering until it is ready."
 msgstr "Запрашивает у database.lichess.org дату файла; более новый файл читается во время загрузки, а сохранённые оценки отвечают, пока он не будет готов."
@@ -5057,6 +5063,9 @@ msgstr "Отменено: уже скопированные партии ост�
 msgid "Cancelled: the games merged so far only."
 msgstr "Отменено: слиты только уже обработанные партии."
 
+msgid "Cancelled: the games that came stay in the database."
+msgstr "Отменено: полученные партии остаются в базе."
+
 msgid "Cancelled: what was found is kept."
 msgstr "Отменено: найденное сохранено."
 
@@ -5479,6 +5488,9 @@ msgstr "Chess960 · случайная позиция"
 
 msgid "Chess960 · position {}"
 msgstr "Chess960 · позиция {}"
+
+msgid "Chess960, crazyhouse, king of the hill, three-check"
+msgstr "Chess960, крейзихаус, царь горы, три шаха"
 
 msgid "Chess960, the 960 positions"
 msgstr "Шахматы-960, все 960 позиций"
@@ -6620,6 +6632,12 @@ msgstr "ДР Конго"
 msgid "DTZ {}: half-moves to a capture or a pawn move"
 msgstr "DTZ {}: полуходов до взятия или хода пешкой"
 
+msgid "Daily"
+msgstr "По переписке"
+
+msgid "Daily: the games played at days a move."
+msgstr "По переписке: партии с контролем в днях на ход (Daily на chess.com)."
+
 msgid "Damaged games only"
 msgstr "Только повреждённые партии"
 
@@ -7072,6 +7090,9 @@ msgstr "Загрузка словаря «{}»… {} %"
 
 msgid "Downloading the {} spelling dictionary ({}) from GitHub"
 msgstr "Загрузка орфографического словаря «{}» ({}) с GitHub"
+
+msgid "Downloading: month {} of {}. The games go into the database as they come."
+msgstr "Загрузка: месяц {} из {}. Партии попадают в базу по мере поступления."
 
 msgid "Downloading: {}"
 msgstr "Загрузка: {}"
@@ -8062,6 +8083,9 @@ msgstr "Все строки обмена с движками за эту пар�
 
 msgid "Every line exchanged with the engines, in logs/ in the tournament folder, opened from the Games tab. Always kept for the games lost on time, by a crash, a stall or an illegal move."
 msgstr "Все строки обмена с движками, в папке logs/ турнира; открываются с вкладки «Партии». Всегда сохраняются для партий, проигранных по времени, из-за вылета, зависания или нелегального хода."
+
+msgid "Every month is asked for again; a game already there is not added twice."
+msgstr "Все месяцы запрашиваются заново; партия, которая уже есть, повторно не добавляется."
 
 msgid "Every move"
 msgstr "Все ходы"
@@ -9236,6 +9260,9 @@ msgstr "Партии, проигранные по времени, из-за вы
 msgid "Games of Guess the moves with 70 % of their points or more: Strong club player, Expert or Master."
 msgstr "Партии «Угадывать ходы» с 70 % очков и выше: «Сильный клубный игрок», «Эксперт» или «Мастер»."
 
+msgid "Games of a chess.com player…"
+msgstr "Партии игрока chess.com…"
+
 msgid "Games of a course whose every question has its answer, the endgame lessons' too."
 msgstr "Партии курса, где на каждый вопрос дан ответ, включая уроки эндшпиля."
 
@@ -9989,6 +10016,9 @@ msgstr "Импортировать в новую базу"
 msgid "Import into this database…"
 msgstr "Импортировать в эту базу…"
 
+msgid "Import its games…"
+msgstr "Импортировать её партии…"
+
 msgid "Import of {}"
 msgstr "Импорт {}"
 
@@ -10523,6 +10553,9 @@ msgstr "Она сохраняется в «{}», её разбор будет п
 msgid "It is marked important."
 msgstr "Он отмечен как важный."
 
+msgid "It is me: these games count as mine (reviews, exercises, repertoire)"
+msgstr "Это я: эти партии считаются моими (разбор, упражнения, репертуар)"
+
 msgid "It is not a PNG or JPEG picture the program can read."
 msgstr "Это не изображение PNG или JPEG, которое программа может прочитать."
 
@@ -10852,6 +10885,9 @@ msgstr "Его партии перестают учитываться и пер�
 
 msgid "Its games · Enter"
 msgstr "Партии · Enter"
+
+msgid "Its games ›"
+msgstr "Её партии ›"
 
 msgid "Its games, as many as it has."
 msgstr "Все его партии."
@@ -11731,6 +11767,9 @@ msgstr "Если не отмечено, комментарии ассистен�
 
 msgid "Left out: a recapture on the square just taken; an escape from check with three legal moves or fewer."
 msgstr "Не учитываются: ответное взятие на поле, где только что было взятие; уход от шаха, когда допустимых ходов три или меньше."
+
+msgid "Left out: {}."
+msgstr "Не взяты: {}."
 
 msgid "Length"
 msgstr "Длина"
@@ -13586,6 +13625,9 @@ msgstr "Черногория"
 msgid "Month"
 msgstr "Месяц"
 
+msgid "Month {} of {}…"
+msgstr "Месяц {} из {}…"
+
 msgid "More charts"
 msgstr "Другие графики"
 
@@ -13757,6 +13799,9 @@ msgstr "Мой конь на {} стоит хорошо."
 msgid "My mistakes"
 msgstr "Мои ошибки"
 
+msgid "My mistakes as exercises ›"
+msgstr "Мои ошибки как упражнения ›"
+
 msgid "My mistakes understood"
 msgstr "Понятые ошибки"
 
@@ -13867,6 +13912,9 @@ msgstr "Новое достижение: {}, {} ({})"
 
 msgid "New chapter"
 msgstr "Новая глава"
+
+msgid "New chess.com games of {}"
+msgstr "Новые партии chess.com игрока {}"
 
 msgid "New database"
 msgstr "Новая база"
@@ -15560,8 +15608,14 @@ msgstr "На сегодня всё: каждое упражнение вернё
 msgid "Nothing more today."
 msgstr "На сегодня всё."
 
+msgid "Nothing new: the database has these games already."
+msgstr "Ничего нового: эти партии уже есть в базе."
+
 msgid "Nothing new: your lines have these moves already."
 msgstr "Ничего нового: в ваших вариантах эти ходы уже есть."
+
+msgid "Nothing new: {} has not changed."
+msgstr "Ничего нового: {} без изменений."
 
 msgid "Nothing of its games stayed out."
 msgstr "Из её партий ничего не пропущено."
@@ -22958,6 +23012,9 @@ msgstr "Партия: {}! · вы: {}"
 msgid "The games"
 msgstr "Партии"
 
+msgid "The games already added are untouched."
+msgstr "Уже добавленные партии не затронуты."
+
 msgid "The games arrived lately: your databases imported these two weeks."
 msgstr "Недавно пришедшие партии: импортированные в ваши базы за последние две недели."
 
@@ -22993,6 +23050,9 @@ msgstr "Не удалось добавить партии в «{}»: {}."
 
 msgid "The games could not be added: {}"
 msgstr "Не удалось добавить партии: {}"
+
+msgid "The games could not be added: {}."
+msgstr "Не удалось добавить партии: {}."
 
 msgid "The games could not be pushed to Lichess: {}"
 msgstr "Не удалось отправить партии на Lichess: {}"
@@ -26018,6 +26078,9 @@ msgstr "Нет изменений для отмены."
 msgid "There: {}."
 msgstr "Там: {}."
 
+msgid "These are your games: once reviewed, their mistakes become exercises."
+msgstr "Это ваши партии: после разбора их ошибки становятся упражнениями."
+
 msgid "These databases have no opening tree yet: it is built after an import."
 msgstr "У этих баз пока нет дебютного дерева: оно строится после импорта."
 
@@ -26390,6 +26453,9 @@ msgstr "Упустить выигрыш: ничья"
 msgid "Thursday"
 msgstr "Четверг"
 
+msgid "Tick a time control at least."
+msgstr "Отметьте хотя бы один контроль времени."
+
 msgid "Tick an issue"
 msgstr "Отметьте выпуск"
 
@@ -26431,6 +26497,9 @@ msgstr "Время / ход"
 
 msgid "Time control"
 msgstr "Контроль времени"
+
+msgid "Time controls"
+msgstr "Контроли времени"
 
 msgid "Time is up · played: {}"
 msgstr "Время вышло · сыграно: {}"
@@ -28934,6 +29003,9 @@ msgstr "Ваш вызов игроку {} отозван."
 msgid "Your challenge to {} stopped: {}."
 msgstr "Ваш вызов игроку {} прервался: {}."
 
+msgid "Your chess.com account. Click to take it away: its games stay in their database."
+msgstr "Ваша учётная запись chess.com. Щёлкните, чтобы убрать её: её партии останутся в своей базе."
+
 msgid "Your clock is already running on Lichess."
 msgstr "Ваши часы на Lichess уже идут."
 
@@ -29302,6 +29374,9 @@ msgstr "Ваши ходы — вводом или на доске; удержа�
 
 msgid "Your moves up to this one"
 msgstr "Ваши ходы до этого"
+
+msgid "Your name on chess.com"
+msgstr "Ваше имя на chess.com"
 
 msgid "Your names"
 msgstr "Ваши имена"
@@ -30425,6 +30500,9 @@ msgstr "уже объединены"
 msgid "brought together at once: a FIDE id in the games, or a single player of that name"
 msgstr "объединяются сразу: ID ФИДЕ в партиях или единственный игрок с таким именем"
 
+msgid "bullet"
+msgstr "пуля"
+
 msgid "bullet {}"
 msgstr "пуля {}"
 
@@ -30619,6 +30697,9 @@ msgstr "завершённые циклы"
 
 msgid "d4 against d5, the side without its c-pawn (its e-pawn at home or a step up) against the side without its e-pawn (its c-pawn at home or a step up), for five moves in a row."
 msgstr "d4 против d5: сторона без пешки c (её пешка e на исходном поле или продвинута на одно поле) против стороны без пешки e (её пешка c на исходном поле или продвинута на одно поле), пять ходов подряд."
+
+msgid "daily"
+msgstr "по переписке"
 
 msgid "damaged games"
 msgstr "повреждённые партии"
@@ -32179,6 +32260,9 @@ msgstr "до нажатия «Очистить» ничего не меняет�
 
 msgid "nothing changes before Enter · Escape goes back"
 msgstr "ничего не меняется до Enter · Esc — назад"
+
+msgid "nothing is asked of chess.com yet"
+msgstr "chess.com пока ни о чём не запрашивается"
 
 msgid "nothing left of the horde"
 msgstr "от орды ничего не осталось"
@@ -34226,6 +34310,9 @@ msgstr "до"
 msgid "up to date"
 msgstr "актуально"
 
+msgid "up to date: {}"
+msgstr "обновлено: {}"
+
 msgid "up to move (0: the end)"
 msgstr "до хода (0: до конца)"
 
@@ -34432,6 +34519,9 @@ msgstr "написан моделью строго по этим фактам; �
 
 msgid "yesterday"
 msgstr "вчера"
+
+msgid "you"
+msgstr "вы"
 
 msgid "you are Black"
 msgstr "вы за чёрных"
@@ -34642,6 +34732,9 @@ msgstr "{} (анализ)"
 
 msgid "{} (changed)"
 msgstr "{} (изменён)"
+
+msgid "{} (chess.com)"
+msgstr "{} (chess.com)"
 
 msgid "{} (from Lichess's TRF file)"
 msgstr "{} (из файла TRF Lichess)"
@@ -34918,6 +35011,12 @@ msgid_plural "{} books"
 msgstr[0] "{} книга"
 msgstr[1] "{} книги"
 msgstr[2] "{} книг"
+
+msgid "{} bughouse game, whose moves chess.com does not give"
+msgid_plural "{} bughouse games, whose moves chess.com does not give"
+msgstr[0] "{} партия в шведские шахматы: chess.com не даёт её ходов"
+msgstr[1] "{} партии в шведские шахматы: chess.com не даёт их ходов"
+msgstr[2] "{} партий в шведские шахматы: chess.com не даёт их ходов"
 
 msgid "{} bye, one point"
 msgid_plural "{} byes, a point each"
@@ -35672,6 +35771,18 @@ msgstr[0] "{} партия ({})"
 msgstr[1] "{} партии ({})"
 msgstr[2] "{} партий ({})"
 
+msgid "{} game RookStudio cannot read"
+msgid_plural "{} games RookStudio cannot read"
+msgstr[0] "{} партия, которую RookStudio не читает"
+msgstr[1] "{} партии, которые RookStudio не читает"
+msgstr[2] "{} партий, которые RookStudio не читает"
+
+msgid "{} game added."
+msgid_plural "{} games added."
+msgstr[0] "Добавлена {} партия."
+msgstr[1] "Добавлено {} партии."
+msgstr[2] "Добавлено {} партий."
+
 msgid "{} game adjudicated"
 msgid_plural "{} games adjudicated"
 msgstr[0] "{} партия завершена присуждением"
@@ -35965,6 +36076,12 @@ msgid_plural "{} games of a source not known"
 msgstr[0] "{} партия из неизвестного источника"
 msgstr[1] "{} партии из неизвестного источника"
 msgstr[2] "{} партий из неизвестного источника"
+
+msgid "{} game of a variant"
+msgid_plural "{} games of variants"
+msgstr[0] "{} партия в варианте шахмат"
+msgstr[1] "{} партии в вариантах шахмат"
+msgstr[2] "{} партий в вариантах шахмат"
 
 msgid "{} game of the last year"
 msgid_plural "{} games of the last year"
@@ -37072,6 +37189,12 @@ msgid_plural "{} new games"
 msgstr[0] "{} новая партия"
 msgstr[1] "{} новые партии"
 msgstr[2] "{} новых партий"
+
+msgid "{} new game added."
+msgid_plural "{} new games added."
+msgstr[0] "Добавлена {} новая партия."
+msgstr[1] "Добавлено {} новые партии."
+msgstr[2] "Добавлено {} новых партий."
 
 msgid "{} new in all, {} a day at most"
 msgstr "всего новых: {}, не больше {} в день"
@@ -38356,6 +38479,12 @@ msgstr "{} — новинка: в единственной партии, дош�
 
 msgid "{} was running when the program ended: it resumes."
 msgstr "{} шёл, когда программа завершилась: он продолжается."
+
+msgid "{} was there already."
+msgid_plural "{} were there already."
+msgstr[0] "{} уже была в базе."
+msgstr[1] "{} уже были в базе."
+msgstr[2] "{} уже были в базе."
 
 msgid "{} web link"
 msgid_plural "{} web links"

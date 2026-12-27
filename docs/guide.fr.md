@@ -4144,15 +4144,23 @@ une coupure du réseau ou la fermeture du programme garde ce qui a été ajouté
 s'est arrêtée, avec les mêmes filtres ; les parties relues ne sont pas ajoutées deux fois.
 
 ### Un joueur de chess.com
-<!-- en: a-chesscom-player 39157248 -->
+<!-- en: a-chesscom-player d48f28fd -->
 
 *Depuis une source… › chess.com* ajoute les parties d'un joueur depuis l'API publique de chess.com, sans compte : tapez
-son nom, et *Chercher* demande les mois où il a joué ; *Télécharger et ajouter* demande les parties de chaque mois, un
-mois à la fois, et les importe dans la base choisie (*Une nouvelle base, « chess.com · nom »* par défaut), avec le même
-rapport. Avec *Suivre* coché, le joueur s'affiche sous la liste des bases, dans *Sources suivies* : *Chercher de
-nouvelles parties* redemande les mois pas encore ajoutés et le plus récent (ses parties ont pu augmenter) ; une partie
-déjà là n'est pas ajoutée deux fois. Ce qui quitte la machine : le nom du joueur et les demandes de ses mois, à
-api.chess.com.
+son nom, et *Chercher* demande les mois où il a joué. Cochez *C'est moi* si ce joueur, c'est vous : ses parties comptent
+alors comme les vôtres (voir [Vos noms](#vos-noms)). Choisissez les cadences voulues, bullet, blitz, rapide et par
+correspondance (plusieurs jours par coup), et si les variantes que RookStudio sait lire viennent aussi. *Télécharger et
+ajouter* demande les parties de chaque mois, un mois à la fois, et les ajoute à la base choisie (*Une nouvelle base,
+« chess.com · nom »* par défaut) au fur et à mesure : *Annuler*, ou une coupure du réseau, garde celles qui y sont déjà.
+Le rapport compte les parties ajoutées et celles laissées dehors ; celles de bughouse le sont toujours, car chess.com
+n'en donne pas les coups. La précision que chess.com a calculée pour une partie, quand il y en a une, est gardée dans
+ses étiquettes *WhiteAccuracy* et *BlackAccuracy* ; celle de RookStudio se calcule autrement.
+
+Avec *Suivre* coché, le joueur s'affiche sous la liste des bases, dans *Sources suivies* : un clic sur *Chercher de
+nouvelles parties* (ou Ctrl+K, *Nouvelles parties chess.com de …*) ajoute les parties jouées depuis. Les mois pas encore
+ajoutés sont demandés, ainsi que le plus récent, que chess.com ne renvoie pas si rien n'a changé. Une partie déjà là
+n'est pas ajoutée deux fois. Si vous recochez une cadence plus tard, *Télécharger et ajouter* redemande tous les mois.
+Ce qui quitte la machine : le nom du joueur et les demandes de ses mois, à api.chess.com, seulement quand vous cliquez.
 
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
@@ -5329,14 +5337,19 @@ machine. Ce que disent vos parties ordonne aussi les thèmes des problèmes : le
 viennent en premier parmi eux, indiqués sous les pastilles.
 
 ### Vos noms
-<!-- en: your-names 4a0ddfdd -->
+<!-- en: your-names 439f57d6 -->
 
 *Réglages › Vos noms* (ou la section *Mes erreurs*, avant tout nom) liste les noms sous lesquels vous jouez, comme vos
 bases les écrivent : une partie où l'un d'eux joue est la vôtre. Un nom correspond par ses mots entiers, sans tenir
 compte de la casse ni des accents : *Tester* est *Tester, Sam* et *TESTER, S.*, *Sam Tester* est *Tester, Sam*, mais
-*Test* n'est personne. Le nom de votre compte Lichess associé compte de lui-même. Cliquez sur un nom pour le retirer :
-les exercices de ses parties s'en vont, mais leurs cartes sont gardées, et reviennent avec eux si vous ajoutez de
-nouveau le nom.
+*Test* n'est personne. Cliquez sur un nom pour le retirer : les exercices de ses parties s'en vont, mais leurs cartes
+sont gardées, et reviennent avec eux si vous ajoutez de nouveau le nom.
+
+Les noms de vos comptes comptent aussi, en entier : *erik* est le joueur *Erik*, pas *Erikson, Erik*. Celui de votre
+compte Lichess associé compte de lui-même. Votre pseudo sur chess.com se tape dans le second champ, ou se dit par *C'est
+moi* sur la fiche d'[un joueur de chess.com](#un-joueur-de-chesscom) ; vous pouvez en avoir plusieurs. À côté, *Importer
+ses parties…* ouvre cette fiche, et *Ses parties ›* leur base une fois qu'elles y sont. Taper le pseudo ne demande rien
+à chess.com.
 
 ### Deviner les coups
 <!-- en: guessing-the-moves 2f61c9e2 -->

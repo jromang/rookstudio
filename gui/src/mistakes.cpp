@@ -190,46 +190,6 @@ std::optional<ReplayGame> gameOf(const study::Snapshot& snapshot, uint64_t id) {
 }  // namespace
 
 // ---------------------------------------------------------------------------
-// Your names
-
-std::vector<std::string> nameWords(std::string_view name) {
-    const auto folded = study::foldText(name);
-    std::vector<std::string> out;
-    std::string word;
-    for (const char c : folded) {
-        const auto u = static_cast<unsigned char>(c);
-        if ((u >= 'a' && u <= 'z') || (u >= '0' && u <= '9') || u >= 0x80) {
-            word += c;
-        } else if (!word.empty()) {
-            out.push_back(std::move(word));
-            word.clear();
-        }
-    }
-    if (!word.empty()) out.push_back(std::move(word));
-    return out;
-}
-
-bool isUserName(std::string_view player, const std::vector<std::string>& names) {
-    const auto have = nameWords(player);
-    if (have.empty()) return false;
-    for (const auto& name : names) {
-        const auto want = nameWords(name);
-        if (want.empty()) continue;
-        if (std::all_of(want.begin(), want.end(),
-                        [&](const auto& w) { return std::find(have.begin(), have.end(), w) != have.end(); }))
-            return true;
-    }
-    return false;
-}
-
-std::optional<chess::Color> userSide(std::string_view white, std::string_view black,
-                                     const std::vector<std::string>& names) {
-    const bool w = isUserName(white, names), b = isUserName(black, names);
-    if (w == b) return std::nullopt;
-    return w ? chess::Color::WHITE : chess::Color::BLACK;
-}
-
-// ---------------------------------------------------------------------------
 // The exercises
 
 chess::Board MistakeExercise::board() const {
@@ -623,9 +583,9 @@ void putExercises(MistakeRecord& record, const std::string& game, const std::str
     record.games[game] = std::move(scanned);
 }
 
-MistakeScan scanMistakes(const std::vector<MistakeSource>& sources, const std::vector<std::string>& names,
-                         const fs::path& analyses, const MistakeRecord& before, std::size_t recent,
-                         commentary::Lang lang, const std::atomic<bool>* cancel, std::size_t* reading) {
+MistakeScan scanMistakes(const std::vector<MistakeSource>& sources, const UserNames& names, const fs::path& analyses,
+                         const MistakeRecord& before, std::size_t recent, commentary::Lang lang,
+                         const std::atomic<bool>* cancel, std::size_t* reading) {
     MistakeScan out;
     const auto read = [&](std::size_t source) {
         if (reading) *reading = source;
@@ -659,8 +619,8 @@ MistakeScan scanMistakes(const std::vector<MistakeSource>& sources, const std::v
         // players' whole words.
         std::set<uint64_t> ids;
         for (const auto& name : names) {
-            const auto words = nameWords(name);
-            if (words.empty()) continue;
+            const auto words = nameWords(name.name);
+            if (words.empty() && !name.account) continue;
             study::Filter filter;
             for (const auto& w : words) filter.player += (filter.player.empty() ? "" : " ") + w;
             const auto view = study::makeView(snapshot, filter, study::SortBy::Number, false, 2, cancel);

@@ -145,7 +145,7 @@ chess::Board boardOf(const std::string& line) {
     return board;
 }
 
-study::OpeningReport reportOf(const Made& m, const std::vector<std::string>& users = {}) {
+study::OpeningReport reportOf(const Made& m, const UserNames& users = {}) {
     std::vector<ReportBase> bases{{"Club", m.db->folder(), m.db->snapshot(), m.tree}};
     study::ReportProgress progress;
     std::atomic<bool> cancel{false};

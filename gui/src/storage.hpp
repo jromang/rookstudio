@@ -99,6 +99,9 @@ class Storage {
     // those where one of them plays (#81).
     [[nodiscard]] std::vector<std::string> playerNames() const;
     void setPlayerNames(const std::vector<std::string>& names) const;
+    // Their chess.com accounts (#235), as chess.com's API takes a name.
+    [[nodiscard]] std::vector<std::string> chesscomNames() const;
+    void setChesscomNames(const std::vector<std::string>& names) const;
 
     // The FIDE players' photos (#225): "ask" (on request, the default), "always" or "never"; and the federation the
     // FIDE list's chip shows, when the user chose one ("FRA"; empty: none chosen).

@@ -510,8 +510,8 @@ void App::openDossierExport(bool html) {
     e.stem         = publish::fileStem(dossier_->subject.name);
     if (e.stem.empty()) e.stem = "dossier";
     const auto letter = exportSettings().paper < 0 ? publish::systemLetter() : exportSettings().paper == 1;
-    e.document = dossierDocument(*dossier_->report, dossier_->subject.name, sources, !player_names_.empty(), letter,
-                                 exportLook());
+    e.document =
+        dossierDocument(*dossier_->report, dossier_->subject.name, sources, !userNames().empty(), letter, exportLook());
     e.formats  = {ExportFormat::Html, ExportFormat::Pdf};
     showExport(std::move(e), static_cast<int>(html ? ExportFormat::Html : ExportFormat::Pdf));
 }

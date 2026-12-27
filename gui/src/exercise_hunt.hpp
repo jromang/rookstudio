@@ -35,6 +35,7 @@
 #include "analysis.hpp"
 #include "collections.hpp"
 #include "model.hpp"
+#include "user_names.hpp"
 
 namespace fcg {
 
@@ -140,7 +141,7 @@ struct HuntState {
     std::vector<uint64_t> done_above;  // those done after it, in order
     bool wins = true, saves = true;    // the kinds asked for
     bool mine_only = false;            // only the side of `names`
-    std::vector<std::string> names;    // the user's names when it started
+    UserNames names;                   // the user's names when it started
     int threads      = 1;              // the processes asked for, one thread each
     bool paused      = false;          // by the user: kept so after a restart
     bool confirm_all = false;

@@ -394,18 +394,29 @@ void Storage::setPagesOffered(const std::vector<std::string>& pages) const {
     save(root_ / "settings.json", settings);
 }
 
-std::vector<std::string> Storage::playerNames() const {
+namespace {
+std::vector<std::string> namesIn(const nlohmann::json& settings, const char* key) {
     std::vector<std::string> out;
-    const auto s = settings();
-    if (const auto it = s.find("player_names"); it != s.end() && it->is_array())
+    if (const auto it = settings.find(key); it != settings.end() && it->is_array())
         for (const auto& p : *it)
             if (p.is_string() && !p.get<std::string>().empty()) out.push_back(p.get<std::string>());
     return out;
 }
+}  // namespace
+
+std::vector<std::string> Storage::playerNames() const { return namesIn(settings(), "player_names"); }
 
 void Storage::setPlayerNames(const std::vector<std::string>& names) const {
     auto settings            = this->settings();
     settings["player_names"] = names;
+    save(root_ / "settings.json", settings);
+}
+
+std::vector<std::string> Storage::chesscomNames() const { return namesIn(settings(), "chesscom_names"); }
+
+void Storage::setChesscomNames(const std::vector<std::string>& names) const {
+    auto settings              = this->settings();
+    settings["chesscom_names"] = names;
     save(root_ / "settings.json", settings);
 }
 

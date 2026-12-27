@@ -46,9 +46,8 @@ const study::PlanNamer& reportPlans() {
     return namer;
 }
 
-void makeReport(const std::string& fen, const std::vector<ReportBase>& bases,
-                const std::vector<std::string>& user_names, int threads, study::ReportProgress& progress,
-                const std::atomic<bool>& cancel, ReportShared& shared) {
+void makeReport(const std::string& fen, const std::vector<ReportBase>& bases, const UserNames& user_names, int threads,
+                study::ReportProgress& progress, const std::atomic<bool>& cancel, ReportShared& shared) {
     study::enterBackground();  // the lowest priority: a tournament beside it loses no time
     study::ScanBoard position;
     if (!position.setFen(fen, false)) {

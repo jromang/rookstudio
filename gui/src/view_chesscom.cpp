@@ -1,6 +1,7 @@
 // A chess.com player's games (#74, mockup M10; #239, mockup M37), among the Databases page's sources: the player looked
 // up, the games wanted (speeds, variants), their months asked for one at a time and each imported as it comes; the
-// report, with the games left out; a followed player's new games in one click, only what changed asked for again.
+// report, with the games left out; the player said to be the user (#235), as in Settings › Your names; a followed
+// player's new games in one click, only what changed asked for again.
 
 #include <algorithm>
 #include <chrono>
@@ -22,6 +23,7 @@
 #include "app.hpp"
 #include "chesscom.hpp"
 #include "i18n.hpp"
+#include "training_page.hpp"
 #include "ui.hpp"
 
 namespace fcg {
@@ -347,6 +349,10 @@ void App::drawChesscomSheet() {
                                    static_cast<int>(listed.size()), chesscom_player_, listed.size(), listed.front(),
                                    listed.back())
                                    .c_str());
+        // The user's own account: the same setting as Settings › Your names (#235).
+        bool mine = chesscomMine(chesscom_player_);
+        if (ImGui::Checkbox(TR("It is me: these games count as mine (reviews, exercises, repertoire)"), &mine))
+            setChesscomMine(chesscom_player_, mine);
         // The games wanted.
         ImGui::AlignTextToFramePadding();
         ImGui::TextDisabled("%s", TR("Time controls"));
@@ -505,6 +511,11 @@ void App::drawChesscomReport() {
         }
     }
     if (!left.empty()) ImGui::TextDisabled("%s", left.c_str());
+    if (twic_done_ && !d.failed() && d.added > 0 && chesscomMine(ask.player)) {
+        ImGui::TextUnformatted(TR("These are your games: once reviewed, their mistakes become exercises."));
+        ui::sameLineOrWrap(TR("My mistakes as exercises ›"));
+        if (ImGui::SmallButton(TR("My mistakes as exercises ›"))) training_->showTrainingPage(TrainingPart::Mistakes);
+    }
     ImGui::PopTextWrapPos();
 }
 

@@ -156,7 +156,7 @@ class FakeApp final : public MistakesContext {
     }
     std::chrono::milliseconds pausedFor(const std::string&) const override { return std::chrono::milliseconds(0); }
     void repair(const Fix& fix) override { repairs.push_back(fix); }
-    std::vector<std::string> userNames() const override { return names; }
+    UserNames userNames() const override { return names; }
     void drawPlayerNames(const char* id) override { names_drawn.emplace_back(id); }
     void showNamesSettings() override { ++names_settings; }
 
@@ -209,7 +209,7 @@ class FakeApp final : public MistakesContext {
     int review_stopped = 0, names_settings = 0;
     bool training_shown = false, enter_puzzles = true, live_game = false;
     std::vector<ReviewKind> reviewed_only;
-    std::vector<std::string> names{"Tester"};
+    UserNames names{"Tester"};
     std::vector<std::string> names_drawn;
     std::vector<EngineEntry> engines;
     std::vector<ReplayGame> reviewed;

@@ -262,7 +262,7 @@ TEST_CASE("exercise hunt: the games as ranges, the state kept and read back, the
     CHECK(s.done() == 3);
     s.wins          = false;
     s.mine_only     = true;
-    s.names         = {"Tester, Sam"};
+    s.names         = {"Tester, Sam", {"sam_t", true}};
     s.threads       = 8;
     s.paused        = true;
     s.counts        = {100, 4221, 224, 105, 75, 75, 43, 32, 27, 0, 0, 350.5};

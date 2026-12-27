@@ -34,6 +34,11 @@ TEST_CASE("rail: folded kept in settings.json, unfolded when the profile does no
     CHECK(Storage(root).playerNames() == std::vector<std::string>{"Jones"});
     Storage(root).setRailFolded(false);
     CHECK_FALSE(Storage(root).railFolded());
+    // The names of the user's chess.com accounts, apart from those typed (#235).
+    CHECK(Storage(root).chesscomNames().empty());
+    Storage(root).setChesscomNames({"jones-1"});
+    CHECK(Storage(root).chesscomNames() == std::vector<std::string>{"jones-1"});
+    CHECK(Storage(root).playerNames() == std::vector<std::string>{"Jones"});
 
     // A new profile, and a value of another type: unfolded.
     fs::remove(root / "settings.json");

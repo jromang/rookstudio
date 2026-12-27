@@ -547,7 +547,7 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
     kept.remarks.seed = std::random_device{}();
     applyStrength(engine, kept.strength);
     const auto names = userNames();
-    const auto me    = names.empty() ? humanName() : names.front();
+    const auto me    = names.empty() ? humanName() : names.front().name;
     std::string openings_text;
     auto setup = engineGameSetup(kept, engine, me, &openings_text, &kept.openings_tag);
     EngineEntry you;
@@ -612,7 +612,7 @@ void App::resumeEngineGame() {
     }
     const auto names = userNames();
     std::string me   = g.kept.white ? game->header("White") : game->header("Black");
-    if (me.empty()) me = names.empty() ? humanName() : names.front();
+    if (me.empty()) me = names.empty() ? humanName() : names.front().name;
     auto setup                 = engineGameSetup(g.kept, engine, me);
     setup.resume               = *game;
     setup.resume_clock_ms      = g.kept.clock_ms;

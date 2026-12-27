@@ -2054,11 +2054,16 @@ class App {
     [[nodiscard]] const char* sessionGuideTopic() const;
     [[nodiscard]] bool trainingHidesAids() const;
 
-    // The user's names (Settings › Your names, and the linked Lichess account's, #81; view_names.cpp): a game where
-    // one of them plays is the user's (the mistakes' exercises, a player's dossier, an opening report, the Play page).
+    // The user's names (Settings › Your names, their Lichess and chess.com accounts', #81, #235; view_names.cpp): a
+    // game where one of them plays is the user's (the mistakes' exercises, a player's dossier, an opening report, the
+    // Play page).
     std::vector<std::string> player_names_;  // settings.json "player_names"
     std::array<char, 96> player_name_input_{};
-    [[nodiscard]] std::vector<std::string> userNames() const;  // the user's, with the linked Lichess account's
+    std::vector<std::string> chesscom_names_;  // settings.json "chesscom_names": their accounts there
+    std::array<char, 64> chesscom_mine_input_{};
+    [[nodiscard]] UserNames userNames() const;  // the user's, with their accounts'
+    [[nodiscard]] bool chesscomMine(const std::string& player) const;
+    void setChesscomMine(const std::string& player, bool mine);  // "It is me", in the sheet and in Settings
     void setPlayerNames(std::vector<std::string> names);
     void drawPlayerNames(const char* id);  // the names as chips, a field that adds one (Settings, the Training page)
 

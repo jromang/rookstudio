@@ -630,7 +630,7 @@ class App::ModulesContext final : public AppContext {
     }
 
     // The user's names.
-    std::vector<std::string> userNames() const override { return app_.userNames(); }
+    UserNames userNames() const override { return app_.userNames(); }
     void drawPlayerNames(const char* id) override { app_.drawPlayerNames(id); }
     void showNamesSettings() override { app_.page_ = Page::Settings; }
 

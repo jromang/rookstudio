@@ -154,6 +154,7 @@ App::App(SDL_Window* window, Storage storage, CpuTopology topology, AppOptions o
     loadLichess();
     offline_evals_ = std::make_unique<OfflineEvals>(jobs_, storage_.root() / "lichess-evals");  // #58
     player_names_  = storage_.playerNames();                                                    // #81
+    chesscom_names_ = storage_.chesscomNames();                                                  // #235
     // The Syzygy tables of 3 to 5 pieces, downloaded on the user's click from Lichess's mirror (a test's server when
     // one stands in for Lichess) into the profile (#82).
     syzygy_download_ = std::make_unique<SyzygyDownload>(jobs_, storage_.root() / "syzygy",

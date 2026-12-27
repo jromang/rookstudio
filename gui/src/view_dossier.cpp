@@ -925,7 +925,7 @@ void App::drawDossierOverview() {
     const auto& dossier = *r.dossier;
     const auto& names   = dossierOpenings();
     // The six cards.
-    const auto cards = dossierCards(r, !player_names_.empty());
+    const auto cards = dossierCards(r, !userNames().empty());
     if (ImGui::BeginTable("##dossier_cards", 3, ImGuiTableFlags_SizingStretchSame)) {
         for (int i = 0; i < 6; ++i) {
             ImGui::TableNextColumn();

@@ -23,6 +23,8 @@
 #include <study/repertoire.hpp>
 #include <study/store.hpp>
 
+#include "user_names.hpp"
+
 namespace fcg {
 
 // The assistant's pawn formations (commentary/formation.hpp) as the dossier's structures: a structure's kind is its
@@ -67,7 +69,7 @@ struct DossierAsk {
     std::vector<DossierBase> bases;     // the user's databases
     std::optional<DossierBase> online;  // the Lichess account's database, when the source is ticked
     std::vector<std::pair<std::string, study::Repertoire>> repertoires;  // the user's, by name
-    std::vector<std::string> user_names;                                 // Settings › Your names, the linked account
+    UserNames user_names;                                                // Settings › Your names, the accounts'
     std::filesystem::path analyses;                                      // the reviews
     std::shared_ptr<const study::FideList> fide_list;                    // none when not taken
     // A choice kept, written in the tables of names before the dossier is made: the namesake chosen, their Lichess

@@ -104,7 +104,7 @@ struct ScopedEnv {
 TEST_CASE("mistakes: the user's names, told by whole words, case and accents left out") {
     CHECK(nameWords("Tester, Sam-Éric") == std::vector<std::string>{"tester", "sam", "eric"});
     CHECK(nameWords("  ").empty());
-    const std::vector<std::string> names = {"Tester", "Sam Tester", "MyAccount"};
+    const UserNames names = {"Tester", "Sam Tester", "MyAccount"};
     CHECK(isUserName("Tester, Sam", names));
     CHECK(isUserName("TESTER, S.", names));
     CHECK(isUserName("myaccount", names));
@@ -117,6 +117,16 @@ TEST_CASE("mistakes: the user's names, told by whole words, case and accents lef
     CHECK(userSide("Tester, Sam", "Partner, Alex", names) == chess::Color::WHITE);
     CHECK_FALSE(userSide("Tester, Sam", "MyAccount", names));  // both: no side
     CHECK_FALSE(userSide("Partner, Alex", "Other, Kim", names));
+    // An account's name counts whole (#235): not a word of another player's.
+    const UserNames accounts = {{"sam", true}, {"some_player-1", true}, {"--", true}};
+    CHECK(isUserName("Sam", accounts));
+    CHECK(isUserName("Some_Player-1", accounts));
+    CHECK(isUserName("--", accounts));
+    CHECK_FALSE(isUserName("Tester, Sam", accounts));
+    CHECK_FALSE(isUserName("some player 1", accounts));
+    CHECK_FALSE(isUserName("", accounts));
+    CHECK(namesSaid(accounts) == "sam, some_player-1, --");
+    CHECK(namesKey({"sam"}) != namesKey({{"sam", true}}));
 }
 
 TEST_CASE("mistakes: a ? or ?? of the user's, with a clear best move, becomes an exercise") {
@@ -359,7 +369,7 @@ TEST_CASE("mistakes: the user's games looked for in their databases, the reviewe
         REQUIRE(saveReview(analyses, *first, forkReview()));
 
         const std::vector<MistakeSource> sources = {{"Games", dir / "Games.fcgdb", snapshot}};
-        const std::vector<std::string> names     = {"Tester"};
+        const UserNames names                    = {"Tester"};
         auto scan                                = scanMistakes(sources, names, analyses, {}, 20, commentary::Lang::En);
         CHECK_FALSE(scan.cancelled);
         CHECK(scan.games == 3);  // the third is not theirs

@@ -206,7 +206,7 @@ void MistakesPage::saveMistakeRecord() {
 
 std::string MistakesPage::mistakeScanKey() {
     std::string key = lang() == commentary::Lang::Fr ? "fr" : "en";
-    for (const auto& n : app_.userNames()) key += "|" + n;
+    key += "|" + namesKey(app_.userNames());
     key += "#";
     auto& s = app_.shelf();
     for (std::size_t i = 0; i < s.entries().size(); ++i) {
@@ -645,7 +645,8 @@ void MistakesPage::drawPart() {
     const auto names = app_.userNames();
     {
         std::string who;
-        for (std::size_t i = 0; i < names.size() && i < 4; ++i) who += (who.empty() ? "“" : ", “") + names[i] + "”";
+        for (std::size_t i = 0; i < names.size() && i < 4; ++i)
+            who += (who.empty() ? "“" : ", “") + names[i].name + "”";
         wrapped(
             names.empty()
                 ? std::string(TR("The moves of your reviewed games marked ? and ?? on your side, where a better move "

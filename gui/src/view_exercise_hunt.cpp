@@ -477,7 +477,7 @@ void App::drawHuntStart(std::size_t index) {
         }
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", names.empty() ? TR("Both sides: your names are not set (Settings › Your names).")
-                                                  : trf("Your names: {}", fmt::join(names, ", ")).c_str());
+                                                  : trf("Your names: {}", namesSaid(names)).c_str());
         label(TR("Engine"));
         if (engine) {
             ImGui::AlignTextToFramePadding();
@@ -511,8 +511,8 @@ void App::drawHuntStart(std::size_t index) {
         label(TR("What it takes"));
         uint64_t searched = games;
         if (hunt_mine_) {
-            const auto key = fmt::format("{}|{}|{}|{}", entry.folder.string(), games, snapshot->generation(),
-                                         fmt::join(names, "\n"));
+            const auto key =
+                fmt::format("{}|{}|{}|{}", entry.folder.string(), games, snapshot->generation(), namesKey(names));
             if (key != hunt_mine_key_) {
                 hunt_mine_key_   = key;
                 hunt_mine_games_ = 0;

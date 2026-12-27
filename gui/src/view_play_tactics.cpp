@@ -278,7 +278,7 @@ void App::tacticsDemoEnd(const std::string& file) {
         kept.openings_text          = TR("its own");
         kept.tactics                = j.value("tactics", std::vector<TacticLeft>{});
         const auto names            = userNames();
-        const auto me               = names.empty() ? humanName() : names.front();
+        const auto me               = names.empty() ? humanName() : names.front().name;
         ReplayGame game;
         game.start_fen = kept.start_fen;
         game.headers   = {{"Event", "RookStudio game against an engine"},

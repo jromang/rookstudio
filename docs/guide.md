@@ -3678,11 +3678,19 @@ added, and *Go on* goes on from where it stopped, with the same filters; the gam
 ### A chess.com player
 
 *From a source… › chess.com* adds a player's games from chess.com's public API, without an account: type their name
-and *Look up* asks for the months they played; *Download and add* asks for each month's games, one month at a time,
-and imports them into the database chosen (*A new database, “chess.com · name”* at first), with the same report. With
-*Follow* ticked, the player shows under the list of databases, in *Followed sources*: *Look for new games* asks again
-for the months not added yet and for the newest one (its games may have grown); a game already there is not added
-twice. What leaves the machine: the player's name and the requests for their months, to api.chess.com.
+and *Look up* asks for the months they played. Tick *It is me* when the player is you: their games then count as yours
+(see [Your names](#your-names)). Choose the time controls wanted, bullet, blitz, rapid and daily (days a move), and
+whether the variants RookStudio reads come too. *Download and add* asks for each month's games, one month at a time, and
+adds them to the database chosen (*A new database, “chess.com · name”* at first) as they come: *Cancel*, or a network
+cut, keeps those there already. The report counts the games added and those left out; the bughouse games always are,
+because chess.com does not give their moves. The accuracy chess.com computed for a game, when it has one, is kept in its
+tags *WhiteAccuracy* and *BlackAccuracy*; RookStudio's own is computed otherwise.
+
+With *Follow* ticked, the player shows under the list of databases, in *Followed sources*: one click on *Look for new
+games* (or Ctrl+K, *New chess.com games of …*) adds the games played since. The months not added yet are asked for, and
+the newest one, which chess.com does not send again when nothing changed. A game already there is not added twice. When
+you tick a time control again later, *Download and add* asks for every month again. What leaves the machine: the
+player's name and the requests for their months, to api.chess.com, only when you click.
 
 ### Lumbra's Gigabase
 
@@ -4729,9 +4737,13 @@ kinds of your mistakes of the last month come first among them, said under the c
 
 *Settings › Your names* (or the *My mistakes* part, before any name) lists the names you play under, as your databases
 write them: a game where one of them plays is yours. A name matches by its whole words, letter case and accents left
-out: *Tester* is *Tester, Sam* and *TESTER, S.*, *Sam Tester* is *Tester, Sam*, but *Test* is no one. The name of your
-linked Lichess account counts by itself. Click a name to take it away: the exercises of its games go, but their cards
-are kept, and come back with them if you add the name again.
+out: *Tester* is *Tester, Sam* and *TESTER, S.*, *Sam Tester* is *Tester, Sam*, but *Test* is no one. Click a name to take it away:
+the exercises of its games go, but their cards are kept, and come back with them if you add the name again.
+
+Your accounts' names count too, whole: *erik* is the player *Erik*, not *Erikson, Erik*. That of your linked Lichess
+account counts by itself. Your name on chess.com is typed in the second field, or said by *It is me* on the sheet of [a
+chess.com player](#a-chesscom-player); you may have several. Beside it, *Import its games…* opens that sheet, and *Its
+games ›* their database once they are there. Typing the name asks nothing of chess.com.
 
 ### Guessing the moves
 

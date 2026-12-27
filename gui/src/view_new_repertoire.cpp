@@ -495,8 +495,7 @@ void App::pollNewRepertoire() {
         n.own_counted_of = n.own_counting;
     }
     if (n.way == 1 && !names.empty()) {
-        std::string of;
-        for (const auto& name : names) of += name + "\n";
+        auto of = namesKey(names);
         std::vector<std::pair<std::size_t, std::shared_ptr<const study::Snapshot>>> snapshots;
         for (std::size_t i = 0; i < shelf_.entries().size(); ++i) {
             const auto db = shelf_.open(i);
@@ -524,7 +523,7 @@ void App::pollNewRepertoire() {
     if (n.way == 1 && !names.empty() && n.own_counted_of == n.own_counting) {
         std::vector<std::shared_ptr<const study::Snapshot>> chosen;
         std::string of = fmt::format("{}|{}|{}|", n.own_side, n.own_last_move, n.own_least);
-        for (const auto& name : names) of += name + "\n";
+        of += namesKey(names);
         for (const auto& [index, counted] : n.own_counts) {
             if (index >= shelf_.entries().size() || n.own_left.count(shelf_.entries()[index].folder)) continue;
             const auto db = shelf_.open(index);
@@ -830,9 +829,8 @@ void App::drawNewOwn(bool wide) {
     } else if (n.own_counted_of != n.own_counting || rep_own_count_job_.running()) {
         ImGui::TextDisabled("%s", TR("Looking for your games…"));
     } else if (n.own_counts.empty()) {
-        std::string all;
-        for (const auto& name : names) all += (all.empty() ? "" : ", ") + name;
-        ImGui::TextColored(colour(ui::WARN), "%s", trf("None of your databases holds a game of {}.", all).c_str());
+        ImGui::TextColored(colour(ui::WARN), "%s",
+                           trf("None of your databases holds a game of {}.", namesSaid(names)).c_str());
         if (ImGui::SmallButton(TR("Settings › Your names"))) page_ = Page::Settings;
     } else {
         bool first = true;

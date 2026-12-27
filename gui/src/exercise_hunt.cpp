@@ -356,6 +356,13 @@ nlohmann::json huntStateJson(const HuntState& s) {
                              {"confirmed_decisive", c.confirmed_decisive},
                              {"confirmed_filtered", c.confirmed_filtered},
                              {"seconds", c.seconds}};
+    nlohmann::json names  = nlohmann::json::array();  // a name typed as a string, an account's as {"account": name}
+    for (const auto& name : s.names) {
+        if (name.account)
+            names.push_back({{"account", name.name}});
+        else
+            names.push_back(name.name);
+    }
     return {{"collection", s.collection},
             {"database", s.database},
             {"folder", s.folder},
@@ -366,7 +373,7 @@ nlohmann::json huntStateJson(const HuntState& s) {
             {"wins", s.wins},
             {"saves", s.saves},
             {"mine_only", s.mine_only},
-            {"names", s.names},
+            {"names", names},
             {"threads", s.threads},
             {"paused", s.paused},
             {"confirm_all", s.confirm_all},
@@ -403,7 +410,10 @@ std::optional<HuntState> huntStateOf(const nlohmann::json& j) {
         s.mine_only = j.value("mine_only", false);
         if (const auto it = j.find("names"); it != j.end() && it->is_array())
             for (const auto& n : *it)
-                if (n.is_string()) s.names.push_back(n.get<std::string>());
+                if (n.is_string())
+                    s.names.emplace_back(n.get<std::string>());
+                else if (n.is_object() && n.contains("account") && n["account"].is_string())
+                    s.names.emplace_back(n["account"].get<std::string>(), true);
         s.threads     = std::max(1, j.value("threads", 1));
         s.paused      = j.value("paused", false);
         s.confirm_all = j.value("confirm_all", false);

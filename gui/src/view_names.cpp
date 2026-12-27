@@ -1,7 +1,7 @@
 // The user's names (#81, Settings › Your names): the names they play under, as their databases write them, and the
-// linked Lichess account's, which counts by itself. A game where one of them plays is the user's: the exercises of
-// their mistakes (mistakes_page.hpp), a player's dossier, an opening report, the Play page. Drawn on the Settings page
-// and on the Training page's part "My mistakes" until the first is given.
+// accounts', the linked Lichess one and those they have on chess.com (#235), which count whole. A game where one of
+// them plays is the user's: the exercises of their mistakes (mistakes_page.hpp), a player's dossier, an opening report,
+// the Play page. Drawn on the Settings page and on the Training page's part "My mistakes" until the first is given.
 
 #include <algorithm>
 #include <optional>
@@ -13,6 +13,7 @@
 #include <imgui.h>
 
 #include "app.hpp"
+#include "chesscom.hpp"
 #include "i18n.hpp"
 #include "lichess_account.hpp"
 #include "mistakes.hpp"
@@ -40,11 +41,28 @@ void tip(const std::string& text) {
 
 }  // namespace
 
-std::vector<std::string> App::userNames() const {
-    auto out = player_names_;
-    if (lichess_account_ && !lichess_account_->username.empty() && !isUserName(lichess_account_->username, out))
-        out.push_back(lichess_account_->username);
+UserNames App::userNames() const {
+    UserNames out(player_names_.begin(), player_names_.end());
+    const auto account = [&out](const std::string& name) {
+        if (!name.empty() && !isUserName(name, out)) out.emplace_back(name, true);
+    };
+    if (lichess_account_) account(lichess_account_->username);
+    for (const auto& name : chesscom_names_) account(name);
     return out;
+}
+
+bool App::chesscomMine(const std::string& player) const {
+    return std::find(chesscom_names_.begin(), chesscom_names_.end(), player) != chesscom_names_.end();
+}
+
+void App::setChesscomMine(const std::string& player, bool mine) {
+    if (player.empty() || chesscomMine(player) == mine) return;
+    if (mine)
+        chesscom_names_.push_back(player);
+    else
+        std::erase(chesscom_names_, player);
+    if (!options_.scripted) storage_.setChesscomNames(chesscom_names_);
+    mistakes_->lookAgain();
 }
 
 void App::setPlayerNames(std::vector<std::string> names) {
@@ -71,6 +89,34 @@ void App::drawPlayerNames(const char* id) {
         ImGui::EndDisabled();
         tip(TR("The linked Lichess account's name counts by itself."));
     }
+    // Their chess.com accounts, each with its games: there already, or to be brought (#235).
+    std::string gone, games;
+    for (const auto& name : chesscom_names_) {
+        ImGui::PushID(name.c_str());
+        const auto label = trf("{} (chess.com)", name) + "  ×";
+        if (!player_names_.empty() || (lichess_account_ && !lichess_account_->username.empty()) ||
+            name != chesscom_names_.front())
+            ui::sameLineOrWrap(label.c_str());
+        if (chip(label.c_str(), true, "chesscom_name")) gone = name;
+        tip(TR("Your chess.com account. Click to take it away: its games stay in their database."));
+        const auto* followed = chesscomFollowed(name);
+        const int database   = followed ? databaseAt(followed->database) : -1;
+        const char* action   = database >= 0 ? TR("Its games ›") : TR("Import its games…");
+        ui::sameLineOrWrap(action);
+        if (ImGui::Button(action)) {
+            if (database >= 0) {
+                page_        = Page::Databases;
+                db_selected_ = database;
+                db_list_     = true;
+            } else {
+                games = name;
+            }
+        }
+        if (database < 0) tip(TR("Asks chess.com for the months you played, then shows what to import."));
+        ImGui::PopID();
+    }
+    if (!gone.empty()) setChesscomMine(gone, false);
+    if (!games.empty()) openChesscomSheet(games);
     if (remove) {
         auto names = player_names_;
         names.erase(names.begin() + static_cast<std::ptrdiff_t>(*remove));
@@ -88,6 +134,20 @@ void App::drawPlayerNames(const char* id) {
         setPlayerNames(std::move(names));
         player_name_input_.fill(0);
     }
+    ImGui::SetNextItemWidth(px(260));
+    const bool account =
+        ImGui::InputTextWithHint("##chesscom_mine", TR("Your name on chess.com"), chesscom_mine_input_.data(),
+                                 chesscom_mine_input_.size(), ImGuiInputTextFlags_EnterReturnsTrue);
+    ImGui::SameLine();
+    const auto key         = chesscom::playerKey(chesscom_mine_input_.data());
+    const bool add_account = ImGui::Button(TR("Add##chesscom_mine"));
+    if ((account || add_account) && !key.empty()) {
+        setChesscomMine(key, true);
+        chesscom_mine_input_.fill(0);
+    }
+    ImGui::SameLine();
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextDisabled("%s", TR("nothing is asked of chess.com yet"));
     ImGui::PopID();
 }
 

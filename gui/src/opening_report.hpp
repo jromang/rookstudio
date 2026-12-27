@@ -25,6 +25,7 @@
 
 #include "lichess_api.hpp"
 #include "model.hpp"
+#include "user_names.hpp"
 
 namespace fcg {
 
@@ -50,9 +51,8 @@ struct ReportShared {
 
 // The report of a position (its FEN) from the bases, in the background at the lowest priority: each section published
 // in `shared`; the games of the user's (Settings › Your names) told by `user_names`.
-void makeReport(const std::string& fen, const std::vector<ReportBase>& bases,
-                const std::vector<std::string>& user_names, int threads, study::ReportProgress& progress,
-                const std::atomic<bool>& cancel, ReportShared& shared);
+void makeReport(const std::string& fen, const std::vector<ReportBase>& bases, const UserNames& user_names, int threads,
+                study::ReportProgress& progress, const std::atomic<bool>& cancel, ReportShared& shared);
 
 // A move's figures from a source of Lichess's explorer, added to those of the databases when the source is ticked.
 struct ReportLichessMove {

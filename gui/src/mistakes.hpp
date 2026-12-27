@@ -2,7 +2,7 @@
 
 // Your mistakes as exercises, and guessing the moves of a game (#81, mockup M12, board 2; docs/design/mistakes.md).
 //
-// Your games are those you played under one of your names (Settings › Your names, and the linked Lichess account's).
+// Your games are those you played under one of your names (user_names.hpp: Settings › Your names, their accounts').
 // The moves their reviews marked ? and ?? on your side, where the review's best move is clear, become positions to find
 // better in: one card a position, scheduled by FSRS as the repertoires' training schedules its positions, in the day's
 // review (review_queue.hpp) as a kind of its own. An answer is right when it is the review's best move, or a move the
@@ -39,21 +39,9 @@
 #include "game_analysis.hpp"
 #include "hint_ladder.hpp"
 #include "pgn_store.hpp"
+#include "user_names.hpp"
 
 namespace fcg {
-
-// ---------------------------------------------------------------------------
-// Your names
-
-// A name's words as they are compared: letters in lower case without their accents, split at anything but a letter or a
-// figure ("Tester, Sam-Éric": tester, sam, eric).
-[[nodiscard]] std::vector<std::string> nameWords(std::string_view name);
-// Whether a game's player is the user: every word of one of their names is a word of the player's ("Tester" is
-// "Tester, S."; "Sam Tester" is "Tester, Sam-Eric"; "Test" is no one).
-[[nodiscard]] bool isUserName(std::string_view player, const std::vector<std::string>& names);
-// The side the user played, from the game's players: none when neither, or both, are theirs.
-[[nodiscard]] std::optional<chess::Color> userSide(std::string_view white, std::string_view black,
-                                                   const std::vector<std::string>& names);
 
 // ---------------------------------------------------------------------------
 // The exercises
@@ -222,7 +210,7 @@ struct MistakeScan {
 // exercises found again when its review changed since `before`, else taken from it. The latest `recent` games tell
 // which wait for a review. `reading`, when given, is set to the source being read: the database a store's error it
 // throws comes from (#146).
-[[nodiscard]] MistakeScan scanMistakes(const std::vector<MistakeSource>& sources, const std::vector<std::string>& names,
+[[nodiscard]] MistakeScan scanMistakes(const std::vector<MistakeSource>& sources, const UserNames& names,
                                        const std::filesystem::path& analyses, const MistakeRecord& before,
                                        std::size_t recent, commentary::Lang lang,
                                        const std::atomic<bool>* cancel = nullptr, std::size_t* reading = nullptr);

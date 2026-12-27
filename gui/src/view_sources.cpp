@@ -535,6 +535,10 @@ void App::drawFollowedSources() {
     for (const auto& f : chesscom_followed_) {
         ImGui::PushID(f.name.c_str());
         ImGui::TextUnformatted(fmt::format("chess.com · {}", f.name).c_str());
+        if (chesscomMine(f.name)) {
+            ImGui::SameLine();
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s", TR("you"));
+        }
         ImGui::TextDisabled("%s", (f.looked > 0       ? trf("up to date: {}", ui::dayText(f.looked))
                                    : f.months.empty() ? std::string(TR("no month added yet"))
                                                       : trf("added up to {}", *f.months.rbegin()))

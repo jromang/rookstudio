@@ -101,8 +101,8 @@ void App::openToRepertoire(std::optional<std::size_t> upto) {
     auto& r = repertoires();
     std::optional<chess::Color> side;
     for (const auto& name : userNames()) {
-        if (lower(name) == lower(white)) side = chess::Color::WHITE;
-        if (lower(name) == lower(black)) side = chess::Color::BLACK;
+        if (lower(name.name) == lower(white)) side = chess::Color::WHITE;
+        if (lower(name.name) == lower(black)) side = chess::Color::BLACK;
     }
     t.repertoire = r.active();
     if (side && (t.repertoire < 0 || r.entries()[static_cast<std::size_t>(t.repertoire)].side != *side)) {

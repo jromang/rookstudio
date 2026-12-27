@@ -48,6 +48,7 @@
 #include "board_session.hpp"
 #include "game_queue.hpp"
 #include "syzygy_download.hpp"
+#include "user_names.hpp"
 
 namespace fcg {
 
@@ -559,14 +560,14 @@ class Worksheets {
     virtual void openWorksheet(const std::string&) {}
 };
 
-// The user's names (Settings › Your names, #81): a game where one of them plays is the user's; the linked Lichess
-// account's name counts by itself.
+// The user's names (Settings › Your names, #81): a game where one of them plays is the user's; those of the
+// linked Lichess account and of their chess.com accounts count too.
 class Names {
    public:
     virtual ~Names() = default;
 
-    // The user's names, with the linked Lichess account's.
-    [[nodiscard]] virtual std::vector<std::string> userNames() const = 0;
+    // The user's names, with their accounts' (user_names.hpp).
+    [[nodiscard]] virtual UserNames userNames() const = 0;
     // The names as Settings shows them: a chip each (a click takes it away), the Lichess account's, a field that adds
     // one; `id` tells this place's apart from the others.
     virtual void drawPlayerNames(const char* id) = 0;

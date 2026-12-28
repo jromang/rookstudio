@@ -43,12 +43,23 @@ Men menOf(const chess::Board& board) {
     return m;
 }
 
+Men menOf(const study::VariantBoard& board) {
+    Men m;
+    m.white       = board.sideToMove() == study::WHITE_SIDE;
+    std::size_t i = 0;
+    for (int kind = study::PAWN; kind <= study::KING; ++kind)
+        for (const int side : {study::WHITE_SIDE, study::BLACK_SIDE}) m.bb[i++] = board.pieces(side, kind);
+    return m;
+}
+
 std::optional<Men> menOf(std::string_view fen) {
     Men m;
     int rank = 7, file = 0;
     std::size_t at = 0;
     for (; at < fen.size() && fen[at] != ' ' && fen[at] != '['; ++at) {
         const char c = fen[at];
+        if (c == '~') continue;                         // crazyhouse: a promoted piece
+        if (c == '/' && rank == 0 && file == 8) break;  // and its reserve as a ninth rank
         if (c == '/') {
             if (file != 8 || rank == 0) return std::nullopt;
             --rank;
@@ -167,6 +178,8 @@ std::optional<Challenge> readChallenge(const nlohmann::json& j, const nlohmann::
     c.decline_key    = textOf(j, "declineReasonKey");
     return c;
 }
+
+study::Variant PlayingGame::rules() const { return study::variantOfTag(variant).value_or(study::Variant::Standard); }
 
 bool PlayingGame::atStart() const {
     // The men and the side to move; castling and the counters may be written otherwise.

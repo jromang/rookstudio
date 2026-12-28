@@ -73,6 +73,8 @@ std::string pgnOf(std::string_view text, study::Variant variant, const nlohmann:
 }
 }  // namespace
 
+std::string gamePgn(std::string_view text, study::Variant variant) { return pgnOf(text, variant, {}); }
+
 void setServer(std::string base) { server() = std::move(base); }
 
 std::string playerKey(std::string_view name) {

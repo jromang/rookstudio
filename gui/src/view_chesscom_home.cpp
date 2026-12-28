@@ -80,10 +80,11 @@ void App::pollChesscomStats() {
     }
     const auto now = std::chrono::steady_clock::now();
     if (chesscom_stats_of_ == player && !chesscom_stats_job_.valid() &&
-        dueAfter(chesscom_stats_asked_, STATS_EVERY, now) &&
-        (!chesscom_stats_ || chesscom_stats_failure_.failed() ||
+        (chesscom_stats_again_ || dueAfter(chesscom_stats_asked_, STATS_EVERY, now)) &&
+        (!chesscom_stats_ || chesscom_stats_again_ || chesscom_stats_failure_.failed() ||
          nowSeconds() - chesscom_stats_->read_at >= std::chrono::seconds(STATS_EVERY).count())) {
         chesscom_stats_asked_ = now;
+        chesscom_stats_again_ = false;
         chesscom_stats_job_   = std::async(std::launch::async, [player, stop = jobs_.cancelFlag()] {
             return chesscom::fetchStats(player, stop.get());
         });
@@ -144,13 +145,14 @@ void App::drawChesscomHomeCard() {
         ImGui::TextDisabled("· %s", shown.c_str());
     }
     if (chesscom_shown_.empty()) {
-        if (ImGui::Button(TR("Show my ratings"))) {
+        if (ImGui::Button(TR("Show my ratings and my games"))) {
             chesscom_shown_ = shown;
             if (!options_.scripted) storage_.setChesscomRatings(shown);
         }
         const ui::TextWrap wrap;
-        ImGui::TextDisabled("%s", trf("Asks chess.com for the public ratings of {}, without an account; then each time "
-                                      "the Home page opens, ten minutes apart at least.",
+        ImGui::TextDisabled("%s", trf("Asks chess.com for the public ratings of {} and for the games by correspondence "
+                                      "in progress on all your accounts, without signing in; then when the Home page "
+                                      "opens, and every ten minutes while a game is in progress.",
                                       shown)
                                       .c_str());
         ImGui::Dummy(ImVec2(0, px(4)));
@@ -173,6 +175,7 @@ void App::drawChesscomRatings(const std::string& player) {
         } else {
             ImGui::TextDisabled("%s", TR("Asking chess.com…"));
         }
+        drawChesscomDaily();
         ImGui::Dummy(ImVec2(0, px(4)));
         drawChesscomPrepInput();
         return;
@@ -190,6 +193,7 @@ void App::drawChesscomRatings(const std::string& player) {
     } else {
         ImGui::TextDisabled("%s", age < std::chrono::seconds(STATS_EVERY).count() ? TR("up to date") : read.c_str());
     }
+    drawChesscomDaily();  // the games in progress first: what waits for the user (#238)
     if (!stats.any()) {
         ImGui::TextDisabled("%s", TR("No rated game on chess.com yet."));
         drawChesscomPrepInput();
@@ -297,7 +301,11 @@ void App::drawChesscomFigures(const std::string& player) {
         drawChesscomReport();
         return;
     }
-    if (follow && databaseAt(follow->database) >= 0 && chesscom::newGames(*chesscom_stats_, *follow)) {
+    // A daily game that ended (#238) is new too, until it is added; two days at most, should chess.com not file it.
+    const auto ended = chesscom_ended_.find(player);
+    const bool daily = follow && follow->choice.speeds[3] && ended != chesscom_ended_.end() &&
+                       nowSeconds() - ended->second < 2 * 86400;
+    if (follow && databaseAt(follow->database) >= 0 && (daily || chesscom::newGames(*chesscom_stats_, *follow))) {
         const auto since = std::max(follow->seen, follow->looked);
         ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s",
                            since > 0 ? trf("new games · last look: {}", ui::dayText(since)).c_str() : TR("new games"));

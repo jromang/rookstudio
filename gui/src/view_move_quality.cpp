@@ -462,7 +462,7 @@ void App::drawQualityJob(QualityView& v) {
         if (!p.error.empty())
             state = trf("Stopped: {}", p.error);
         else if (p.held)
-            state = TR("Waiting while one of your games is played on Lichess.");
+            state = TR("Waiting while one of your games is being played.");
         else if (p.paused)
             state = TR("Paused.");
         else

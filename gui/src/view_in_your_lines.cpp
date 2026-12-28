@@ -432,8 +432,9 @@ void App::pollRepertoireGames() {
                 }
                 // Fair play: nothing about the position of a game of the user's in progress.
                 const auto men = lichess::menOf(board);
-                if (std::any_of(lichess_playing_.begin(), lichess_playing_.end(), [&](const auto& p) {
-                        const auto theirs = lichess::menOf(p.fen);
+                const auto played = gamesPlayed();
+                if (std::any_of(played.begin(), played.end(), [&](const auto* p) {
+                        const auto theirs = lichess::menOf(std::string_view(p->fen));
                         return theirs && *theirs == men;
                     }))
                     continue;

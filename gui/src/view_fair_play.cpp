@@ -1,11 +1,13 @@
-// Fair play (#48, mockup M8, board "Fairplay"): the user's games in progress on Lichess, wherever they play them. A
+// Fair play (#48, mockup M8, board "Fairplay"; #238, mockup M39): the user's games in progress on Lichess, and those
+// by correspondence on chess.com (view_chesscom_daily.cpp), wherever they play them. A
 // live game locks every aid on any position (Lichess forbids any help, a database's included), until it ends; a
 // correspondence game locks the engine, the cloud, the tables and the assistant on the whole of a line that passes
 // through its position, before it and after it, the tree of the user's databases staying open (Lichess allows a book
-// and a database there); one with no move yet, the start position alone, which every game passes through. The games are
-// looked at when the Home page shows, every half-minute while a live one lasts and every ten minutes while a game by
-// correspondence does; with the right to read challenges, heard as they start and end. The Home page lists them, "your
-// turn" first (board "Main").
+// and a database there, chess.com an opening explorer and books); one with no move yet, the start position alone, which
+// every game passes through. A variant's game locks that variant's boards alike. Lichess's games are looked at when the
+// Home page shows, every half-minute while a live one lasts and every ten minutes while a game by correspondence does;
+// with the right to read challenges, heard as they start and end. The Home page lists them, "your turn" first (board
+// "Main").
 
 #include <algorithm>
 #include <array>
@@ -24,7 +26,10 @@
 #include <tour/util.hpp>
 
 #include "app.hpp"
+#include "board_variant.hpp"
+#include "chesscom_daily.hpp"
 #include "console.hpp"
+#include "fair_play.hpp"
 #include "guide.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
@@ -43,13 +48,37 @@ using lichess::menOf;
 
 // A game still at the start position, when the board shows that position, which it locks alone: every game of
 // standard chess passes through it (the agreed exception to #48's rule, 2026-11-23).
-const lichess::PlayingGame* startGameOn(const std::vector<lichess::PlayingGame>& games, const chess::Board& shown,
-                                        bool live_too) {
+const lichess::PlayingGame* startGameOn(const std::vector<const lichess::PlayingGame*>& games,
+                                        const chess::Board& shown, bool live_too) {
     static const Men start = *menOf(std::string_view(chess::constants::STARTPOS));
     if (menOf(shown) != start) return nullptr;
-    for (const auto& g : games)
-        if ((live_too || !g.live()) && g.atStart()) return &g;
+    for (const auto* g : games)
+        if ((live_too || !g->live()) && g->atStart()) return g;
     return nullptr;
+}
+
+// A variant's game in progress, by correspondence (or live, `live_too`), whose position is on the line of `game`, a
+// game of that variant: the whole line; on the start position alone for one still there, as above.
+const lichess::PlayingGame* variantGameOn(const std::vector<const lichess::PlayingGame*>& games, const ReplayGame& line,
+                                          study::Variant variant, int shown, bool live_too) {
+    std::vector<std::pair<Men, const lichess::PlayingGame*>> wanted;
+    const auto start = menOf(study::VariantBoard(variant));
+    for (const auto* g : games) {
+        if (!live_too && g->live()) continue;
+        if (const auto men = menOf(std::string_view(g->fen))) wanted.emplace_back(*men, g);
+    }
+    if (wanted.empty()) return nullptr;
+    auto board                        = boardPosition(line, variant, 0);
+    const lichess::PlayingGame* found = nullptr;  // the furthest, as playingPly()
+    for (int ply = 0;; ++ply) {
+        const auto men = menOf(board);
+        for (const auto& [w, g] : wanted)
+            if (w == men && (w != start || ply == shown)) found = g;
+        if (ply >= static_cast<int>(line.moves.size())) return found;
+        const auto move = line.moves[static_cast<std::size_t>(ply)].move;
+        if (!board.isLegal(move)) return found;
+        board.play(move);
+    }
 }
 
 const char* speedName(std::string_view key) {
@@ -67,13 +96,7 @@ std::string timeText(const lichess::PlayingGame& g) {
     if (g.live())
         return s >= 3600 ? fmt::format("{}:{:02}:{:02}", s / 3600, s % 3600 / 60, s % 60)
                          : fmt::format("{}:{:02}", s / 60, s % 60);
-    if (s >= 86400) return trf("{} d {} h left", s / 86400, s % 86400 / 3600);
-    if (s >= 3600) return trf("{} h {} min left", s / 3600, s % 3600 / 60);
-    return trf("{} min left", s / 60);
-}
-
-std::string opponentText(const lichess::PlayingGame& g) {
-    return g.opponent_rating > 0 ? fmt::format("{} ({})", g.opponent, g.opponent_rating) : g.opponent;
+    return timeLeftText(s);
 }
 
 // A short label on a coloured ground, on the line of the text around it.
@@ -93,6 +116,25 @@ void chip(const char* text, ImU32 tone) {
 constexpr ui::Tint BANNER{.edge = 0.45f, .soft_edge = true, .padding = ImVec2(14, 12)};
 
 }  // namespace
+
+std::string timeLeftText(int64_t s) {
+    if (s >= 86400) return trf("{} d {} h left", s / 86400, s % 86400 / 3600);
+    if (s >= 3600) return trf("{} h {} min left", s / 3600, s % 3600 / 60);
+    return trf("{} min left", s / 60);
+}
+
+std::string opponentText(const lichess::PlayingGame& g) {
+    return g.opponent_rating > 0 ? fmt::format("{} ({})", g.opponent, g.opponent_rating) : g.opponent;
+}
+
+void turnChip(const lichess::PlayingGame& g) {
+    chip(g.live()    ? TR("Live game")
+         : g.my_turn ? TR("Your turn")
+                     : TR("Their turn"),
+         g.live()    ? ui::ACCENT
+         : g.my_turn ? ui::WARN
+                     : 0);
+}
 
 void App::pollLichessPlaying() {
     pollLichessFinished();
@@ -172,6 +214,27 @@ const lichess::PlayingGame* App::liveGameOn() const {
     return nullptr;
 }
 
+std::vector<const lichess::PlayingGame*> App::gamesPlayed(study::Variant variant) const {
+    const auto of = [&](const lichess::PlayingGame& g) {
+        const auto rules = g.rules();
+        return study::lichessVariant(variant) ? rules == variant : !study::lichessVariant(rules);
+    };
+    std::vector<const lichess::PlayingGame*> out;
+    for (const auto& g : lichess_playing_)
+        if (of(g)) out.push_back(&g);
+    for (const auto& account : chesscom_daily_)
+        for (const auto& g : account.games)
+            if (of(g)) out.push_back(&g);
+    return out;
+}
+
+const chesscom::DailyGame* App::chesscomGame(const lichess::PlayingGame* game) const {
+    for (const auto& account : chesscom_daily_)
+        for (const auto& g : account.games)
+            if (&g == game) return &g;
+    return nullptr;
+}
+
 int App::correspondencePly(const ReplayGame& line, bool chess960, int last, const lichess::PlayingGame** game) const {
     return playingPly(line, chess960, last, game, false);
 }
@@ -181,21 +244,23 @@ int App::playingPly(const ReplayGame& line, bool chess960, int last, const liche
     std::vector<std::pair<Men, const lichess::PlayingGame*>> wanted;
     // A game still at the start position is not looked for on the lines, which all pass through it: it locks that
     // position alone (startGameOn).
-    for (const auto& g : lichess_playing_)
-        if ((live_too || !g.live()) && !g.atStart())
-            if (const auto men = menOf(std::string_view(g.fen))) wanted.emplace_back(*men, &g);
+    for (const auto* g : gamesPlayed())
+        if ((live_too || !g->live()) && !g->atStart())
+            if (const auto men = menOf(std::string_view(g->fen))) wanted.emplace_back(*men, g);
     if (wanted.empty()) return -1;
     auto board    = boardAt(line, chess960, 0);
     const int end = std::min(last, static_cast<int>(line.moves.size()));
+    // The furthest: a line can pass through several games that began alike, the one it follows is named.
+    int found = -1;
     for (int ply = 0;; ++ply) {
         const auto men = menOf(board);
         for (const auto& [w, g] : wanted) {
-            if (w == men) {
+            if (w == men && found < ply) {
                 if (game) *game = g;
-                return ply;
+                found = ply;
             }
         }
-        if (ply >= end) return -1;
+        if (ply >= end) return found;
         board.makeMove(line.moves[static_cast<std::size_t>(ply)].move);
     }
 }
@@ -204,9 +269,14 @@ const lichess::PlayingGame* App::fairPlayLock(bool whole_game) const {
     if (const auto* live = liveGameOn()) return live;
     const auto& b                    = board_;
     const lichess::PlayingGame* game = nullptr;
-    if (b.variantGame()) return nullptr;  // a variant's game (#215) passes through no position of a game of chess
+    // A variant's game (#215) passes through no position of a game of chess: the games of that variant alone.
+    if (b.variantGame()) {
+        const auto played = gamesPlayed(b.variant);
+        if (const auto* g = variantGameOn(played, b.game, b.variant, b.ply, false)) return g;
+        return variantGameOn(played, b.tree.main, b.variant, whole_game ? -1 : b.ply, false);
+    }
     if (!whole_game)
-        if (const auto* g = startGameOn(lichess_playing_, boardAt(b.game, b.chess960, b.ply), false)) return g;
+        if (const auto* g = startGameOn(gamesPlayed(), boardAt(b.game, b.chess960, b.ply), false)) return g;
     // The line shown passes through a correspondence game's position: the whole of it, the moves that led there too
     // (the engine's line from the position before the opponent's move would give the answer to it).
     if (correspondencePly(b.game, b.chess960, INT32_MAX, &game) >= 0) return game;
@@ -230,7 +300,7 @@ const lichess::PlayingGame* App::toLichessLock(bool whole_game) const {
     // A variant's game (#215) passes through no position of a game of chess; each way to Lichess refuses it itself.
     if (b.variantGame()) return nullptr;
     if (!whole_game)
-        if (const auto* g = startGameOn(lichess_playing_, boardAt(b.game, b.chess960, b.ply), true)) return g;
+        if (const auto* g = startGameOn(gamesPlayed(), boardAt(b.game, b.chess960, b.ply), true)) return g;
     if (playingPly(b.game, b.chess960, INT32_MAX, &game, true) >= 0) return game;
     if (playingPly(b.tree.main, b.chess960, INT32_MAX, &game, true) >= 0) {
         if (whole_game) return game;
@@ -271,6 +341,23 @@ void App::drawFairPlayBanner(bool whole_game) {
                                 "back when the game ends, by themselves.",
                                 speedName(g->speed), opponentText(*g))
                                 .c_str());
+    } else if (const auto* daily = chesscomGame(g)) {
+        // chess.com's (#238): what its fair play policy forbids, and where the move is played.
+        ImGui::TextColored(
+            ImGui::ColorConvertU32ToFloat4(tone), "%s",
+            (g->atStart()
+                 ? trf("Correspondence game against {}: the engine is locked on the start position", opponentText(*g))
+                 : trf("Correspondence game against {}: the engine is locked on this game", opponentText(*g)))
+                .c_str());
+        ImGui::TextDisabled(
+            "%s", study::lichessVariant(g->rules())
+                      ? TR("chess.com allows no analysis there: the engine looks at no position of this game until it "
+                           "ends.")
+                      : TR("chess.com allows an opening explorer and books there: the tree of your databases stays "
+                           "open. The engine, the cloud, the tables and the assistant look at no position of this game "
+                           "until it ends."));
+        if (ImGui::SmallButton(daily->my_turn ? TR("Play on chess.com ›") : TR("Open on chess.com ›")))
+            visitChesscom(*daily);
     } else if (g->atStart()) {
         ImGui::TextColored(
             ImGui::ColorConvertU32ToFloat4(tone), "%s",
@@ -309,12 +396,7 @@ void App::drawPlayingGames() {
     for (const auto* p : games) {
         const auto& g = *p;
         const ui::Id id(g.id.c_str());
-        chip(g.live()    ? TR("Live game")
-             : g.my_turn ? TR("Your turn")
-                         : TR("Their turn"),
-             g.live()    ? ui::ACCENT
-             : g.my_turn ? ui::WARN
-                         : 0);
+        turnChip(g);
         ImGui::SameLine();
         ImGui::TextUnformatted(opponentText(g).c_str());
         ImGui::SameLine();

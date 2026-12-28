@@ -696,7 +696,7 @@ void App::drawChessTabs(bool notation) {
                 else if (locked(i))
                     tip += fmt::format(" · {}", playing && !live
                                                     ? TR("Hidden until the end of your game against the engine.")
-                                                    : TR("Locked while one of your games is played on Lichess."));
+                                                    : TR("Locked while one of your games is being played."));
                 else if (i == 5 && !tables)
                     tip += fmt::format(" · {}", TR("For seven pieces or fewer: the tables' verdict, each move by its "
                                                    "outcome."));
@@ -777,8 +777,9 @@ void App::drawBoardTree() {
     const int together = databases.size() >= 2 ? 1 : 0;
     const int lichess_sources = lichess_.player.empty() ? 2 : 3;
     // A player's dossier: the tree of their games with White, then with Black (#90), after Lichess's.
-    const auto* dossier =
-        dossier_ && dossier_->report && dossier_->report->dossier ? dossier_->report->dossier.get() : nullptr;
+    const auto* dossier       = dossier_ && dossier_->report && dossier_->report->dossier && !dossierLocked()
+                                    ? dossier_->report->dossier.get()
+                                    : nullptr;
     const int dossier_sources = dossier ? 2 : 0;
     // The list shown on the Databases page, filtered or searched (#172): its games' tree, made on the fly.
     const bool filtered      = db_view_ && db_view_->snapshot && !db_view_->ids.empty() &&

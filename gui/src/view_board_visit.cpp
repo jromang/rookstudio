@@ -96,7 +96,7 @@ std::string App::whyNotReference(const chess::Board& before, const std::string& 
 
 void App::whyNot(int at_ply, const std::string& asked, const std::string& reference) {
     if (gameLocked()) {  // fair play (#48)
-        boardToast(TR("Locked while one of your games is played on Lichess."));
+        boardToast(TR("Locked while one of your games is being played."));
         return;
     }
     if (engineGameHidesAids()) {  // a game against an engine (#83)
@@ -150,7 +150,7 @@ void App::whyNotHere() {
 void App::startVisit() {
     if (variantRefuses(VariantOff::Analysis)) return;  // its key moments are the analysis's (#215)
     if (gameLocked()) {  // fair play (#48)
-        boardToast(TR("Locked while one of your games is played on Lichess."));
+        boardToast(TR("Locked while one of your games is being played."));
         return;
     }
     if (engineGameHidesAids()) {  // a game against an engine (#83)

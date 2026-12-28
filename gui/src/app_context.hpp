@@ -774,7 +774,7 @@ class Correspondence {
    public:
     virtual ~Correspondence() = default;
 
-    [[nodiscard]] virtual bool playingOnLichess() const                       = 0;
+    [[nodiscard]] virtual bool playingOnline() const                          = 0;
     [[nodiscard]] virtual int correspondencePly(const ReplayGame& line) const = 0;
 };
 

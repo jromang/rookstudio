@@ -68,6 +68,7 @@
 #include "book_jobs.hpp"
 #include "broadcaster.hpp"
 #include "chesscom.hpp"
+#include "chesscom_daily.hpp"
 #include "chesscom_profile.hpp"
 #include "console.hpp"
 #include "crosstables.hpp"
@@ -2078,7 +2079,8 @@ class App {
     std::future<chesscom::StatsAnswer> chesscom_stats_job_;
     std::string chesscom_stats_of_;  // the account asked for, or whose kept copy was read
     std::chrono::steady_clock::time_point chesscom_stats_asked_{};
-    int chesscom_speed_ = 1;  // the speed whose figures show: blitz
+    bool chesscom_stats_again_ = false;  // a game ended: asked for again at once
+    int chesscom_speed_        = 1;      // the speed whose figures show: blitz
     std::optional<chesscom::RatingCurves> chesscom_curves_;
     std::future<chesscom::RatingCurves> chesscom_curves_job_;
     std::string chesscom_curves_of_;  // the account, the database, its generation and the bests they were read for
@@ -3316,6 +3318,7 @@ class App {
     void drawDossierStyle();
     void drawDossierMoves();  // #175
     void drawDossierOnline();
+    [[nodiscard]] bool dossierLocked() const;  // the user plays them now, on Lichess or on chess.com (fair play)
     void drawDossierSite(study::Site site);  // a site among what it is made of
     [[nodiscard]] const ChesscomPrep* chesscomPrepOf(const std::string& player) const;
     // Their lines with a colour, `most` of them, a click opening one.
@@ -3883,8 +3886,32 @@ class App {
     std::chrono::steady_clock::time_point lichess_events_opened_{};  // when it opened last
     std::string lichess_playing_token_;                       // the token the games were asked with
     void pollLichessPlaying();
+    // Those by correspondence on chess.com (#238, mockup M39; view_chesscom_daily.cpp), of every account of the user's
+    // there: asked for once the ratings are shown (the same first click), when the Home page shows and every ten
+    // minutes while one lasts; the last lists kept in the profile, and the lock with them.
+    std::vector<chesscom::DailyGames> chesscom_daily_;
+    std::future<std::vector<chesscom::DailyAnswer>> chesscom_daily_job_;
+    std::chrono::steady_clock::time_point chesscom_daily_asked_{};
+    bool chesscom_daily_ask_now_ = false;  // the Home page showed, or the user comes back from chess.com
+    bool chesscom_visited_       = false;  // a game opened on chess.com from here: looked at again on the way back
+    bool chesscom_left_          = false;  // and the window left for it
+    int chesscom_daily_frame_    = -10;    // the frame that drew the Home page's list last
+    bool chesscom_daily_all_     = false;  // every game in the list, not the first five
+    NetFailure chesscom_daily_failure_;    // why the last request gave nothing
+    std::map<std::string, int64_t> chesscom_ended_;  // the games that left the lists, not added yet: when, by account
+    void loadChesscomDaily();
+    void saveChesscomDaily();
+    void pollChesscomDaily();
+    void drawChesscomDaily();                             // the list, in the Home page's chess.com card
+    void openDailyGame(const chesscom::DailyGame& game);  // on the Board, at its position
+    void visitChesscom(const chesscom::DailyGame& game);  // its page, in the browser
+    [[nodiscard]] bool playingOnChesscom(const std::string& opponent) const;
+    // The user's games in progress on both sites, of the rules of a board: chess and Chess960, or one variant's.
+    [[nodiscard]] std::vector<const lichess::PlayingGame*> gamesPlayed(
+        study::Variant variant = study::Variant::Standard) const;
+    [[nodiscard]] const chesscom::DailyGame* chesscomGame(const lichess::PlayingGame* game) const;  // when it is one
     [[nodiscard]] const lichess::PlayingGame* liveGameOn() const;
-    // The first ply of `line`, up to `last`, whose position is a correspondence game's now, -1 when none; `game` set to
+    // The last ply of `line`, up to `last`, whose position is a correspondence game's now, -1 when none; `game` set to
     // that game.
     [[nodiscard]] int correspondencePly(const ReplayGame& line, bool chess960, int last,
                                         const lichess::PlayingGame** game = nullptr) const;

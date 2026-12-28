@@ -220,10 +220,10 @@ void App::pollNovelties() {
     n.setAllowance(live || quiet ? 0 : projects > 0 ? std::max(1, free / (1 + projects)) : free);
     // Fair play: the positions of the user's games in progress.
     std::vector<uint64_t> in_progress;
-    for (const auto& g : lichess_playing_) {
-        if (g.fen.empty()) continue;
+    for (const auto* g : gamesPlayed()) {
+        if (g->fen.empty()) continue;
         try {
-            in_progress.push_back(study::analysisKey(chess::Board(g.fen)));
+            in_progress.push_back(study::analysisKey(chess::Board(g->fen)));
         } catch (...) {
         }
     }

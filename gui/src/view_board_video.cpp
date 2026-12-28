@@ -227,7 +227,7 @@ std::optional<std::size_t> App::videoMarkAt(int line, int ply) const {
 
 void App::askAttachVideo() {
     if (!videoAllowed()) {
-        boardToast(chessBoard() ? TR("Not while one of your games is played on Lichess.")
+        boardToast(chessBoard() ? TR("Not while one of your games is being played.")
                                 : TR("Videos are attached to games on the Chess space's Board."));
         return;
     }

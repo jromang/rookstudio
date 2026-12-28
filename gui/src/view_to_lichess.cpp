@@ -166,7 +166,7 @@ void App::drawToLichessActions() {
         ui::inlineIcon(ui::Icon::Lock, ui::WARN);
         ImGui::SameLine();
         ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s",
-                           TR("A game you are playing on Lichess is on this line: nothing of it leaves the machine "
+                           TR("A game you are playing is on this line: nothing of it leaves the machine "
                               "while it is played."));
         ImGui::Spacing();
     }

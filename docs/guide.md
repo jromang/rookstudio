@@ -3087,7 +3087,7 @@ is made of the games you have, and *Their last months…* asks the site for the 
 says that it gives hints rather than trends. A player with no game in your databases is told so, with *From a source…*,
 *+ Lichess…* and *+ chess.com…* to bring some. Nothing leaves the machine, except, once a site is ticked by you, what
 [preparing a game](#preparing-a-game) sends. Offline, the sources show the games you have. While you play them on
-Lichess, the dossier shows nothing of them; RookStudio cannot see your games in progress on chess.com.
+Lichess, or by correspondence on chess.com, the dossier shows nothing of them.
 
 ### A player's style
 
@@ -3700,8 +3700,10 @@ player's name and the requests for their months, to api.chess.com, only when you
 ### Your chess.com ratings
 
 Once you gave your name on chess.com (see [Your names](#your-names)), the Home page has a chess.com card. *Show my
-ratings* asks chess.com for your public ratings, without an account; from then on they are asked for when the Home page
-opens, ten minutes apart at least, and what was read is kept: when chess.com cannot be reached, it shows with its date.
+ratings and my games* asks chess.com for your public ratings and your games in progress (see [Your games in progress on
+chess.com](#your-games-in-progress-on-chesscom)), without an account; from then on the ratings are asked for when the
+Home page opens, ten minutes apart at least, and what was read is kept: when chess.com cannot be reached, it shows with
+its date.
 
 - **A tile per time control** you played: your rating, your number of games, its curve over the last six months and what
   it gained or lost this week or this month. chess.com gives no curve: RookStudio reads it from your games, each of which
@@ -3714,6 +3716,28 @@ opens, ten minutes apart at least, and what was read is kept: when chess.com can
 - **Several accounts**: the card shows one at a time, chosen at its top; the others are not asked for.
 
 *Prepare a game against*, in the same card, is told in [Preparing a game](#preparing-a-game).
+
+### Your games in progress on chess.com
+
+The Home page's chess.com card starts with your games by correspondence in progress there (chess.com's daily games),
+those where it is your turn first, by the time left to move; the first five, then *All of them*. A game whose player is
+on vacation has no time limit and says so, as does a draw offered to you. The games of all your accounts are listed,
+whichever one the card shows the ratings of.
+
+- *On the Board* opens the game at its position, with its moves; so does Ctrl+K, *Game in progress on chess.com against
+  …*. You can move the pieces, write notes and try variations: nothing of it goes to chess.com.
+- *chess.com* opens its page in the browser: the move is played there, chess.com's public API takes none. When you come
+  back, the list is read again.
+
+While a game lasts, RookStudio keeps to chess.com's fair play rules: the engine, the cloud, the tables and the assistant
+look at no position of it, before the one it has reached or after it, and your opponent's dossier is locked. The tree of
+your databases, their reference games and your books stay open: chess.com allows an opening explorer and books in daily
+games. On any other game, everything works. The lock covers the variants' games too.
+
+The games are asked for when the Home page opens and every ten minutes while one lasts: one request per account, with
+your name only. The last list is kept, and the lock with it, when chess.com cannot be reached or before it is asked. A
+game that ends leaves the list; the card then tells of new games to add, which chess.com may take a while to file.
+chess.com does not tell of your live games: RookStudio cannot lock its aids during them, that is yours to do.
 
 ### Lumbra's Gigabase
 
@@ -5868,6 +5892,9 @@ browser or on a phone:
 - while you are in an arena from RookStudio, every aid stays locked between two games too, the reports with them,
   until *Pause* (Alt+P) or the arena's end (see [Arenas and Swiss tournaments](#arenas-and-swiss-tournaments)).
 
+Your games by correspondence on chess.com lock the same aids once the Home page shows them; its live games are not told
+to RookStudio (see [Your games in progress on chess.com](#your-games-in-progress-on-chesscom)).
+
 A banner on the Board page says which game locks what. The Home page's Lichess card lists your games in progress,
 those where it is your turn first, each with its clock or the time left to move, and *Open on lichess.org*, or *On the
 Board* once RookStudio may play your games (see [A game on Lichess](#a-game-on-lichess)). Your Lichess bot's games are
@@ -5978,8 +6005,9 @@ For an opponent who plays on chess.com, type their name in *Prepare a game again
 game against a chess.com player…*. Their last twelve months of games come one at a time into *chess.com · name*, without
 bullet or variants, *Cancel* keeping those that came; the next time, only the months missing and the newest one are asked
 for. Your own chess.com games against them count too, each once. Only their name goes to chess.com, with the requests for
-their months and their ratings. RookStudio cannot see your games in progress on chess.com: do not prepare against someone
-during a game with them, its fair play rules are yours to keep.
+their months and their ratings. While you play them there by correspondence, their dossier is locked and nothing is asked
+of them. RookStudio cannot see your live games on chess.com: do not prepare against someone during one with them, its
+fair play rules are yours to keep.
 
 ### Lichess's evaluations, offline
 

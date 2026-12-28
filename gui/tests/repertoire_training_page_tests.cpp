@@ -142,7 +142,7 @@ class FakeApp final : public RepertoireTrainingContext {
 
     // Fair play, the user's correspondence games.
     bool liveGameOn() const override { return live_game; }
-    bool playingOnLichess() const override { return !correspondence.empty(); }
+    bool playingOnline() const override { return !correspondence.empty(); }
     int correspondencePly(const ReplayGame& line) const override {
         auto board = boardAt(line, false, 0);
         for (int at = 0;; ++at) {

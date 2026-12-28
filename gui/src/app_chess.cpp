@@ -704,8 +704,8 @@ class App::ModulesContext final : public AppContext {
     }
     std::vector<std::string> gamesInProgress() const override {
         std::vector<std::string> out;
-        for (const auto& g : app_.lichess_playing_)
-            if (!g.fen.empty()) out.push_back(g.fen);
+        for (const auto* g : app_.gamesPlayed())
+            if (!g->fen.empty()) out.push_back(g->fen);
         return out;
     }
     void toAnalysisPage() override {
@@ -807,8 +807,8 @@ class App::ModulesContext final : public AppContext {
     }
     void showOpeningsPage() override { app_.page_ = Page::Openings; }
 
-    // The user's correspondence games on Lichess.
-    bool playingOnLichess() const override { return !app_.lichess_playing_.empty(); }
+    // The user's correspondence games, on Lichess and on chess.com.
+    bool playingOnline() const override { return !app_.gamesPlayed().empty(); }
     int correspondencePly(const ReplayGame& line) const override {
         return app_.correspondencePly(line, false, INT32_MAX);
     }
@@ -1076,6 +1076,7 @@ void App::pollChess() {
     pollLichessProfile();      // the account's profile: its answer, the copy kept on disk, another account (#46)
     pollLinkJob();             // a Lichess link pasted: its game asked, its import
     pollLichessPlaying();      // the user's games in progress on Lichess, and what they lock (#48)
+    pollChesscomDaily();       // those by correspondence on chess.com (#238)
     pollFollowedPlayers();     // the players followed live, their games in the mosaic (#50)
     pollCast();                // a tournament on the user's own Lichess broadcast, once allowed (#51)
     pollPrep();                // a game prepared against an opponent: their games (#52)

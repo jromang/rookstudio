@@ -156,6 +156,7 @@ App::App(SDL_Window* window, Storage storage, CpuTopology topology, AppOptions o
     player_names_  = storage_.playerNames();                                                    // #81
     chesscom_names_ = storage_.chesscomNames();                                                  // #235
     chesscom_shown_ = storage_.chesscomRatings();                                                // #237
+    loadChesscomDaily();  // the games in progress there, and what they lock, before chess.com is asked (#238)
     // The Syzygy tables of 3 to 5 pieces, downloaded on the user's click from Lichess's mirror (a test's server when
     // one stands in for Lichess) into the profile (#82).
     syzygy_download_ = std::make_unique<SyzygyDownload>(jobs_, storage_.root() / "syzygy",

@@ -897,6 +897,10 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         go();
         prep_focus_ = true;
     });
+    // The user's games in progress on chess.com (#238), the most pressing first.
+    for (const auto* g : chesscom::byUrgency(chesscom_daily_))
+        add(trf("Game in progress on chess.com against {}", g->opponent),
+            g->my_turn ? TR("Your turn") : TR("Their turn"), [this, game = *g] { openDailyGame(game); });
     // The same on chess.com (#236): the name typed in the dossier's place.
     add(TR("Prepare a game against a chess.com player…"), "chess.com", [this] {
         chesscom_prep_focus_ = true;
@@ -970,7 +974,7 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
     add(TR("Blank score sheets…"), TR("Print"), [this] { openScoreSheets(false); });
     if (crosstable_ && crosstable_->input)
         add(trf("Score sheets of {}…", crosstable_->title), TR("Print"), [this] { openScoreSheets(true); });
-    if (dossier_ && dossier_->shown && dossier_->report && dossier_->report->board.games > 0) {
+    if (dossier_ && dossier_->shown && !dossierLocked() && dossier_->report && dossier_->report->board.games > 0) {
         // Their style (#174): the dossier's fourth tab; their moves (#175), its fifth.
         add(trf("The style of {}", dossier_->subject.name), "Alt+4", [this] { dossier_->tab = 3; });
         add(trf("Their moves: {}", dossier_->subject.name), "Alt+5", [this] { dossier_->tab = 4; });
@@ -980,7 +984,7 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             [this] { openDossierExport(true); });
     }
     // The players (#225): a FIDE card not shown yet, its photo, the places played.
-    if (dossier_ && dossier_->shown && dossier_->report) {
+    if (dossier_ && dossier_->shown && !dossierLocked() && dossier_->report) {
         const auto& subject = dossier_->report->subject;
         if (subject.fide > 0 && !(fide_ask_ && fide_ask_->shown && fide_ask_->shown->id == subject.fide))
             add(trf("The FIDE card of {}", dossier_->subject.name), TR("Dossier"),

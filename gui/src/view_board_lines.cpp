@@ -94,7 +94,7 @@ void App::keepEngine(std::size_t index) {
         return;
     }
     if (aidsLocked()) {  // fair play (#48)
-        b.message       = TR("Locked while one of your games is played on Lichess.");
+        b.message       = TR("Locked while one of your games is being played.");
         b.message_error = false;
         return;
     }
@@ -168,7 +168,7 @@ void App::allMoves(std::size_t index) {
         return;
     }
     if (aidsLocked()) {  // fair play (#48)
-        b.message       = TR("Locked while one of your games is played on Lichess.");
+        b.message       = TR("Locked while one of your games is being played.");
         b.message_error = false;
         return;
     }

@@ -100,7 +100,7 @@ void App::startLessonRecording() {
         return;
     }
     if (!videoAllowed()) {  // R17
-        boardToast(TR("Not while one of your games is played on Lichess."));
+        boardToast(TR("Not while one of your games is being played."));
         return;
     }
     if (!lesson::available()) {

@@ -89,7 +89,7 @@ void App::drawPlayRemarks(PlaySettings& s, bool& changed, bool counting) {
     ImGui::BeginDisabled(off);
     bool clicked = ImGui::Checkbox("##play_remarks", &on);
     const char* why =
-        fair                 ? TR("Not while one of your games is played on Lichess: fair play.")
+        fair                 ? TR("Not while one of your games is being played: fair play.")
         : !rules_off.empty() ? rules_off.c_str()
         : counting
             ? TR("Locked while “Count this game” is ticked: a counted game has no remarks from its opponent.")
@@ -221,7 +221,7 @@ void App::drawEngineGameRemarks() {
     const ui::TopicRegion topic(guide::topics::EngineRemarks);
     ImGui::PushTextWrapPos();
     if (!on)
-        wrapped(liveGameOn() ? TR("Its remarks wait: one of your games is played on Lichess.")
+        wrapped(liveGameOn() ? TR("Its remarks wait: one of your games is being played.")
                              : TR("Its remarks are off: Ctrl+K turns them on again, from its next move."),
                 true);
     else if (said.empty())
@@ -262,7 +262,7 @@ void App::toggleEngineRemarks() {
             return;
         }
         if (liveGameOn()) {
-            boardToast(TR("No remarks while one of your games is played on Lichess: fair play"));
+            boardToast(TR("No remarks while one of your games is being played: fair play"));
             return;
         }
         g.kept.settings.remarks = !g.kept.settings.remarks;

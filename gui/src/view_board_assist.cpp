@@ -343,7 +343,7 @@ std::vector<std::string> App::commentBasis(bool from_review) {
 void App::commentBoardMove() {
     if (variantRefuses(VariantOff::Questions)) return;  // a variant's game (#215)
     if (aidsLocked()) {  // fair play (#48)
-        boardToast(TR("Locked while one of your games is played on Lichess."));
+        boardToast(TR("Locked while one of your games is being played."));
         return;
     }
     if (engineGameHidesAids()) {  // a game against an engine (#83)
@@ -425,7 +425,7 @@ void App::commentBoardMove() {
 void App::commentKeyMoments() {
     if (variantRefuses(VariantOff::Questions)) return;  // a variant's game (#215)
     if (gameLocked()) {  // fair play (#48)
-        boardToast(TR("Locked while one of your games is played on Lichess."));
+        boardToast(TR("Locked while one of your games is being played."));
         return;
     }
     auto& b = board_;
@@ -518,7 +518,7 @@ void App::pollBoardComments() {
 void App::annotateBoardGame() {
     if (variantRefuses(VariantOff::Questions)) return;  // a variant's game (#215)
     if (gameLocked()) {  // fair play (#48)
-        boardToast(TR("Locked while one of your games is played on Lichess."));
+        boardToast(TR("Locked while one of your games is being played."));
         return;
     }
     auto& b           = board_;

@@ -46,7 +46,7 @@ commentary::PieceLetters assistantLetters() {
 void App::explainEveryMove() {
     if (variantRefuses(VariantOff::Questions)) return;  // a variant's game (#215)
     if (gameLocked()) {  // fair play (#48)
-        boardToast(TR("Locked while one of your games is played on Lichess."));
+        boardToast(TR("Locked while one of your games is being played."));
         return;
     }
     if (engineGameHidesAids()) {  // a game against an engine (#83)

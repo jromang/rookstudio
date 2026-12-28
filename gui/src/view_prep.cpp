@@ -99,7 +99,7 @@ const App::ChesscomPrep* App::chesscomPrepOf(const std::string& player) const {
 
 void App::startChesscomPrep(const std::string& name) {
     const auto player = chesscom::playerKey(name);
-    if (player.empty()) return;
+    if (player.empty() || playingOnChesscom(player)) return;  // fair play (#238): not while they play each other
     if (chesscom_prep_ && chesscom_prep_->job.valid()) {
         if (chesscom_prep_->player == player) return;  // on its way
         *chesscom_prep_->cancel = true;

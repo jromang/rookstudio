@@ -453,12 +453,12 @@ void App::pollLichessEngines() {
     const bool live = liveGameOn() != nullptr;
     std::vector<std::string> locked;
     bool start_locked = false;
-    for (const auto& g : lichess_playing_) {
-        if (g.live()) continue;
-        if (g.atStart())
+    for (const auto* g : gamesPlayed()) {
+        if (g->live()) continue;
+        if (g->atStart())
             start_locked = true;
-        else if (!g.fen.empty())
-            locked.push_back(g.fen);
+        else if (!g->fen.empty())
+            locked.push_back(g->fen);
     }
     int local_tournaments = 0;
     std::map<std::string, int> machine_tournaments;
@@ -860,8 +860,8 @@ void App::drawLichessEngineService(const EngineEntry& e, lichess::OfferedEngine&
         if (bot_->playing() && service->second.engine.machine.empty())
             calmBox("##service_bot", ui::Icon::Bot, TR("Your Lichess bot is playing a game"),
                     TR("Its threads first; the service makes do with the rest."));
-        if (std::any_of(lichess_playing_.begin(), lichess_playing_.end(),
-                        [](const lichess::PlayingGame& g) { return !g.live(); }))
+        const auto played = gamesPlayed();
+        if (std::any_of(played.begin(), played.end(), [](const auto* g) { return !g->live(); }))
             (void)messageBox("##service_correspondence", ui::Icon::Lock, ui::ACCENT,
                              TR("Your correspondence games: their positions are never analysed"),
                              TR("A request on one of them (compared by the men and the side to move, as the fair "

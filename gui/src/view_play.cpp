@@ -3328,7 +3328,7 @@ void App::drawPlayHandicap(PlaySettings& s, bool& changed, bool counting) {
             changed = true;
         }
         ImGui::EndDisabled();
-        tip(fair                 ? TR("Not while one of your games is played on Lichess: fair play.")
+        tip(fair                 ? TR("Not while one of your games is being played: fair play.")
             : !hints_off.empty() ? hints_off.c_str()
             : counting ? locked
                        : TR("While you think, the analysis engine weighs your moves. A move that loses 2 pawns or "

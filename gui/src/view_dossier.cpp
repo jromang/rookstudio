@@ -430,6 +430,15 @@ void App::lookForDossierNames(const std::string& query) {
 // ---------------------------------------------------------------------------------------------------------------------
 // The page
 
+bool App::dossierLocked() const {
+    if (!dossier_) return false;
+    const auto& subject = dossier_->subject;
+    return playingOnChesscom(subject.chesscom) ||
+           (!subject.lichess.empty() &&
+            std::any_of(lichess_playing_.begin(), lichess_playing_.end(),
+                        [&](const auto& g) { return lower(g.opponent) == lower(subject.lichess); }));
+}
+
 void App::drawDossier() {
     auto& d = *dossier_;
     const ui::TopicRegion topic(guide::topics::Dossier);
@@ -472,17 +481,17 @@ void App::drawDossier() {
         ui::endCard();
         return;
     }
-    // Fair play (R17): while the user plays them on Lichess, nothing of them.
-    if (!d.subject.lichess.empty() && std::any_of(lichess_playing_.begin(), lichess_playing_.end(), [&](const auto& g) {
-            return lower(g.opponent) == lower(d.subject.lichess);
-        })) {
+    // Fair play (R17): while the user plays them on Lichess or on chess.com, nothing of them.
+    if (dossierLocked()) {
         ImGui::Dummy(ImVec2(0, px(8)));
         ui::beginCard("dossier_locked");
         ui::inlineIcon(ui::Icon::Lock, ui::ACCENT);
         ImGui::SameLine();
         ImGui::PushTextWrapPos();
         ImGui::TextUnformatted(
-            trf("Locked while your game against {} is played on Lichess.", d.subject.lichess).c_str());
+            playingOnChesscom(d.subject.chesscom)
+                ? trf("Locked while your game against {} is played on chess.com.", d.subject.chesscom).c_str()
+                : trf("Locked while your game against {} is played on Lichess.", d.subject.lichess).c_str());
         ImGui::TextDisabled("%s", TR("Their dossier comes back at the end of the game."));
         ImGui::PopTextWrapPos();
         ui::endCard();
@@ -1574,7 +1583,7 @@ void App::drawDossierOnline() {
     }
     if (d.chesscom) {
         const ui::TextWrap wrap;
-        ImGui::TextDisabled("%s", TR("Not during a game: RookStudio cannot see your games in progress on chess.com. "
+        ImGui::TextDisabled("%s", TR("Not during a live game: chess.com tells of your games by correspondence alone. "
                                      "Keeping to its fair play rules is up to you."));
     }
 }

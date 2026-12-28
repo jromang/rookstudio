@@ -152,7 +152,7 @@ void TrainingPage::closeSessionForAnother() {
 }
 
 std::string TrainingPage::lock() const {
-    if (app_.liveGameOn()) return TR("Locked while one of your games is played on Lichess.");
+    if (app_.liveGameOn()) return TR("Locked while one of your games is being played.");
     if (app_.boardGamePlayed()) return TR("Once the game played on the board is over.");
     return {};
 }

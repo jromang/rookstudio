@@ -177,6 +177,7 @@ void App::startChesscomAdd(ChesscomAsk ask, int database, int* target) {
 void App::endChesscomAdd(NetFailure failure, bool cancelled) {
     auto& add = *twic_add_;
     auto& ask = *add.chesscom;
+    if (add.added > 0) chesscom_ended_.erase(ask.player);  // the games that ended came (#238)
     if (!failure.failed() && !cancelled && ask.follow) {
         if (auto* f = chesscomFollowed(ask.player)) {
             if (!ask.list_etag.empty()) f->list_etag = ask.list_etag;

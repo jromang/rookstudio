@@ -514,7 +514,7 @@ TEST_CASE("training page: a game live on Lichess, or one played on the Board, ke
     // A game of the user's live on Lichess: said, the review card's button and Enter start nothing, Ctrl+K has no
     // "Review all", nor its --focus word.
     app.live_game = true;
-    CHECK(page.lock() == "Locked while one of your games is played on Lichess.");
+    CHECK(page.lock() == "Locked while one of your games is being played.");
     frames.draw(app, [&] { page.draw(); });
     REQUIRE(Frames::click("##review_card", "Review all · 7"));
     frames.draw(app, [&] { page.draw(); }, ImGuiKey_Enter);

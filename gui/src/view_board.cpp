@@ -378,7 +378,7 @@ void App::setBoardAnalysis(bool on) {
     }
     if (board_.variantGame()) return setVariantAnalysis(true);  // by an engine that knows the variant (#215)
     if (aidsLocked()) {  // fair play (#48)
-        board_.message       = TR("Locked while one of your games is played on Lichess.");
+        board_.message       = TR("Locked while one of your games is being played.");
         board_.message_error = false;
         return;
     }
@@ -446,7 +446,7 @@ void App::setBoardThreat(bool on) {
         return;
     }
     if (aidsLocked()) {  // fair play (#48)
-        b.message       = TR("Locked while one of your games is played on Lichess.");
+        b.message       = TR("Locked while one of your games is being played.");
         b.message_error = false;
         return;
     }
@@ -496,7 +496,7 @@ void App::pollBoard() {
     // stopped too (a review's passes done are kept, for later).
     if (aidsLocked()) {
         if (board_.analysing || board_.threat_on) {
-            board_.message       = TR("Locked while one of your games is played on Lichess.");
+            board_.message       = TR("Locked while one of your games is being played.");
             board_.message_error = false;
         }
         if (board_.analysing) setBoardAnalysis(false);
@@ -695,7 +695,7 @@ void App::startGameReview() {
     if (b.reviewing() || b.tree.main.moves.empty() || (b.watching && b.match && b.match_state.running)) return;
     if (variantRefuses(VariantOff::Analysis)) return;  // a variant's game (#215)
     if (gameLocked()) {  // fair play (#48)
-        b.message       = TR("Locked while one of your games is played on Lichess.");
+        b.message       = TR("Locked while one of your games is being played.");
         b.message_error = false;
         return;
     }
@@ -734,7 +734,7 @@ void App::addReviewEngine(const std::string& name) {
     if (it == engines_.end() || b.tree.main.moves.empty()) return;
     if (variantRefuses(VariantOff::Analysis)) return;  // a variant's game (#215)
     if (gameLocked()) {  // fair play (#48)
-        b.message       = TR("Locked while one of your games is played on Lichess.");
+        b.message       = TR("Locked while one of your games is being played.");
         b.message_error = false;
         return;
     }
@@ -1454,7 +1454,7 @@ void App::drawBoardPage() {
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
             ImGui::SetTooltip("%s", variant ? variantOffText(b.variant, VariantOff::Play).c_str()
                                     : engines_locked
-                                        ? TR("Locked while one of your games is played on Lichess.")
+                                        ? TR("Locked while one of your games is being played.")
                                         : TR("A game, or two with the colours reversed, between two engines of the "
                                              "library from this position, with a clock for each."));
         }
@@ -1667,7 +1667,7 @@ void App::drawBoardPage() {
                                 board_message_file_.string(),
                                 {openFolderFix(board_message_file_.parent_path().string())}},
                          "board_unwritten");
-    } else if (!b.message.empty() && b.message == TR("Locked while one of your games is played on Lichess.")) {
+    } else if (!b.message.empty() && b.message == TR("Locked while one of your games is being played.")) {
         // A fair-play lock: a notice without a button, nothing gets round it (#141, R17).
         drawNotice(Notice{Notice::Level::Warning, b.message, {}, {}}, "board_lock");
     } else if (!b.message.empty()) {

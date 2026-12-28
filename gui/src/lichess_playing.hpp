@@ -20,6 +20,8 @@
 
 #include <json.hpp>
 
+#include <study/variant.hpp>
+
 #include "lichess_api.hpp"
 #include "lichess_share.hpp"
 
@@ -58,6 +60,8 @@ struct PlayingGame {
     bool operator==(const PlayingGame&) const = default;
 
     [[nodiscard]] bool live() const { return speed != "correspondence"; }
+    // The rules it is played by, from `variant`: chess when it says nothing.
+    [[nodiscard]] study::Variant rules() const;
     [[nodiscard]] int move() const;  // the move being played, from its FEN; 0 unknown
     // Still at the start position, before its first move. Every game of standard chess passes through it: by
     // correspondence such a game locks that position alone, and the positions of its line from its first move on.
@@ -72,7 +76,9 @@ struct Men {
     bool operator==(const Men&) const = default;
 };
 [[nodiscard]] Men menOf(const chess::Board& board);
-// The men of a FEN as Lichess writes it; none when it cannot be read (a variant's pockets end the placement).
+[[nodiscard]] Men menOf(const study::VariantBoard& board);
+// The men of a FEN as Lichess or chess.com writes it; none when it cannot be read (a variant's pockets end the
+// placement, in brackets or as a ninth rank).
 [[nodiscard]] std::optional<Men> menOf(std::string_view fen);
 
 // Whether RookStudio can play the game on its Board (#84): the Board API can (compat.board when the stream told it;

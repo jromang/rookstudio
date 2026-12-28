@@ -918,7 +918,7 @@ void App::startStudySend() {
     s.refused = false;
     if (toLichessLock(true)) {
         s.error =
-            TR("A game you are playing on Lichess is on this line: nothing of it leaves the machine while it is "
+            TR("A game you are playing is on this line: nothing of it leaves the machine while it is "
                "played.");
         return;
     }
@@ -984,7 +984,7 @@ void App::sendStudyChanges() {
     if (!b.sent || study_update_job_.valid()) return;
     if (toLichessLock(true)) {
         boardToast(
-            TR("A game you are playing on Lichess is on this line: nothing of it leaves the machine while it is "
+            TR("A game you are playing is on this line: nothing of it leaves the machine while it is "
                "played."));
         return;
     }

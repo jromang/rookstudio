@@ -444,7 +444,7 @@ void RepertoireTrainingPage::poll() {
         std::vector<std::size_t> order;
         std::unordered_set<uint64_t> left_out;
         for (std::size_t i = 0; i < t.drill.size(); ++i) {
-            if (app_.playingOnLichess() && app_.correspondencePly(gameOf(t.start_fen, t.drill[i].line)) >= 0) {
+            if (app_.playingOnline() && app_.correspondencePly(gameOf(t.start_fen, t.drill[i].line)) >= 0) {
                 left_out.insert(t.drill[i].key);
                 continue;
             }
@@ -468,7 +468,7 @@ void RepertoireTrainingPage::poll() {
     // Fair play (#48): a position on the line of one of the user's correspondence games on Lichess is not asked while
     // the game lasts: the repertoire would tell its next move.
     std::unordered_set<uint64_t> left_out;
-    if (app_.playingOnLichess()) {
+    if (app_.playingOnline()) {
         for (const auto& card : *cards)
             if (app_.correspondencePly(gameOf(t.start_fen, card.line)) >= 0) left_out.insert(card.key);
     }
@@ -1081,8 +1081,8 @@ void RepertoireTrainingPage::drawTrainingColumn() {
                 true);
     if (t.left_out > 0)
         wrapped(
-            trn("{} position left out while a correspondence game on Lichess goes through it.",
-                "{} positions left out while correspondence games on Lichess go through them.", t.left_out, t.left_out),
+            trn("{} position left out while a correspondence game of yours goes through it.",
+                "{} positions left out while correspondence games of yours go through them.", t.left_out, t.left_out),
             true);
     // With the answer, the tree, the engine and the notes come back.
     if (t.phase == Ask::Right || t.phase == Ask::Wrong) {

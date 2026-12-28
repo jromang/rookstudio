@@ -16,6 +16,8 @@
 #include <utility>
 #include <vector>
 
+#include <study/variant.hpp>
+
 #include "net_failure.hpp"
 
 namespace fcg::chesscom {
@@ -86,6 +88,9 @@ struct Month {
 // added when chess.com gives them (WhiteAccuracy, BlackAccuracy: chess.com's own, not the program's), and its Variant
 // tag written as the program reads it when chess.com's is not.
 [[nodiscard]] std::optional<Month> monthGames(std::string_view json, const Choice& choice, int64_t since = 0);
+
+// A game's PGN as chess.com writes it, its Variant tag as the program reads it.
+[[nodiscard]] std::string gamePgn(std::string_view text, study::Variant variant);
 
 struct MonthAnswer {
     Month month;

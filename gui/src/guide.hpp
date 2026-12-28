@@ -226,6 +226,7 @@ inline constexpr const char* Twic               = "twic";
 inline constexpr const char* LichessMonths      = "lichess-months";
 inline constexpr const char* ChessCom           = "a-chesscom-player";
 inline constexpr const char* ChessComRatings     = "your-chesscom-ratings";
+inline constexpr const char* ChessComDaily       = "your-games-in-progress-on-chesscom";
 inline constexpr const char* ChessBaseImport    = "chessbase-databases";
 inline constexpr const char* ScidImport         = "scid-databases";
 inline constexpr const char* Lumbra             = "lumbras-gigabase";

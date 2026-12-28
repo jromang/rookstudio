@@ -43,7 +43,7 @@ the databases](docs/screenshots/home.png)
 
 The Home page puts first what runs and what you were doing: the game to resume where you left it (Enter), what to
 start, the tournaments running, the recent games (Ctrl+Tab), your databases with the state of their opening tree,
-your Lichess account and your games in progress there, and what the day's training has due.
+your Lichess account and your chess.com ratings, your games in progress on both, and what the day's training has due.
 
 ### Databases and search
 
@@ -56,8 +56,8 @@ your Lichess account and your games in progress there, and what the day's traini
 - Scid databases (formats 4 and 5, also in a `.zip` or a `.7z`) copied the same way, with their variations,
   comments, symbols, every tag and Scid's flags; their files are only read.
 - Games from their sources, only when you ask: The Week in Chess's issues, each Monday if you wish, a month of
-  Lichess's games filtered while it downloads, a month of Lichess's broadcasts, a chess.com player's games, Lumbra's
-  Gigabase from its `.7z`.
+  Lichess's games filtered while it downloads, a month of Lichess's broadcasts, a chess.com player's games by
+  time control, then their new ones in one click, Lumbra's Gigabase from its `.7z`.
 - The search panel (Ctrl+F) finds games by their headers, a position, a material balance, a pattern of men (built on a
   small board with conditions, or written in the words of CQL), a piece's manoeuvre or a pawn structure; long searches
   run in the background, the first games found listed at once. A search is kept by its name, for any database.
@@ -177,6 +177,17 @@ Everything here is optional, and each request is said where you choose it.
 ![The Lichess page: the account, a player's games, the studies, Lichess's arenas and Swiss tournaments, Lichess TV
 (here against a test server on the machine: the names are samples)](docs/screenshots/lichess.png)
 
+### chess.com
+
+Without an account linked: your name there is enough, and nothing is asked before you ask it.
+
+- Your rating in each time control on the Home page, its curve read from your games, your best one and your record; your
+  games counted as yours in your exercises, your repertoire and the reports.
+- An opponent's last twelve months of games, for their dossier.
+- Your games by correspondence in progress, by the time left, opened on the Board at their position; the move is played
+  on chess.com. As its fair play rules ask, the engine, the cloud, the tables and the assistant are locked on their
+  positions.
+
 ### Training and play
 
 - The Training page gathers what comes back today, each kind with its spaced repetition: the positions of your
@@ -256,11 +267,11 @@ and checked against the review's facts](docs/screenshots/study-review.png)
 - The opening report of a position: its moves with their figures and evaluations, the main lines, the pawn structures
   and the plans of the next fifteen moves in your games, the key games, the novelties, and a summary by the assistant
   held to those figures.
-- A player's dossier: their openings with White and with Black, their rating over the years, their pawn structures,
-  your games against them, and the lines your repertoires leave unanswered against them; with their Lichess games
-  beside, to prepare a game. Their style, as statistics against the average of the same games (what stands out beyond
-  chance), their moves' accuracy and where their errors fall, an estimate of the rating they play like, and the places
-  they played on a map that comes with the program.
+- A player's dossier: their openings with White and with Black, their rating over the years, their pawn structures, your
+  games against them, and the lines your repertoires leave unanswered against them; with their games on Lichess and
+  chess.com beside, to prepare a game. Their style, as statistics against the average of the same games (what stands out
+  beyond chance), their moves' accuracy and where their errors fall, an estimate of the rating they play like, and the
+  places they played on a map that comes with the program.
 - The crosstable of a tournament of a database, or of a broadcast followed: round robin, Swiss, team events (match
   points, then board points) and knockouts (tie-breaks and armageddon), FIDE's tie-breaks, the performance and the
   rating change, the players' accuracy from one analysis in the background, and what is wrong with the data (a game
@@ -474,6 +485,8 @@ Nothing leaves the machine without your action, and what does is said where you 
   games in progress, to lock the aids while you play. Each other Lichess service (the cloud evaluations, the 7-piece
   tables, the explorer, the broadcasts) says what it sends when you first use it, and every request carries a
   User-Agent naming the program, never your personal data.
+- chess.com is asked with a player's name only. Once you have shown your ratings on the Home page, they and your games in
+  progress are asked for when that page opens, and every ten minutes while a game by correspondence lasts.
 - Downloads happen when you ask for them: the assistant's model, Lichess's puzzles and evaluations, The Week in Chess, a
   chess.com player's games, FIDE's rating list, the endgame tables, an engine of *Popular engines…* (from its author's
   GitHub release, checked against its hash). None of these ships with RookStudio. *Popular engines…* reads its
@@ -591,6 +604,8 @@ RookStudio comes in previews, each a step of the plan:
   problem reported with a picture of the window, and Lichess's monthly files imported with their dates.
 - Preview 21: RookStudio finds, downloads and installs its new versions itself, for those who ask it to; and a batch of
   Lichess's puzzles for each theme.
+- Preview 22: chess.com (your ratings, your games in progress under its fair play rules, an opponent's games for their
+  dossier, new games in one click), and more tactical ideas recognised in the comments and the exercises.
 
 Next, the Chess space's other batches of features, a preview every few batches: the assistant, then events,
 more electronic boards, voice input and the commentary read aloud. Alongside, what testers report; the

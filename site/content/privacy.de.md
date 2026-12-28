@@ -15,6 +15,9 @@ RookStudio sendet nichts von selbst: Was Ihren Computer verlässt, wird dort gen
 - Downloads geschehen, wenn Sie sie verlangen: das Modell des Assistenten, die Aufgaben und Bewertungen von Lichess,
   The Week in Chess, die Partien eines Spielers von chess.com, die Elo-Liste der FIDE, die Endspieldatenbanken, eine
   Engine.
+- chess.com erhält nur den Namen eines Spielers. Haben Sie Ihre Wertungen einmal auf der Startseite anzeigen lassen,
+  werden sie und Ihre laufenden Partien abgefragt, wenn sich diese Seite öffnet, und alle zehn Minuten, solange eine
+  Partie läuft.
 - RookStudio sucht nur dann nach neuen Versionen, wenn Sie es wünschen: Höchstens einmal am Tag fragt es GitHub nach der neuesten und sendet sonst nichts. *Problem melden…* öffnet einen ausgefüllten
   Bericht in Ihrem Browser, den Sie vor dem Absenden lesen: Das Programm selbst sendet nichts.
 - Die Analyse, der Assistent, die Auswertungen, die Berichte und die Exporte laufen auf Ihrem Computer.

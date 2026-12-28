@@ -13,6 +13,8 @@ RookStudio sends nothing by itself: what leaves your computer is said where you 
   sends when you first use it. Every request names the program, never your personal data.
 - Downloads happen when you ask for them: the assistant's model, Lichess's puzzles and evaluations, The Week in
   Chess, a chess.com player's games, FIDE's rating list, the endgame tables, an engine.
+- chess.com is asked with a player's name only. Once you have shown your ratings on the home page, they and your games
+  in progress there are asked for each time that page opens, and every ten minutes while a game lasts.
 - RookStudio looks for its new versions only if you ask it to: once a day at most, it asks GitHub for the latest one, and sends nothing else. *Report a problem…* opens a filled report in your browser,
   to read before sending it: the program sends nothing itself.
 - The analysis, the assistant, the reviews, the reports and the exports run on your computer.

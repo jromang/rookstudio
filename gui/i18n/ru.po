@@ -296,6 +296,12 @@ msgstr "+ ход (SAN), Enter"
 msgid "+ an engine, here or of a machine"
 msgstr "+ движок, здесь или на машине"
 
+msgid "+ chess.com…"
+msgstr "+ chess.com…"
+
+msgid "+ chess.com… (their account)"
+msgstr "+ chess.com… (учётная запись игрока)"
+
 msgid "+ {} per move"
 msgstr "+ {} на ход"
 
@@ -779,6 +785,9 @@ msgstr "Характер: отметьте, что должно быть в по
 msgid "A check"
 msgstr "Шах"
 
+msgid "A chess.com name"
+msgstr "Имя на chess.com"
+
 msgid "A chosen database…"
 msgstr "Выбранная база…"
 
@@ -793,6 +802,9 @@ msgstr "Щелчок запрашивает у Lichess партии игрока
 
 msgid "A click asks Lichess's explorer for this position, as the Tree tab does: the position and its filters only."
 msgstr "Щелчок запрашивает эту позицию у справочника Lichess, как это делает вкладка «Дерево»: только позицию и её фильтры."
+
+msgid "A click asks chess.com for their last twelve months without bullet, one at a time, and their ratings: their name only."
+msgstr "Щелчок запрашивает у chess.com последние двенадцать месяцев игрока без пули, по одному, и его рейтинги: только имя."
 
 msgid "A click chooses it for the next series, in the block above."
 msgstr "Щелчок выбирает его для следующей серии в блоке выше."
@@ -2465,6 +2477,9 @@ msgstr[0] "Добавить {} выбранную"
 msgstr[1] "Добавить {} выбранные"
 msgstr[2] "Добавить {} выбранных"
 
+msgid "Add them"
+msgstr "Добавить их"
+
 msgid "Add to a group…"
 msgstr "Добавить в группу…"
 
@@ -3656,6 +3671,12 @@ msgstr "Запрос к Lichess: имя игрока с его партиями 
 msgid "Asked of Lichess: their name with a year of blitz, rapid and classical games, and their public profile. Nothing of yours."
 msgstr "Запрос к Lichess: имя соперника с его партиями в блиц, рапид и классику за год и его публичный профиль. Ничего вашего."
 
+msgid "Asked of chess.com: their name, their last twelve months one at a time, their ratings. Nothing of yours."
+msgstr "Запрос к chess.com: имя игрока, его последние двенадцать месяцев по одному, его рейтинги. Ничего о вас."
+
+msgid "Asked of chess.com: their name, their last twelve months without bullet one at a time, their ratings. Your own games against them count too. A click takes the source out."
+msgstr "Запрос к chess.com: имя игрока, его последние двенадцать месяцев без пули, по одному, его рейтинги. Ваши партии против него тоже учитываются. Щелчок убирает этот источник."
+
 msgid "Asked once, kept in your profile: a verdict never changes."
 msgstr "Запрошено один раз и хранится в вашем профиле: вердикт никогда не меняется."
 
@@ -3752,8 +3773,14 @@ msgstr "Повторный запрос через {}"
 msgid "Asks again once the pause is over; nothing is sent before."
 msgstr "Повторит запрос, когда пауза закончится; до этого ничего не отправляется."
 
+msgid "Asks chess.com for the months that changed, one at a time: what the Databases page's “Look for new games” does."
+msgstr "Запрашивает у chess.com изменившиеся месяцы, по одному: то же, что «Искать новые партии» на странице «Базы»."
+
 msgid "Asks chess.com for the months you played, then shows what to import."
 msgstr "Запрашивает у chess.com месяцы, в которые вы играли, затем показывает, что импортировать."
+
+msgid "Asks chess.com for the public ratings of {}, without an account; then each time the Home page opens, ten minutes apart at least."
+msgstr "Запрашивает у chess.com открытые рейтинги {}, без учётной записи; затем при каждом открытии главной страницы, не чаще раза в десять минут."
 
 msgid "Asks database.lichess.org for its file's date; a newer file is read while it downloads, the evaluations kept answering until it is ready."
 msgstr "Запрашивает у database.lichess.org дату файла; более новый файл читается во время загрузки, а сохранённые оценки отвечают, пока он не будет готов."
@@ -5018,6 +5045,9 @@ msgstr "Отмена (найденное остаётся)"
 msgid "Cancel it (what is found stays)"
 msgstr "Отменить его (найденное остаётся)"
 
+msgid "Cancel keeps the months that came."
+msgstr "Отмена сохраняет полученные месяцы."
+
 msgid "Cancel keeps what was read: the reading goes on from there later, even after the program was closed."
 msgstr "«Отмена» сохраняет прочитанное: позже чтение продолжится с того же места, даже после закрытия программы."
 
@@ -5551,6 +5581,9 @@ msgstr "Выбрать базу…"
 
 msgid "Choose a logo for {}…"
 msgstr "Выбрать логотип для {}…"
+
+msgid "Choose a time control at least."
+msgstr "Выберите хотя бы один контроль времени."
 
 msgid "Choose an EPD file whose positions have their best move (bm), the moves to avoid (am), or STS points (c0)."
 msgstr "Выберите файл EPD, позиции которого содержат лучший ход (bm), ходы, которых следует избегать (am), или очки STS (c0)."
@@ -8456,6 +8489,9 @@ msgstr "Фигур достаточно мало для присуждения �
 msgid "Fewer"
 msgstr "Меньше"
 
+msgid "Fewer lines"
+msgstr "Меньше вариантов"
+
 msgid "Fewer than 30 games here or in their other games: not compared."
 msgstr "Меньше 30 партий здесь или в остальных его партиях: не сравнивается."
 
@@ -10018,6 +10054,9 @@ msgstr "Импортировать в эту базу…"
 
 msgid "Import its games…"
 msgstr "Импортировать её партии…"
+
+msgid "Import my games…"
+msgstr "Импортировать мои партии…"
 
 msgid "Import of {}"
 msgstr "Импорт {}"
@@ -11648,6 +11687,9 @@ msgstr "За последние 24 часа:"
 msgid "Last finished"
 msgstr "Последние завершённые"
 
+msgid "Last game"
+msgstr "Последняя партия"
+
 msgid "Last move"
 msgstr "Последний ход"
 
@@ -12220,9 +12262,6 @@ msgstr "Lichess · {} · ни разу не синхронизировано"
 
 msgid "Lichess · {} · synced on {}"
 msgstr "Lichess · {} · синхронизировано {}"
-
-msgid "Lichess · {} · {}"
-msgstr "Lichess · {} · {}"
 
 msgid "Lichess · {}: {}"
 msgstr "Lichess · {}: {}"
@@ -13631,6 +13670,9 @@ msgstr "Месяц {} из {}…"
 msgid "More charts"
 msgstr "Другие графики"
 
+msgid "More lines"
+msgstr "Больше вариантов"
+
 msgid "More space"
 msgstr "Перевес в пространстве"
 
@@ -14381,6 +14423,9 @@ msgstr "Папка с фигурами не выбрана."
 msgid "No game between you"
 msgstr "Нет партий между вами"
 
+msgid "No game between you online"
+msgstr "Онлайн-партий между вами нет"
+
 msgid "No game chosen in the list."
 msgstr "В списке не выбрана партия."
 
@@ -14458,6 +14503,9 @@ msgstr "Партии тура ещё не пришли: они появятся 
 
 msgid "No game of theirs gives both ratings."
 msgstr "Ни одна его партия не указывает оба рейтинга."
+
+msgid "No game of theirs in these sources."
+msgstr "В этих источниках нет его партий."
 
 msgid "No game of theirs in your databases."
 msgstr "В ваших базах нет партий игрока."
@@ -14878,6 +14926,9 @@ msgstr "Сейчас нет арен по рапиду или классике: 
 
 msgid "No rare move within {:.2f} of the best: the good moves here have all been played."
 msgstr "Нет редкого хода в пределах {:.2f} от лучшего: все хорошие ходы здесь уже играли."
+
+msgid "No rated game on chess.com yet."
+msgstr "Рейтинговых партий на chess.com пока нет."
 
 msgid "No rating known."
 msgstr "Рейтинги неизвестны."
@@ -15337,6 +15388,9 @@ msgstr "Не скачан"
 
 msgid "Not during a game on Lichess (fair play)."
 msgstr "Не во время партии на Lichess (честная игра)."
+
+msgid "Not during a game: RookStudio cannot see your games in progress on chess.com. Keeping to its fair play rules is up to you."
+msgstr "Не во время партии: RookStudio не видит ваших текущих партий на chess.com. Соблюдение правил честной игры остаётся за вами."
 
 msgid "Not during your game on Lichess: merging waits for its end"
 msgstr "Не во время вашей партии на Lichess: слияние ждёт её окончания"
@@ -16151,9 +16205,6 @@ msgstr "Задача в один ход"
 msgid "Online"
 msgstr "Онлайн"
 
-msgid "Online (Lichess)"
-msgstr "Онлайн (Lichess)"
-
 msgid "Online for the analysis"
 msgstr "Онлайн-сервисы для анализа"
 
@@ -16480,6 +16531,12 @@ msgstr "Открывает в браузере страницу проблем R
 
 msgid "Opens Settings > Machines with a new machine to fill in."
 msgstr "Открывает Параметры > Машины с новой машиной для заполнения."
+
+msgid "Opens it on the Board page"
+msgstr "Открывает её на странице «Доска»"
+
+msgid "Opens its page on chess.com"
+msgstr "Открывает её страницу на chess.com"
 
 msgid "Opens lichess' page for a new personal API token, with the study:write scope it needs: paste the token above."
 msgstr "Открывает страницу lichess для нового личного API-токена с нужным правом study:write: вставьте токен выше."
@@ -17425,6 +17482,9 @@ msgstr "Подготовить"
 
 msgid "Prepare a game against"
 msgstr "Подготовка к партии против"
+
+msgid "Prepare a game against a chess.com player…"
+msgstr "Подготовиться к партии против игрока chess.com…"
 
 msgid "Prepare a game against a player first, on the Lichess page: their games come into a database."
 msgstr "Сначала подготовьтесь к партии против игрока на странице Lichess: его партии попадут в базу."
@@ -19475,6 +19535,9 @@ msgstr "Сначала посмотреть их"
 msgid "See them in the list"
 msgstr "Показать их в списке"
 
+msgid "See them in the list ›"
+msgstr "Показать в списке ›"
+
 msgid "See those that differ"
 msgstr "Показать различающиеся"
 
@@ -19766,9 +19829,6 @@ msgstr "Параметры › Виды или ⋯ под переключате
 msgid "Settings › Your names"
 msgstr "Параметры › Ваши имена"
 
-msgid "Settings › Your names, and your linked account"
-msgstr "Параметры › Ваши имена и ваша привязанная учётная запись"
-
 msgid "Settings…"
 msgstr "Параметры…"
 
@@ -19864,6 +19924,9 @@ msgstr "Показать на доске"
 
 msgid "Show its notes in the tree"
 msgstr "Показывать его заметки в дереве"
+
+msgid "Show my ratings"
+msgstr "Показать мои рейтинги"
 
 msgid "Show the achievements"
 msgstr "Показать достижения"
@@ -22064,6 +22127,9 @@ msgstr "Перекрёстная таблица {} как страница HTML�
 msgid "The cryptography cannot start."
 msgstr "Криптография не может запуститься."
 
+msgid "The curve is read from your games."
+msgstr "Кривая строится по вашим партиям."
+
 msgid "The cycles"
 msgstr "Циклы"
 
@@ -22936,6 +23002,9 @@ msgstr "Партия без ходов остаётся: {}."
 
 msgid "The game without moves that held it is marked deleted."
 msgstr "Партия без ходов, где оно хранилось, помечается удалённой."
+
+msgid "The game ›"
+msgstr "Партия ›"
 
 msgid "The game's analysis by {}{}: pass {}"
 msgstr "Анализ партии движком {}{}: проход {}"
@@ -24632,6 +24701,9 @@ msgstr "Рейтинг выбранных движков после каждог
 msgid "The rating, by {}: ← and → move it by {} too."
 msgstr "Рейтинг, с шагом {}: ← и → тоже меняют его на {}."
 
+msgid "The ratings could not be read: {}."
+msgstr "Не удалось прочитать рейтинги: {}."
+
 msgid "The ratings' zero: their average at 0, or one engine at the rating given beside it."
 msgstr "Точка отсчёта рейтингов: их среднее равно 0 или один движок с рейтингом, указанным рядом."
 
@@ -25817,6 +25889,12 @@ msgstr "Его точность за {} ({})."
 msgid "Their analysed games"
 msgstr "Проанализированные партии"
 
+msgid "Their chess.com account: its games of the last twelve months beside those of your databases, the link kept in the tables of names."
+msgstr "Учётная запись игрока на chess.com: её партии за последние двенадцать месяцев рядом с партиями ваших баз; связь сохраняется в таблицах имён."
+
+msgid "Their chess.com name"
+msgstr "Имя игрока на chess.com"
+
 msgid "Their clear mistakes fall mostly in the endgame ({} of {})."
 msgstr "Явные ошибки игрока приходятся в основном на эндшпиль ({} из {})."
 
@@ -25858,6 +25936,12 @@ msgstr "Их партии"
 
 msgid "Their games among themselves"
 msgstr "Их партии между собой"
+
+msgid "Their games among yours: nothing was asked of the site. A click takes the source out."
+msgstr "Его партии среди ваших: у сайта ничего не запрашивалось. Щелчок убирает этот источник."
+
+msgid "Their games are coming: month {} of {}"
+msgstr "Его партии загружаются: месяц {} из {}"
 
 msgid "Their games at the clock only (not correspondence), each compared with games of its speed, as in the rest of the dossier."
 msgstr "Только его партии с часами (не по переписке), каждая сравнивается с партиями своего контроля, как и во всём досье."
@@ -25910,8 +25994,11 @@ msgstr "Их заголовки не указывают WhiteTeam и BlackTeam �
 msgid "Their last games"
 msgstr "Последние партии игрока"
 
-msgid "Their level online"
-msgstr "Уровень игрока онлайн"
+msgid "Their last months…"
+msgstr "Его последние месяцы…"
+
+msgid "Their level"
+msgstr "Его уровень"
 
 msgid "Their licences"
 msgstr "Их лицензии"
@@ -29174,6 +29261,9 @@ msgstr "Ваши партии против {} ({})"
 msgid "Your games and others': databases, notation, the opening tree, Lichess, the assistant."
 msgstr "Ваши партии и чужие: базы, нотация, дебютное дерево, Lichess, ассистент."
 
+msgid "Your games and theirs together, each once (Settings › Your names)."
+msgstr "Ваши партии и его партии вместе, каждая один раз (Параметры › Ваши имена)."
+
 msgid "Your games could not be looked through: {}."
 msgstr "Не удалось просмотреть ваши партии: {}."
 
@@ -29191,6 +29281,12 @@ msgstr "Ваши партии говорят: {} в этом месяце («Н�
 
 msgid "Your games with White: {}; with Black: {}"
 msgstr "Ваши партии белыми: {}; чёрными: {}"
+
+msgid "Your games: {} in “{}”"
+msgid_plural "Your games: {} in “{}”"
+msgstr[0] "Ваши партии: {} в «{}»"
+msgstr[1] "Ваши партии: {} в «{}»"
+msgstr[2] "Ваши партии: {} в «{}»"
 
 msgid "Your guess for Black: {} (in blue on the board; the game does not change). Waiting for the move…"
 msgstr "Ваша догадка за чёрных: {} (синим на доске; партия не меняется). Ожидание хода…"
@@ -30245,6 +30341,9 @@ msgstr "таблицей"
 msgid "as at first"
 msgstr "как изначально"
 
+msgid "as each site counts them"
+msgstr "как их считает каждый сайт"
+
 msgid "as expected"
 msgstr "как ожидалось"
 
@@ -30481,9 +30580,6 @@ msgstr "оба короля на восьмой горизонтали"
 
 msgid "both sides"
 msgstr "обе стороны"
-
-msgid "both sources together"
-msgstr "оба источника вместе"
 
 msgid "bots only"
 msgstr "только от ботов"
@@ -31904,6 +32000,9 @@ msgstr[0] "момент разыгранной позиции"
 msgstr[1] "момента разыгранных позиций"
 msgstr[2] "моментов разыгранных позиций"
 
+msgid "month {} of {}…"
+msgstr "месяц {} из {}…"
+
 msgid "more played lately"
 msgstr "в последнее время играется чаще"
 
@@ -31972,6 +32071,12 @@ msgstr "новая"
 
 msgid "new entry"
 msgstr "новый"
+
+msgid "new games"
+msgstr "новые партии"
+
+msgid "new games · last look: {}"
+msgstr "новые партии · последний поиск: {}"
 
 msgid "new today"
 msgstr "новых сегодня"
@@ -32815,6 +32920,9 @@ msgstr "прочитано {} · хранится сутки"
 
 msgid "read-only: another program writes to it"
 msgstr "только для чтения: в неё пишет другая программа"
+
+msgid "read: {}"
+msgstr "прочитано: {}"
 
 msgid "reading from a program"
 msgstr "чтение вывода программы"
@@ -34001,9 +34109,6 @@ msgstr "их ходы"
 msgid "their pages, name, icon and colour; ⋯ under the switch, or a right click on a view"
 msgstr "их страницы, название, значок и цвет; ⋯ под переключателем или правый щелчок по виду"
 
-msgid "their public profile"
-msgstr "публичный профиль игрока"
-
 msgid "themes: {}"
 msgstr "темы: {}"
 
@@ -34576,6 +34681,9 @@ msgstr "ваши базы, игроки со средним рейтингом {
 
 msgid "your first move: {}, in {} of them"
 msgstr "ваш первый ход: {}, в {} из них"
+
+msgid "your games against {}"
+msgstr "ваши партии против {}"
 
 msgid "your games synced faster, your private ones too;"
 msgstr "более быстрое обновление ваших партий, в том числе приватных;"
@@ -35981,18 +36089,6 @@ msgstr[0] "{} партия импортирована из {}"
 msgstr[1] "{} партии импортированы из {}"
 msgstr[2] "{} партий импортировано из {}"
 
-msgid "{} game in a year"
-msgid_plural "{} games in a year"
-msgstr[0] "{} партия за год"
-msgstr[1] "{} партии за год"
-msgstr[2] "{} партий за год"
-
-msgid "{} game in a year ({})"
-msgid_plural "{} games in a year ({})"
-msgstr[0] "{} партия за год ({})"
-msgstr[1] "{} партии за год ({})"
-msgstr[2] "{} партий за год ({})"
-
 msgid "{} game in progress"
 msgid_plural "{} games in progress"
 msgstr[0] "идёт {} партия"
@@ -36083,12 +36179,6 @@ msgstr[0] "{} партия в варианте шахмат"
 msgstr[1] "{} партии в вариантах шахмат"
 msgstr[2] "{} партий в вариантах шахмат"
 
-msgid "{} game of the last year"
-msgid_plural "{} games of the last year"
-msgstr[0] "{} партия за последний год"
-msgstr[1] "{} партии за последний год"
-msgstr[2] "{} партий за последний год"
-
 msgid "{} game of this database could not be read: a file is damaged."
 msgid_plural "{} games of this database could not be read: a file is damaged."
 msgstr[0] "Не удалось прочитать {} партию этой базы: файл повреждён."
@@ -36124,6 +36214,12 @@ msgid_plural "{} games on Lichess"
 msgstr[0] "{} партия на Lichess"
 msgstr[1] "{} партии на Lichess"
 msgstr[2] "{} партий на Lichess"
+
+msgid "{} game online: {}"
+msgid_plural "{} games online: {}"
+msgstr[0] "{} онлайн-партия: {}"
+msgstr[1] "{} онлайн-партии: {}"
+msgstr[2] "{} онлайн-партий: {}"
 
 msgid "{} game pair"
 msgid_plural "{} game pairs"
@@ -37354,9 +37450,6 @@ msgstr[2] "{} на Lichess (его игроки с рейтингом 2000 и в
 
 msgid "{} on the Engines page: its program and options"
 msgstr "{} на странице «Движки»: его программа и опции"
-
-msgid "{} on the board, {} online"
-msgstr "{} за доской, {} онлайн"
 
 msgid "{} on the disk · about 3 GB of memory while it serves"
 msgstr "{} на диске · около 3 ГБ памяти во время работы"
@@ -40147,6 +40240,9 @@ msgstr "«{}» объединён"
 
 msgid "“{}” can never be true. Told before searching: nothing is started."
 msgstr "«{}» никогда не выполняется. Сказано до поиска: ничего не запущено."
+
+msgid "“{}” cannot be opened"
+msgstr "«{}» не открывается"
 
 msgid "“{}” cannot be opened."
 msgstr "Не удаётся открыть «{}»."

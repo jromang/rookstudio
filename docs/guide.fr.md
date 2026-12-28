@@ -3403,7 +3403,7 @@ Ce qui quitte la machine : l'identifiant FIDE, ou l'adresse de la photo sur le s
 cliquez (ou, avec *toujours*, quand une fiche s'affiche) ; rien d'autre, et rien sur vous.
 
 ### Le dossier d'un joueur
-<!-- en: a-players-dossier 92979d12 -->
+<!-- en: a-players-dossier 1d41f5c1 -->
 
 Le **dossier** d'un joueur rassemble ce que vos bases savent de lui. Il s'ouvre depuis son nom : *Dossier de …* dans
 le menu du clic droit sur un nom de la liste des parties, dans l'aperçu d'une partie ou sur une fiche FIDE ; Ctrl+K,
@@ -3413,55 +3413,61 @@ ouverture, d'après vos bases telles qu'elles sont, en arrière-plan à basse pr
 (quelques secondes au plus, même pour un joueur de milliers de parties parmi des millions) ; rien n'en est gardé, sauf
 l'échantillon auquel son style est comparé et les analyses de ses parties, qui resservent.
 
-Ses parties sont trouvées par la table des noms de chaque base (voir [Noms des joueurs](#noms-des-joueurs)) : toutes
-les graphies d'un joueur réunies, dans chacune de vos bases sauf celles des parties de joueurs Lichess (*Lichess ·
-nom* : celles de son compte sont la source Lichess). Un joueur rapproché de la liste de classement FIDE se distingue de
-ses homonymes par l'identifiant FIDE que donnent les parties, et les parties jouées avant qu'il ait pu jouer sont
-écartées. Quand la liste de la FIDE a plusieurs joueurs de ce nom, le dossier demande lequel, celui dont le classement
-correspond à ses parties proposé en premier : ↑ ↓ choisissent, Entrée garde le choix dans les tables des noms, et le
-dossier ne prend alors que les parties de ce joueur (Ctrl+Z annule ; *Pas maintenant* montre toutes les parties de ce
-nom).
+Ses parties sont trouvées par la table des noms de chaque base (voir [Noms des joueurs](#noms-des-joueurs)) : toutes les
+graphies d'un joueur réunies, dans chacune de vos bases sauf celles des parties d'un compte Lichess ou chess.com
+(*Lichess · nom*, *chess.com · nom* : ce sont les sources en ligne). Un joueur rapproché de la liste de classement FIDE
+se distingue de ses homonymes par l'identifiant FIDE que donnent les parties, et les parties jouées avant qu'il ait pu
+jouer sont écartées. Quand la liste de la FIDE a plusieurs joueurs de ce nom, le dossier demande lequel, celui dont le
+classement correspond à ses parties proposé en premier : ↑ ↓ choisissent, Entrée garde le choix dans les tables des
+noms, et le dossier ne prend alors que les parties de ce joueur (Ctrl+Z annule ; *Pas maintenant* montre toutes les
+parties de ce nom).
 
-En haut : le titre du joueur, sa fédération, son année de naissance et ses classements FIDE quand il est rapproché de
-la liste, et ce dont il est fait : vos bases, avec leurs parties et leurs années, et Lichess quand sa source est cochée.
-*Ses parties dans la liste* les montre sur la page Bases ; *Imprimer…* fait du dossier un PDF de quelques pages, *Page
-HTML* une page à part dont les lignes se rejouent sur un échiquier (voir [Exporter et
-imprimer](#exporter-et-imprimer)). Puis ses onglets, Alt+1 à Alt+6 (Ctrl+Page suiv. et Ctrl+Page préc. passent de
-l'un à l'autre) :
+En haut : le titre du joueur, sa fédération, son année de naissance et ses classements FIDE quand il est rapproché de la
+liste, et ce dont il est fait : vos bases, avec leurs parties et leurs années, et Lichess et chess.com quand ils sont
+cochés. *Ses parties dans la liste* les montre sur la page Bases ; *Imprimer…* fait du dossier un PDF de quelques pages,
+*Page HTML* une page à part dont les lignes se rejouent sur un échiquier (voir [Exporter et
+imprimer](#exporter-et-imprimer)). Puis ses onglets, Alt+1 à Alt+6 (Ctrl+Page suiv. et Ctrl+Page préc. passent de l'un à
+l'autre) :
 
 - **Vue d'ensemble** : ses premiers coups avec les Blancs et son score, ses réponses avec les Noirs aux premiers coups
   qu'il rencontre le plus, son classement au fil des années, ses résultats contre des joueurs plus forts et plus
   faibles, ses structures de pions, et vos parties contre lui (vos noms sont ceux de *Réglages › Vos noms*) ; puis ses
   dernières parties. Un clic en ouvre une sur la page Échiquier avec le dossier comme liste : Ctrl+← et Ctrl+→
-  parcourent ses parties, et *Revenir au dossier* y ramène. En dessous, les lieux où il a joué, sur une carte (voir
-  [Les lieux des parties](#les-lieux-des-parties)) ;
+  parcourent ses parties, et *Revenir au dossier* y ramène. En dessous, les lieux où il a joué, sur une carte (voir [Les
+  lieux des parties](#les-lieux-des-parties)) ;
 - **Ouvertures** : ses lignes avec les Blancs et avec les Noirs, par code ECO, chacune avec ses parties, ses gains,
   nulles et pertes, son score et la dernière année où il l'a jouée. Un clic ouvre la ligne sur la page Échiquier, son
   onglet Arbre sur ses seules parties, de son côté (*Duval, Anne avec les Blancs*). En dessous, les lacunes de vos
   répertoires contre lui : les lignes qu'il joue trois fois ou plus et que vos répertoires laissent sans réponse, les
   plus fréquentes d'abord ;
-- **Classement et structures** : son classement année par année, la moyenne de l'Elo que donnent ses parties
-  classiques chaque année (pas de courbe sous trois ans), son plus haut et ce que dit la liste de la FIDE ; ses
-  structures de pions au 20e coup, telles que les nomment les faits de l'assistant (aucune sous cinq parties), un clic
-  montrant ces parties dans la liste avec la recherche Structure partant de ses pions ; et quand vous avez fait le bilan
-  de parties à lui (Alt+G), sa précision dans chaque phase et où tombent ses erreurs nettes ;
+- **Classement et structures** : son classement année par année, la moyenne de l'Elo que donnent ses parties classiques
+  chaque année (pas de courbe sous trois ans), son plus haut et ce que dit la liste de la FIDE ; ses structures de pions
+  au 20e coup, telles que les nomment les faits de l'assistant (aucune sous cinq parties), un clic montrant ces parties
+  dans la liste avec la recherche Structure partant de ses pions ; et quand vous avez fait le bilan de parties à lui
+  (Alt+G), sa précision dans chaque phase et où tombent ses erreurs nettes ;
 - **Son style** : ses chiffres face à la moyenne des parties des bases, en six cartes, puis son score selon la force de
   ses adversaires, ses adversaires et ses événements (voir [Le style d'un joueur](#le-style-dun-joueur)) ;
 - **Ses coups** : sa précision, sa perte et son accord sur ses parties analysées, où tombent ses erreurs et ce qu'elles
   lui ont coûté, et *Joue comme* (voir [La qualité des coups](#la-qualité-des-coups) et [Joue comme](#joue-comme)) ;
-- **Lichess**, avec sa source : ce qu'il joue sur l'échiquier et en ligne côte à côte, son niveau en ligne, vos parties
-  contre lui des deux côtés, et les lacunes de vos répertoires sur les deux sources.
+- **En ligne**, avec Lichess, chess.com ou les deux cochés : ses lignes avec les Blancs et avec les Noirs dans ces
+  parties, un clic en ouvrant une comme ci-dessus ; ce qu'il joue sur l'échiquier et sur chaque site côte à côte, avec
+  son niveau là-bas ; vos parties contre lui en ligne ; et les lacunes de vos répertoires sur toutes ces parties.
+  *Cadences* retire une cadence, ou la remet : chaque site les compte à sa façon (5 minutes et 5 secondes par coup font
+  un blitz sur chess.com, une partie rapide sur Lichess). C'est le seul onglet d'un joueur sans partie dans vos bases.
 
 Ce qui montre des parties du dossier dans la liste (*Ses parties dans la liste*, une structure, une ligne de son style,
 un pays) met *Dossier* à la place de *Bases* au-dessus de la liste : ce bouton, ou Échap, revient au dossier.
 
-*+ Lichess…* lui associe son compte Lichess, le lien gardé dans les tables des noms, et coche la source : ses parties
-de la dernière année arrivent comme pour une partie préparée contre lui ; un clic sur la pastille de la source la
-retire, ou la remet. Sous vingt parties, le dossier dit qu'il donne des indices plutôt que des tendances. Un joueur
-sans partie dans vos bases est signalé, avec *Depuis une source…* et *+ Lichess…* pour en faire venir. Rien ne quitte
-la machine, sauf, avec la source Lichess cochée, ce qu'envoie la préparation d'une partie : son nom avec les filtres de
-ses parties, et son profil public. Hors ligne, la source montre les parties de sa dernière synchronisation, datées.
-Pendant que vous jouez contre lui sur Lichess, le dossier ne montre rien de lui.
+*+ Lichess…* lui associe son compte Lichess, le lien gardé dans les tables des noms, et coche la source : ses parties de
+la dernière année arrivent comme pour une partie préparée contre lui ; un clic sur la pastille de la source la retire,
+ou la remet. *+ chess.com…* fait de même avec son compte chess.com et ses douze derniers mois. Un nom trouvé seulement
+dans les parties d'un compte, un de vos adversaires sur chess.com par exemple, est pris pour un compte de ce site : le
+dossier est fait des parties que vous avez, et *Ses derniers mois…* demande les autres au site. Sous vingt parties, le
+dossier dit qu'il donne des indices plutôt que des tendances. Un joueur sans partie dans vos bases est signalé, avec
+*Depuis une source…*, *+ Lichess…* et *+ chess.com…* pour en faire venir. Rien ne quitte la machine, sauf, une fois un
+site coché par vous, ce qu'envoie la [préparation d'une partie](#préparer-une-partie). Hors ligne, les sources montrent
+les parties que vous avez. Pendant que vous jouez contre lui sur Lichess, le dossier ne montre rien de lui ; RookStudio
+ne peut pas voir vos parties en cours sur chess.com.
 
 ### Le style d'un joueur
 <!-- en: a-players-style b6f18f34 -->
@@ -4161,6 +4167,26 @@ nouvelles parties* (ou Ctrl+K, *Nouvelles parties chess.com de …*) ajoute les 
 ajoutés sont demandés, ainsi que le plus récent, que chess.com ne renvoie pas si rien n'a changé. Une partie déjà là
 n'est pas ajoutée deux fois. Si vous recochez une cadence plus tard, *Télécharger et ajouter* redemande tous les mois.
 Ce qui quitte la machine : le nom du joueur et les demandes de ses mois, à api.chess.com, seulement quand vous cliquez.
+
+### Vos classements chess.com
+<!-- en: your-chesscom-ratings 14f79348 -->
+
+Une fois votre pseudo chess.com donné (voir [Vos noms](#vos-noms)), la page Accueil a une carte chess.com. *Afficher mes
+classements* demande à chess.com vos classements publics, sans compte ; ils sont ensuite demandés à l'ouverture de
+l'Accueil, à dix minutes d'écart au moins, et ce qui a été lu est gardé : quand chess.com est injoignable, il s'affiche
+avec sa date.
+
+- **Une tuile par cadence** que vous avez jouée : votre classement, votre nombre de parties, sa courbe des six derniers
+  mois et ce qu'il a gagné ou perdu cette semaine ou ce mois-ci. chess.com ne donne pas de courbe : RookStudio la lit
+  dans vos parties, dont chacune porte votre classement après elle, une fois qu'elles sont dans une base (*Importer mes
+  parties…*, voir [Un joueur de chess.com](#un-joueur-de-chesscom)). Un clic sur une tuile montre ses chiffres.
+- **Ses chiffres** : votre meilleur classement avec sa date (*La partie* ouvre cette partie sur la page Échiquier quand
+  vous l'avez, sinon sur chess.com), vos gains, nulles et pertes, et le jour de votre dernière partie.
+- **Les nouvelles parties** : quand chess.com signale une partie jouée depuis la dernière recherche, *Les ajouter*
+  ajoute ce qui est nouveau, comme *Chercher de nouvelles parties* sur la page Bases.
+- **Plusieurs comptes** : la carte en montre un à la fois, choisi en tête ; les autres ne sont pas demandés.
+
+*Préparer une partie contre*, dans la même carte, est expliqué dans [Préparer une partie](#préparer-une-partie).
 
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
@@ -6699,7 +6725,7 @@ lui-même. Ctrl+K a *Tournois Lichess : arènes et tournois suisses*, *Suivre l'
 la liste) et le tournoi suivi dans la mosaïque.
 
 ### Préparer une partie
-<!-- en: preparing-a-game 2c8891af -->
+<!-- en: preparing-a-game 4e27b429 -->
 
 La carte *Préparer une partie contre* de la page Lichess prend un nom Lichess et ouvre son dossier (voir [Le dossier
 d'un joueur](#le-dossier-dun-joueur)) avec sa source Lichess cochée. Les parties de ce joueur sur la dernière année, en
@@ -6710,6 +6736,15 @@ lignes qu'il joue souvent auxquelles vos répertoires ne répondent pas, sur les
 d'abord ; un clic sur l'une d'elles l'ouvre sur l'Échiquier, son onglet Arbre sur ses parties. Seuls son nom et ces
 filtres partent chez Lichess. Pendant qu'une de vos parties contre lui se joue sur Lichess, le dossier ne montre rien
 de lui.
+
+Pour un adversaire qui joue sur chess.com, tapez son nom dans *Préparer une partie contre* de la carte chess.com de
+l'Accueil (elle est là une fois votre propre pseudo donné, voir [Vos classements chess.com](#vos-classements-chesscom)),
+ou après Ctrl+K, *Préparer une partie contre un joueur de chess.com…*. Ses douze derniers mois de parties arrivent un
+par un dans *chess.com · nom*, sans bullet ni variantes, *Annuler* gardant ceux déjà arrivés ; la fois suivante, seuls
+les mois manquants et le plus récent sont demandés. Vos propres parties chess.com contre lui comptent aussi, chacune une
+fois. Seul son nom part chez chess.com, avec les demandes de ses mois et de ses classements. RookStudio ne peut pas voir
+vos parties en cours sur chess.com : ne préparez pas contre quelqu'un pendant une partie avec lui, le respect de ses
+règles de fair-play vous revient.
 
 ### Les évaluations de Lichess, hors ligne
 <!-- en: lichesss-evaluations-offline e972bc19 -->

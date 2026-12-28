@@ -3295,7 +3295,7 @@ O que sai da máquina: o id FIDE, ou o endereço da foto no servidor de imagens 
 *sempre*, quando uma ficha aparece); nada mais, e nada sobre você.
 
 ### O dossiê de um jogador
-<!-- en: a-players-dossier 92979d12 -->
+<!-- en: a-players-dossier 1d41f5c1 -->
 
 O **dossiê** de um jogador reúne o que as suas bases sabem dele. Ele abre a partir do nome do jogador: *Dossiê de …*
 no menu do clique direito num nome da lista de partidas, na prévia de uma partida ou numa ficha FIDE; Ctrl+K, *Dossiê:
@@ -3306,26 +3306,25 @@ com milhares de partidas em milhões); nada dele é guardado, exceto a amostra c
 análises das partidas dele, que servem de novo.
 
 As partidas dele são encontradas pela tabela de nomes de cada base (veja [Nomes dos jogadores](#nomes-dos-jogadores)):
-todas as grafias de um jogador juntas, em todas as suas bases, exceto as de partidas de jogadores do Lichess (*Lichess
-· nome*: as da conta dele são a fonte Lichess). Um jogador associado à lista de rating da FIDE é distinguido dos
-homônimos pelo id FIDE que as partidas dão, e as partidas jogadas antes de ele poder jogar ficam de fora. Quando a
-lista da FIDE tem vários jogadores com esse nome, o dossiê pergunta qual deles, com o de rating compatível com as
-partidas sugerido primeiro: ↑ ↓ escolhem, Enter guarda a escolha nas tabelas de nomes, e o dossiê passa a usar só as
-partidas desse jogador (Ctrl+Z desfaz; *Agora não* mostra todas as partidas com esse nome).
+todas as grafias de um jogador juntas, em todas as suas bases, exceto as das partidas de uma conta do Lichess ou do
+chess.com (*Lichess · nome*, *chess.com · nome*: são as fontes online). Um jogador associado à lista de rating da FIDE é
+distinguido dos homônimos pelo id FIDE que as partidas dão, e as partidas jogadas antes de ele poder jogar ficam de
+fora. Quando a lista da FIDE tem vários jogadores com esse nome, o dossiê pergunta qual deles, com o de rating
+compatível com as partidas sugerido primeiro: ↑ ↓ escolhem, Enter guarda a escolha nas tabelas de nomes, e o dossiê
+passa a usar só as partidas desse jogador (Ctrl+Z desfaz; *Agora não* mostra todas as partidas com esse nome).
 
-No alto: o título, a federação, o ano de nascimento e os ratings FIDE do jogador quando ele está associado à lista, e
-do que o dossiê é feito: as suas bases, com as partidas e os anos delas, e o Lichess quando a fonte dele está marcada.
-*As partidas do jogador na lista* as mostra na página Bases; *Imprimir…* faz do dossiê um PDF de poucas páginas,
-*Página HTML* uma página própria cujas linhas se reproduzem num tabuleiro (veja [Exportar e
-imprimir](#exportar-e-imprimir)). Depois, as abas dele, Alt+1 a Alt+6 (Ctrl+Page Down e Ctrl+Page Up passam de uma à
-outra):
+No alto: o título, a federação, o ano de nascimento e os ratings FIDE do jogador quando ele está associado à lista, e do
+que o dossiê é feito: as suas bases, com as partidas e os anos delas, e o Lichess e o chess.com quando marcados. *As
+partidas do jogador na lista* as mostra na página Bases; *Imprimir…* faz do dossiê um PDF de poucas páginas, *Página
+HTML* uma página própria cujas linhas se reproduzem num tabuleiro (veja [Exportar e imprimir](#exportar-e-imprimir)).
+Depois, as abas dele, Alt+1 a Alt+6 (Ctrl+Page Down e Ctrl+Page Up passam de uma à outra):
 
 - **Visão geral**: os primeiros lances dele com as Brancas e a pontuação, as respostas dele com as Pretas aos primeiros
   lances que ele mais enfrenta, o rating dele ao longo dos anos, os resultados contra jogadores mais fortes e mais
   fracos, as estruturas de peões dele, e as suas partidas contra ele (os seus nomes são os de *Preferências › Seus
-  nomes*); depois as últimas partidas dele. Um clique abre uma delas na página Tabuleiro com o dossiê como lista:
-  Ctrl+← e Ctrl+→ percorrem as partidas dele, e *Voltar ao dossiê* retorna. Abaixo delas, os locais onde ele jogou, num
-  mapa (veja [Os locais de jogo](#os-locais-de-jogo));
+  nomes*); depois as últimas partidas dele. Um clique abre uma delas na página Tabuleiro com o dossiê como lista: Ctrl+←
+  e Ctrl+→ percorrem as partidas dele, e *Voltar ao dossiê* retorna. Abaixo delas, os locais onde ele jogou, num mapa
+  (veja [Os locais de jogo](#os-locais-de-jogo));
 - **Aberturas**: as linhas dele com as Brancas e com as Pretas, por código ECO, cada uma com as partidas, as vitórias,
   os empates e as derrotas, a pontuação e o último ano em que ele a jogou. Um clique abre a linha na página Tabuleiro,
   com a aba Árvore só nas partidas dele, do lado dele (*Duval, Anne com as Brancas*). Abaixo, as lacunas dos seus
@@ -3333,28 +3332,32 @@ outra):
   mais frequentes primeiro;
 - **Rating e estruturas**: o rating dele ano a ano, a média do Elo que as partidas clássicas dele dão em cada ano (sem
   curva abaixo de três anos), o mais alto e o que diz a lista da FIDE; as estruturas de peões dele no lance 20, como os
-  fatos do assistente as nomeiam (nenhuma abaixo de cinco partidas), com um clique mostrando essas partidas na lista e
-  a busca por Estrutura partindo dos peões dele; e, quando você revisou partidas dele (Alt+G), a precisão dele em cada
+  fatos do assistente as nomeiam (nenhuma abaixo de cinco partidas), com um clique mostrando essas partidas na lista e a
+  busca por Estrutura partindo dos peões dele; e, quando você revisou partidas dele (Alt+G), a precisão dele em cada
   fase e onde caem os erros claros dele;
-- **Estilo do jogador**: os números dele contra a média das partidas das bases, em seis cartões, depois a pontuação
-  dele pela força dos adversários, os adversários e os eventos dele (veja [O estilo de um
-  jogador](#o-estilo-de-um-jogador));
+- **Estilo do jogador**: os números dele contra a média das partidas das bases, em seis cartões, depois a pontuação dele
+  pela força dos adversários, os adversários e os eventos dele (veja [O estilo de um jogador](#o-estilo-de-um-jogador));
 - **Qualidade dos lances**: a precisão, a perda e a concordância dele nas partidas analisadas, onde caem os erros dele e
   o que eles lhe custaram, e *Joga como* (veja [A qualidade dos lances](#a-qualidade-dos-lances) e [Joga
   como](#joga-como));
-- **Lichess**, com a fonte dele: o que ele joga no tabuleiro e online lado a lado, o nível dele online, as suas partidas
-  contra ele nos dois, e as lacunas dos seus repertórios nas duas fontes.
+- **Online**, com o Lichess, o chess.com ou ambos marcados: as linhas dele com as brancas e com as pretas nessas
+  partidas, um clique abrindo uma como acima; o que ele joga no tabuleiro e em cada site lado a lado, com o nível dele
+  lá; as suas partidas online contra ele; e as lacunas dos seus repertórios em todas essas partidas. *Controles de
+  tempo* retira um ritmo, ou o recoloca: cada site os conta do seu jeito (5 minutos e 5 segundos por lance são blitz no
+  chess.com, rápida no Lichess). É a única aba de um jogador sem partidas nas suas bases.
 
 O que mostra partidas do dossiê na lista (*As partidas do jogador na lista*, uma estrutura, uma linha do estilo dele, um
 país) põe *Dossiê* no lugar de *Bases* acima da lista: esse botão, ou Esc, volta ao dossiê.
 
 *+ Lichess…* vincula a conta do Lichess dele a ele, com o vínculo guardado nas tabelas de nomes, e marca a fonte: as
-partidas dele do último ano chegam como para uma partida preparada contra ele; um clique no chip da fonte a retira, ou
-a recoloca. Abaixo de vinte partidas, o dossiê diz que dá indícios e não tendências. Um jogador sem partidas nas suas
-bases é avisado disso, com *De uma fonte…* e *+ Lichess…* para trazer algumas. Nada sai da máquina, exceto, com a
-fonte Lichess marcada, o que preparar uma partida envia: o nome dele com os filtros das partidas dele, e o perfil
-público dele. Offline, a fonte mostra as partidas da última sincronização dela, datadas. Enquanto você joga contra ele
-no Lichess, o dossiê não mostra nada dele.
+partidas dele do último ano chegam como para uma partida preparada contra ele; um clique no chip da fonte a retira, ou a
+recoloca. *+ chess.com…* faz o mesmo com a conta do chess.com dele e os últimos doze meses. Um nome encontrado só nas
+partidas de uma conta, um adversário seu no chess.com por exemplo, é tomado por uma conta desse site: o dossiê é feito
+das partidas que você tem, e *Os últimos meses dele…* pede as outras ao site. Abaixo de vinte partidas, o dossiê diz que
+dá indícios e não tendências. Um jogador sem partidas nas suas bases é avisado disso, com *De uma fonte…*, *+ Lichess…*
+e *+ chess.com…* para trazer algumas. Nada sai da máquina, exceto, depois que você marca um site, o que [preparar uma
+partida](#preparar-uma-partida) envia. Offline, as fontes mostram as partidas que você tem. Enquanto você joga contra
+ele no Lichess, o dossiê não mostra nada dele; o RookStudio não vê suas partidas em andamento no chess.com.
 
 ### O estilo de um jogador
 <!-- en: a-players-style b6f18f34 -->
@@ -4039,6 +4042,26 @@ meses ainda não adicionados e o mais recente, que o chess.com não envia de nov
 não é adicionada duas vezes. Se mais tarde você marcar de novo um controle de tempo, *Baixar e adicionar* pede de novo
 todos os meses. O que sai da máquina: o nome do jogador e os pedidos dos meses dele, a api.chess.com, somente quando você
 clica.
+
+### Seus ratings do chess.com
+<!-- en: your-chesscom-ratings 14f79348 -->
+
+Depois de informar seu nome no chess.com (veja [Seus nomes](#seus-nomes)), a página Início tem um cartão chess.com.
+*Mostrar meus ratings* pede ao chess.com seus ratings públicos, sem conta; a partir daí eles são pedidos quando a página
+Início é aberta, com intervalo de pelo menos dez minutos, e o que foi lido fica guardado: quando o chess.com está
+inacessível, aparece com a data.
+
+- **Um bloco por controle de tempo** que você jogou: seu rating, seu número de partidas, a curva dos últimos seis meses
+  e o que ele ganhou ou perdeu nesta semana ou neste mês. O chess.com não dá curva: o RookStudio a lê das suas partidas,
+  cada uma com o seu rating depois dela, quando elas estão numa base (*Importar minhas partidas…*, veja [Um jogador do
+  chess.com](#um-jogador-do-chesscom)). Um clique num bloco mostra os números dele.
+- **Os números**: seu melhor rating com a data (*A partida* abre essa partida na página Tabuleiro quando você a tem,
+  senão no chess.com), suas vitórias, empates e derrotas, e o dia da sua última partida.
+- **Partidas novas**: quando o chess.com indica uma partida jogada desde a última busca, *Adicionar* adiciona o que é
+  novo, como *Procurar partidas novas* na página Bases.
+- **Várias contas**: o cartão mostra uma de cada vez, escolhida no alto; as outras não são pedidas.
+
+*Preparar uma partida contra*, no mesmo cartão, é explicado em [Preparar uma partida](#preparar-uma-partida).
 
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
@@ -6491,7 +6514,7 @@ guardado sozinho. O Ctrl+K tem *Torneios do Lichess: arenas e torneios suíços*
 leu a lista) e o torneio acompanhado no mosaico.
 
 ### Preparar uma partida
-<!-- en: preparing-a-game 2c8891af -->
+<!-- en: preparing-a-game 4e27b429 -->
 
 O cartão *Preparar uma partida contra* da página Lichess recebe um nome do Lichess e abre o dossiê desse jogador (veja
 [O dossiê de um jogador](#o-dossiê-de-um-jogador)) com a fonte Lichess marcada. As partidas do último ano dele, blitz,
@@ -6501,6 +6524,15 @@ jogador dono dessa conta do Lichess, uma vez vinculado), as suas partidas contra
 linhas que ele joga com frequência e que os seus repertórios não respondem, nas duas fontes, as mais frequentes
 primeiro; um clique numa delas a abre no Tabuleiro, com a aba Árvore nas partidas dele. Só o nome dele e esses filtros
 vão para o Lichess. Enquanto uma partida sua contra ele é jogada no Lichess, o dossiê não mostra nada dele.
+
+Para um adversário que joga no chess.com, digite o nome dele em *Preparar uma partida contra* no cartão chess.com da
+página Início (ele aparece depois que você informa o seu próprio nome, veja [Seus ratings do
+chess.com](#seus-ratings-do-chesscom)), ou depois de Ctrl+K, *Preparar uma partida contra um jogador do chess.com…*. As
+partidas dos últimos doze meses dele chegam mês a mês em *chess.com · nome*, sem bullet nem variantes; *Cancelar* mantém
+as que chegaram; da próxima vez, só os meses que faltam e o mais recente são pedidos. As suas partidas do chess.com
+contra ele também contam, cada uma uma vez. Só o nome dele vai para o chess.com, com os pedidos dos meses e dos ratings
+dele. O RookStudio não vê suas partidas em andamento no chess.com: não se prepare contra alguém durante uma partida com
+essa pessoa; respeitar as regras de fair play do site cabe a você.
 
 ### Avaliações do Lichess, offline
 <!-- en: lichesss-evaluations-offline e972bc19 -->

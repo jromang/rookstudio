@@ -3465,7 +3465,7 @@ Was den Rechner verlässt: die FIDE-ID oder die Adresse des Fotos auf dem Bildse
 mit *immer*, wenn eine Karte erscheint); nichts sonst und nichts über Sie.
 
 ### Das Dossier eines Spielers
-<!-- en: a-players-dossier 92979d12 -->
+<!-- en: a-players-dossier 1d41f5c1 -->
 
 Das **Dossier** eines Spielers stellt zusammen, was Ihre Datenbanken über ihn wissen. Es öffnet sich über seinen Namen:
 *Dossier von …* im Menü des Rechtsklicks auf einen Namen der Partieliste, in der Vorschau einer Partie oder auf einer
@@ -3477,17 +3477,17 @@ davon wird aufbewahrt außer der Stichprobe, mit der sein Spielstil verglichen w
 wieder dienen.
 
 Seine Partien werden über die Namenstabelle jeder Datenbank gefunden (siehe [Spielernamen](#spielernamen)): alle
-Schreibweisen eines Spielers zusammen, in jeder Ihrer Datenbanken außer denen mit Partien von Lichess-Spielern (*Lichess
-· Name*: Die seines Kontos sind die Quelle Lichess). Ein der FIDE-Elo-Liste zugeordneter Spieler wird von seinen
-Namensvettern über die FIDE-ID unterschieden, die die Partien angeben, und die Partien, die gespielt wurden, bevor er
-spielen konnte, werden ausgelassen. Hat die FIDE-Liste mehrere Spieler dieses Namens, fragt das Dossier, welcher es ist,
-und schlägt zuerst den vor, dessen Wertung zu seinen Partien passt: ↑ ↓ wählen, Enter speichert die Wahl in den
-Namenstabellen, und das Dossier nimmt dann nur die Partien dieses Spielers (Strg+Z macht es rückgängig; *Nicht jetzt*
-zeigt alle Partien dieses Namens).
+Schreibweisen eines Spielers zusammen, in jeder Ihrer Datenbanken außer denen mit den Partien eines Kontos auf Lichess
+oder chess.com (*Lichess · Name*, *chess.com · Name*: Das sind die Online-Quellen). Ein der FIDE-Elo-Liste zugeordneter
+Spieler wird von seinen Namensvettern über die FIDE-ID unterschieden, die die Partien angeben, und die Partien, die
+gespielt wurden, bevor er spielen konnte, werden ausgelassen. Hat die FIDE-Liste mehrere Spieler dieses Namens, fragt
+das Dossier, welcher es ist, und schlägt zuerst den vor, dessen Wertung zu seinen Partien passt: ↑ ↓ wählen, Enter
+speichert die Wahl in den Namenstabellen, und das Dossier nimmt dann nur die Partien dieses Spielers (Strg+Z macht es
+rückgängig; *Nicht jetzt* zeigt alle Partien dieses Namens).
 
 Oben: Titel, Föderation, Geburtsjahr und FIDE-Wertungen des Spielers, wenn er der Liste zugeordnet ist, und woraus es
-besteht: Ihre Datenbanken, mit ihren Partien und Jahren, und Lichess, wenn seine Quelle angehakt ist. *Seine Partien in
-der Liste* zeigt sie auf der Seite Datenbanken; *Drucken…* macht aus dem Dossier ein PDF von wenigen Seiten,
+besteht: Ihre Datenbanken, mit ihren Partien und Jahren, und Lichess und chess.com, wenn sie angehakt sind. *Seine
+Partien in der Liste* zeigt sie auf der Seite Datenbanken; *Drucken…* macht aus dem Dossier ein PDF von wenigen Seiten,
 *HTML-Seite* eine eigene Seite, deren Varianten sich auf einem Brett nachspielen lassen (siehe [Exportieren und
 drucken](#exportieren-und-drucken)). Dann seine Tabs, Alt+1 bis Alt+6 (Strg+Bild↓ und Strg+Bild↑ gehen von einem zum
 nächsten):
@@ -3514,8 +3514,12 @@ nächsten):
 - **Zugqualität**: seine Genauigkeit, sein Verlust und seine Übereinstimmung über seine analysierten Partien, wo seine
   Fehler liegen und was sie ihn gekostet haben, und *Spielt wie* (siehe [Die Qualität der Züge](#die-qualität-der-züge)
   und [Spielt wie](#spielt-wie));
-- **Lichess**, mit seiner Quelle: was er am Brett und online spielt, nebeneinander, sein Niveau online, Ihre Partien
-  gegen ihn auf beiden und die Lücken Ihrer Repertoires über beide Quellen.
+- **Online**, wenn Lichess, chess.com oder beide angehakt sind: seine Varianten mit Weiß und mit Schwarz in diesen
+  Partien, ein Klick öffnet eine wie oben; was er am Brett und auf jeder Website spielt, nebeneinander, mit seinem
+  Niveau dort; Ihre Online-Partien gegen ihn; und die Lücken Ihrer Repertoires über alle diese Partien. *Bedenkzeiten*
+  nimmt eine Bedenkzeit heraus oder fügt sie wieder hinzu: Jede Website zählt sie auf ihre Weise (5 Minuten und 5
+  Sekunden pro Zug sind Blitz auf chess.com, Schnellschach auf Lichess). Es ist der einzige Tab eines Spielers ohne
+  Partie in Ihren Datenbanken.
 
 Was Partien des Dossiers in der Liste zeigt (*Seine Partien in der Liste*, eine Struktur, eine Zeile seines Spielstils,
 ein Land), setzt *Dossier* anstelle von *Datenbanken* über die Liste: Diese Schaltfläche oder Esc führt zurück zum
@@ -3523,11 +3527,15 @@ Dossier.
 
 *+ Lichess…* verknüpft sein Lichess-Konto mit ihm, die Verknüpfung in den Namenstabellen gespeichert, und hakt die
 Quelle an: Seine Partien des letzten Jahres kommen wie bei einer gegen ihn vorbereiteten Partie; ein Klick auf den Chip
-der Quelle nimmt sie heraus oder fügt sie wieder hinzu. Unter zwanzig Partien sagt das Dossier, dass es eher Hinweise
-als Trends gibt. Ein Spieler ohne Partie in Ihren Datenbanken wird so genannt, mit *Aus einer Quelle…* und *+ Lichess…*,
-um welche zu holen. Nichts verlässt den Computer, außer, mit angehakter Quelle Lichess, dem, was das Vorbereiten einer
-Partie sendet: sein Name mit den Filtern seiner Partien und sein öffentliches Profil. Offline zeigt die Quelle die
-Partien ihres letzten Abgleichs, mit Datum. Solange Sie auf Lichess gegen ihn spielen, zeigt das Dossier nichts von ihm.
+der Quelle nimmt sie heraus oder fügt sie wieder hinzu. *+ chess.com…* tut dasselbe mit seinem chess.com-Konto und
+dessen letzten zwölf Monaten. Ein Name, der nur in den Partien eines Kontos vorkommt, etwa einer Ihrer Gegner auf
+chess.com, gilt als Konto dieser Website: Das Dossier besteht aus den Partien, die Sie haben, und *Seine letzten
+Monate…* fragt die Website nach den anderen. Unter zwanzig Partien sagt das Dossier, dass es eher Hinweise als Trends
+gibt. Ein Spieler ohne Partie in Ihren Datenbanken wird so genannt, mit *Aus einer Quelle…*, *+ Lichess…* und *+
+chess.com…*, um welche zu holen. Nichts verlässt den Computer, außer, sobald Sie eine Website anhaken, dem, was das
+[Vorbereiten einer Partie](#eine-partie-vorbereiten) sendet. Offline zeigen die Quellen die Partien, die Sie haben.
+Solange Sie auf Lichess gegen ihn spielen, zeigt das Dossier nichts von ihm; Ihre laufenden Partien auf chess.com kann
+RookStudio nicht sehen.
 
 ### Der Spielstil eines Spielers
 <!-- en: a-players-style b6f18f34 -->
@@ -4242,6 +4250,28 @@ werden die noch nicht hinzugefügten Monate und der neueste, den chess.com nicht
 hat. Eine schon vorhandene Partie wird nicht doppelt hinzugefügt. Haken Sie später eine Bedenkzeit wieder an, fragt
 *Herunterladen und hinzufügen* erneut nach allen Monaten. Was den Computer verlässt: der Name des Spielers und die
 Anfragen nach seinen Monaten, an api.chess.com, nur wenn Sie klicken.
+
+### Ihre chess.com-Wertungen
+<!-- en: your-chesscom-ratings 14f79348 -->
+
+Sobald Sie Ihren Namen auf chess.com angegeben haben (siehe [Ihre Namen](#ihre-namen)), hat die Startseite eine Karte
+chess.com. *Meine Wertungen anzeigen* fragt chess.com nach Ihren öffentlichen Wertungen, ohne Konto; danach werden sie
+beim Öffnen der Startseite abgefragt, im Abstand von mindestens zehn Minuten, und das Gelesene wird aufbewahrt: Ist
+chess.com nicht erreichbar, erscheint es mit seinem Datum.
+
+- **Eine Kachel pro Bedenkzeit**, die Sie gespielt haben: Ihre Wertung, die Zahl Ihrer Partien, ihre Kurve der letzten
+  sechs Monate und was sie diese Woche oder diesen Monat gewonnen oder verloren hat. chess.com liefert keine Kurve:
+  RookStudio liest sie aus Ihren Partien, von denen jede Ihre Wertung danach enthält, sobald sie in einer Datenbank sind
+  (*Meine Partien importieren…*, siehe [Ein Spieler von chess.com](#ein-spieler-von-chesscom)). Ein Klick auf eine
+  Kachel zeigt ihre Zahlen.
+- **Ihre Zahlen**: Ihre beste Wertung mit ihrem Datum (*Die Partie* öffnet diese Partie auf der Seite Brett, wenn Sie
+  sie haben, sonst auf chess.com), Ihre Siege, Remis und Niederlagen und der Tag Ihrer letzten Partie.
+- **Neue Partien**: Meldet chess.com eine seit der letzten Suche gespielte Partie, fügt *Hinzufügen* das Neue hinzu, wie
+  *Nach neuen Partien suchen* auf der Seite Datenbanken.
+- **Mehrere Konten**: Die Karte zeigt eines auf einmal, oben gewählt; die anderen werden nicht abgefragt.
+
+*Eine Partie vorbereiten gegen* in derselben Karte wird unter [Eine Partie vorbereiten](#eine-partie-vorbereiten)
+erklärt.
 
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
@@ -6813,7 +6843,7 @@ wird von selbst aufbewahrt. Strg+K hat *Lichess-Turniere: Arenen und Turniere na
 …* (sobald die Karte die Liste gelesen hat) und das in der Mosaikansicht verfolgte Turnier.
 
 ### Eine Partie vorbereiten
-<!-- en: preparing-a-game 2c8891af -->
+<!-- en: preparing-a-game 4e27b429 -->
 
 Die Karte *Eine Partie vorbereiten gegen* der Seite Lichess nimmt einen Lichess-Namen und öffnet das Dossier dieses
 Spielers (siehe [Das Dossier eines Spielers](#das-dossier-eines-spielers)) mit angehakter Quelle Lichess. Seine Partien
@@ -6824,6 +6854,16 @@ Ihre Partien gegen ihn (mit verknüpftem Konto) und die Varianten, die er oft sp
 antworten, über beide Quellen, die häufigsten zuerst; ein Klick auf eine öffnet sie auf dem Brett, den Tab Baum auf
 seinen Partien. Nur sein Name und diese Filter gehen an Lichess. Während eine Ihrer Partien gegen ihn auf Lichess
 gespielt wird, zeigt das Dossier nichts von ihm.
+
+Für einen Gegner, der auf chess.com spielt, geben Sie seinen Namen unter *Eine Partie vorbereiten gegen* in der Karte
+chess.com der Startseite ein (sie ist da, sobald Sie Ihren eigenen Namen angegeben haben, siehe [Ihre
+chess.com-Wertungen](#ihre-chesscom-wertungen)) oder nach Strg+K, *Eine Partie gegen einen Spieler von chess.com
+vorbereiten…*. Seine Partien der letzten zwölf Monate kommen Monat für Monat in *chess.com · Name*, ohne Bullet und
+Schachvarianten; *Abbrechen* behält die angekommenen; beim nächsten Mal werden nur die fehlenden Monate und der neueste
+abgefragt. Ihre eigenen chess.com-Partien gegen ihn zählen auch, jede einmal. Nur sein Name geht an chess.com, mit den
+Anfragen nach seinen Monaten und seinen Wertungen. RookStudio kann Ihre laufenden Partien auf chess.com nicht sehen:
+Bereiten Sie sich nicht während einer Partie auf den Gegner vor, die Einhaltung der dortigen Fair-Play-Regeln liegt bei
+Ihnen.
 
 ### Die Bewertungen von Lichess, offline
 <!-- en: lichesss-evaluations-offline e972bc19 -->

@@ -284,6 +284,12 @@ msgstr "+ 着法（SAN），Enter"
 msgid "+ an engine, here or of a machine"
 msgstr "+ 一个引擎，本机或某台机器上的"
 
+msgid "+ chess.com…"
+msgstr "+ chess.com…"
+
+msgid "+ chess.com… (their account)"
+msgstr "+ chess.com…（其账户）"
+
 msgid "+ {} per move"
 msgstr "+ 每步 {}"
 
@@ -751,6 +757,9 @@ msgstr "特征：勾选局面必须具备的内容。"
 msgid "A check"
 msgstr "将军"
 
+msgid "A chess.com name"
+msgstr "chess.com 用户名"
+
 msgid "A chosen database…"
 msgstr "选择一个数据库…"
 
@@ -765,6 +774,9 @@ msgstr "单击会向 Lichess 请求其最近一年的对局和公开资料：只
 
 msgid "A click asks Lichess's explorer for this position, as the Tree tab does: the position and its filters only."
 msgstr "单击会像“开局树”标签页一样向 Lichess 开局浏览器查询此局面：只发送局面及其筛选条件。"
+
+msgid "A click asks chess.com for their last twelve months without bullet, one at a time, and their ratings: their name only."
+msgstr "单击会向 chess.com 请求其最近十二个月的对局（不含子弹棋，每次一个月）及其等级分：只发送其用户名。"
 
 msgid "A click chooses it for the next series, in the block above."
 msgstr "单击即选定它，用于上方区块的下一组。"
@@ -2413,6 +2425,9 @@ msgid "Add the {} chosen"
 msgid_plural "Add the {} chosen"
 msgstr[0] "添加所选的 {} 个"
 
+msgid "Add them"
+msgstr "添加"
+
 msgid "Add to a group…"
 msgstr "添加到分组…"
 
@@ -3578,6 +3593,12 @@ msgstr "向 Lichess 查询：其用户名及一年内的超快棋、快棋和慢
 msgid "Asked of Lichess: their name with a year of blitz, rapid and classical games, and their public profile. Nothing of yours."
 msgstr "向 Lichess 请求的内容：其名称（用于获取一年内的超快棋、快棋和慢棋对局）及其公开资料。不涉及您的任何内容。"
 
+msgid "Asked of chess.com: their name, their last twelve months one at a time, their ratings. Nothing of yours."
+msgstr "向 chess.com 查询：其用户名、最近十二个月的对局（每次一个月）及其等级分。不涉及您的任何信息。"
+
+msgid "Asked of chess.com: their name, their last twelve months without bullet one at a time, their ratings. Your own games against them count too. A click takes the source out."
+msgstr "向 chess.com 查询：其用户名、最近十二个月的对局（不含子弹棋，每次一个月）及其等级分。您与其的对局也计入。单击可移除此来源。"
+
 msgid "Asked once, kept in your profile: a verdict never changes."
 msgstr "只查询一次并保存在您的配置文件夹中：结论永远不会改变。"
 
@@ -3674,8 +3695,14 @@ msgstr "{} 后自动重试"
 msgid "Asks again once the pause is over; nothing is sent before."
 msgstr "暂停结束后再次请求；在此之前不会发送任何内容。"
 
+msgid "Asks chess.com for the months that changed, one at a time: what the Databases page's “Look for new games” does."
+msgstr "向 chess.com 请求有变化的月份，每次一个月：与数据库页面的“查找新对局”相同。"
+
 msgid "Asks chess.com for the months you played, then shows what to import."
 msgstr "向 chess.com 请求您下过棋的月份，然后显示可导入的内容。"
+
+msgid "Asks chess.com for the public ratings of {}, without an account; then each time the Home page opens, ten minutes apart at least."
+msgstr "向 chess.com 请求 {} 的公开等级分，无需账户；之后每次打开主页时都会请求，间隔至少十分钟。"
 
 msgid "Asks database.lichess.org for its file's date; a newer file is read while it downloads, the evaluations kept answering until it is ready."
 msgstr "向 database.lichess.org 查询其文件的日期；更新的文件会边下载边读取，在其就绪之前已保存的评估照常可用。"
@@ -4932,6 +4959,9 @@ msgstr "取消（已找到的保留）"
 msgid "Cancel it (what is found stays)"
 msgstr "取消它（已找到的保留）"
 
+msgid "Cancel keeps the months that came."
+msgstr "取消会保留已收到的月份。"
+
 msgid "Cancel keeps what was read: the reading goes on from there later, even after the program was closed."
 msgstr "“取消”会保留已读取的内容：之后可从那里继续读取，即使程序关闭过也可以。"
 
@@ -5463,6 +5493,9 @@ msgstr "选择数据库…"
 
 msgid "Choose a logo for {}…"
 msgstr "为 {} 选择标志…"
+
+msgid "Choose a time control at least."
+msgstr "请至少选择一种时限。"
 
 msgid "Choose an EPD file whose positions have their best move (bm), the moves to avoid (am), or STS points (c0)."
 msgstr "选择一个 EPD 文件，其局面带有最佳着法 (bm)、应避免的着法 (am) 或 STS 分数 (c0)。"
@@ -8326,6 +8359,9 @@ msgstr "棋子足够少，可以用残局库裁定。"
 msgid "Fewer"
 msgstr "收起"
 
+msgid "Fewer lines"
+msgstr "更少变化"
+
 msgid "Fewer than 30 games here or in their other games: not compared."
 msgstr "这里或其其他对局中不足 30 局：不作比较。"
 
@@ -9870,6 +9906,9 @@ msgstr "导入到此数据库…"
 
 msgid "Import its games…"
 msgstr "导入其对局…"
+
+msgid "Import my games…"
+msgstr "导入我的对局…"
 
 msgid "Import of {}"
 msgstr "导入 {}"
@@ -11472,6 +11511,9 @@ msgstr "最近 24 小时："
 msgid "Last finished"
 msgstr "最近完成"
 
+msgid "Last game"
+msgstr "最近一局"
+
 msgid "Last move"
 msgstr "上一步"
 
@@ -12040,9 +12082,6 @@ msgstr "Lichess · {} · 从未同步"
 
 msgid "Lichess · {} · synced on {}"
 msgstr "Lichess · {} · 同步于 {}"
-
-msgid "Lichess · {} · {}"
-msgstr "Lichess · {} · {}"
 
 msgid "Lichess · {}: {}"
 msgstr "Lichess · {}：{}"
@@ -13437,6 +13476,9 @@ msgstr "第 {} 个月，共 {} 个月…"
 msgid "More charts"
 msgstr "更多图表"
 
+msgid "More lines"
+msgstr "更多变化"
+
 msgid "More space"
 msgstr "空间优势"
 
@@ -14169,6 +14211,9 @@ msgstr "尚未选择棋子文件夹。"
 msgid "No game between you"
 msgstr "您与对方之间没有对局"
 
+msgid "No game between you online"
+msgstr "您与对方没有线上对局"
+
 msgid "No game chosen in the list."
 msgstr "列表中没有选中对局。"
 
@@ -14246,6 +14291,9 @@ msgstr "本轮还没有对局传来：Lichess 发送后会陆续显示。"
 
 msgid "No game of theirs gives both ratings."
 msgstr "其对局中没有同时给出双方等级分的。"
+
+msgid "No game of theirs in these sources."
+msgstr "这些来源中没有其对局。"
 
 msgid "No game of theirs in your databases."
 msgstr "您的数据库中没有其对局。"
@@ -14664,6 +14712,9 @@ msgstr "目前没有快棋或慢棋竞技场：Lichess 页面会列出其他竞�
 
 msgid "No rare move within {:.2f} of the best: the good moves here have all been played."
 msgstr "与最佳着法相差 {:.2f} 以内没有罕见着法：此处的好着都已有人下过。"
+
+msgid "No rated game on chess.com yet."
+msgstr "在 chess.com 上还没有计分对局。"
 
 msgid "No rating known."
 msgstr "没有已知的等级分。"
@@ -15121,6 +15172,9 @@ msgstr "未下载"
 
 msgid "Not during a game on Lichess (fair play)."
 msgstr "在 Lichess 上对局期间不可用（公平竞赛）。"
+
+msgid "Not during a game: RookStudio cannot see your games in progress on chess.com. Keeping to its fair play rules is up to you."
+msgstr "请勿在对局期间使用：RookStudio 看不到您在 chess.com 上进行中的对局。遵守其公平竞赛规则由您负责。"
 
 msgid "Not during your game on Lichess: merging waits for its end"
 msgstr "您在 Lichess 上对局期间不可用：合并要等对局结束"
@@ -15931,9 +15985,6 @@ msgstr "一步谜题"
 msgid "Online"
 msgstr "在线"
 
-msgid "Online (Lichess)"
-msgstr "线上（Lichess）"
-
 msgid "Online for the analysis"
 msgstr "分析中的在线服务"
 
@@ -16256,6 +16307,12 @@ msgstr "在浏览器中打开 RookStudio 的问题页面；不会发送名单中
 
 msgid "Opens Settings > Machines with a new machine to fill in."
 msgstr "打开 设置 > 机器，并添加一台待填写的新机器。"
+
+msgid "Opens it on the Board page"
+msgstr "在棋盘页面打开"
+
+msgid "Opens its page on chess.com"
+msgstr "在 chess.com 上打开其页面"
 
 msgid "Opens lichess' page for a new personal API token, with the study:write scope it needs: paste the token above."
 msgstr "打开 lichess 创建个人 API 令牌的页面，并带有所需的 study:write 权限：请将令牌粘贴到上方。"
@@ -17195,6 +17252,9 @@ msgstr "备战"
 
 msgid "Prepare a game against"
 msgstr "备战对手"
+
+msgid "Prepare a game against a chess.com player…"
+msgstr "备战 chess.com 棋手…"
 
 msgid "Prepare a game against a player first, on the Lichess page: their games come into a database."
 msgstr "请先在 Lichess 页面备战某位对手：其对局会存入一个数据库。"
@@ -19201,6 +19261,9 @@ msgstr "先查看"
 msgid "See them in the list"
 msgstr "在列表中查看"
 
+msgid "See them in the list ›"
+msgstr "在列表中查看 ›"
+
 msgid "See those that differ"
 msgstr "查看有差异的对局"
 
@@ -19484,9 +19547,6 @@ msgstr "设置 › 视图，或切换器下方的 ⋯ · 所有更改立即显�
 msgid "Settings › Your names"
 msgstr "设置 › 您的名称"
 
-msgid "Settings › Your names, and your linked account"
-msgstr "设置 › 您的名称，以及您关联的账户"
-
 msgid "Settings…"
 msgstr "设置…"
 
@@ -19580,6 +19640,9 @@ msgstr "在棋盘上显示"
 
 msgid "Show its notes in the tree"
 msgstr "在开局树中显示其注解"
+
+msgid "Show my ratings"
+msgstr "显示我的等级分"
 
 msgid "Show the achievements"
 msgstr "显示成就"
@@ -21726,6 +21789,9 @@ msgstr "将 {} 的交叉表导出为 HTML 页面…"
 msgid "The cryptography cannot start."
 msgstr "加密模块无法启动。"
 
+msgid "The curve is read from your games."
+msgstr "曲线取自您的对局。"
+
 msgid "The cycles"
 msgstr "各轮"
 
@@ -22590,6 +22656,9 @@ msgstr "无着法对局保留：{}。"
 
 msgid "The game without moves that held it is marked deleted."
 msgstr "承载它的无着法对局被标记为已删除。"
+
+msgid "The game ›"
+msgstr "该对局 ›"
 
 msgid "The game's analysis by {}{}: pass {}"
 msgstr "{} 分析对局{}：第 {} 轮"
@@ -24266,6 +24335,9 @@ msgstr "所选引擎在其参加的每个锦标赛后的等级分：同一引擎
 msgid "The rating, by {}: ← and → move it by {} too."
 msgstr "等级分，步长 {}：← 和 → 也每次调整 {}。"
 
+msgid "The ratings could not be read: {}."
+msgstr "无法读取等级分：{}。"
+
 msgid "The ratings' zero: their average at 0, or one engine at the rating given beside it."
 msgstr "等级分的零点：平均值为 0，或某个引擎取旁边给出的等级分。"
 
@@ -25431,6 +25503,12 @@ msgstr "其准确率，基于 {}（{}）。"
 msgid "Their analysed games"
 msgstr "其已分析的对局"
 
+msgid "Their chess.com account: its games of the last twelve months beside those of your databases, the link kept in the tables of names."
+msgstr "其 chess.com 账户：最近十二个月的对局与您的数据库中的对局并列，关联保存在名字表中。"
+
+msgid "Their chess.com name"
+msgstr "其 chess.com 用户名"
+
 msgid "Their clear mistakes fall mostly in the endgame ({} of {})."
 msgstr "其明显错误主要出现在残局（{} / {}）。"
 
@@ -25472,6 +25550,12 @@ msgstr "他们的对局"
 
 msgid "Their games among themselves"
 msgstr "它们之间的对局"
+
+msgid "Their games among yours: nothing was asked of the site. A click takes the source out."
+msgstr "您的对局中与其相关的对局：未向网站请求任何内容。单击可移除此来源。"
+
+msgid "Their games are coming: month {} of {}"
+msgstr "正在接收其对局：第 {} 个月，共 {} 个月"
 
 msgid "Their games at the clock only (not correspondence), each compared with games of its speed, as in the rest of the dossier."
 msgstr "只计其用棋钟的对局（不含通信棋），每局与相同速度的对局比较，与档案的其余部分相同。"
@@ -25522,8 +25606,11 @@ msgstr "其头信息没有给出两支队伍的 WhiteTeam 和 BlackTeam；它们
 msgid "Their last games"
 msgstr "其最近的对局"
 
-msgid "Their level online"
-msgstr "其线上水平"
+msgid "Their last months…"
+msgstr "其最近几个月…"
+
+msgid "Their level"
+msgstr "其水平"
 
 msgid "Their licences"
 msgstr "许可证"
@@ -28724,6 +28811,9 @@ msgstr "您对阵 {}（{}）的对局"
 msgid "Your games and others': databases, notation, the opening tree, Lichess, the assistant."
 msgstr "您和别人的对局：数据库、棋谱、开局树、Lichess、助手。"
 
+msgid "Your games and theirs together, each once (Settings › Your names)."
+msgstr "您与其的对局合并计算，每局只计一次（设置 › 您的名称）。"
+
 msgid "Your games could not be looked through: {}."
 msgstr "无法逐一查看您的对局：{}。"
 
@@ -28739,6 +28829,10 @@ msgstr "您的对局显示本月：{}（其复盘中的“需要改进之处”�
 
 msgid "Your games with White: {}; with Black: {}"
 msgstr "您执白的对局：{}；执黑的对局：{}"
+
+msgid "Your games: {} in “{}”"
+msgid_plural "Your games: {} in “{}”"
+msgstr[0] "您的对局：{} 局，在“{}”中"
 
 msgid "Your guess for Black: {} (in blue on the board; the game does not change). Waiting for the move…"
 msgstr "您为黑方猜的着法：{}（在棋盘上为蓝色；对局不变）。正在等待着法…"
@@ -29761,6 +29855,9 @@ msgstr "用表格"
 msgid "as at first"
 msgstr "初始状态"
 
+msgid "as each site counts them"
+msgstr "按各网站自己的划分"
+
 msgid "as expected"
 msgstr "符合预期"
 
@@ -29991,9 +30088,6 @@ msgstr "双方的王都到达第八横线"
 
 msgid "both sides"
 msgstr "双方"
-
-msgid "both sources together"
-msgstr "两个来源合计"
 
 msgid "bots only"
 msgstr "只接受机器人"
@@ -31362,6 +31456,9 @@ msgid "moment of a played position"
 msgid_plural "moments of played positions"
 msgstr[0] "个带目标对局的出错局面"
 
+msgid "month {} of {}…"
+msgstr "第 {} 个月，共 {} 个月…"
+
 msgid "more played lately"
 msgstr "近来走得更多"
 
@@ -31426,6 +31523,12 @@ msgstr "新增"
 
 msgid "new entry"
 msgstr "新上榜"
+
+msgid "new games"
+msgstr "有新对局"
+
+msgid "new games · last look: {}"
+msgstr "有新对局 · 上次查找：{}"
 
 msgid "new today"
 msgstr "今天新增"
@@ -32243,6 +32346,9 @@ msgstr "{}读取 · 保留一天"
 
 msgid "read-only: another program writes to it"
 msgstr "只读：另一个程序正在写入"
+
+msgid "read: {}"
+msgstr "读取时间：{}"
 
 msgid "reading from a program"
 msgstr "读取程序输出"
@@ -33405,9 +33511,6 @@ msgstr "其着法"
 msgid "their pages, name, icon and colour; ⋯ under the switch, or a right click on a view"
 msgstr "其页面、名称、图标和颜色；切换器下方的 ⋯，或在视图上右键"
 
-msgid "their public profile"
-msgstr "其公开资料"
-
 msgid "themes: {}"
 msgstr "主题：{}"
 
@@ -33968,6 +34071,9 @@ msgstr "您的数据库，棋手平均等级分 {}–{}"
 
 msgid "your first move: {}, in {} of them"
 msgstr "您的第一步：{}，占其中 {}"
+
+msgid "your games against {}"
+msgstr "您与 {} 的对局"
 
 msgid "your games synced faster, your private ones too;"
 msgstr "更快地同步您的对局，包括非公开对局；"
@@ -35115,14 +35221,6 @@ msgid "{} game imported from {}"
 msgid_plural "{} games imported from {}"
 msgstr[0] "{} 局对局导入自 {}"
 
-msgid "{} game in a year"
-msgid_plural "{} games in a year"
-msgstr[0] "一年内 {} 局"
-
-msgid "{} game in a year ({})"
-msgid_plural "{} games in a year ({})"
-msgstr[0] "一年内 {} 局（{}）"
-
 msgid "{} game in progress"
 msgid_plural "{} games in progress"
 msgstr[0] "{} 局进行中"
@@ -35183,10 +35281,6 @@ msgid "{} game of a variant"
 msgid_plural "{} games of variants"
 msgstr[0] "{} 局变体对局"
 
-msgid "{} game of the last year"
-msgid_plural "{} games of the last year"
-msgstr[0] "最近一年 {} 局"
-
 msgid "{} game of this database could not be read: a file is damaged."
 msgid_plural "{} games of this database could not be read: a file is damaged."
 msgstr[0] "此数据库中有 {} 局对局无法读取：某个文件已损坏。"
@@ -35210,6 +35304,10 @@ msgstr[0] "已生成 {} 局“{}”的对局"
 msgid "{} game on Lichess"
 msgid_plural "{} games on Lichess"
 msgstr[0] "Lichess 上 {} 局对局"
+
+msgid "{} game online: {}"
+msgid_plural "{} games online: {}"
+msgstr[0] "{} 局线上对局：{}"
 
 msgid "{} game pair"
 msgid_plural "{} game pairs"
@@ -36204,9 +36302,6 @@ msgstr[0] "Lichess 上 {} 局（其等级分 2000 及以上的棋手）"
 
 msgid "{} on the Engines page: its program and options"
 msgstr "引擎页面中的 {}：其程序和选项"
-
-msgid "{} on the board, {} online"
-msgstr "线下 {} 局，线上 {} 局"
 
 msgid "{} on the disk · about 3 GB of memory while it serves"
 msgstr "占用磁盘 {} · 运行时约占 3 GB 内存"
@@ -38679,6 +38774,9 @@ msgstr "已合并“{}”"
 
 msgid "“{}” can never be true. Told before searching: nothing is started."
 msgstr "“{}”永远不可能成立。在搜索前就已指出：不会开始搜索。"
+
+msgid "“{}” cannot be opened"
+msgstr "无法打开“{}”"
 
 msgid "“{}” cannot be opened."
 msgstr "无法打开“{}”。"

@@ -3384,7 +3384,7 @@ Lo que sale de la máquina: el id FIDE, o la dirección de la foto en el servido
 hace clic (o, con *siempre*, cuando se muestra una ficha); nada más, y nada sobre usted.
 
 ### El dosier de un jugador
-<!-- en: a-players-dossier 92979d12 -->
+<!-- en: a-players-dossier 1d41f5c1 -->
 
 El **dosier** de un jugador reúne lo que sus bases de datos saben de él. Se abre desde su nombre: *Dosier de …* en el
 menú del clic derecho sobre un nombre de la lista de partidas, en la vista previa de una partida o en una ficha FIDE;
@@ -3396,26 +3396,26 @@ muestra con la que se compara su estilo y los análisis de sus partidas, que vue
 
 Sus partidas se encuentran a través de la tabla de nombres de cada base de datos (consulte [Nombres de los
 jugadores](#nombres-de-los-jugadores)): todas las grafías de un jugador juntas, en todas sus bases de datos salvo las de
-partidas de jugadores de Lichess (*Lichess · nombre*: la de su cuenta es la fuente Lichess). Un jugador identificado con
-la lista de rating de la FIDE se distingue de sus homónimos por el id FIDE que dan las partidas, y se dejan fuera las
-partidas jugadas antes de que pudiera jugar. Cuando la lista de la FIDE tiene varios jugadores con ese nombre, el dosier
-pregunta cuál es, y propone primero aquel cuyo rating encaja con sus partidas: ↑ ↓ eligen, Intro guarda la elección en
-las tablas de nombres, y el dosier toma entonces solo las partidas de ese jugador (Ctrl+Z lo deshace; *Ahora no* muestra
-todas las partidas con ese nombre).
+las partidas de una cuenta de Lichess o de chess.com (*Lichess · nombre*, *chess.com · nombre*: son las fuentes en
+línea). Un jugador identificado con la lista de rating de la FIDE se distingue de sus homónimos por el id FIDE que dan
+las partidas, y se dejan fuera las partidas jugadas antes de que pudiera jugar. Cuando la lista de la FIDE tiene varios
+jugadores con ese nombre, el dosier pregunta cuál es, y propone primero aquel cuyo rating encaja con sus partidas: ↑ ↓
+eligen, Intro guarda la elección en las tablas de nombres, y el dosier toma entonces solo las partidas de ese jugador
+(Ctrl+Z lo deshace; *Ahora no* muestra todas las partidas con ese nombre).
 
 Arriba: el título del jugador, su federación, su año de nacimiento y sus ratings FIDE cuando está identificado en la
-lista, y con qué está hecho: sus bases de datos, con sus partidas y sus años, y Lichess cuando su fuente está marcada.
-*Sus partidas en la lista* las muestra en la página Bases de datos; *Imprimir…* convierte el dosier en un PDF de unas
-pocas páginas, y *Página HTML* en una página propia cuyas líneas se reproducen en un tablero (consulte [Exportar e
-imprimir](#exportar-e-imprimir)). Luego sus pestañas, de Alt+1 a Alt+6 (Ctrl+Av Pág y Ctrl+Re Pág pasan de una a
+lista, y con qué está hecho: sus bases de datos, con sus partidas y sus años, y Lichess y chess.com cuando están
+marcados. *Sus partidas en la lista* las muestra en la página Bases de datos; *Imprimir…* convierte el dosier en un PDF
+de unas pocas páginas, y *Página HTML* en una página propia cuyas líneas se reproducen en un tablero (consulte [Exportar
+e imprimir](#exportar-e-imprimir)). Luego sus pestañas, de Alt+1 a Alt+6 (Ctrl+Av Pág y Ctrl+Re Pág pasan de una a
 otra):
 
 - **Vista general**: sus primeras jugadas con blancas y su puntuación, sus respuestas con negras a las primeras jugadas
   que más encuentra, su rating a lo largo de los años, sus resultados contra jugadores más fuertes y más débiles, sus
   estructuras de peones, y las partidas de usted contra este jugador (sus nombres son los de *Ajustes › Sus nombres*);
   luego sus últimas partidas. Un clic abre una en la página Tablero con el dosier como su lista: Ctrl+← y Ctrl+→
-  recorren sus partidas, y *Volver al dosier* regresa. Debajo, los lugares donde jugó, en un mapa (consulte [Los
-  lugares de juego](#los-lugares-de-juego));
+  recorren sus partidas, y *Volver al dosier* regresa. Debajo, los lugares donde jugó, en un mapa (consulte [Los lugares
+  de juego](#los-lugares-de-juego));
 - **Aperturas**: sus líneas con blancas y con negras, por código ECO, cada una con sus partidas, sus victorias, tablas y
   derrotas, su puntuación y el último año en que la jugó. Un clic abre la línea en la página Tablero, con su pestaña
   Árbol solo sobre sus partidas, desde su lado (*Duval, Anne con blancas*). Debajo, los huecos de sus repertorios contra
@@ -3432,19 +3432,25 @@ otra):
 - **Sus jugadas**: su precisión, su pérdida y su acuerdo sobre sus partidas analizadas, dónde caen sus errores y lo que
   le costaron, y *Juega como* (consulte [La calidad de las jugadas](#la-calidad-de-las-jugadas) y [Juega
   como](#juega-como));
-- **Lichess**, con su fuente: lo que juega sobre el tablero y en línea, uno junto a otro, su nivel en línea,
-  las partidas de usted contra este jugador en ambos, y los huecos de los repertorios de usted en las dos fuentes.
+- **En línea**, con Lichess, chess.com o ambos marcados: sus líneas con blancas y con negras en esas partidas, un clic
+  abre una como arriba; lo que juega sobre el tablero y en cada sitio, uno junto a otro, con su nivel allí; las partidas
+  en línea de usted contra este jugador; y los huecos de los repertorios de usted en todas esas partidas. *Ritmos de
+  juego* quita un ritmo, o lo vuelve a poner: cada sitio los cuenta a su manera (5 minutos y 5 segundos por jugada son
+  blitz en chess.com, rápida en Lichess). Es la única pestaña de un jugador sin partidas en sus bases de datos.
 
 Lo que muestra partidas del dosier en la lista (*Sus partidas en la lista*, una estructura, una fila de su estilo, un
 país) pone *Dosier* en lugar de *Bases de datos* encima de la lista: ese botón, o Esc, vuelve al dosier.
 
 *+ Lichess…* vincula su cuenta de Lichess con él, con el vínculo guardado en las tablas de nombres, y marca la fuente:
 sus partidas del último año llegan como para una partida preparada contra él; un clic en el botón de la fuente la quita,
-o la vuelve a poner. Por debajo de veinte partidas, el dosier dice que da indicios más que tendencias. De un jugador sin
-ninguna partida en sus bases de datos se dice así, con *Desde una fuente…* y *+ Lichess…* para traer algunas. Nada sale
-de la máquina, salvo, con la fuente Lichess marcada, lo que envía la preparación de una partida: su nombre con los
-filtros de sus partidas, y su perfil público. Sin conexión, la fuente muestra las partidas de su última sincronización,
-con fecha. Mientras juega contra este jugador en Lichess, el dosier no muestra nada de él.
+o la vuelve a poner. *+ chess.com…* hace lo mismo con su cuenta de chess.com y sus últimos doce meses. Un nombre que
+solo se encuentra en las partidas de una cuenta, por ejemplo un rival de usted en chess.com, se toma por una cuenta de
+ese sitio: el dosier se hace con las partidas que usted tiene, y *Sus últimos meses…* pide las demás al sitio. Por
+debajo de veinte partidas, el dosier dice que da indicios más que tendencias. De un jugador sin ninguna partida en sus
+bases de datos se dice así, con *Desde una fuente…*, *+ Lichess…* y *+ chess.com…* para traer algunas. Nada sale de la
+máquina, salvo, una vez que usted marca un sitio, lo que envía la [preparación de una partida](#preparar-una-partida).
+Sin conexión, las fuentes muestran las partidas que usted tiene. Mientras juega contra este jugador en Lichess, el
+dosier no muestra nada de él; RookStudio no puede ver sus partidas en curso en chess.com.
 
 ### El estilo de un jugador
 <!-- en: a-players-style b6f18f34 -->
@@ -4141,6 +4147,27 @@ partidas nuevas* (o Ctrl+K, *Partidas nuevas de chess.com de …*) añade las pa
 meses aún no añadidos y el más reciente, que chess.com no vuelve a enviar si nada ha cambiado. Una partida que ya está no
 se añade dos veces. Si más tarde vuelve a marcar un ritmo de juego, *Descargar y añadir* pide de nuevo todos los meses.
 Lo que sale de la máquina: el nombre del jugador y las peticiones de sus meses, a api.chess.com, solo cuando hace clic.
+
+### Sus ratings de chess.com
+<!-- en: your-chesscom-ratings 14f79348 -->
+
+Una vez dado su nombre en chess.com (consulte [Sus nombres](#sus-nombres)), la página Inicio tiene una tarjeta
+chess.com. *Mostrar mis ratings* pide a chess.com sus ratings públicos, sin cuenta; a partir de entonces se piden al
+abrir la página Inicio, con diez minutos de intervalo como mínimo, y lo leído se guarda: cuando no se puede acceder a
+chess.com, se muestra con su fecha.
+
+- **Una casilla por ritmo de juego** que haya jugado: su rating, su número de partidas, su curva de los últimos seis
+  meses y lo que ha ganado o perdido esta semana o este mes. chess.com no da ninguna curva: RookStudio la lee en sus
+  partidas, cada una de las cuales lleva su rating después de ella, una vez que están en una base de datos (*Importar
+  mis partidas…*, consulte [Un jugador de chess.com](#un-jugador-de-chesscom)). Un clic en una casilla muestra sus
+  cifras.
+- **Sus cifras**: su mejor rating con su fecha (*La partida* abre esa partida en la página Tablero cuando la tiene, si
+  no en chess.com), sus victorias, tablas y derrotas, y el día de su última partida.
+- **Partidas nuevas**: cuando chess.com señala una partida jugada desde la última búsqueda, *Añadirlas* añade lo nuevo,
+  como *Buscar partidas nuevas* en la página Bases de datos.
+- **Varias cuentas**: la tarjeta muestra una cada vez, elegida arriba; las demás no se piden.
+
+*Preparar una partida contra*, en la misma tarjeta, se explica en [Preparar una partida](#preparar-una-partida).
 
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
@@ -6476,7 +6503,6 @@ dejan libres los torneos, primero la partida elegida, y solo mientras se muestra
 avanza con cada jugada recibida; volver atrás para analizarla la deja avanzar por detrás, y *Volver al directo* la
 recupera; *Volver al mosaico* (Esc) vuelve a la ronda.
 
-
 Lichess permite seguir cuatro rondas a la vez sin cuenta, ocho con una. Desde agosto de 2026, ralentiza mucho una
 retransmisión seguida sin una cuenta autorizada a leer retransmisiones: la primera vez, RookStudio pide ese permiso
 (*Autorizar en Lichess…*, o *Seguir sin él*). Una ronda cuyas partidas han terminado todas pasa a la base de datos
@@ -6591,7 +6617,6 @@ termina se queda con su resultado hasta que otra ocupa su lugar. Leer a quién s
 que se pide la primera vez; *Sin él*, se siguen los jugadores añadidos por su nombre. Su propia cuenta y sus propias
 partidas nunca aparecen ahí.
 
-
 ### Lichess TV
 <!-- en: lichess-tv 820042bb -->
 
@@ -6599,7 +6624,6 @@ La tarjeta *Lichess TV* de la página Lichess lista los canales de ajedrez está
 *Blitz*, *Rápida*, *Clásica*, *UltraBullet*, *Bots* y *Ordenador* (jugadores contra la IA de Lichess); los canales de
 las variantes no se muestran. Cada uno da la partida que Lichess destaca en él, sus dos jugadores con sus ratings, y su
 reloj. La lista se vuelve a leer cuando se muestra la tarjeta, como mucho una vez cada 30 segundos.
-
 
 *El mosaico* muestra las partidas en curso del canal en el mosaico de las retransmisiones, su tercera fuente: la línea
 de arriba permite pasar de una a otra (*Retransmisiones*, *Jugadores seguidos*, *Lichess TV*, *Torneos de Lichess*), y
@@ -6651,7 +6675,7 @@ ocho primeros, en cada ronda. Sin cuenta; no se guarda nada por sí solo. Ctrl+K
 torneos suizos*, *Seguir la arena: …* (una vez que la tarjeta ha leído la lista) y el torneo seguido en el mosaico.
 
 ### Preparar una partida
-<!-- en: preparing-a-game 2c8891af -->
+<!-- en: preparing-a-game 4e27b429 -->
 
 La tarjeta *Preparar una partida contra* de la página Lichess toma un nombre de Lichess y abre su dosier (consulte [El
 dosier de un jugador](#el-dosier-de-un-jugador)) con su fuente Lichess marcada. Sus partidas del último año, blitz,
@@ -6662,6 +6686,15 @@ vinculada), y las líneas que juega a menudo a las que los repertorios de usted 
 frecuentes primero; un clic en una la abre en el Tablero, con su pestaña Árbol sobre sus partidas. Solo su nombre y esos
 filtros van a Lichess. Mientras se juega en Lichess una partida suya contra este jugador, el dosier no muestra nada de
 él.
+
+Para un rival que juega en chess.com, escriba su nombre en *Preparar una partida contra* de la tarjeta chess.com de la
+página Inicio (aparece una vez dado el nombre de usted, consulte [Sus ratings de chess.com](#sus-ratings-de-chesscom)),
+o tras Ctrl+K, *Preparar una partida contra un jugador de chess.com…*. Sus partidas de los últimos doce meses llegan mes
+a mes a *chess.com · nombre*, sin bullet ni variantes; *Cancelar* conserva las que llegaron; la próxima vez solo se
+piden los meses que faltan y el más reciente. Las partidas de chess.com de usted contra este jugador también cuentan,
+cada una una vez. Solo su nombre va a chess.com, con las peticiones de sus meses y de sus ratings. RookStudio no puede
+ver las partidas en curso de usted en chess.com: no prepare contra alguien durante una partida con esa persona; respetar
+las reglas de juego limpio del sitio depende de usted.
 
 ### Las evaluaciones de Lichess, sin conexión
 <!-- en: lichesss-evaluations-offline e972bc19 -->

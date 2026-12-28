@@ -3379,7 +3379,7 @@ Ciò che esce dalla macchina: l'ID FIDE, o l'indirizzo della foto sul server di 
 con *sempre*, quando una scheda compare); nient'altro, e niente che la riguardi.
 
 ### Il dossier di un giocatore
-<!-- en: a-players-dossier 92979d12 -->
+<!-- en: a-players-dossier 1d41f5c1 -->
 
 Il **dossier** di un giocatore riunisce ciò che ne sanno i suoi database. Si apre dal suo nome: *Dossier di …* nel menu
 del clic destro su un nome della lista delle partite, nell'anteprima di una partita o su una scheda FIDE; Ctrl+K,
@@ -3390,26 +3390,26 @@ qualche secondo, anche per un giocatore con migliaia di partite tra milioni); no
 campione con cui si confronta il suo stile e le analisi delle sue partite, che servono di nuovo.
 
 Le sue partite vengono trovate tramite la tabella dei nomi di ogni database (si veda [Nomi dei
-giocatori](#nomi-dei-giocatori)): tutte le grafie di un giocatore insieme, in ogni database del profilo tranne quelli delle
-partite dei giocatori di Lichess (*Lichess · nome*: quello del suo account è la fonte Lichess). Un giocatore associato
-alla lista Elo FIDE viene distinto dai suoi omonimi grazie all'ID FIDE che danno le partite, e le partite giocate prima
-che potesse giocare vengono escluse. Quando la lista FIDE ha più giocatori con quel nome, il dossier chiede quale,
-proponendo per primo quello il cui rating corrisponde alle sue partite: ↑ ↓ scelgono, Invio conserva la scelta nelle
-tabelle dei nomi, e il dossier prende allora solo le partite di quel giocatore (Ctrl+Z annulla; *Non ora* mostra ogni
-partita con quel nome).
+giocatori](#nomi-dei-giocatori)): tutte le grafie di un giocatore insieme, in ogni database del profilo tranne quelli
+delle partite di un account Lichess o chess.com (*Lichess · nome*, *chess.com · nome*: sono le fonti online). Un
+giocatore associato alla lista Elo FIDE viene distinto dai suoi omonimi grazie all'ID FIDE che danno le partite, e le
+partite giocate prima che potesse giocare vengono escluse. Quando la lista FIDE ha più giocatori con quel nome, il
+dossier chiede quale, proponendo per primo quello il cui rating corrisponde alle sue partite: ↑ ↓ scelgono, Invio
+conserva la scelta nelle tabelle dei nomi, e il dossier prende allora solo le partite di quel giocatore (Ctrl+Z annulla;
+*Non ora* mostra ogni partita con quel nome).
 
 In cima: il titolo, la federazione, l'anno di nascita e gli Elo FIDE del giocatore quando è associato alla lista, e di
-cosa è composto: i suoi database, con le loro partite e i loro anni, e Lichess quando la sua fonte è spuntata. *Le partite
-del giocatore nella lista* le mostra nella pagina Database; *Stampa…* trasforma il dossier in un PDF di poche pagine,
-*Pagina HTML* in una pagina a sé le cui linee si rigiocano su una scacchiera (si veda [Esportare e
+cosa è composto: i suoi database, con le loro partite e i loro anni, e Lichess e chess.com quando sono spuntati. *Le
+partite del giocatore nella lista* le mostra nella pagina Database; *Stampa…* trasforma il dossier in un PDF di poche
+pagine, *Pagina HTML* in una pagina a sé le cui linee si rigiocano su una scacchiera (si veda [Esportare e
 stampare](#esportare-e-stampare)). Poi le sue schede, da Alt+1 ad Alt+6 (Ctrl+Pag↓ e Ctrl+Pag↑ passano dall'una
 all'altra):
 
-- **Panoramica**: le sue prime mosse con il Bianco e il suo punteggio, le sue risposte con il Nero alle prime mosse
-  che incontra di più, il suo rating negli anni, i suoi risultati contro giocatori più forti e più deboli, le sue
-  strutture pedonali, e le partite giocate da lei contro di lui (i suoi nomi sono quelli di *Impostazioni › I suoi nomi*);
-  poi le sue ultime partite. Un clic ne apre una nella pagina Scacchiera con il dossier come lista: Ctrl+← e Ctrl+→ scorrono
-  le sue partite, e *Torna al dossier* riporta indietro. Sotto, i luoghi dove ha giocato, su una mappa (si veda [I luoghi
+- **Panoramica**: le sue prime mosse con il Bianco e il suo punteggio, le sue risposte con il Nero alle prime mosse che
+  incontra di più, il suo rating negli anni, i suoi risultati contro giocatori più forti e più deboli, le sue strutture
+  pedonali, e le partite giocate da lei contro di lui (i suoi nomi sono quelli di *Impostazioni › I suoi nomi*); poi le
+  sue ultime partite. Un clic ne apre una nella pagina Scacchiera con il dossier come lista: Ctrl+← e Ctrl+→ scorrono le
+  sue partite, e *Torna al dossier* riporta indietro. Sotto, i luoghi dove ha giocato, su una mappa (si veda [I luoghi
   di gioco](#i-luoghi-di-gioco));
 - **Aperture**: le sue linee con il Bianco e con il Nero, per codice ECO, ciascuna con le sue partite, le sue vittorie,
   patte e sconfitte, il suo punteggio e l'ultimo anno in cui l'ha giocata. Un clic apre la linea nella pagina
@@ -3417,29 +3417,35 @@ all'altra):
   lacune dei suoi repertori contro di lui: le linee che gioca tre volte o più e che i suoi repertori lasciano senza
   risposta, le più frequenti per prime;
 - **Rating e strutture**: il suo rating anno per anno, la media degli Elo che danno le sue partite classiche in ogni
-  anno (nessuna curva sotto i tre anni), il suo più alto e cosa dice la lista FIDE; le sue strutture pedonali alla
-  mossa 20, come le nominano i fatti dell'assistente (nessuna sotto le cinque partite), con un clic che mostra quelle
-  partite nella lista con la ricerca Struttura che parte dai suoi pedoni; e quando lei ha fatto il resoconto di alcune
-  partite del giocatore (Alt+G), la sua precisione in ogni fase e dove cadono i suoi errori netti;
+  anno (nessuna curva sotto i tre anni), il suo più alto e cosa dice la lista FIDE; le sue strutture pedonali alla mossa
+  20, come le nominano i fatti dell'assistente (nessuna sotto le cinque partite), con un clic che mostra quelle partite
+  nella lista con la ricerca Struttura che parte dai suoi pedoni; e quando lei ha fatto il resoconto di alcune partite
+  del giocatore (Alt+G), la sua precisione in ogni fase e dove cadono i suoi errori netti;
 - **Stile di gioco**: le sue cifre rispetto alla media delle partite dei database, in sei riquadri, poi il suo punteggio
   per forza degli avversari, i suoi avversari e i suoi eventi (si veda [Lo stile di gioco di un
   giocatore](#lo-stile-di-gioco-di-un-giocatore));
 - **Mosse giocate**: la sua precisione, la sua perdita e il suo accordo sulle sue partite analizzate, dove cadono i suoi
   errori e quanto sono costati, e *Gioca come* (si veda [La qualità delle mosse](#la-qualità-delle-mosse) e [Gioca
   come](#gioca-come));
-- **Lichess**, con la sua fonte: cosa gioca a tavolino e online a confronto, il suo livello online, le partite giocate da lei
-  contro di lui su entrambi, e le lacune dei suoi repertori su entrambe le fonti.
+- **Online**, con Lichess, chess.com o entrambi spuntati: le sue linee con il Bianco e con il Nero in quelle partite, un
+  clic ne apre una come sopra; cosa gioca a tavolino e su ogni sito a confronto, con il suo livello lì; le partite
+  online giocate da lei contro di lui; e le lacune dei suoi repertori su tutte queste partite. *Cadenze* toglie una
+  cadenza, o la rimette: ogni sito le conta a modo suo (5 minuti e 5 secondi a mossa sono blitz su chess.com, rapid su
+  Lichess). È l'unica scheda di un giocatore senza partite nei suoi database.
 
 Ciò che mostra partite del dossier nella lista (*Le partite del giocatore nella lista*, una struttura, una riga del suo
 stile di gioco, un paese) mette *Dossier* al posto di *Database* sopra la lista: quel pulsante, o Esc, torna al dossier.
 
 *+ Lichess…* collega il suo account Lichess al giocatore, con il collegamento conservato nelle tabelle dei nomi, e
 spunta la fonte: le sue partite dell'ultimo anno arrivano come per una partita preparata contro di lui; un clic sul chip
-della fonte la toglie, o la rimette. Sotto le venti partite, il dossier dice che dà indizi più che tendenze. Per un
-giocatore senza partite nei suoi database lo dice, con *Da una fonte…* e *+ Lichess…* per portarne qualcuna. Niente
-esce dalla macchina, tranne, con la fonte Lichess spuntata, ciò che invia la preparazione di una partita: il suo nome
-con i filtri delle sue partite, e il suo profilo pubblico. Offline, la fonte mostra le partite della sua ultima
-sincronizzazione, datate. Mentre lei gioca contro di lui su Lichess, il dossier non mostra niente di lui.
+della fonte la toglie, o la rimette. *+ chess.com…* fa lo stesso con il suo account chess.com e gli ultimi dodici mesi.
+Un nome trovato solo nelle partite di un account, per esempio un avversario incontrato da lei su chess.com, è preso per
+un account di quel sito: il dossier è fatto delle partite già presenti, e *I suoi ultimi mesi…* chiede le altre al sito.
+Sotto le venti partite, il dossier dice che dà indizi più che tendenze. Per un giocatore senza partite nei suoi database
+lo dice, con *Da una fonte…*, *+ Lichess…* e *+ chess.com…* per portarne qualcuna. Niente esce dalla macchina, tranne,
+una volta che lei spunta un sito, ciò che invia la [preparazione di una partita](#preparare-una-partita). Offline, le
+fonti mostrano le partite già presenti. Mentre lei gioca contro di lui su Lichess, il dossier non mostra niente di lui;
+RookStudio non può vedere le sue partite in corso su chess.com.
 
 ### Lo stile di gioco di un giocatore
 <!-- en: a-players-style b6f18f34 -->
@@ -4132,6 +4138,26 @@ partite* (o Ctrl+K, *Nuove partite chess.com di …*) aggiunge le partite giocat
 aggiunti e il più recente, che chess.com non rimanda se nulla è cambiato. Una partita già presente non viene aggiunta due
 volte. Se più tardi spunta di nuovo una cadenza, *Scarica e aggiungi* chiede di nuovo tutti i mesi. Cosa esce dalla
 macchina: il nome del giocatore e le richieste dei suoi mesi, a api.chess.com, solo quando fa clic.
+
+### I suoi rating chess.com
+<!-- en: your-chesscom-ratings 14f79348 -->
+
+Una volta dato il suo nome su chess.com (si veda [I suoi nomi](#i-suoi-nomi)), la pagina Home ha una scheda chess.com.
+*Mostra i miei rating* chiede a chess.com i suoi rating pubblici, senza account; da allora vengono chiesti all'apertura
+della pagina Home, a distanza di almeno dieci minuti, e ciò che è stato letto viene conservato: quando chess.com non è
+raggiungibile, compare con la sua data.
+
+- **Un riquadro per cadenza** giocata: il suo rating, il numero di partite, la curva degli ultimi sei mesi e ciò che ha
+  guadagnato o perso questa settimana o questo mese. chess.com non dà curve: RookStudio la legge dalle sue partite,
+  ognuna delle quali riporta il suo rating dopo di essa, una volta che sono in un database (*Importa le mie partite…*,
+  si veda [Un giocatore di chess.com](#un-giocatore-di-chesscom)). Un clic su un riquadro ne mostra le cifre.
+- **Le cifre**: il suo rating migliore con la sua data (*La partita* apre quella partita nella pagina Scacchiera quando
+  è presente, altrimenti su chess.com), le sue vittorie, patte e sconfitte, e il giorno della sua ultima partita.
+- **Nuove partite**: quando chess.com segnala una partita giocata dall'ultima ricerca, *Aggiungile* aggiunge le novità,
+  come *Cerca nuove partite* nella pagina Database.
+- **Più account**: la scheda ne mostra uno alla volta, scelto in cima; gli altri non vengono chiesti.
+
+*Prepara una partita contro*, nella stessa scheda, è spiegato in [Preparare una partita](#preparare-una-partita).
 
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
@@ -6641,7 +6667,7 @@ Lichess: arene e tornei svizzeri*, *Segui l'arena: …* (una volta che la scheda
 nel mosaico.
 
 ### Preparare una partita
-<!-- en: preparing-a-game 2c8891af -->
+<!-- en: preparing-a-game 4e27b429 -->
 
 La scheda *Prepara una partita contro* della pagina Lichess prende un nome Lichess e apre il suo dossier (si veda [Il
 dossier di un giocatore](#il-dossier-di-un-giocatore)) con la sua fonte Lichess spuntata. Le partite dell'avversario
@@ -6652,6 +6678,15 @@ contro di lui (con il suo account collegato), e le linee che gioca spesso a cui 
 entrambe le fonti, prima le più frequenti; un clic su una di esse la apre sulla Scacchiera, con la scheda Albero sulle sue
 partite. A Lichess vanno solo il suo nome e quei filtri. Mentre una sua partita contro di lui si gioca su Lichess, il
 dossier non mostra niente di lui.
+
+Per un avversario che gioca su chess.com, scriva il suo nome in *Prepara una partita contro* della scheda chess.com
+della pagina Home (c'è una volta dato il proprio nome, si veda [I suoi rating chess.com](#i-suoi-rating-chesscom)),
+oppure dopo Ctrl+K, *Prepara una partita contro un giocatore di chess.com…*. Le partite dell'avversario negli ultimi
+dodici mesi arrivano un mese alla volta in *chess.com · nome*, senza bullet né varianti; *Annulla* conserva quelle
+arrivate; la volta successiva si chiedono solo i mesi mancanti e il più recente. Contano anche le partite chess.com
+giocate da lei contro di lui, ciascuna una volta. A chess.com va solo il nome dell'avversario, con le richieste dei suoi
+mesi e dei suoi rating. RookStudio non può vedere le partite in corso su chess.com: non si prepari contro qualcuno
+durante una partita con quella persona, il rispetto delle regole di fair play del sito spetta a lei.
 
 ### Le valutazioni di Lichess, offline
 <!-- en: lichesss-evaluations-offline e972bc19 -->

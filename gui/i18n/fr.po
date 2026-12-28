@@ -1269,8 +1269,8 @@ msgstr "Une partie qui dure encore après ce nombre de coups est arbitrée nulle
 msgid "A game with moves."
 msgstr "Une partie avec des coups."
 
-msgid "A game you are playing on Lichess is on this line: nothing of it leaves the machine while it is played."
-msgstr "Une partie que vous jouez sur Lichess est sur cette ligne : rien de cette ligne ne quitte la machine tant que la partie se joue."
+msgid "A game you are playing is on this line: nothing of it leaves the machine while it is played."
+msgstr "Une partie que vous jouez est sur cette ligne : rien de cette ligne ne quitte la machine tant que la partie se joue."
 
 msgid "A game's moves, White's last move alone counting as one."
 msgstr "Les coups d'une partie, le dernier coup des Blancs comptant seul pour un."
@@ -2779,6 +2779,9 @@ msgstr "Toutes les parties jouées"
 msgid "All groups"
 msgstr "Tous les groupes"
 
+msgid "All of them ({})"
+msgstr "Toutes ({})"
+
 msgid "All of “{}”"
 msgstr "Tout « {} »"
 
@@ -3740,8 +3743,8 @@ msgstr "Demande à chess.com les mois qui ont changé, un par un : ce que fait �
 msgid "Asks chess.com for the months you played, then shows what to import."
 msgstr "Demande à chess.com les mois où vous avez joué, puis montre quoi importer."
 
-msgid "Asks chess.com for the public ratings of {}, without an account; then each time the Home page opens, ten minutes apart at least."
-msgstr "Demande à chess.com les classements publics de {}, sans compte ; ensuite, à chaque ouverture de l'Accueil, à dix minutes d'écart au moins."
+msgid "Asks chess.com for the public ratings of {} and for the games by correspondence in progress on all your accounts, without signing in; then when the Home page opens, and every ten minutes while a game is in progress."
+msgstr "Demande à chess.com les classements publics de {} et les parties par correspondance en cours de tous vos comptes, sans connexion ; ensuite à l'ouverture de l'Accueil, et toutes les dix minutes tant qu'une partie est en cours."
 
 msgid "Asks database.lichess.org for its file's date; a newer file is read while it downloads, the evaluations kept answering until it is ready."
 msgstr "Demande à database.lichess.org la date de son fichier ; un fichier plus récent est lu pendant son téléchargement, les évaluations gardées répondant jusqu'à ce qu'il soit prêt."
@@ -8424,6 +8427,9 @@ msgstr "Assez peu de pièces pour l'arbitrage par les tables Syzygy."
 msgid "Fewer"
 msgstr "Moins"
 
+msgid "Fewer games"
+msgstr "Moins de parties"
+
 msgid "Fewer lines"
 msgstr "Moins de lignes"
 
@@ -9120,6 +9126,9 @@ msgid "Game annotated, {} line added · Ctrl+Z takes it all back"
 msgid_plural "Game annotated, {} lines added · Ctrl+Z takes it all back"
 msgstr[0] "Partie annotée, {} ligne ajoutée · Ctrl+Z retire le tout"
 msgstr[1] "Partie annotée, {} lignes ajoutées · Ctrl+Z retire le tout"
+
+msgid "Game in progress on chess.com against {}"
+msgstr "Partie en cours sur chess.com contre {}"
 
 msgid "Game interrupted"
 msgstr "Partie interrompue"
@@ -10906,6 +10915,9 @@ msgstr "Ses coups ajoutés à un nouveau répertoire du camp qui joue son dernie
 msgid "Its moves added to “{}”, the active repertoire (Ctrl+Z takes them out)"
 msgstr "Ses coups ajoutés à « {} », le répertoire actif (Ctrl+Z les retire)"
 
+msgid "Its moves and its position, the engine locked on it: your databases' tree and your books stay open, as chess.com's rules allow."
+msgstr "Ses coups et sa position, le moteur verrouillé dessus : l'arbre de vos bases et vos livres restent ouverts, comme les règles de chess.com le permettent."
+
 msgid "Its moves and lines with their figures, its structures and plans, key games and novelties, in place of the Board page"
 msgstr "Ses coups et ses lignes avec leurs chiffres, ses structures et ses plans, les parties clés et les nouveautés, à la place de la page Échiquier"
 
@@ -10987,6 +10999,9 @@ msgstr "Ses réglages propres : Hash, Threads, nœuds, son livre, handicap de te
 msgid "Its page on lichess.org"
 msgstr "Sa page sur lichess.org"
 
+msgid "Its page, in the browser: the move is played there"
+msgstr "Sa page, dans le navigateur : c'est là que le coup se joue"
+
 msgid "Its path is in the clipboard."
 msgstr "Son chemin est dans le presse-papiers."
 
@@ -11047,8 +11062,8 @@ msgstr "Ses remarques sont activées, à partir de son prochain coup"
 msgid "Its remarks during the game: a good move praised, its mood, a warning with hints allowed."
 msgstr "Ses remarques pendant la partie : un bon coup salué, son humeur, un avertissement si les indices sont autorisés."
 
-msgid "Its remarks wait: one of your games is played on Lichess."
-msgstr "Ses remarques attendent : une de vos parties se joue sur Lichess."
+msgid "Its remarks wait: one of your games is being played."
+msgstr "Ses remarques attendent : une de vos parties se joue."
 
 msgid "Its remarks, the last three:"
 msgstr "Ses remarques, les trois dernières :"
@@ -12694,14 +12709,17 @@ msgstr "Localiser…"
 msgid "Locked on {}, your repertoire's first choice where your opponent has several replies: {}, {} times in a row."
 msgstr "Fixée sur {}, le premier choix de votre répertoire là où votre adversaire a plusieurs réponses : {}, {} fois d'affilée."
 
-msgid "Locked while one of your games is played on Lichess."
-msgstr "Verrouillé pendant qu'une de vos parties se joue sur Lichess."
+msgid "Locked while one of your games is being played."
+msgstr "Verrouillé pendant qu'une de vos parties se joue."
 
 msgid "Locked while you are in an arena on Lichess, between two games too."
 msgstr "Verrouillé pendant que vous êtes dans une arène sur Lichess, entre deux parties aussi."
 
 msgid "Locked while your game against {} is played on Lichess."
 msgstr "Verrouillé pendant que votre partie contre {} se joue sur Lichess."
+
+msgid "Locked while your game against {} is played on chess.com."
+msgstr "Verrouillé pendant que votre partie contre {} se joue sur chess.com."
 
 msgid "Locked while “Count this game” is ticked: a counted game has no remarks from its opponent."
 msgstr "Verrouillé tant que « Compter cette partie » est coché : une partie comptée n'a pas de remarques de son adversaire."
@@ -14832,8 +14850,8 @@ msgstr "Pas de remarques de l'adversaire dans une partie comptée : elle compte 
 msgid "No remarks in {}: the opponent's sentences are made from chess's facts."
 msgstr "Pas de remarques en {} : les phrases de l'adversaire sont faites des faits des échecs."
 
-msgid "No remarks while one of your games is played on Lichess: fair play"
-msgstr "Pas de remarques pendant qu'une de vos parties se joue sur Lichess : fair-play"
+msgid "No remarks while one of your games is being played: fair play"
+msgstr "Pas de remarques pendant qu'une de vos parties se joue : fair-play"
 
 msgid "No repertoire could be made: {}"
 msgstr "Aucun répertoire n'a pu être créé : {}"
@@ -15281,8 +15299,8 @@ msgstr "Non téléchargé"
 msgid "Not during a game on Lichess (fair play)."
 msgstr "Pas pendant une partie sur Lichess (fair-play)."
 
-msgid "Not during a game: RookStudio cannot see your games in progress on chess.com. Keeping to its fair play rules is up to you."
-msgstr "Pas pendant une partie : RookStudio ne voit pas vos parties en cours sur chess.com. Le respect de ses règles de fair-play vous revient."
+msgid "Not during a live game: chess.com tells of your games by correspondence alone. Keeping to its fair play rules is up to you."
+msgstr "Pas pendant une partie en direct : chess.com ne signale que vos parties par correspondance. Le respect de ses règles de fair-play vous revient."
 
 msgid "Not during your game on Lichess: merging waits for its end"
 msgstr "Pas pendant votre partie sur Lichess : la fusion attend sa fin"
@@ -15436,11 +15454,11 @@ msgstr "Pas annulé : {}."
 msgid "Not used: the larger model in your profile plays."
 msgstr "Pas utilisé : c'est le plus grand modèle de votre profil qui joue."
 
-msgid "Not while one of your games is played on Lichess."
-msgstr "Pas pendant qu'une de vos parties se joue sur Lichess."
+msgid "Not while one of your games is being played."
+msgstr "Pas pendant qu'une de vos parties se joue."
 
-msgid "Not while one of your games is played on Lichess: fair play."
-msgstr "Pas pendant qu'une de vos parties se joue sur Lichess : fair-play."
+msgid "Not while one of your games is being played: fair play."
+msgstr "Pas pendant qu'une de vos parties se joue : fair-play."
 
 msgid "Not while one of your games is played."
 msgstr "Pas pendant qu'une de vos parties se joue."
@@ -16267,6 +16285,9 @@ msgstr "Ouvrir son fichier sur l'échiquier"
 msgid "Open its site"
 msgstr "Ouvrir son site"
 
+msgid "Open on chess.com ›"
+msgstr "Ouvrir sur chess.com ›"
+
 msgid "Open on lichess.org"
 msgstr "Ouvrir sur lichess.org"
 
@@ -17062,6 +17083,9 @@ msgstr "Jouer ses variantes"
 
 msgid "Play on Lichess"
 msgstr "Jouer sur Lichess"
+
+msgid "Play on chess.com ›"
+msgstr "Jouer sur chess.com ›"
 
 msgid "Play on the board, or type the move and press Enter."
 msgstr "Jouez sur l'échiquier, ou tapez le coup et appuyez sur Entrée."
@@ -19783,8 +19807,8 @@ msgstr "La montrer sur l'échiquier"
 msgid "Show its notes in the tree"
 msgstr "Montrer ses notes dans l'arbre"
 
-msgid "Show my ratings"
-msgstr "Afficher mes classements"
+msgid "Show my ratings and my games"
+msgstr "Afficher mes classements et mes parties"
 
 msgid "Show the achievements"
 msgstr "Afficher les succès"
@@ -27371,8 +27395,8 @@ msgstr "En attente de lecture · le lire ensuite"
 msgid "Waiting while a tournament plays on this computer"
 msgstr "En attente : un tournoi se joue sur cet ordinateur"
 
-msgid "Waiting while one of your games is played on Lichess."
-msgstr "En attente pendant qu'une de vos parties se joue sur Lichess."
+msgid "Waiting while one of your games is being played."
+msgstr "En attente pendant qu'une de vos parties se joue."
 
 msgid "Waiting, as typed: {} and {} move after it. Nothing is lost; Escape leaves them waiting for later."
 msgid_plural "Waiting, as typed: {} and {} moves after it. Nothing is lost; Escape leaves them waiting for later."
@@ -29477,6 +29501,11 @@ msgstr "Votre cadence"
 msgid "Your turn"
 msgstr "À vous de jouer"
 
+msgid "Your turn in {} game"
+msgid_plural "Your turn in {} games"
+msgstr[0] "À vous de jouer dans {} partie"
+msgstr[1] "À vous de jouer dans {} parties"
+
 msgid "Your value"
 msgstr "Votre valeur"
 
@@ -30362,6 +30391,9 @@ msgstr "bouton"
 msgid "by %s"
 msgstr "par %s"
 
+msgid "by correspondence"
+msgstr "par correspondance"
+
 msgid "by its number"
 msgstr "par son numéro"
 
@@ -30437,8 +30469,17 @@ msgstr "échec et mat"
 msgid "checks given {}"
 msgstr "échecs donnés {}"
 
+msgid "chess.com allows an opening explorer and books there: the tree of your databases stays open. The engine, the cloud, the tables and the assistant look at no position of this game until it ends."
+msgstr "chess.com y autorise un explorateur d'ouvertures et des livres : l'arbre de vos bases reste ouvert. Le moteur, le cloud, les tables et l'assistant ne regardent aucune position de cette partie jusqu'à sa fin."
+
+msgid "chess.com allows no analysis there: the engine looks at no position of this game until it ends."
+msgstr "chess.com n'y autorise aucune analyse : le moteur ne regarde aucune position de cette partie jusqu'à sa fin."
+
 msgid "chess.com knows no player of that name."
 msgstr "chess.com ne connaît aucun joueur de ce nom."
+
+msgid "chess.com ›"
+msgstr "chess.com ›"
 
 msgid "chosen"
 msgstr "choisie"
@@ -30661,6 +30702,9 @@ msgstr "nulle"
 
 msgid "draw by agreement"
 msgstr "nulle par accord mutuel"
+
+msgid "draw offered"
+msgstr "nulle proposée"
 
 msgid "draw {}/{}/{} cp"
 msgstr "nulle {}/{}/{} cp"
@@ -32212,6 +32256,9 @@ msgstr "sur le processeur"
 
 msgid "on this disk: {} free"
 msgstr "sur ce disque : {} libres"
+
+msgid "on vacation"
+msgstr "en vacances"
 
 msgid "on {}"
 msgstr "sur {}"
@@ -35660,6 +35707,11 @@ msgid_plural "{} games in progress"
 msgstr[0] "{} partie en cours"
 msgstr[1] "{} parties en cours"
 
+msgid "{} game in progress, your opponent to move"
+msgid_plural "{} games in progress, your opponents to move"
+msgstr[0] "{} partie en cours, à votre adversaire de jouer"
+msgstr[1] "{} parties en cours, à vos adversaires de jouer"
+
 msgid "{} game in your databases"
 msgid_plural "{} games in your databases"
 msgstr[0] "{} partie dans vos bases"
@@ -37242,10 +37294,10 @@ msgid_plural "{} positions known from Lichess"
 msgstr[0] "{} position connue de Lichess"
 msgstr[1] "{} positions connues de Lichess"
 
-msgid "{} position left out while a correspondence game on Lichess goes through it."
-msgid_plural "{} positions left out while correspondence games on Lichess go through them."
-msgstr[0] "{} position laissée de côté pendant qu'une partie par correspondance sur Lichess y passe."
-msgstr[1] "{} positions laissées de côté pendant que des parties par correspondance sur Lichess y passent."
+msgid "{} position left out while a correspondence game of yours goes through it."
+msgid_plural "{} positions left out while correspondence games of yours go through them."
+msgstr[0] "{} position laissée de côté pendant qu'une de vos parties par correspondance y passe."
+msgstr[1] "{} positions laissées de côté pendant que vos parties par correspondance y passent."
 
 msgid "{} position looked up in Lichess's tables"
 msgid_plural "{} positions looked up in Lichess's tables"

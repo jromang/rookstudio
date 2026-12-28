@@ -3295,7 +3295,7 @@ O que sai da máquina: o id FIDE, ou o endereço da foto no servidor de imagens 
 *sempre*, quando uma ficha aparece); nada mais, e nada sobre você.
 
 ### O dossiê de um jogador
-<!-- en: a-players-dossier 1d41f5c1 -->
+<!-- en: a-players-dossier 479f9e23 -->
 
 O **dossiê** de um jogador reúne o que as suas bases sabem dele. Ele abre a partir do nome do jogador: *Dossiê de …*
 no menu do clique direito num nome da lista de partidas, na prévia de uma partida ou numa ficha FIDE; Ctrl+K, *Dossiê:
@@ -3357,7 +3357,7 @@ das partidas que você tem, e *Os últimos meses dele…* pede as outras ao site
 dá indícios e não tendências. Um jogador sem partidas nas suas bases é avisado disso, com *De uma fonte…*, *+ Lichess…*
 e *+ chess.com…* para trazer algumas. Nada sai da máquina, exceto, depois que você marca um site, o que [preparar uma
 partida](#preparar-uma-partida) envia. Offline, as fontes mostram as partidas que você tem. Enquanto você joga contra
-ele no Lichess, o dossiê não mostra nada dele; o RookStudio não vê suas partidas em andamento no chess.com.
+ele no Lichess, ou por correspondência no chess.com, o dossiê não mostra nada dele.
 
 ### O estilo de um jogador
 <!-- en: a-players-style b6f18f34 -->
@@ -4044,12 +4044,13 @@ todos os meses. O que sai da máquina: o nome do jogador e os pedidos dos meses 
 clica.
 
 ### Seus ratings do chess.com
-<!-- en: your-chesscom-ratings 14f79348 -->
+<!-- en: your-chesscom-ratings afb711a1 -->
 
 Depois de informar seu nome no chess.com (veja [Seus nomes](#seus-nomes)), a página Início tem um cartão chess.com.
-*Mostrar meus ratings* pede ao chess.com seus ratings públicos, sem conta; a partir daí eles são pedidos quando a página
-Início é aberta, com intervalo de pelo menos dez minutos, e o que foi lido fica guardado: quando o chess.com está
-inacessível, aparece com a data.
+*Mostrar meus ratings e minhas partidas* pede ao chess.com seus ratings públicos e suas partidas em andamento (veja
+[Suas partidas em andamento no chess.com](#suas-partidas-em-andamento-no-chesscom)), sem conta; a partir daí os ratings
+são pedidos quando a página Início é aberta, com intervalo de pelo menos dez minutos, e o que foi lido fica guardado:
+quando o chess.com está inacessível, aparece com a data.
 
 - **Um bloco por controle de tempo** que você jogou: seu rating, seu número de partidas, a curva dos últimos seis meses
   e o que ele ganhou ou perdeu nesta semana ou neste mês. O chess.com não dá curva: o RookStudio a lê das suas partidas,
@@ -4062,6 +4063,31 @@ inacessível, aparece com a data.
 - **Várias contas**: o cartão mostra uma de cada vez, escolhida no alto; as outras não são pedidas.
 
 *Preparar uma partida contra*, no mesmo cartão, é explicado em [Preparar uma partida](#preparar-uma-partida).
+
+### Suas partidas em andamento no chess.com
+<!-- en: your-games-in-progress-on-chesscom 1c668cf9 -->
+
+O cartão chess.com da página Início começa com as suas partidas por correspondência em andamento lá (as partidas “daily”
+do chess.com), primeiro aquelas em que é a sua vez, pelo tempo que resta para jogar; as cinco primeiras, depois *Todas*.
+Uma partida cujo jogador está de férias não tem limite de tempo e diz isso, assim como um empate que lhe é oferecido.
+São listadas as partidas de todas as suas contas, qualquer que seja aquela cujos ratings o cartão mostra.
+
+- *No Tabuleiro* abre a partida na posição dela, com os lances; Ctrl+K, *Partida em andamento no chess.com contra …*,
+  também. Você pode mover as peças, escrever notas e experimentar variantes: nada disso vai para o chess.com.
+- *chess.com* abre a página dela no navegador: o lance é jogado lá, a API pública do chess.com não aceita nenhum. Quando
+  você volta, a lista é lida de novo.
+
+Enquanto uma partida dura, o RookStudio segue as regras de fair play do chess.com: o engine, a nuvem, as tablebases e o
+assistente não olham nenhuma posição dela, nem antes daquela a que ela chegou, nem depois, e o dossiê do seu adversário
+fica bloqueado. A árvore das suas bases, as partidas de referência delas e os seus livros continuam abertos: o chess.com
+permite um explorador de aberturas e livros nas partidas por correspondência. Em qualquer outra partida, tudo funciona.
+O bloqueio cobre também as partidas de variantes.
+
+As partidas são pedidas quando a página Início é aberta e a cada dez minutos enquanto houver uma: um pedido por conta,
+só com o seu nome. A última lista fica guardada, e o bloqueio com ela, quando o chess.com está inacessível ou antes de
+ser consultado. Uma partida que termina sai da lista; o cartão indica então partidas novas para adicionar, que o
+chess.com pode demorar um pouco a arquivar. O chess.com não informa as suas partidas ao vivo: o RookStudio não pode
+bloquear as ajudas durante elas, isso cabe a você.
 
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
@@ -6389,7 +6415,7 @@ escolhida. Uma partida é pedida pelo id, sem conta; um estudo privado, com o se
 autorizada a lê-las, pedida uma vez, como para acompanhar uma rodada; seus favoritos precisam de uma conta vinculada.
 
 ### Jogo limpo
-<!-- en: fair-play ca194626 -->
+<!-- en: fair-play 49031bc3 -->
 
 O Lichess proíbe qualquer ajuda durante uma partida. Com a sua conta vinculada, o RookStudio respeita isso onde quer
 que você jogue, no navegador ou num celular:
@@ -6407,6 +6433,10 @@ que você jogue, no navegador ou num celular:
 - enquanto você está numa arena a partir do RookStudio, todas as ajudas ficam bloqueadas também entre duas partidas,
   os relatórios com elas, até *Pausar* (Alt+P) ou o fim da arena (veja [Arenas e torneios
   suíços](#arenas-e-torneios-suíços)).
+
+As suas partidas por correspondência no chess.com bloqueiam as mesmas ajudas depois que a página Início as mostra; as
+partidas ao vivo desse site não são informadas ao RookStudio (veja [Suas partidas em andamento no
+chess.com](#suas-partidas-em-andamento-no-chesscom)).
 
 Um aviso na página Tabuleiro diz qual partida bloqueia o quê. O cartão Lichess da página Início lista suas partidas em
 andamento, primeiro aquelas em que é a sua vez, cada uma com o relógio ou o tempo restante para jogar, e *Abrir em
@@ -6514,7 +6544,7 @@ guardado sozinho. O Ctrl+K tem *Torneios do Lichess: arenas e torneios suíços*
 leu a lista) e o torneio acompanhado no mosaico.
 
 ### Preparar uma partida
-<!-- en: preparing-a-game 4e27b429 -->
+<!-- en: preparing-a-game e92b6c53 -->
 
 O cartão *Preparar uma partida contra* da página Lichess recebe um nome do Lichess e abre o dossiê desse jogador (veja
 [O dossiê de um jogador](#o-dossiê-de-um-jogador)) com a fonte Lichess marcada. As partidas do último ano dele, blitz,
@@ -6531,8 +6561,9 @@ chess.com](#seus-ratings-do-chesscom)), ou depois de Ctrl+K, *Preparar uma parti
 partidas dos últimos doze meses dele chegam mês a mês em *chess.com · nome*, sem bullet nem variantes; *Cancelar* mantém
 as que chegaram; da próxima vez, só os meses que faltam e o mais recente são pedidos. As suas partidas do chess.com
 contra ele também contam, cada uma uma vez. Só o nome dele vai para o chess.com, com os pedidos dos meses e dos ratings
-dele. O RookStudio não vê suas partidas em andamento no chess.com: não se prepare contra alguém durante uma partida com
-essa pessoa; respeitar as regras de fair play do site cabe a você.
+dele. Enquanto você joga contra ele lá por correspondência, o dossiê dele fica bloqueado e nada é pedido sobre ele. O
+RookStudio não vê suas partidas ao vivo no chess.com: não se prepare contra alguém durante uma delas com essa pessoa;
+respeitar as regras de fair play do site cabe a você.
 
 ### Avaliações do Lichess, offline
 <!-- en: lichesss-evaluations-offline e972bc19 -->

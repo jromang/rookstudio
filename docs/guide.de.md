@@ -3465,7 +3465,7 @@ Was den Rechner verlässt: die FIDE-ID oder die Adresse des Fotos auf dem Bildse
 mit *immer*, wenn eine Karte erscheint); nichts sonst und nichts über Sie.
 
 ### Das Dossier eines Spielers
-<!-- en: a-players-dossier 1d41f5c1 -->
+<!-- en: a-players-dossier 479f9e23 -->
 
 Das **Dossier** eines Spielers stellt zusammen, was Ihre Datenbanken über ihn wissen. Es öffnet sich über seinen Namen:
 *Dossier von …* im Menü des Rechtsklicks auf einen Namen der Partieliste, in der Vorschau einer Partie oder auf einer
@@ -3534,8 +3534,7 @@ Monate…* fragt die Website nach den anderen. Unter zwanzig Partien sagt das Do
 gibt. Ein Spieler ohne Partie in Ihren Datenbanken wird so genannt, mit *Aus einer Quelle…*, *+ Lichess…* und *+
 chess.com…*, um welche zu holen. Nichts verlässt den Computer, außer, sobald Sie eine Website anhaken, dem, was das
 [Vorbereiten einer Partie](#eine-partie-vorbereiten) sendet. Offline zeigen die Quellen die Partien, die Sie haben.
-Solange Sie auf Lichess gegen ihn spielen, zeigt das Dossier nichts von ihm; Ihre laufenden Partien auf chess.com kann
-RookStudio nicht sehen.
+Solange Sie auf Lichess oder im Fernschach auf chess.com gegen ihn spielen, zeigt das Dossier nichts von ihm.
 
 ### Der Spielstil eines Spielers
 <!-- en: a-players-style b6f18f34 -->
@@ -4252,12 +4251,13 @@ hat. Eine schon vorhandene Partie wird nicht doppelt hinzugefügt. Haken Sie sp�
 Anfragen nach seinen Monaten, an api.chess.com, nur wenn Sie klicken.
 
 ### Ihre chess.com-Wertungen
-<!-- en: your-chesscom-ratings 14f79348 -->
+<!-- en: your-chesscom-ratings afb711a1 -->
 
 Sobald Sie Ihren Namen auf chess.com angegeben haben (siehe [Ihre Namen](#ihre-namen)), hat die Startseite eine Karte
-chess.com. *Meine Wertungen anzeigen* fragt chess.com nach Ihren öffentlichen Wertungen, ohne Konto; danach werden sie
-beim Öffnen der Startseite abgefragt, im Abstand von mindestens zehn Minuten, und das Gelesene wird aufbewahrt: Ist
-chess.com nicht erreichbar, erscheint es mit seinem Datum.
+chess.com. *Meine Wertungen und Partien anzeigen* fragt chess.com nach Ihren öffentlichen Wertungen und Ihren laufenden
+Partien (siehe [Ihre laufenden Partien auf chess.com](#ihre-laufenden-partien-auf-chesscom)), ohne Konto; danach werden
+die Wertungen beim Öffnen der Startseite abgefragt, im Abstand von mindestens zehn Minuten, und das Gelesene wird
+aufbewahrt: Ist chess.com nicht erreichbar, erscheint es mit seinem Datum.
 
 - **Eine Kachel pro Bedenkzeit**, die Sie gespielt haben: Ihre Wertung, die Zahl Ihrer Partien, ihre Kurve der letzten
   sechs Monate und was sie diese Woche oder diesen Monat gewonnen oder verloren hat. chess.com liefert keine Kurve:
@@ -4272,6 +4272,31 @@ chess.com nicht erreichbar, erscheint es mit seinem Datum.
 
 *Eine Partie vorbereiten gegen* in derselben Karte wird unter [Eine Partie vorbereiten](#eine-partie-vorbereiten)
 erklärt.
+
+### Ihre laufenden Partien auf chess.com
+<!-- en: your-games-in-progress-on-chesscom 1c668cf9 -->
+
+Die Karte chess.com der Startseite beginnt mit Ihren dort laufenden Fernpartien (den „Daily“-Partien von chess.com),
+zuerst denen, in denen Sie am Zug sind, nach der verbleibenden Zeit; die ersten fünf, dann *Alle*. Eine Partie, deren
+Spieler im Urlaub ist, hat keine Zeitgrenze und sagt es, ebenso ein Ihnen angebotenes Remis. Die Partien aller Ihrer
+Konten werden aufgelistet, gleich welches davon die Karte mit seinen Wertungen zeigt.
+
+- *Aufs Brett* öffnet die Partie in ihrer Stellung, mit ihren Zügen; ebenso Strg+K, *Laufende Partie auf chess.com gegen
+  …*. Sie können die Figuren ziehen, Notizen schreiben und Varianten ausprobieren: Nichts davon geht an chess.com.
+- *chess.com* öffnet ihre Seite im Browser: Dort wird der Zug gespielt, die öffentliche API von chess.com nimmt keinen
+  an. Wenn Sie zurückkommen, wird die Liste neu gelesen.
+
+Solange eine Partie läuft, hält sich RookStudio an die Fair-Play-Regeln von chess.com: Die Engine, die Cloud, die
+Tablebases und der Assistent sehen sich keine ihrer Stellungen an, weder vor der erreichten noch danach, und das Dossier
+Ihres Gegners ist gesperrt. Der Baum Ihrer Datenbanken, deren Referenzpartien und Ihre Bücher bleiben offen: chess.com
+erlaubt in Fernpartien einen Eröffnungs-Explorer und Bücher. Bei jeder anderen Partie funktioniert alles. Die Sperre
+gilt auch für Partien in Schachvarianten.
+
+Die Partien werden beim Öffnen der Startseite und alle zehn Minuten abgefragt, solange eine läuft: eine Anfrage pro
+Konto, nur mit Ihrem Namen. Die letzte Liste wird aufbewahrt, und die Sperre mit ihr, wenn chess.com nicht erreichbar
+ist oder noch nicht gefragt wurde. Eine beendete Partie verlässt die Liste; die Karte meldet dann neue Partien zum
+Hinzufügen, deren Ablage bei chess.com etwas dauern kann. Ihre Live-Partien meldet chess.com nicht: RookStudio kann
+seine Hilfen währenddessen nicht sperren, das liegt bei Ihnen.
 
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
@@ -6715,7 +6740,7 @@ Token; Übertragungen mit einem Konto, das sie lesen darf, einmal angefragt, wie
 Lesezeichen brauchen ein verknüpftes Konto.
 
 ### Fairplay
-<!-- en: fair-play ca194626 -->
+<!-- en: fair-play 49031bc3 -->
 
 Lichess verbietet jede Hilfe während einer Partie. Mit verknüpftem Konto hält sich RookStudio daran, wo immer Sie
 spielen, im Browser oder auf einem Telefon:
@@ -6733,6 +6758,9 @@ spielen, im Browser oder auf einem Telefon:
 - solange Sie von RookStudio aus in einer Arena sind, bleiben alle Hilfsmittel auch zwischen zwei Partien gesperrt, mit
   ihnen die Berichte, bis *Pause* (Alt+P) oder zum Ende der Arena (siehe [Arenen und Turniere nach Schweizer
   System](#arenen-und-turniere-nach-schweizer-system)).
+
+Ihre Fernpartien auf chess.com sperren dieselben Hilfen, sobald die Startseite sie zeigt; Live-Partien dort werden
+RookStudio nicht gemeldet (siehe [Ihre laufenden Partien auf chess.com](#ihre-laufenden-partien-auf-chesscom)).
 
 Ein Banner auf der Seite Brett sagt, welche Partie was sperrt. Die Karte Lichess der Startseite listet Ihre laufenden
 Partien auf, die, in denen Sie am Zug sind, zuerst, jede mit ihrer Uhr oder der verbleibenden Zeit für den Zug, und *Auf
@@ -6843,7 +6871,7 @@ wird von selbst aufbewahrt. Strg+K hat *Lichess-Turniere: Arenen und Turniere na
 …* (sobald die Karte die Liste gelesen hat) und das in der Mosaikansicht verfolgte Turnier.
 
 ### Eine Partie vorbereiten
-<!-- en: preparing-a-game 4e27b429 -->
+<!-- en: preparing-a-game e92b6c53 -->
 
 Die Karte *Eine Partie vorbereiten gegen* der Seite Lichess nimmt einen Lichess-Namen und öffnet das Dossier dieses
 Spielers (siehe [Das Dossier eines Spielers](#das-dossier-eines-spielers)) mit angehakter Quelle Lichess. Seine Partien
@@ -6861,8 +6889,9 @@ chess.com-Wertungen](#ihre-chesscom-wertungen)) oder nach Strg+K, *Eine Partie g
 vorbereiten…*. Seine Partien der letzten zwölf Monate kommen Monat für Monat in *chess.com · Name*, ohne Bullet und
 Schachvarianten; *Abbrechen* behält die angekommenen; beim nächsten Mal werden nur die fehlenden Monate und der neueste
 abgefragt. Ihre eigenen chess.com-Partien gegen ihn zählen auch, jede einmal. Nur sein Name geht an chess.com, mit den
-Anfragen nach seinen Monaten und seinen Wertungen. RookStudio kann Ihre laufenden Partien auf chess.com nicht sehen:
-Bereiten Sie sich nicht während einer Partie auf den Gegner vor, die Einhaltung der dortigen Fair-Play-Regeln liegt bei
+Anfragen nach seinen Monaten und seinen Wertungen. Solange Sie dort eine Fernpartie gegen ihn spielen, ist sein Dossier
+gesperrt, und nichts wird über ihn abgefragt. RookStudio kann Ihre Live-Partien auf chess.com nicht sehen: Bereiten Sie
+sich nicht während einer solchen Partie auf den Gegner vor, die Einhaltung der dortigen Fair-Play-Regeln liegt bei
 Ihnen.
 
 ### Die Bewertungen von Lichess, offline

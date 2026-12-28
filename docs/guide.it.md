@@ -3379,7 +3379,7 @@ Ciò che esce dalla macchina: l'ID FIDE, o l'indirizzo della foto sul server di 
 con *sempre*, quando una scheda compare); nient'altro, e niente che la riguardi.
 
 ### Il dossier di un giocatore
-<!-- en: a-players-dossier 1d41f5c1 -->
+<!-- en: a-players-dossier 479f9e23 -->
 
 Il **dossier** di un giocatore riunisce ciò che ne sanno i suoi database. Si apre dal suo nome: *Dossier di …* nel menu
 del clic destro su un nome della lista delle partite, nell'anteprima di una partita o su una scheda FIDE; Ctrl+K,
@@ -3444,8 +3444,8 @@ un account di quel sito: il dossier è fatto delle partite già presenti, e *I s
 Sotto le venti partite, il dossier dice che dà indizi più che tendenze. Per un giocatore senza partite nei suoi database
 lo dice, con *Da una fonte…*, *+ Lichess…* e *+ chess.com…* per portarne qualcuna. Niente esce dalla macchina, tranne,
 una volta che lei spunta un sito, ciò che invia la [preparazione di una partita](#preparare-una-partita). Offline, le
-fonti mostrano le partite già presenti. Mentre lei gioca contro di lui su Lichess, il dossier non mostra niente di lui;
-RookStudio non può vedere le sue partite in corso su chess.com.
+fonti mostrano le partite già presenti. Mentre lei gioca contro di lui su Lichess, o per corrispondenza su chess.com, il
+dossier non mostra niente di lui.
 
 ### Lo stile di gioco di un giocatore
 <!-- en: a-players-style b6f18f34 -->
@@ -4140,12 +4140,13 @@ volte. Se più tardi spunta di nuovo una cadenza, *Scarica e aggiungi* chiede di
 macchina: il nome del giocatore e le richieste dei suoi mesi, a api.chess.com, solo quando fa clic.
 
 ### I suoi rating chess.com
-<!-- en: your-chesscom-ratings 14f79348 -->
+<!-- en: your-chesscom-ratings afb711a1 -->
 
 Una volta dato il suo nome su chess.com (si veda [I suoi nomi](#i-suoi-nomi)), la pagina Home ha una scheda chess.com.
-*Mostra i miei rating* chiede a chess.com i suoi rating pubblici, senza account; da allora vengono chiesti all'apertura
-della pagina Home, a distanza di almeno dieci minuti, e ciò che è stato letto viene conservato: quando chess.com non è
-raggiungibile, compare con la sua data.
+*Mostra i miei rating e le mie partite* chiede a chess.com i suoi rating pubblici e le sue partite in corso (si veda [Le
+sue partite in corso su chess.com](#le-sue-partite-in-corso-su-chesscom)), senza account; da allora i rating vengono
+chiesti all'apertura della pagina Home, a distanza di almeno dieci minuti, e ciò che è stato letto viene conservato:
+quando chess.com non è raggiungibile, compare con la sua data.
 
 - **Un riquadro per cadenza** giocata: il suo rating, il numero di partite, la curva degli ultimi sei mesi e ciò che ha
   guadagnato o perso questa settimana o questo mese. chess.com non dà curve: RookStudio la legge dalle sue partite,
@@ -4158,6 +4159,31 @@ raggiungibile, compare con la sua data.
 - **Più account**: la scheda ne mostra uno alla volta, scelto in cima; gli altri non vengono chiesti.
 
 *Prepara una partita contro*, nella stessa scheda, è spiegato in [Preparare una partita](#preparare-una-partita).
+
+### Le sue partite in corso su chess.com
+<!-- en: your-games-in-progress-on-chesscom 1c668cf9 -->
+
+La scheda chess.com della pagina Home comincia con le sue partite per corrispondenza in corso lì (le partite «daily» di
+chess.com), prima quelle in cui tocca a lei, secondo il tempo rimasto per muovere; le prime cinque, poi *Tutte*. Una
+partita il cui giocatore è in vacanza non ha limite di tempo e lo dice, come una patta che le viene offerta. Sono
+elencate le partite di tutti i suoi account, qualunque sia quello di cui la scheda mostra i rating.
+
+- *Sulla Scacchiera* apre la partita alla sua posizione, con le sue mosse; così anche Ctrl+K, *Partita in corso su
+  chess.com contro …*. Può muovere i pezzi, scrivere note e provare varianti: niente di tutto ciò va a chess.com.
+- *chess.com* apre la sua pagina nel browser: la mossa si gioca lì, l'API pubblica di chess.com non ne accetta. Quando
+  torna, la lista viene riletta.
+
+Finché una partita dura, RookStudio si attiene alle regole di fair play di chess.com: il motore, il cloud, le tablebase
+e l'assistente non guardano nessuna delle sue posizioni, né prima di quella raggiunta né dopo, e il dossier del suo
+avversario è bloccato. L'albero dei suoi database, le loro partite di riferimento e i suoi libri restano aperti:
+chess.com permette un esploratore di aperture e i libri nelle partite per corrispondenza. Su ogni altra partita, tutto
+funziona. Il blocco copre anche le partite delle varianti.
+
+Le partite vengono chieste all'apertura della pagina Home e ogni dieci minuti finché ce n'è una: una richiesta per
+account, solo con il suo nome. L'ultima lista viene conservata, e il blocco con essa, quando chess.com non è
+raggiungibile o prima di chiedergliela. Una partita che finisce lascia la lista; la scheda segnala allora nuove partite
+da aggiungere, che chess.com può metterci un po' ad archiviare. chess.com non segnala le sue partite in diretta:
+RookStudio non può bloccare i suoi aiuti mentre si giocano, questo spetta a lei.
 
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
@@ -6542,7 +6568,7 @@ trasmissioni con un account autorizzato a leggerle, permesso chiesto una volta, 
 preferiti richiedono un account collegato.
 
 ### Fair play
-<!-- en: fair-play ca194626 -->
+<!-- en: fair-play 49031bc3 -->
 
 Lichess vieta qualsiasi aiuto durante una partita. Con il suo account collegato, RookStudio rispetta questa regola
 ovunque lei giochi, nel browser o su un telefono:
@@ -6559,6 +6585,10 @@ ovunque lei giochi, nel browser o su un telefono:
   partita vi passa. Su qualsiasi altra partita, tutto funziona.
 - mentre è in un'arena da RookStudio, ogni aiuto resta bloccato anche tra due partite, e con essi i rapporti, fino a
   *Pausa* (Alt+P) o alla fine dell'arena (si veda [Arene e tornei svizzeri](#arene-e-tornei-svizzeri)).
+
+Le sue partite per corrispondenza su chess.com bloccano gli stessi aiuti una volta che la pagina Home le mostra; le
+partite in diretta di quel sito non vengono segnalate a RookStudio (si veda [Le sue partite in corso su
+chess.com](#le-sue-partite-in-corso-su-chesscom)).
 
 Un banner nella pagina Scacchiera dice quale partita blocca cosa. La scheda Lichess della pagina Home elenca le sue
 partite in corso, prima quelle in cui tocca a lei, ciascuna con il suo orologio o il tempo rimasto per muovere, e *Apri
@@ -6667,7 +6697,7 @@ Lichess: arene e tornei svizzeri*, *Segui l'arena: …* (una volta che la scheda
 nel mosaico.
 
 ### Preparare una partita
-<!-- en: preparing-a-game 4e27b429 -->
+<!-- en: preparing-a-game e92b6c53 -->
 
 La scheda *Prepara una partita contro* della pagina Lichess prende un nome Lichess e apre il suo dossier (si veda [Il
 dossier di un giocatore](#il-dossier-di-un-giocatore)) con la sua fonte Lichess spuntata. Le partite dell'avversario
@@ -6685,8 +6715,9 @@ oppure dopo Ctrl+K, *Prepara una partita contro un giocatore di chess.com…*. L
 dodici mesi arrivano un mese alla volta in *chess.com · nome*, senza bullet né varianti; *Annulla* conserva quelle
 arrivate; la volta successiva si chiedono solo i mesi mancanti e il più recente. Contano anche le partite chess.com
 giocate da lei contro di lui, ciascuna una volta. A chess.com va solo il nome dell'avversario, con le richieste dei suoi
-mesi e dei suoi rating. RookStudio non può vedere le partite in corso su chess.com: non si prepari contro qualcuno
-durante una partita con quella persona, il rispetto delle regole di fair play del sito spetta a lei.
+mesi e dei suoi rating. Mentre lei gioca lì contro di lui per corrispondenza, il suo dossier è bloccato e non viene
+chiesto niente su di lui. RookStudio non può vedere le partite in diretta su chess.com: non si prepari contro qualcuno
+durante una di esse con quella persona, il rispetto delle regole di fair play del sito spetta a lei.
 
 ### Le valutazioni di Lichess, offline
 <!-- en: lichesss-evaluations-offline e972bc19 -->

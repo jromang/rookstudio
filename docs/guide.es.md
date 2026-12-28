@@ -3384,7 +3384,7 @@ Lo que sale de la máquina: el id FIDE, o la dirección de la foto en el servido
 hace clic (o, con *siempre*, cuando se muestra una ficha); nada más, y nada sobre usted.
 
 ### El dosier de un jugador
-<!-- en: a-players-dossier 1d41f5c1 -->
+<!-- en: a-players-dossier 479f9e23 -->
 
 El **dosier** de un jugador reúne lo que sus bases de datos saben de él. Se abre desde su nombre: *Dosier de …* en el
 menú del clic derecho sobre un nombre de la lista de partidas, en la vista previa de una partida o en una ficha FIDE;
@@ -3449,8 +3449,8 @@ ese sitio: el dosier se hace con las partidas que usted tiene, y *Sus últimos m
 debajo de veinte partidas, el dosier dice que da indicios más que tendencias. De un jugador sin ninguna partida en sus
 bases de datos se dice así, con *Desde una fuente…*, *+ Lichess…* y *+ chess.com…* para traer algunas. Nada sale de la
 máquina, salvo, una vez que usted marca un sitio, lo que envía la [preparación de una partida](#preparar-una-partida).
-Sin conexión, las fuentes muestran las partidas que usted tiene. Mientras juega contra este jugador en Lichess, el
-dosier no muestra nada de él; RookStudio no puede ver sus partidas en curso en chess.com.
+Sin conexión, las fuentes muestran las partidas que usted tiene. Mientras juega contra este jugador en Lichess, o por
+correspondencia en chess.com, el dosier no muestra nada de él.
 
 ### El estilo de un jugador
 <!-- en: a-players-style b6f18f34 -->
@@ -4149,12 +4149,13 @@ se añade dos veces. Si más tarde vuelve a marcar un ritmo de juego, *Descargar
 Lo que sale de la máquina: el nombre del jugador y las peticiones de sus meses, a api.chess.com, solo cuando hace clic.
 
 ### Sus ratings de chess.com
-<!-- en: your-chesscom-ratings 14f79348 -->
+<!-- en: your-chesscom-ratings afb711a1 -->
 
 Una vez dado su nombre en chess.com (consulte [Sus nombres](#sus-nombres)), la página Inicio tiene una tarjeta
-chess.com. *Mostrar mis ratings* pide a chess.com sus ratings públicos, sin cuenta; a partir de entonces se piden al
-abrir la página Inicio, con diez minutos de intervalo como mínimo, y lo leído se guarda: cuando no se puede acceder a
-chess.com, se muestra con su fecha.
+chess.com. *Mostrar mis ratings y mis partidas* pide a chess.com sus ratings públicos y sus partidas en curso (consulte
+[Sus partidas en curso en chess.com](#sus-partidas-en-curso-en-chesscom)), sin cuenta; a partir de entonces los ratings
+se piden al abrir la página Inicio, con diez minutos de intervalo como mínimo, y lo leído se guarda: cuando no se puede
+acceder a chess.com, se muestra con su fecha.
 
 - **Una casilla por ritmo de juego** que haya jugado: su rating, su número de partidas, su curva de los últimos seis
   meses y lo que ha ganado o perdido esta semana o este mes. chess.com no da ninguna curva: RookStudio la lee en sus
@@ -4168,6 +4169,31 @@ chess.com, se muestra con su fecha.
 - **Varias cuentas**: la tarjeta muestra una cada vez, elegida arriba; las demás no se piden.
 
 *Preparar una partida contra*, en la misma tarjeta, se explica en [Preparar una partida](#preparar-una-partida).
+
+### Sus partidas en curso en chess.com
+<!-- en: your-games-in-progress-on-chesscom 1c668cf9 -->
+
+La tarjeta chess.com de la página Inicio empieza por sus partidas por correspondencia en curso allí (las partidas
+«daily» de chess.com), primero aquellas en las que le toca jugar, según el tiempo que queda; las cinco primeras, y luego
+*Todas*. Una partida cuyo jugador está de vacaciones no tiene límite de tiempo y lo dice, igual que unas tablas que le
+ofrecen. Se listan las partidas de todas sus cuentas, sea cual sea aquella cuyos ratings muestra la tarjeta.
+
+- *En el Tablero* abre la partida en su posición, con sus jugadas; también Ctrl+K, *Partida en curso en chess.com contra
+  …*. Puede mover las piezas, escribir notas y probar variantes: nada de ello va a chess.com.
+- *chess.com* abre su página en el navegador: la jugada se hace allí, la API pública de chess.com no acepta ninguna.
+  Cuando vuelve, la lista se lee de nuevo.
+
+Mientras dura una partida, RookStudio se atiene a las reglas de juego limpio de chess.com: el motor, la nube, las tablas
+y el asistente no miran ninguna de sus posiciones, ni anterior ni posterior a la que ha alcanzado, y el dosier de su
+rival está bloqueado. El árbol de sus bases de datos, sus partidas de referencia y sus libros siguen abiertos: chess.com
+permite un explorador de aperturas y libros en las partidas por correspondencia. En cualquier otra partida, todo
+funciona. El bloqueo cubre también las partidas de variantes.
+
+Las partidas se piden al abrir la página Inicio y cada diez minutos mientras haya una: una petición por cuenta, solo con
+su nombre. La última lista se guarda, y el bloqueo con ella, cuando no se puede acceder a chess.com o antes de
+preguntarle. Una partida que termina sale de la lista; la tarjeta señala entonces partidas nuevas que añadir, que
+chess.com puede tardar en archivar. chess.com no informa de sus partidas en directo: RookStudio no puede bloquear sus
+ayudas durante ellas, eso depende de usted.
 
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
@@ -6552,7 +6578,7 @@ retransmisiones, con una cuenta con permiso para leerlas, que se pide una vez, c
 marcadores necesitan una cuenta vinculada.
 
 ### Juego limpio
-<!-- en: fair-play ca194626 -->
+<!-- en: fair-play 49031bc3 -->
 
 Lichess prohíbe cualquier ayuda durante una partida. Con su cuenta vinculada, RookStudio lo respeta juegue donde
 juegue, en el navegador o en un teléfono:
@@ -6570,6 +6596,10 @@ juegue, en el navegador o en un teléfono:
 - mientras está en una arena desde RookStudio, todas las ayudas siguen bloqueadas también entre dos partidas, y con
   ellas los informes, hasta *Pausa* (Alt+P) o el final de la arena (consulte [Arenas y torneos
   suizos](#arenas-y-torneos-suizos)).
+
+Sus partidas por correspondencia en chess.com bloquean las mismas ayudas una vez que la página Inicio las muestra;
+RookStudio no recibe noticia de las partidas en directo de ese sitio (consulte [Sus partidas en curso en
+chess.com](#sus-partidas-en-curso-en-chesscom)).
 
 Un aviso en la página Tablero dice qué partida bloquea qué. La tarjeta Lichess de la página Inicio lista sus partidas en
 curso, primero aquellas en las que le toca jugar, cada una con su reloj o el tiempo que queda para jugar, y *Abrir en
@@ -6675,7 +6705,7 @@ ocho primeros, en cada ronda. Sin cuenta; no se guarda nada por sí solo. Ctrl+K
 torneos suizos*, *Seguir la arena: …* (una vez que la tarjeta ha leído la lista) y el torneo seguido en el mosaico.
 
 ### Preparar una partida
-<!-- en: preparing-a-game 4e27b429 -->
+<!-- en: preparing-a-game e92b6c53 -->
 
 La tarjeta *Preparar una partida contra* de la página Lichess toma un nombre de Lichess y abre su dosier (consulte [El
 dosier de un jugador](#el-dosier-de-un-jugador)) con su fuente Lichess marcada. Sus partidas del último año, blitz,
@@ -6692,9 +6722,10 @@ página Inicio (aparece una vez dado el nombre de usted, consulte [Sus ratings d
 o tras Ctrl+K, *Preparar una partida contra un jugador de chess.com…*. Sus partidas de los últimos doce meses llegan mes
 a mes a *chess.com · nombre*, sin bullet ni variantes; *Cancelar* conserva las que llegaron; la próxima vez solo se
 piden los meses que faltan y el más reciente. Las partidas de chess.com de usted contra este jugador también cuentan,
-cada una una vez. Solo su nombre va a chess.com, con las peticiones de sus meses y de sus ratings. RookStudio no puede
-ver las partidas en curso de usted en chess.com: no prepare contra alguien durante una partida con esa persona; respetar
-las reglas de juego limpio del sitio depende de usted.
+cada una una vez. Solo su nombre va a chess.com, con las peticiones de sus meses y de sus ratings. Mientras juega allí
+contra este jugador por correspondencia, su dosier está bloqueado y no se pide nada sobre él. RookStudio no puede ver
+las partidas en directo de usted en chess.com: no prepare contra alguien durante una de ellas; respetar las reglas de
+juego limpio del sitio depende de usted.
 
 ### Las evaluaciones de Lichess, sin conexión
 <!-- en: lichesss-evaluations-offline e972bc19 -->

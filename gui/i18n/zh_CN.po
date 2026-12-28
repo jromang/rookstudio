@@ -1252,8 +1252,8 @@ msgstr "走到这么多步仍未结束的对局裁定为和棋（-maxmoves）。
 msgid "A game with moves."
 msgstr "需要有着法的对局。"
 
-msgid "A game you are playing on Lichess is on this line: nothing of it leaves the machine while it is played."
-msgstr "您正在 Lichess 上下的一局对局经过这条变化：对局进行期间，与之相关的任何内容都不会离开本机。"
+msgid "A game you are playing is on this line: nothing of it leaves the machine while it is played."
+msgstr "您正在下的一局对局经过这条变化：对局进行期间，与之相关的任何内容都不会离开本机。"
 
 msgid "A game's moves, White's last move alone counting as one."
 msgstr "对局的回合数，白方单独的最后一步也算一回合。"
@@ -2748,6 +2748,9 @@ msgstr "所有对局已下完"
 msgid "All groups"
 msgstr "所有分组"
 
+msgid "All of them ({})"
+msgstr "全部（{}）"
+
 msgid "All of “{}”"
 msgstr "“{}”的全部"
 
@@ -3701,8 +3704,8 @@ msgstr "向 chess.com 请求有变化的月份，每次一个月：与数据库�
 msgid "Asks chess.com for the months you played, then shows what to import."
 msgstr "向 chess.com 请求您下过棋的月份，然后显示可导入的内容。"
 
-msgid "Asks chess.com for the public ratings of {}, without an account; then each time the Home page opens, ten minutes apart at least."
-msgstr "向 chess.com 请求 {} 的公开等级分，无需账户；之后每次打开主页时都会请求，间隔至少十分钟。"
+msgid "Asks chess.com for the public ratings of {} and for the games by correspondence in progress on all your accounts, without signing in; then when the Home page opens, and every ten minutes while a game is in progress."
+msgstr "向 chess.com 请求 {} 的公开等级分以及您所有账户进行中的通信棋对局，无需登录；之后在打开主页时请求，并在有对局进行期间每十分钟请求一次。"
 
 msgid "Asks database.lichess.org for its file's date; a newer file is read while it downloads, the evaluations kept answering until it is ready."
 msgstr "向 database.lichess.org 查询其文件的日期；更新的文件会边下载边读取，在其就绪之前已保存的评估照常可用。"
@@ -8359,6 +8362,9 @@ msgstr "棋子足够少，可以用残局库裁定。"
 msgid "Fewer"
 msgstr "收起"
 
+msgid "Fewer games"
+msgstr "更少对局"
+
 msgid "Fewer lines"
 msgstr "更少变化"
 
@@ -9050,6 +9056,9 @@ msgstr "对局已评注 · Ctrl+Z 撤回"
 msgid "Game annotated, {} line added · Ctrl+Z takes it all back"
 msgid_plural "Game annotated, {} lines added · Ctrl+Z takes it all back"
 msgstr[0] "对局已评注，添加了 {} 条变化 · Ctrl+Z 全部撤回"
+
+msgid "Game in progress on chess.com against {}"
+msgstr "chess.com 上对阵 {} 的进行中对局"
 
 msgid "Game interrupted"
 msgstr "对局中断"
@@ -10821,6 +10830,9 @@ msgstr "把其着法加入由走出其最后一步的一方所用的新开局体
 msgid "Its moves added to “{}”, the active repertoire (Ctrl+Z takes them out)"
 msgstr "把其着法加入当前开局体系“{}”（Ctrl+Z 可移除）"
 
+msgid "Its moves and its position, the engine locked on it: your databases' tree and your books stay open, as chess.com's rules allow."
+msgstr "其着法和局面，引擎对其锁定：您的数据库的开局树和开局库保持可用，这是 chess.com 规则允许的。"
+
 msgid "Its moves and lines with their figures, its structures and plans, key games and novelties, in place of the Board page"
 msgstr "其着法和变化及相关数据、兵型与计划、关键对局和新着，在棋盘页面的位置显示"
 
@@ -10902,6 +10914,9 @@ msgstr "它自己的设置：Hash、Threads、节点、自带开局库、时间�
 msgid "Its page on lichess.org"
 msgstr "它在 lichess.org 上的页面"
 
+msgid "Its page, in the browser: the move is played there"
+msgstr "在浏览器中打开其页面：着法在那里走"
+
 msgid "Its path is in the clipboard."
 msgstr "其路径已复制到剪贴板。"
 
@@ -10962,8 +10977,8 @@ msgstr "它的评论已开启，从它的下一步起生效"
 msgid "Its remarks during the game: a good move praised, its mood, a warning with hints allowed."
 msgstr "它在对局中的评论：称赞好棋、说出心情、允许提示时给出警告。"
 
-msgid "Its remarks wait: one of your games is played on Lichess."
-msgstr "它的评论暂停：您的一局对局正在 Lichess 上进行。"
+msgid "Its remarks wait: one of your games is being played."
+msgstr "它的评论暂停：您的一局对局正在进行。"
 
 msgid "Its remarks, the last three:"
 msgstr "它的评论，最近三条："
@@ -12603,14 +12618,17 @@ msgstr "定位…"
 msgid "Locked on {}, your repertoire's first choice where your opponent has several replies: {}, {} times in a row."
 msgstr "锁定在 {}，在对手有多个应着处采用您开局体系的首选：{}，连续 {} 次。"
 
-msgid "Locked while one of your games is played on Lichess."
-msgstr "您的一局对局正在 Lichess 上进行，期间已锁定。"
+msgid "Locked while one of your games is being played."
+msgstr "您的一局对局正在进行，期间已锁定。"
 
 msgid "Locked while you are in an arena on Lichess, between two games too."
 msgstr "您在 Lichess 参加竞技场期间会锁定，两局之间也是如此。"
 
 msgid "Locked while your game against {} is played on Lichess."
 msgstr "您对阵 {} 的对局正在 Lichess 上进行，期间已锁定。"
+
+msgid "Locked while your game against {} is played on chess.com."
+msgstr "您对阵 {} 的对局正在 chess.com 上进行，期间已锁定。"
 
 msgid "Locked while “Count this game” is ticked: a counted game has no remarks from its opponent."
 msgstr "勾选“本局计入等级分”时锁定：计分对局中对手不发表评论。"
@@ -14725,8 +14743,8 @@ msgstr "计分对局中对手不发表评论：它计入您的对引擎等级分
 msgid "No remarks in {}: the opponent's sentences are made from chess's facts."
 msgstr "{} 中没有评论：对手的句子是根据国际象棋的事实生成的。"
 
-msgid "No remarks while one of your games is played on Lichess: fair play"
-msgstr "您的一局对局正在 Lichess 上进行时没有评论：公平竞赛"
+msgid "No remarks while one of your games is being played: fair play"
+msgstr "您的一局对局正在进行时没有评论：公平竞赛"
 
 msgid "No repertoire could be made: {}"
 msgstr "无法创建开局体系：{}"
@@ -15173,8 +15191,8 @@ msgstr "未下载"
 msgid "Not during a game on Lichess (fair play)."
 msgstr "在 Lichess 上对局期间不可用（公平竞赛）。"
 
-msgid "Not during a game: RookStudio cannot see your games in progress on chess.com. Keeping to its fair play rules is up to you."
-msgstr "请勿在对局期间使用：RookStudio 看不到您在 chess.com 上进行中的对局。遵守其公平竞赛规则由您负责。"
+msgid "Not during a live game: chess.com tells of your games by correspondence alone. Keeping to its fair play rules is up to you."
+msgstr "请勿在实时对局期间使用：chess.com 只告知您的通信棋对局。遵守其公平竞赛规则由您负责。"
 
 msgid "Not during your game on Lichess: merging waits for its end"
 msgstr "您在 Lichess 上对局期间不可用：合并要等对局结束"
@@ -15327,11 +15345,11 @@ msgstr "未撤销：{}。"
 msgid "Not used: the larger model in your profile plays."
 msgstr "未使用：由您配置文件夹中更大的模型下棋。"
 
-msgid "Not while one of your games is played on Lichess."
-msgstr "您有对局正在 Lichess 上进行时不可用。"
+msgid "Not while one of your games is being played."
+msgstr "您有对局正在进行时不可用。"
 
-msgid "Not while one of your games is played on Lichess: fair play."
-msgstr "您的一局对局正在 Lichess 上进行时不可用：公平竞赛。"
+msgid "Not while one of your games is being played: fair play."
+msgstr "您的一局对局正在进行时不可用：公平竞赛。"
 
 msgid "Not while one of your games is played."
 msgstr "您的对局进行期间不可用。"
@@ -16155,6 +16173,9 @@ msgstr "在棋盘上打开其文件"
 msgid "Open its site"
 msgstr "打开其网站"
 
+msgid "Open on chess.com ›"
+msgstr "在 chess.com 上打开 ›"
+
 msgid "Open on lichess.org"
 msgstr "在 lichess.org 上打开"
 
@@ -16948,6 +16969,9 @@ msgstr "下它的变化"
 
 msgid "Play on Lichess"
 msgstr "在 Lichess 上下棋"
+
+msgid "Play on chess.com ›"
+msgstr "在 chess.com 上走棋 ›"
 
 msgid "Play on the board, or type the move and press Enter."
 msgstr "在棋盘上走出，或输入着法后按 Enter。"
@@ -19641,8 +19665,8 @@ msgstr "在棋盘上显示"
 msgid "Show its notes in the tree"
 msgstr "在开局树中显示其注解"
 
-msgid "Show my ratings"
-msgstr "显示我的等级分"
+msgid "Show my ratings and my games"
+msgstr "显示我的等级分和对局"
 
 msgid "Show the achievements"
 msgstr "显示成就"
@@ -27167,8 +27191,8 @@ msgstr "等待读取 · 下一个读取"
 msgid "Waiting while a tournament plays on this computer"
 msgstr "等待中：本机正在进行比赛"
 
-msgid "Waiting while one of your games is played on Lichess."
-msgstr "您的某局对局正在 Lichess 上进行，等待中。"
+msgid "Waiting while one of your games is being played."
+msgstr "您的某局对局正在进行，等待中。"
 
 msgid "Waiting, as typed: {} and {} move after it. Nothing is lost; Escape leaves them waiting for later."
 msgid_plural "Waiting, as typed: {} and {} moves after it. Nothing is lost; Escape leaves them waiting for later."
@@ -29246,6 +29270,10 @@ msgstr "您的时限"
 msgid "Your turn"
 msgstr "轮到您"
 
+msgid "Your turn in {} game"
+msgid_plural "Your turn in {} games"
+msgstr[0] "有 {} 局轮到您走"
+
 msgid "Your value"
 msgstr "您的值"
 
@@ -30116,6 +30144,9 @@ msgstr "按钮"
 msgid "by %s"
 msgstr "作者 %s"
 
+msgid "by correspondence"
+msgstr "通信棋"
+
 msgid "by its number"
 msgstr "按编号"
 
@@ -30191,8 +30222,17 @@ msgstr "将死"
 msgid "checks given {}"
 msgstr "已将军 {}"
 
+msgid "chess.com allows an opening explorer and books there: the tree of your databases stays open. The engine, the cloud, the tables and the assistant look at no position of this game until it ends."
+msgstr "chess.com 允许在通信棋中使用开局浏览器和棋书：您的数据库的开局树保持可用。在对局结束之前，引擎、云端、残局库和助手不会查看这局对局的任何局面。"
+
+msgid "chess.com allows no analysis there: the engine looks at no position of this game until it ends."
+msgstr "chess.com 不允许在其中进行分析：在对局结束之前，引擎不会查看这局对局的任何局面。"
+
 msgid "chess.com knows no player of that name."
 msgstr "chess.com 上没有这个名称的棋手。"
+
+msgid "chess.com ›"
+msgstr "chess.com ›"
 
 msgid "chosen"
 msgstr "已选择"
@@ -30409,6 +30449,9 @@ msgstr "和棋"
 
 msgid "draw by agreement"
 msgstr "协议和棋"
+
+msgid "draw offered"
+msgstr "对方提和"
 
 msgid "draw {}/{}/{} cp"
 msgstr "和棋 {}/{}/{} cp"
@@ -31936,6 +31979,9 @@ msgstr "在处理器上"
 
 msgid "on this disk: {} free"
 msgstr "本磁盘可用空间：{}"
+
+msgid "on vacation"
+msgstr "休假中"
 
 msgid "on {}"
 msgstr "在 {} 上"
@@ -35225,6 +35271,10 @@ msgid "{} game in progress"
 msgid_plural "{} games in progress"
 msgstr[0] "{} 局进行中"
 
+msgid "{} game in progress, your opponent to move"
+msgid_plural "{} games in progress, your opponents to move"
+msgstr[0] "{} 局进行中，轮到对手走"
+
 msgid "{} game in your databases"
 msgid_plural "{} games in your databases"
 msgstr[0] "您的数据库中 {} 局对局"
@@ -36625,9 +36675,9 @@ msgid "{} position known from Lichess"
 msgid_plural "{} positions known from Lichess"
 msgstr[0] "{} 个局面取自 Lichess"
 
-msgid "{} position left out while a correspondence game on Lichess goes through it."
-msgid_plural "{} positions left out while correspondence games on Lichess go through them."
-msgstr[0] "有 {} 个局面因 Lichess 上的通信棋对局经过而暂不训练。"
+msgid "{} position left out while a correspondence game of yours goes through it."
+msgid_plural "{} positions left out while correspondence games of yours go through them."
+msgstr[0] "有 {} 个局面因您的通信棋对局经过而暂不训练。"
 
 msgid "{} position looked up in Lichess's tables"
 msgid_plural "{} positions looked up in Lichess's tables"

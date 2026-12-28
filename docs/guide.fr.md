@@ -3403,7 +3403,7 @@ Ce qui quitte la machine : l'identifiant FIDE, ou l'adresse de la photo sur le s
 cliquez (ou, avec *toujours*, quand une fiche s'affiche) ; rien d'autre, et rien sur vous.
 
 ### Le dossier d'un joueur
-<!-- en: a-players-dossier 1d41f5c1 -->
+<!-- en: a-players-dossier 479f9e23 -->
 
 Le **dossier** d'un joueur rassemble ce que vos bases savent de lui. Il s'ouvre depuis son nom : *Dossier de …* dans
 le menu du clic droit sur un nom de la liste des parties, dans l'aperçu d'une partie ou sur une fiche FIDE ; Ctrl+K,
@@ -3466,8 +3466,8 @@ dossier est fait des parties que vous avez, et *Ses derniers mois…* demande le
 dossier dit qu'il donne des indices plutôt que des tendances. Un joueur sans partie dans vos bases est signalé, avec
 *Depuis une source…*, *+ Lichess…* et *+ chess.com…* pour en faire venir. Rien ne quitte la machine, sauf, une fois un
 site coché par vous, ce qu'envoie la [préparation d'une partie](#préparer-une-partie). Hors ligne, les sources montrent
-les parties que vous avez. Pendant que vous jouez contre lui sur Lichess, le dossier ne montre rien de lui ; RookStudio
-ne peut pas voir vos parties en cours sur chess.com.
+les parties que vous avez. Pendant que vous jouez contre lui sur Lichess, ou par correspondance sur chess.com, le
+dossier ne montre rien de lui.
 
 ### Le style d'un joueur
 <!-- en: a-players-style b6f18f34 -->
@@ -4169,12 +4169,13 @@ n'est pas ajoutée deux fois. Si vous recochez une cadence plus tard, *Télécha
 Ce qui quitte la machine : le nom du joueur et les demandes de ses mois, à api.chess.com, seulement quand vous cliquez.
 
 ### Vos classements chess.com
-<!-- en: your-chesscom-ratings 14f79348 -->
+<!-- en: your-chesscom-ratings afb711a1 -->
 
 Une fois votre pseudo chess.com donné (voir [Vos noms](#vos-noms)), la page Accueil a une carte chess.com. *Afficher mes
-classements* demande à chess.com vos classements publics, sans compte ; ils sont ensuite demandés à l'ouverture de
-l'Accueil, à dix minutes d'écart au moins, et ce qui a été lu est gardé : quand chess.com est injoignable, il s'affiche
-avec sa date.
+classements et mes parties* demande à chess.com vos classements publics et vos parties en cours (voir [Vos parties en
+cours sur chess.com](#vos-parties-en-cours-sur-chesscom)), sans compte ; les classements sont ensuite demandés à
+l'ouverture de l'Accueil, à dix minutes d'écart au moins, et ce qui a été lu est gardé : quand chess.com est
+injoignable, il s'affiche avec sa date.
 
 - **Une tuile par cadence** que vous avez jouée : votre classement, votre nombre de parties, sa courbe des six derniers
   mois et ce qu'il a gagné ou perdu cette semaine ou ce mois-ci. chess.com ne donne pas de courbe : RookStudio la lit
@@ -4187,6 +4188,31 @@ avec sa date.
 - **Plusieurs comptes** : la carte en montre un à la fois, choisi en tête ; les autres ne sont pas demandés.
 
 *Préparer une partie contre*, dans la même carte, est expliqué dans [Préparer une partie](#préparer-une-partie).
+
+### Vos parties en cours sur chess.com
+<!-- en: your-games-in-progress-on-chesscom 1c668cf9 -->
+
+La carte chess.com de l'Accueil commence par vos parties par correspondance en cours là-bas (les parties « daily » de
+chess.com), celles où c'est à vous d'abord, selon le temps qui reste pour jouer ; les cinq premières, puis *Toutes*. Une
+partie dont le joueur est en vacances n'a pas de limite de temps et le dit, comme une nulle qui vous est proposée. Les
+parties de tous vos comptes sont listées, quel que soit celui dont la carte montre les classements.
+
+- *Sur l'Échiquier* ouvre la partie à sa position, avec ses coups ; Ctrl+K, *Partie en cours sur chess.com contre …*,
+  aussi. Vous pouvez déplacer les pièces, écrire des notes et essayer des variantes : rien n'en part chez chess.com.
+- *chess.com* ouvre sa page dans le navigateur : c'est là que le coup se joue, l'API publique de chess.com n'en accepte
+  aucun. À votre retour, la liste est relue.
+
+Tant qu'une partie dure, RookStudio s'en tient aux règles de fair-play de chess.com : le moteur, le cloud, les tables et
+l'assistant ne regardent aucune de ses positions, ni avant celle qu'elle a atteinte ni après, et le dossier de votre
+adversaire est verrouillé. L'arbre de vos bases, leurs parties de référence et vos livres restent ouverts : chess.com
+autorise un explorateur d'ouvertures et des livres dans les parties par correspondance. Sur toute autre partie, tout
+marche. Le verrou couvre aussi les parties de variantes.
+
+Les parties sont demandées à l'ouverture de l'Accueil et toutes les dix minutes tant qu'il y en a une : une demande par
+compte, avec votre pseudo seulement. La dernière liste est gardée, et le verrou avec elle, quand chess.com est
+injoignable ou avant qu'il soit interrogé. Une partie finie quitte la liste ; la carte signale alors de nouvelles
+parties à ajouter, que chess.com peut mettre un moment à ranger. chess.com ne signale pas vos parties en direct :
+RookStudio ne peut pas verrouiller ses aides pendant qu'elles se jouent, cela vous revient.
 
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
@@ -6598,7 +6624,7 @@ Une partie est demandée par son identifiant, sans compte ; une étude privée a
 compte autorisé à les lire, demandé une fois, comme pour suivre une ronde ; vos favoris demandent un compte associé.
 
 ### Fair-play
-<!-- en: fair-play ca194626 -->
+<!-- en: fair-play 49031bc3 -->
 
 Lichess interdit toute aide pendant une partie. Avec votre compte associé, RookStudio s'y tient où que vous jouiez, dans
 le navigateur ou sur un téléphone :
@@ -6616,6 +6642,10 @@ le navigateur ou sur un téléphone :
 - tant que vous êtes dans une arène depuis RookStudio, chaque aide reste verrouillée entre deux parties aussi, les
   rapports avec elles, jusqu'à *Pause* (Alt+P) ou la fin de l'arène (voir [Arènes et tournois
   suisses](#arènes-et-tournois-suisses)).
+
+Vos parties par correspondance sur chess.com verrouillent les mêmes aides une fois que la page Accueil les montre ; ses
+parties en direct ne sont pas signalées à RookStudio (voir [Vos parties en cours sur
+chess.com](#vos-parties-en-cours-sur-chesscom)).
 
 Un bandeau sur la page Échiquier dit quelle partie verrouille quoi. La carte Lichess de la page Accueil liste vos
 parties en cours, celles où c'est votre tour d'abord, chacune avec sa pendule ou le temps qui reste pour jouer, et
@@ -6725,7 +6755,7 @@ lui-même. Ctrl+K a *Tournois Lichess : arènes et tournois suisses*, *Suivre l'
 la liste) et le tournoi suivi dans la mosaïque.
 
 ### Préparer une partie
-<!-- en: preparing-a-game 4e27b429 -->
+<!-- en: preparing-a-game e92b6c53 -->
 
 La carte *Préparer une partie contre* de la page Lichess prend un nom Lichess et ouvre son dossier (voir [Le dossier
 d'un joueur](#le-dossier-dun-joueur)) avec sa source Lichess cochée. Les parties de ce joueur sur la dernière année, en
@@ -6742,9 +6772,10 @@ l'Accueil (elle est là une fois votre propre pseudo donné, voir [Vos classemen
 ou après Ctrl+K, *Préparer une partie contre un joueur de chess.com…*. Ses douze derniers mois de parties arrivent un
 par un dans *chess.com · nom*, sans bullet ni variantes, *Annuler* gardant ceux déjà arrivés ; la fois suivante, seuls
 les mois manquants et le plus récent sont demandés. Vos propres parties chess.com contre lui comptent aussi, chacune une
-fois. Seul son nom part chez chess.com, avec les demandes de ses mois et de ses classements. RookStudio ne peut pas voir
-vos parties en cours sur chess.com : ne préparez pas contre quelqu'un pendant une partie avec lui, le respect de ses
-règles de fair-play vous revient.
+fois. Seul son nom part chez chess.com, avec les demandes de ses mois et de ses classements. Pendant que vous jouez
+contre lui là-bas par correspondance, son dossier est verrouillé et rien n'est demandé sur lui. RookStudio ne peut pas
+voir vos parties en direct sur chess.com : ne préparez pas contre quelqu'un pendant une telle partie avec lui, le
+respect de ses règles de fair-play vous revient.
 
 ### Les évaluations de Lichess, hors ligne
 <!-- en: lichesss-evaluations-offline e972bc19 -->

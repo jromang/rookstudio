@@ -3039,15 +3039,15 @@ with its progress and *Cancel* (a few seconds at most, even for a player with th
 of it is kept but the sample its style is compared with and the analyses of their games, which serve again.
 
 Its games are found through each database's table of names (see [Players' names](#players-names)): all of a player's
-spellings together, in every database of yours but those of Lichess players' games (*Lichess · name*: their account's is
-the Lichess source). A player matched with FIDE's rating list is told from their namesakes
+spellings together, in every database of yours but those of an account's games on Lichess or chess.com (*Lichess ·
+name*, *chess.com · name*: they are the online sources). A player matched with FIDE's rating list is told from their namesakes
 by the FIDE id the games give, and the games played before they could play are left out. When FIDE's list has several
 players of that name, the dossier asks which one, the one whose rating fits their games proposed first: ↑ ↓ choose,
 Enter keeps the choice in the tables of names, and the dossier then takes only that player's games (Ctrl+Z undoes;
 *Not now* shows every game of that name).
 
 At its top: the player's title, federation, birth year and FIDE ratings when they are matched with the list, and what
-it is made of: your databases, with their games and years, and Lichess when its source is ticked. *Their games in the
+it is made of: your databases, with their games and years, and Lichess and chess.com when ticked. *Their games in the
 list* shows them on the Databases page; *Print…* makes the dossier a PDF of a few pages, *HTML page* a page of its own
 whose lines replay on a board (see [Exporting and printing](#exporting-and-printing)). Then its tabs, Alt+1 to Alt+6
 (Ctrl+Page Down and Ctrl+Page Up go from one to the next):
@@ -3070,19 +3070,24 @@ whose lines replay on a board (see [Exporting and printing](#exporting-and-print
   opponents' strength, their opponents and their events (see [A player's style](#a-players-style));
 - **Their moves**: their accuracy, loss and agreement over their analysed games, where their errors fall and what they
   cost them, and *Plays like* (see [The quality of the moves](#the-quality-of-the-moves) and [Plays like](#plays-like));
-- **Lichess**, with its source: what they play over the board and online side by side, their level online, your games
-  against them on both, and your repertoires' gaps over both sources.
+- **Online**, with Lichess, chess.com or both ticked: their lines with White and with Black in those games, a click
+  opening one as above; what they play over the board and on each site side by side, with their level there; your games
+  against them online; and your repertoires' gaps over all these games. *Time controls* takes a speed out, or puts it
+  back: each site counts them its own way (5 minutes and 5 seconds a move is blitz on chess.com, rapid on Lichess). It
+  is the only tab of a player who has no game in your databases.
 
 What shows games of the dossier in the list (*Their games in the list*, a structure, a row of their style, a country)
 puts *Dossier* in place of *Databases* above the list: that button, or Escape, goes back to the dossier.
 
 *+ Lichess…* links their Lichess account to them, the link kept in the tables of names, and ticks the source: their
 games of the last year come as for a game prepared against them; a click on the source's chip takes it out, or puts
-it back. Under twenty games, the dossier says that it gives hints rather than trends. A player with no game in your
-databases is told so, with *From a source…* and *+ Lichess…* to bring some. Nothing leaves the machine, except, with the
-Lichess source ticked, what preparing a game sends: their name with the filters of their games, and their public
-profile. Offline, the source shows the games of its last sync, dated. While you play them on Lichess, the dossier shows
-nothing of them.
+it back. *+ chess.com…* does the same with their chess.com account and its last twelve months. A name found only in the
+games of an account, an opponent of yours on chess.com for instance, is taken for an account of that site: the dossier
+is made of the games you have, and *Their last months…* asks the site for the others. Under twenty games, the dossier
+says that it gives hints rather than trends. A player with no game in your databases is told so, with *From a source…*,
+*+ Lichess…* and *+ chess.com…* to bring some. Nothing leaves the machine, except, once a site is ticked by you, what
+[preparing a game](#preparing-a-game) sends. Offline, the sources show the games you have. While you play them on
+Lichess, the dossier shows nothing of them; RookStudio cannot see your games in progress on chess.com.
 
 ### A player's style
 
@@ -3691,6 +3696,24 @@ games* (or Ctrl+K, *New chess.com games of …*) adds the games played since. Th
 the newest one, which chess.com does not send again when nothing changed. A game already there is not added twice. When
 you tick a time control again later, *Download and add* asks for every month again. What leaves the machine: the
 player's name and the requests for their months, to api.chess.com, only when you click.
+
+### Your chess.com ratings
+
+Once you gave your name on chess.com (see [Your names](#your-names)), the Home page has a chess.com card. *Show my
+ratings* asks chess.com for your public ratings, without an account; from then on they are asked for when the Home page
+opens, ten minutes apart at least, and what was read is kept: when chess.com cannot be reached, it shows with its date.
+
+- **A tile per time control** you played: your rating, your number of games, its curve over the last six months and what
+  it gained or lost this week or this month. chess.com gives no curve: RookStudio reads it from your games, each of which
+  has your rating after it, once they are in a database (*Import my games…*, see
+  [A chess.com player](#a-chesscom-player)). A click on a tile shows its figures.
+- **Its figures**: your best rating with its date (*The game* opens that game on the Board page when you have it, else on
+  chess.com), your wins, draws and losses, and the day of your last game.
+- **New games**: when chess.com tells of a game played since the last look, *Add them* adds what is new, as *Look for new
+  games* does on the Databases page.
+- **Several accounts**: the card shows one at a time, chosen at its top; the others are not asked for.
+
+*Prepare a game against*, in the same card, is told in [Preparing a game](#preparing-a-game).
 
 ### Lumbra's Gigabase
 
@@ -5949,6 +5972,14 @@ player whose Lichess account it is, once linked), your games against them (your 
 play often that your repertoires do not answer, over both sources, the most frequent first; a click on one opens it on
 the Board, its Tree tab on their games. Only their name and those filters go to Lichess. While a game of yours against
 them is played on Lichess, the dossier shows nothing of them.
+
+For an opponent who plays on chess.com, type their name in *Prepare a game against* on the Home page's chess.com card
+(there once you gave your own name, see [Your chess.com ratings](#your-chesscom-ratings)), or after Ctrl+K, *Prepare a
+game against a chess.com player…*. Their last twelve months of games come one at a time into *chess.com · name*, without
+bullet or variants, *Cancel* keeping those that came; the next time, only the months missing and the newest one are asked
+for. Your own chess.com games against them count too, each once. Only their name goes to chess.com, with the requests for
+their months and their ratings. RookStudio cannot see your games in progress on chess.com: do not prepare against someone
+during a game with them, its fair play rules are yours to keep.
 
 ### Lichess's evaluations, offline
 

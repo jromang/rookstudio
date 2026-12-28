@@ -285,6 +285,8 @@ void App::drawChessHome() {
         ImGui::Dummy(ImVec2(0, px(6)));
         drawLichessHomeCard();
     }
+    // chess.com: the user's account there, once they gave its name (#237).
+    if (bases) drawChesscomHomeCard();
 
     // What runs: the game's analysis, the position's, an import, the assistant (M5, board 1); the day's review, every
     // kind in one count (#76, #80).

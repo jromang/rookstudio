@@ -315,7 +315,7 @@ void App::drawDossierPlaces() {
         std::map<std::string, std::size_t> index;
         for (uint32_t i = 0; i < dossier.games.size(); ++i) {
             const auto& g = dossier.games[i];
-            if (g.online || g.source >= readers.size() || !readers[g.source]) continue;
+            if (g.online() || g.source >= readers.size() || !readers[g.source]) continue;
             ++pl.games_read;
             const auto& code = readers[g.source]->country(g.id);
             if (code.empty()) {

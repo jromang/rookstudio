@@ -36,6 +36,7 @@ struct Player {
     std::string list;  // the list's month, "2026-11"
     // Their Lichess account, linked to them by the user from their dossier (#90); empty when none.
     std::string lichess;
+    std::string chesscom;  // their chess.com account, likewise (#236)
 };
 
 class PlayerTable {
@@ -53,10 +54,12 @@ class PlayerTable {
     [[nodiscard]] bool empty() const noexcept { return players_.empty() && apart_.empty(); }
 
     // As kept in the database's folder (players-NNNNNN.bin): "RSPLAYR1" and its version, then the pairs kept apart and
-    // the players, each its numbers, its names (its Lichess account from the second version) and its spellings; quick
-    // to write and read with hundreds of thousands of players. Written in the second version.
+    // the players, each its numbers, its names (its Lichess account from the second version, its chess.com one from the
+    // third) and its spellings; quick to write and read with hundreds of thousands of players. Written in the second
+    // version, in the third once a chess.com account is linked: a program that knows two reads the tables of those who
+    // link none.
     [[nodiscard]] std::string bytes() const;
-    // Reads both versions. Throws std::runtime_error when the bytes are not a table.
+    // Reads every version. Throws std::runtime_error when the bytes are not a table.
     [[nodiscard]] static PlayerTable fromBytes(std::string_view bytes);
 
    private:

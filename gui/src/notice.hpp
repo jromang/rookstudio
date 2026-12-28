@@ -37,6 +37,8 @@ enum class Retry : int {
     EndgameTables,    // an endgame played against the tables: its position asked of Lichess's again (its module's)
     TourStanding,     // the tournament followed in the mosaic: its standing asked again (its module's)
     ArenaPage,        // the arena the user plays: its page asked again (its module's)
+    ChesscomStats,    // the Home page's chess.com card: the account's ratings
+    ChesscomPrep,     // the months of a chess.com opponent prepared against
     SwissPage,        // the Swiss the user plays or looks at: its page asked again (its module's)
 };
 

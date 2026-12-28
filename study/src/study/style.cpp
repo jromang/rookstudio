@@ -328,7 +328,7 @@ StyleSample styleSample(std::span<const std::shared_ptr<const Snapshot>> snapsho
                     const GameId id  = at - starts[s];
                     if (snap.deleted(id)) continue;
                     const auto row   = snap.row(id);
-                    const auto speed = gameSpeed(row.time_control, row.event, false);
+                    const auto speed = gameSpeed(row.time_control, row.event, Site::Board);
                     if (!comparedSpeed(speed) || open[static_cast<std::size_t>(speed)] >= SAMPLE_PER_SPEED) continue;
                     if ((row.flags & (GAME_FEN | GAME_CHESS960)) || variantGame(row.flags)) continue;
                     auto style = styleOf(snap, id, s < trees.size() ? trees[s] : nullptr);
@@ -569,7 +569,7 @@ DossierStyle dossierStyle(const StyleAsk& ask, JobProgress& progress, const std:
     std::vector<uint32_t> candidates;
     for (uint32_t i = 0; i < dossier.games.size(); ++i) {
         const auto& g = dossier.games[i];
-        if (!g.online && comparedSpeed(g.speed) && g.source < dossier.sources.size() &&
+        if (!g.online() && comparedSpeed(g.speed) && g.source < dossier.sources.size() &&
             dossier.sources[g.source].snapshot)
             candidates.push_back(i);
     }
@@ -610,7 +610,7 @@ DossierStyle dossierStyle(const StyleAsk& ask, JobProgress& progress, const std:
     auto sample = ask.sample;
     if (!sample) {
         std::vector<std::shared_ptr<const Snapshot>> snapshots;
-        for (const auto& s : dossier.sources) snapshots.push_back(s.online ? nullptr : s.snapshot);
+        for (const auto& s : dossier.sources) snapshots.push_back(s.site != Site::Board ? nullptr : s.snapshot);
         std::vector<const Tree*> trees;
         for (uint32_t s = 0; s < dossier.sources.size(); ++s) trees.push_back(treeOf(s));
         sample = std::make_shared<const StyleSample>(styleSample(snapshots, trees, progress, cancel, ask.threads));
@@ -669,7 +669,7 @@ DossierStyle dossierStyle(const StyleAsk& ask, JobProgress& progress, const std:
         for (uint32_t s = 0; s < sample->by_name.size() && s < dossier.sources.size(); ++s) {
             const auto& counts = sample->by_name[s];
             const auto& snap   = dossier.sources[s].snapshot;
-            if (!snap || dossier.sources[s].online) continue;
+            if (!snap || dossier.sources[s].site != Site::Board) continue;
             for (uint32_t n = 0; 2 * std::size_t{n} + colour < counts.size(); ++n)
                 if (counts[2 * std::size_t{n} + colour] >= rep.games && !isTheirs(s, n))
                     eligible.push_back({mixed(uint64_t{s} << 32 | n), {s, n}});
@@ -713,7 +713,7 @@ DossierStyle dossierStyle(const StyleAsk& ask, JobProgress& progress, const std:
                     if (theirs_codes.size() >= rep.games) break;
                     const auto row = snap.row(id);
                     if ((row.flags & (GAME_FEN | GAME_CHESS960)) || variantGame(row.flags) || row.plies == 0 ||
-                        !comparedSpeed(gameSpeed(row.time_control, row.event, false)))
+                        !comparedSpeed(gameSpeed(row.time_control, row.event, Site::Board)))
                         continue;
                     if (const auto named = openingByPositions(snap, id, *names))
                         theirs_codes.push_back((*names)[*named].eco);

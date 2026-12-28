@@ -57,6 +57,12 @@ void App::retryNow(Retry what) {
             startChesscomLookup(player);
             break;
         }
+        case Retry::ChesscomStats:
+            chesscom_stats_asked_ = {};
+            break;
+        case Retry::ChesscomPrep:
+            if (chesscom_prep_ && !chesscom_prep_->job.valid()) startChesscomPrep(std::string(chesscom_prep_->player));
+            break;
         case Retry::LichessMonths:
             startLichessMonths();
             break;

@@ -41,16 +41,16 @@ bool foldedIs(std::string_view name, std::string_view folded) {
 }  // namespace
 
 DossierSource findSubject(std::string database, std::shared_ptr<const Snapshot> snapshot, const DossierSubject& subject,
-                          bool online) {
+                          Site site) {
     DossierSource out;
     out.name     = std::move(database);
     out.snapshot = std::move(snapshot);
-    out.online   = online;
+    out.site     = site;
     if (!out.snapshot) return out;
     const auto& snap = *out.snapshot;
-    if (online) {
-        if (subject.lichess.empty()) return out;
-        const auto account = lower(subject.lichess);
+    if (site != Site::Board) {
+        const auto account = lower(site == Site::Lichess ? subject.lichess : subject.chesscom);
+        if (account.empty()) return out;
         for (uint32_t id = 0; id < snap.names(); ++id)
             if (lower(snap.name(id)) == account) out.spellings.push_back(id);
         return out;
@@ -107,13 +107,16 @@ std::optional<TimePeriod> firstTimePeriod(std::string_view tc) {
     return p;
 }
 
-Speed gameSpeed(std::string_view time_control, std::string_view event, bool online) {
-    const auto tc = time_control;
+Speed gameSpeed(std::string_view time_control, std::string_view event, Site site) {
+    const auto tc     = time_control;
+    const bool online = site != Site::Board;
     if (online && (tc == "-" || tc == "–")) return Speed::Correspondence;
     if (const auto p = firstTimePeriod(tc)) {
         if (p->moves == 1 && p->base >= 86400) return Speed::Correspondence;  // days a move
         if (online) {
             const double seconds = p->base + 40 * p->increment;
+            if (site == Site::ChessCom)
+                return seconds < 180 ? Speed::Bullet : seconds < 600 ? Speed::Blitz : Speed::Rapid;
             return seconds < 180    ? Speed::Bullet
                    : seconds < 480  ? Speed::Blitz
                    : seconds < 1500 ? Speed::Rapid
@@ -262,10 +265,10 @@ Dossier makeDossier(std::vector<DossierSource> sources, const DossierSubject& su
                 g.source           = f.source;
                 g.id               = f.id;
                 g.white            = f.white;
-                g.online           = source.online;
+                g.site             = source.site;
                 g.numbers          = snap.numbers(f.id);
                 // A namesake's game: the FIDE id it gives for their side says whose it is.
-                if (!source.online && (f.doubtful || subject.fide != 0 || subject.born != 0)) {
+                if (source.site == Site::Board && (f.doubtful || subject.fide != 0 || subject.born != 0)) {
                     int64_t tag = 0;
                     if (f.doubtful || subject.fide != 0)
                         tag =
@@ -278,7 +281,7 @@ Dossier makeDossier(std::vector<DossierSource> sources, const DossierSubject& su
                 }
                 const auto row = snap.row(f.id);
                 const auto ids = snap.rowIds(f.id);
-                g.speed        = gameSpeed(row.time_control, row.event, source.online);
+                g.speed        = gameSpeed(row.time_control, row.event, source.site);
                 g.opponent     = f.white ? ids.black : ids.white;
                 if (options.user) g.user = options.user(snap.name(g.opponent));
                 // Its moves: the tree's plies, its opening and its structure.
@@ -328,6 +331,19 @@ Dossier makeDossier(std::vector<DossierSource> sources, const DossierSubject& su
         return out;
     }
 
+    // An online game kept in two databases (their account's and the user's) is one: the first source's.
+    {
+        std::vector<std::tuple<uint64_t, std::size_t>> keys;
+        for (std::size_t i = 0; i < read.size(); ++i)
+            if (kept[i] && read[i].online())
+                keys.emplace_back(out.sources[read[i].source].snapshot->key(read[i].id), i);
+        std::sort(keys.begin(), keys.end());
+        for (std::size_t k = 1; k < keys.size(); ++k)
+            if (std::get<0>(keys[k]) == std::get<0>(keys[k - 1]) &&
+                read[std::get<1>(keys[k])].source != read[std::get<1>(keys[k - 1])].source)
+                kept[std::get<1>(keys[k])] = 0;
+    }
+
     // The latest first; the tree's games numbered so.
     std::vector<std::size_t> order;
     for (std::size_t i = 0; i < read.size(); ++i)
@@ -359,14 +375,14 @@ Dossier makeDossier(std::vector<DossierSource> sources, const DossierSubject& su
     return out;
 }
 
-std::optional<TreeAnswer> Dossier::at(uint64_t key, bool white, DossierParts parts) const {
+std::optional<TreeAnswer> Dossier::at(uint64_t key, bool white, DossierWanted wanted) const {
     const auto& r  = reach[white ? 0 : 1];
     const auto low = std::lower_bound(r.begin(), r.end(), key, [](const Reach& x, uint64_t k) { return x.key < k; });
     TreeAnswer out;
     std::map<int, TreeStats> by_code;
     for (auto it = low; it != r.end() && it->key == key; ++it) {
         const auto& g = games[it->game];
-        if (!of(g, parts)) continue;
+        if (!of(g, wanted)) continue;
         out.total.add(g.numbers);
         by_code[it->code].add(g.numbers);
     }
@@ -379,14 +395,14 @@ std::optional<TreeAnswer> Dossier::at(uint64_t key, bool white, DossierParts par
     return out;
 }
 
-MovesAt Dossier::moves(bool white, DossierParts parts) const {
-    return [this, white, parts](const ScanBoard& position) { return at(position.key(), white, parts); };
+MovesAt Dossier::moves(bool white, DossierWanted wanted) const {
+    return [this, white, wanted](const ScanBoard& position) { return at(position.key(), white, wanted); };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
 // What it says
 
-DossierFigures dossierFigures(const Dossier& dossier, DossierParts parts, const StructureNamer& structures) {
+DossierFigures dossierFigures(const Dossier& dossier, DossierWanted wanted, const StructureNamer& structures) {
     DossierFigures f;
     f.sources.resize(dossier.sources.size());
     std::map<std::pair<bool, std::string>, DossierLine> lines;
@@ -396,13 +412,13 @@ DossierFigures dossierFigures(const Dossier& dossier, DossierParts parts, const 
     };
     std::map<int, YearSum> years;
     const bool any_classical = std::any_of(dossier.games.begin(), dossier.games.end(), [&](const DossierGame& g) {
-        return Dossier::of(g, parts) && g.speed == Speed::Classical && g.ownElo() > 0;
+        return Dossier::of(g, wanted) && g.speed == Speed::Classical && g.ownElo() > 0;
     });
     std::map<std::tuple<int, bool, bool>, DossierStructure> shapes;
     std::vector<std::pair<int, int>> named;
     for (std::size_t i = 0; i < dossier.games.size(); ++i) {
         const auto& g = dossier.games[i];
-        if (!Dossier::of(g, parts)) continue;
+        if (!Dossier::of(g, wanted)) continue;
         const auto at = static_cast<uint32_t>(i);
         ++f.games;
         const auto date = g.numbers.date;
@@ -490,11 +506,11 @@ DossierFigures dossierFigures(const Dossier& dossier, DossierParts parts, const 
     return f;
 }
 
-std::vector<DossierFamily> dossierFamilies(const Dossier& dossier, DossierParts parts, bool white, int first_move,
+std::vector<DossierFamily> dossierFamilies(const Dossier& dossier, DossierWanted wanted, bool white, int first_move,
                                            const OpeningNames& openings) {
     std::map<std::string, DossierScore> by;
     for (const auto& g : dossier.games) {
-        if (!Dossier::of(g, parts) || g.white != white || g.opening < 0 ||
+        if (!Dossier::of(g, wanted) || g.white != white || g.opening < 0 ||
             static_cast<std::size_t>(g.opening) >= openings.size())
             continue;
         if (first_move >= 0 && g.first_move != first_move) continue;

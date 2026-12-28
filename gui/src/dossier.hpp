@@ -3,9 +3,9 @@
 // A player's dossier (#90, mockup M13, board 3) behind its page (view_dossier.cpp): its subject found in the user's
 // databases through their tables of names and FIDE's rating list, the dossier made in the background from their
 // games (study/dossier.hpp), its pawn structures named by the assistant's facts, what the user's reviews of their games
-// say, and the user's repertoires against them (the gaps of #52, over the board and over both sources). A choice the
-// user keeps (a namesake of FIDE's list, their Lichess account) is written in the tables of names first. Nothing here
-// leaves the machine.
+// say, and the user's repertoires against them (the gaps of #52, over the board and over every source). A choice the
+// user keeps (a namesake of FIDE's list, their account on Lichess or on chess.com) is written in the tables of names
+// first. Nothing here leaves the machine.
 
 #include <array>
 #include <atomic>
@@ -63,19 +63,30 @@ struct DossierNamesake {
     std::string list;  // the list's month
 };
 
+using DossierRepertoires = std::vector<std::pair<std::string, study::Repertoire>>;
+
 // What a dossier is made of and asked.
 struct DossierAsk {
     study::DossierSubject subject;
     std::vector<DossierBase> bases;     // the user's databases
-    std::optional<DossierBase> online;  // the Lichess account's database, when the source is ticked
-    std::vector<std::pair<std::string, study::Repertoire>> repertoires;  // the user's, by name
+    // The databases of the sites' accounts ("Lichess · name", "chess.com · name"), theirs and the others' (the user's,
+    // who met them); and the sites whose games are wanted. A subject no other database has, whose name is an account's
+    // there, is that account: the site wanted then.
+    struct Online {
+        DossierBase base;
+        study::Site site = study::Site::Lichess;
+    };
+    std::vector<Online> online;
+    bool lichess = false, chesscom = false;
+    uint8_t speeds = study::EVERY_SPEED;                                 // the online games', to begin with
+    DossierRepertoires repertoires;                                      // the user's, by name
     UserNames user_names;                                                // Settings › Your names, the accounts'
     std::filesystem::path analyses;                                      // the reviews
     std::shared_ptr<const study::FideList> fide_list;                    // none when not taken
-    // A choice kept, written in the tables of names before the dossier is made: the namesake chosen, their Lichess
-    // account linked; or the tables put back as they were before the last choice (Ctrl+Z).
+    // A choice kept, written in the tables of names before the dossier is made: the namesake chosen, their account on
+    // a site linked; or the tables put back as they were before the last choice (Ctrl+Z).
     std::optional<DossierNamesake> keep_namesake;
-    std::string link_lichess;
+    std::optional<std::pair<study::Site, std::string>> link;
     std::vector<std::pair<std::filesystem::path, study::PlayerTable>> restore;
     int threads = 0;
 };
@@ -104,18 +115,33 @@ struct DossierGap {
     bool white = false;  // the repertoire's side: their games of the other colour
 };
 
+// What their online games say, those of some speeds: together, then each site's.
+struct DossierOnline {
+    uint8_t speeds = study::EVERY_SPEED;
+    study::DossierFigures all;
+    study::DossierFigures lichess, chesscom;
+    DossierPlay lichess_play, chesscom_play;
+    std::vector<DossierGap> gaps;  // the user's repertoires against these games and those of the board
+};
+[[nodiscard]] DossierOnline dossierOnline(const study::Dossier& dossier, const DossierRepertoires& repertoires,
+                                          uint8_t speeds);
+
 struct DossierReport {
-    study::DossierSubject subject;            // as found: the tables' FIDE identity and Lichess account
+    study::DossierSubject subject;            // as found: the tables' FIDE identity and the sites' accounts
     std::optional<DossierNamesake> identity;  // what FIDE's list (or a table) says of them, when matched
     std::shared_ptr<const study::Dossier> dossier;
-    study::DossierFigures board, online;  // the parts' figures; online empty without the source
-    DossierPlay board_play, online_play;
+    study::DossierFigures board;  // the databases' games
+    DossierPlay board_play;
+    bool lichess = false, chesscom = false;          // the sites whose games it has, or would have
+    uint32_t lichess_games = 0, chesscom_games = 0;  // every speed
+    std::array<uint32_t, 6> online_speeds{};         // their online games by speed, every speed
+    DossierOnline online;                            // of the speeds asked for; empty without a site
     uint32_t spellings = 0;  // their spellings in the databases, each written once
     // FIDE's list has several players of that name: which one? The one whose ratings fit their games first. Empty
     // when there is none to choose.
     std::vector<DossierNamesake> namesakes;
     DossierReviews reviews;
-    std::vector<DossierGap> gaps, gaps_both;  // over the board; over both sources (with the Lichess source)
+    std::vector<DossierGap> gaps;  // over the board; DossierOnline::gaps has the online games too
     // The tables of names before the choice kept, for Ctrl+Z; empty when none was kept.
     std::vector<std::pair<std::filesystem::path, study::PlayerTable>> tables_before;
     std::string error;  // why a choice could not be kept

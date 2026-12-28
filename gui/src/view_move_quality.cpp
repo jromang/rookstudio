@@ -812,7 +812,7 @@ void App::drawDossierMoves() {
         ask.subjects = 1;
         for (const auto& s : dossier.sources) ask.sources.push_back(s.snapshot);
         for (const auto& g : dossier.games) {
-            if (g.online) continue;  // the databases' games, as their style
+            if (g.online()) continue;  // the databases' games, as their style
             QualityGameRef ref;
             ref.source                   = g.source;
             ref.id                       = g.id;

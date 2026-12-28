@@ -143,7 +143,7 @@ void App::startDossierStyle() {
     for (std::size_t i = 0; i < dossier.sources.size(); ++i) {
         const auto& source = dossier.sources[i];
         std::shared_ptr<const study::Tree> tree;
-        if (!source.online && i < d.folders.size()) {
+        if (source.site == study::Site::Board && i < d.folders.size()) {
             for (std::size_t e = 0; e < s.entries().size(); ++e)
                 if (s.entries()[e].folder == d.folders[i].first) {
                     if (const auto t = s.treeSource(e)) tree = t->tree;

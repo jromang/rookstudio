@@ -878,7 +878,7 @@ TournamentInput tournamentInput(const Snapshot& snapshot, std::span<const GameId
     // Its rating: classical unless its time control or its event's words say rapid or blitz.
     if (!ids.empty()) {
         const auto row   = snap.row(ids[0]);
-        const auto speed = gameSpeed(row.time_control, row.event, false);
+        const auto speed = gameSpeed(row.time_control, row.event, Site::Board);
         in.kind          = speed == Speed::Blitz || speed == Speed::Bullet ? RatingKind::Blitz
                            : speed == Speed::Rapid                         ? RatingKind::Rapid
                                                                            : RatingKind::Standard;

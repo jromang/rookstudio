@@ -195,7 +195,7 @@ std::vector<uint32_t> freeSpellings(const study::Snapshot& snap, const std::stri
 
 // What they play, from their games' tree: their first moves with White, their answers with Black to the two first
 // moves they met most.
-DossierPlay playOf(const study::Dossier& dossier, study::DossierParts parts) {
+DossierPlay playOf(const study::Dossier& dossier, study::DossierWanted parts) {
     DossierPlay out;
     const chess::Board start;
     study::ScanBoard scan;
@@ -232,8 +232,8 @@ DossierPlay playOf(const study::Dossier& dossier, study::DossierParts parts) {
 
 // The user's repertoires against their games of the other colour: the lines they play that have no answer (#52's
 // measure: three games and a twentieth of the position's at least), the most met first.
-std::vector<DossierGap> gapsOf(const study::Dossier& dossier, study::DossierParts parts,
-                               const std::vector<std::pair<std::string, study::Repertoire>>& repertoires) {
+std::vector<DossierGap> gapsOf(const study::Dossier& dossier, study::DossierWanted parts,
+                               const DossierRepertoires& repertoires) {
     std::vector<DossierGap> out;
     study::CoverageOptions options;
     options.least_games = 3;
@@ -251,6 +251,19 @@ std::vector<DossierGap> gapsOf(const study::Dossier& dossier, study::DossierPart
 }
 
 }  // namespace
+
+DossierOnline dossierOnline(const study::Dossier& dossier, const DossierRepertoires& repertoires, uint8_t speeds) {
+    using study::DossierParts;
+    DossierOnline out;
+    out.speeds        = speeds;
+    out.all           = study::dossierFigures(dossier, {DossierParts::Online, speeds});
+    out.lichess       = study::dossierFigures(dossier, {DossierParts::Lichess, speeds});
+    out.chesscom      = study::dossierFigures(dossier, {DossierParts::ChessCom, speeds});
+    out.lichess_play  = playOf(dossier, {DossierParts::Lichess, speeds});
+    out.chesscom_play = playOf(dossier, {DossierParts::ChessCom, speeds});
+    out.gaps          = gapsOf(dossier, {DossierParts::All, speeds}, repertoires);
+    return out;
+}
 
 DossierReport makeDossierReport(DossierAsk ask, study::DossierProgress& progress, const std::atomic<bool>& cancel) {
     const auto started = std::chrono::steady_clock::now();
@@ -293,7 +306,8 @@ DossierReport makeDossierReport(DossierAsk ask, study::DossierProgress& progress
             subject.born = n.born;
             subject.name = n.name;
         }
-        if (!ask.link_lichess.empty()) {
+        if (ask.link) {
+            const auto& [site, account] = *ask.link;
             for (const auto& base : ask.bases) {
                 if (!base.db) continue;
                 const auto snap  = base.db->snapshot();
@@ -301,29 +315,33 @@ DossierReport makeDossierReport(DossierAsk ask, study::DossierProgress& progress
                 if (found.spellings.empty()) continue;
                 remember(base.folder, *snap->players());
                 base.db->setPlayers(study::withPlayer(*snap->players(), found.spellings, subject.name,
-                                                      [&](study::Player& p) { p.lichess = ask.link_lichess; }));
+                                                      [site = site, &account = account](study::Player& p) {
+                                                          (site == study::Site::Lichess ? p.lichess : p.chesscom) =
+                                                              account;
+                                                      }));
             }
-            subject.lichess = ask.link_lichess;
+            (site == study::Site::Lichess ? subject.lichess : subject.chesscom) = account;
         }
     } catch (const std::exception& e) {
         out.error = e.what();
     }
 
-    // Who they are: a player of the tables of their name (or of their Lichess account) and their FIDE identity.
+    // Who they are: a player of the tables of their name (or of their account on a site) and their FIDE identity.
     std::vector<std::shared_ptr<const study::Snapshot>> snapshots;
     for (const auto& base : ask.bases) snapshots.push_back(base.db ? base.db->snapshot() : nullptr);
-    const auto from_lichess = !subject.lichess.empty() && lower(subject.name) == lower(subject.lichess);
-    if (from_lichess) {
+    for (const auto account : {&study::Player::lichess, &study::Player::chesscom}) {
+        const std::string theirs = account == &study::Player::lichess ? subject.lichess : subject.chesscom;
+        if (theirs.empty() || lower(subject.name) != lower(theirs)) continue;
         for (const auto& snap : snapshots) {
             if (!snap) continue;
             for (const auto& p : snap->players()->players())
-                if (!p.lichess.empty() && lower(p.lichess) == lower(subject.lichess)) {
+                if (!(p.*account).empty() && lower(p.*account) == lower(theirs)) {
                     subject.name = p.name;
                     if (p.fide) subject.fide = p.fide;
                     if (p.born) subject.born = p.born;
                     break;
                 }
-            if (lower(subject.name) != lower(subject.lichess)) break;
+            if (lower(subject.name) != lower(theirs)) break;
         }
     }
     std::map<int64_t, study::Player> fide_players;  // the tables' players of that name with a FIDE id
@@ -358,22 +376,43 @@ DossierReport makeDossierReport(DossierAsk ask, study::DossierProgress& progress
     options.user     = [names = ask.user_names](std::string_view name) {
         return !names.empty() && isUserName(name, names);
     };
+    out.lichess     = ask.lichess;
+    out.chesscom    = ask.chesscom;
     const auto make = [&]() {
         std::vector<study::DossierSource> sources;
         for (std::size_t i = 0; i < ask.bases.size(); ++i)
             sources.push_back(study::findSubject(ask.bases[i].name, snapshots[i], subject));
-        // Their Lichess account, linked in a table, when it was not given.
-        if (subject.lichess.empty())
+        // Their accounts, linked in a table, when they were not given.
+        for (const auto& [account, known] : {std::pair{&study::Player::lichess, &subject.lichess},
+                                             std::pair{&study::Player::chesscom, &subject.chesscom}})
             for (const auto& s : sources) {
+                if (!known->empty()) break;
                 for (const auto id : s.spellings)
-                    if (const auto* p = s.snapshot->players()->of(id); p && !p->lichess.empty()) {
-                        subject.lichess = p->lichess;
+                    if (const auto* p = s.snapshot->players()->of(id); p && !(p->*account).empty()) {
+                        *known = p->*account;
                         break;
                     }
-                if (!subject.lichess.empty()) break;
             }
-        if (ask.online && ask.online->db && !subject.lichess.empty())
-            sources.push_back(study::findSubject(ask.online->name, ask.online->db->snapshot(), subject, true));
+        // In no database but a site's, by their name there: the site's account.
+        if (subject.lichess.empty() && subject.chesscom.empty() && subject.fide == 0 &&
+            std::all_of(sources.begin(), sources.end(), [](const auto& s) { return s.spellings.empty(); }))
+            for (const auto& o : ask.online) {
+                auto there    = subject;
+                there.lichess = there.chesscom = subject.name;
+                if (!o.base.db ||
+                    study::findSubject(o.base.name, o.base.db->snapshot(), there, o.site).spellings.empty())
+                    continue;
+                const bool li                             = o.site == study::Site::Lichess;
+                (li ? subject.lichess : subject.chesscom) = subject.name;
+                (li ? out.lichess : out.chesscom)         = true;
+                break;
+            }
+        // The sites' sources come after the databases, each in its place whether it is wanted or not.
+        for (const auto& o : ask.online) {
+            const bool wanted = o.site == study::Site::Lichess ? out.lichess : out.chesscom;
+            sources.push_back(study::findSubject(o.base.name, wanted && o.base.db ? o.base.db->snapshot() : nullptr,
+                                                 subject, o.site));
+        }
         return study::makeDossier(std::move(sources), subject, options, progress, cancel);
     };
     auto dossier = make();
@@ -382,7 +421,7 @@ DossierReport makeDossierReport(DossierAsk ask, study::DossierProgress& progress
         const auto figures = study::dossierFigures(dossier, study::DossierParts::Board);
         double sum = 0, rated = 0;
         for (const auto& g : dossier.games)
-            if (!g.online && g.ownElo() > 0) {
+            if (!g.online() && g.ownElo() > 0) {
                 sum += g.ownElo();
                 ++rated;
             }
@@ -405,7 +444,7 @@ DossierReport makeDossierReport(DossierAsk ask, study::DossierProgress& progress
     {  // their spellings, each written once whatever the databases that have it
         std::set<std::string> spelled;
         for (const auto& s : dossier.sources)
-            if (!s.online)
+            if (s.site == study::Site::Board)
                 for (const auto id : s.spellings) spelled.insert(study::foldText(s.snapshot->name(id)));
         out.spellings = static_cast<uint32_t>(spelled.size());
     }
@@ -414,10 +453,13 @@ DossierReport makeDossierReport(DossierAsk ask, study::DossierProgress& progress
     out.board      = study::dossierFigures(*shared, study::DossierParts::Board, dossierStructures());
     out.board_play = playOf(*shared, study::DossierParts::Board);
     out.gaps       = gapsOf(*shared, study::DossierParts::Board, ask.repertoires);
-    if (ask.online) {
-        out.online      = study::dossierFigures(*shared, study::DossierParts::Online);
-        out.online_play = playOf(*shared, study::DossierParts::Online);
-        out.gaps_both   = gapsOf(*shared, study::DossierParts::Both, ask.repertoires);
+    if (out.lichess || out.chesscom) {
+        for (const auto& g : shared->games) {
+            if (!g.online()) continue;
+            ++out.online_speeds[static_cast<std::size_t>(g.speed)];
+            ++(g.site == study::Site::Lichess ? out.lichess_games : out.chesscom_games);
+        }
+        out.online = dossierOnline(*shared, ask.repertoires, ask.speeds);
     }
     out.reviews = dossierReviews(*shared, ask.analyses, cancel);
     out.seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count();

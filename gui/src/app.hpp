@@ -68,6 +68,7 @@
 #include "book_jobs.hpp"
 #include "broadcaster.hpp"
 #include "chesscom.hpp"
+#include "chesscom_profile.hpp"
 #include "console.hpp"
 #include "crosstables.hpp"
 #include "databases.hpp"
@@ -634,6 +635,9 @@ class App {
     void loadChesscom();  // once
     void saveChesscom();
     [[nodiscard]] chesscom::Followed* chesscomFollowed(const std::string& player);
+    // The record of a player's months whose games of `choice` are in the database of `folder`, followed or prepared.
+    [[nodiscard]] chesscom::Followed* chesscomRecord(const std::string& player, const chesscom::Choice& choice,
+                                                     const std::string& folder);
     [[nodiscard]] int databaseAt(const std::string& folder);  // the user's database there, -1 without
     bool chesscom_sheet_ = false;
     std::array<char, 64> chesscom_name_{};
@@ -652,6 +656,7 @@ class App {
     bool chesscom_follow_ = true;
     bool chesscom_loaded_ = false;
     std::vector<chesscom::Followed> chesscom_followed_;
+    std::vector<chesscom::Followed> chesscom_prepared_;  // opponents prepared against, not followed (#236)
     // A month of Lichess's rated games (#72): read as it downloads, or from a file, filtered, into a database.
     void drawMonthSheet();
     void startMonthReading(const std::string& source);  // a URL, or a .pgn.zst on the disk
@@ -2064,6 +2069,24 @@ class App {
     [[nodiscard]] UserNames userNames() const;  // the user's, with their accounts'
     [[nodiscard]] bool chesscomMine(const std::string& player) const;
     void setChesscomMine(const std::string& player, bool mine);  // "It is me", in the sheet and in Settings
+    // Their ratings on the Home page (#237, mockup M38; view_chesscom_home.cpp): one account's at a time, asked of
+    // chess.com from the user's first click on, when the page shows and what was read is ten minutes old; their curves
+    // from the account's games in the user's databases.
+    std::string chesscom_shown_;  // settings.json "chesscom_ratings": the account shown; empty before the first click
+    std::optional<chesscom::Stats> chesscom_stats_;
+    NetFailure chesscom_stats_failure_;  // why the last request gave nothing
+    std::future<chesscom::StatsAnswer> chesscom_stats_job_;
+    std::string chesscom_stats_of_;  // the account asked for, or whose kept copy was read
+    std::chrono::steady_clock::time_point chesscom_stats_asked_{};
+    int chesscom_speed_ = 1;  // the speed whose figures show: blitz
+    std::optional<chesscom::RatingCurves> chesscom_curves_;
+    std::future<chesscom::RatingCurves> chesscom_curves_job_;
+    std::string chesscom_curves_of_;  // the account, the database, its generation and the bests they were read for
+    void pollChesscomStats();
+    [[nodiscard]] int chesscomBase(const std::string& player);  // the database of their games, -1 without
+    void drawChesscomHomeCard();
+    void drawChesscomRatings(const std::string& player);
+    void drawChesscomFigures(const std::string& player);
     void setPlayerNames(std::vector<std::string> names);
     void drawPlayerNames(const char* id);  // the names as chips, a field that adds one (Settings, the Training page)
 
@@ -3197,6 +3220,29 @@ class App {
     std::array<char, 40> prep_name_{};
     bool prep_focus_     = false;
     bool prep_prefilled_ = false;
+    // The same for an opponent who plays on chess.com (#236, mockup M38): their last twelve months without bullet into
+    // "chess.com · opponent", their ratings.
+    struct ChesscomPrep {
+        std::string player;
+        std::string folder;  // their database's
+        bool made = false;   // for them: taken away again when nothing comes (no such player)
+        std::shared_ptr<std::atomic<bool>> cancel;
+        std::shared_ptr<chesscom::PrepProgress> progress;
+        std::future<chesscom::PrepReport> job;
+        NetFailure error;     // why their games did not come
+        std::string refused;  // the database's own words
+        bool cancelled = false;
+        std::future<chesscom::StatsAnswer> stats_job;
+        std::optional<chesscom::Stats> stats;
+        uint64_t synced = 0;  // the requests ended: the dossier made again after each
+    };
+    std::optional<ChesscomPrep> chesscom_prep_;
+    std::array<char, 64> chesscom_prep_name_{};
+    bool chesscom_prep_focus_ = false;
+    void startChesscomPrep(const std::string& player);
+    void takeChesscomPrep();                           // its games in the database: what came kept
+    void openChesscomPrep(const std::string& player);  // and their dossier
+    void drawChesscomPrepInput();                      // "Prepare a game against", their chess.com name
     void startPrep(const std::string& opponent);
     void pollPrep();
     void drawPrepCard();
@@ -3210,7 +3256,12 @@ class App {
         bool shown    = true;
         int tab       = 0;
         int tab_shown = -1;
-        bool lichess  = false;  // its Lichess source ticked: their account's games (#52's sync), their profile
+        // Its sites ticked: their account's games there (#52's sync, #236's months), their level.
+        bool lichess = false, chesscom = false;
+        bool asking     = false;                // no one yet: the name of a chess.com player to type (Ctrl+K)
+        bool more_lines = false;                // the Online tab's
+        uint8_t speeds  = study::EVERY_SPEED;   // the online games' that show, a click on a speed changing them
+        std::future<DossierOnline> online_job;  // what they say, made again for other speeds
         std::shared_ptr<std::atomic<bool>> cancel;
         std::shared_ptr<study::DossierProgress> progress;
         std::future<DossierReport> job;
@@ -3218,18 +3269,19 @@ class App {
         bool remake = false;                                                 // made again once the job running ends
         std::vector<std::pair<std::filesystem::path, std::string>> folders;  // the sources' databases, in order
         std::shared_ptr<const std::vector<BoardOrigin::Listed>> listed;      // its games as the Board's list
-        // A choice kept for the next one: a namesake, a Lichess account; tables put back (Ctrl+Z).
+        // A choice kept for the next one: a namesake, an account; tables put back (Ctrl+Z).
         std::optional<DossierNamesake> keep_namesake;
-        std::string link_lichess;
+        std::optional<std::pair<study::Site, std::string>> link;
         std::vector<std::pair<std::filesystem::path, study::PlayerTable>> restore;
         std::vector<std::pair<std::filesystem::path, study::PlayerTable>> undo;  // before the last choice kept
         std::optional<study::DossierSubject> undo_subject;
         int namesake         = 0;  // the namesake chosen with ↑ ↓
         bool namesakes_aside = false;
-        bool lichess_typing = false, lichess_focus = false;  // "+ Lichess…": their account's name being typed
-        std::array<char, 40> lichess_name{};
+        std::optional<study::Site> typing;  // "+ Lichess…", "+ chess.com…": their account's name being typed
+        bool typing_focus = false;
+        std::array<char, 64> typed{};
         std::string said;     // the choice just kept, and Ctrl+Z
-        uint64_t synced = 0;  // the Lichess sync it was last made after
+        uint64_t synced = 0, chesscom_synced = 0;  // the Lichess sync and the chess.com months it was last made after
         // Their style (#174, mockup M32, Style; view_dossier_style.cpp): made in the background once the dossier is,
         // from its games and a sample of its databases' games (study/style.hpp); none while it is made, or cancelled.
         std::optional<study::DossierStyle> style;
@@ -3253,7 +3305,8 @@ class App {
         bool places_focus = false;  // Ctrl+K "The places played": the card brought into sight
     };
     std::optional<DossierState> dossier_;
-    void openDossier(study::DossierSubject subject, bool lichess = false);
+    // `lichess`, `chesscom`: the site ticked, its games asked for.
+    void openDossier(study::DossierSubject subject, bool lichess = false, bool chesscom = false);
     void startDossier();
     void pollDossier();  // each frame: the job that ended, the Lichess source's games that came
     void drawDossier();
@@ -3263,6 +3316,10 @@ class App {
     void drawDossierStyle();
     void drawDossierMoves();  // #175
     void drawDossierOnline();
+    void drawDossierSite(study::Site site);  // a site among what it is made of
+    [[nodiscard]] const ChesscomPrep* chesscomPrepOf(const std::string& player) const;
+    // Their lines with a colour, `most` of them, a click opening one.
+    void drawDossierLines(const study::DossierFigures& figures, bool white, std::size_t most);
     // Their style made in the background from the dossier just made; the sample of its databases' games kept for the
     // next dossier of the same databases (their folders and generations), as the tournaments' lists are.
     struct DossierStyleState : study::JobProgress {};

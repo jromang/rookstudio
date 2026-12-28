@@ -76,12 +76,15 @@ void App::loadChesscom() {
     std::ifstream in(storage_.root() / "chesscom.json", std::ios::binary);
     if (!in) return;
     const std::string text((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
-    chesscom_followed_ = chesscom::fromJson(text);
+    auto players       = chesscom::fromJson(text);
+    chesscom_followed_ = std::move(players.followed);
+    chesscom_prepared_ = std::move(players.prepared);
 }
 
 void App::saveChesscom() {
     try {
-        tour::replaceFile(storage_.root() / "chesscom.json", chesscom::toJson(chesscom_followed_));
+        tour::replaceFile(storage_.root() / "chesscom.json",
+                          chesscom::toJson({chesscom_followed_, chesscom_prepared_}));
     } catch (const std::exception& e) {
         Console::instance().add(e.what(), true);
     }

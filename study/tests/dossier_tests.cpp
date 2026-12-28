@@ -302,22 +302,29 @@ TEST_CASE("dossier: the named openings by position, each ECO code's shortest lin
 }
 
 TEST_CASE("dossier: a game's speed from its time control, else from its event") {
-    CHECK(gameSpeed("5400+30", "", false) == Speed::Classical);
-    CHECK(gameSpeed("40/7200:3600", "", false) == Speed::Classical);
-    CHECK(gameSpeed("900+10", "", false) == Speed::Rapid);
-    CHECK(gameSpeed("180+2", "", false) == Speed::Blitz);
-    CHECK(gameSpeed("600", "", false) == Speed::Blitz);
-    CHECK(gameSpeed("", "World Blitz Championship", false) == Speed::Blitz);
-    CHECK(gameSpeed("?", "Open rapide de Lyon", false) == Speed::Rapid);
-    CHECK(gameSpeed("", "Autumn Open", false) == Speed::Classical);
+    CHECK(gameSpeed("5400+30", "", Site::Board) == Speed::Classical);
+    CHECK(gameSpeed("40/7200:3600", "", Site::Board) == Speed::Classical);
+    CHECK(gameSpeed("900+10", "", Site::Board) == Speed::Rapid);
+    CHECK(gameSpeed("180+2", "", Site::Board) == Speed::Blitz);
+    CHECK(gameSpeed("600", "", Site::Board) == Speed::Blitz);
+    CHECK(gameSpeed("", "World Blitz Championship", Site::Board) == Speed::Blitz);
+    CHECK(gameSpeed("?", "Open rapide de Lyon", Site::Board) == Speed::Rapid);
+    CHECK(gameSpeed("", "Autumn Open", Site::Board) == Speed::Classical);
     // Online, as Lichess counts: the base and 40 increments.
-    CHECK(gameSpeed("60+0", "", true) == Speed::Bullet);
-    CHECK(gameSpeed("180+2", "", true) == Speed::Blitz);
-    CHECK(gameSpeed("600+0", "", true) == Speed::Rapid);
-    CHECK(gameSpeed("1800+20", "", true) == Speed::Classical);
-    CHECK(gameSpeed("-", "Rated Correspondence game", true) == Speed::Correspondence);
-    CHECK(gameSpeed("1/259200", "", true) == Speed::Correspondence);
-    CHECK(gameSpeed("", "", true) == Speed::Unknown);
+    CHECK(gameSpeed("60+0", "", Site::Lichess) == Speed::Bullet);
+    CHECK(gameSpeed("180+2", "", Site::Lichess) == Speed::Blitz);
+    CHECK(gameSpeed("600+0", "", Site::Lichess) == Speed::Rapid);
+    CHECK(gameSpeed("1800+20", "", Site::Lichess) == Speed::Classical);
+    CHECK(gameSpeed("-", "Rated Correspondence game", Site::Lichess) == Speed::Correspondence);
+    CHECK(gameSpeed("1/259200", "", Site::Lichess) == Speed::Correspondence);
+    // chess.com: ten minutes and more are rapid, however long.
+    CHECK(gameSpeed("60+1", "", Site::ChessCom) == Speed::Bullet);
+    CHECK(gameSpeed("300+5", "", Site::ChessCom) == Speed::Blitz);
+    CHECK(gameSpeed("300+5", "", Site::Lichess) == Speed::Rapid);
+    CHECK(gameSpeed("600", "", Site::ChessCom) == Speed::Rapid);
+    CHECK(gameSpeed("1800+20", "", Site::ChessCom) == Speed::Rapid);
+    CHECK(gameSpeed("1/259200", "", Site::ChessCom) == Speed::Correspondence);
+    CHECK(gameSpeed("", "", Site::Lichess) == Speed::Unknown);
 }
 
 TEST_CASE("dossier: her games under three spellings, and its numbers against a count made apart") {
@@ -671,7 +678,7 @@ TEST_CASE("dossier: the games of her Lichess account, a part of their own; a can
 
     auto subject    = DUVAL;
     subject.lichess = "Duval_A";
-    const auto web  = findSubject("Lichess · duval_a", lichess->snapshot(), subject, true);
+    const auto web  = findSubject("Lichess · duval_a", lichess->snapshot(), subject, Site::Lichess);
     CHECK(web.spellings.size() == 2);  // two ways of writing the account's letters
     const OpeningNames names(OPENINGS);
     DossierOptions options;
@@ -685,7 +692,7 @@ TEST_CASE("dossier: the games of her Lichess account, a part of their own; a can
 
     const auto board = dossierFigures(dossier, DossierParts::Board);
     const auto web_f = dossierFigures(dossier, DossierParts::Online);
-    const auto both  = dossierFigures(dossier, DossierParts::Both);
+    const auto both  = dossierFigures(dossier, DossierParts::All);
     CHECK(board.games == 18);
     CHECK(web_f.games == 5);
     CHECK(both.games == 23);
@@ -703,7 +710,7 @@ TEST_CASE("dossier: the games of her Lichess account, a part of their own; a can
     const auto start = keyAfter({});
     CHECK(dossier.at(start, true, DossierParts::Online)->total.games == 3);
     CHECK(dossier.at(start, true, DossierParts::Board)->total.games == 10);
-    CHECK(dossier.at(start, true, DossierParts::Both)->total.games == 13);
+    CHECK(dossier.at(start, true, DossierParts::All)->total.games == 13);
 
     // A cancel stops it: nothing given.
     cancel = true;
@@ -711,6 +718,63 @@ TEST_CASE("dossier: the games of her Lichess account, a part of their own; a can
         makeDossier({findSubject("Club", db->snapshot(), subject)}, subject, options, progress, cancel);
     CHECK(stopped.cancelled);
     CHECK(stopped.games.empty());
+}
+
+TEST_CASE("dossier: chess.com's games apart from Lichess's, by speed; one kept in two databases counted once") {
+    std::vector<G> theirs, mine, lichess_games;
+    uint32_t seed   = 1200;
+    const auto game = [&](const std::string& white, const std::string& black, const Prefix& prefix, char result,
+                          const std::string& tc) {
+        G g{white, black, prefix, result, 1500, 1520, "2026.10.05"};
+        g.seed         = seed++;
+        g.time_control = tc;
+        g.event        = "Live Chess";
+        return g;
+    };
+    theirs.push_back(game("rival-9", "someone", BERLIN, '1', "300+5"));  // blitz there, rapid on Lichess
+    theirs.push_back(game("rival-9", "someone", ITALIAN, '0', "600"));
+    theirs.push_back(game("someone", "Rival-9", NAJDORF_BE3, '=', "1/259200"));
+    const auto met = game("tester_sam", "rival-9", NIMZO, '1', "180");
+    theirs.push_back(met);  // the user's games have it too
+    mine.push_back(met);
+    mine.push_back(game("rival-9", "tester_sam", BERLIN, '1', "180"));  // older than the months asked for
+    mine.push_back(game("tester_sam", "someone", BERLIN, '1', "180"));
+    lichess_games.push_back(game("rival_l", "someone", BERLIN, '1', "300+5"));
+    auto prep = databaseOf("dossier-cc-rival", theirs);
+    auto own  = databaseOf("dossier-cc-mine", mine);
+    auto li   = databaseOf("dossier-cc-lichess", lichess_games);
+
+    DossierSubject subject{"rival-9"};
+    subject.chesscom = "Rival-9";
+    subject.lichess  = "rival_l";
+    const OpeningNames names(OPENINGS);
+    DossierOptions options;
+    options.openings = &names;
+    options.user     = [](std::string_view name) { return name == "tester_sam"; };
+    DossierProgress progress;
+    std::atomic<bool> cancel{false};
+    const auto dossier = makeDossier({findSubject("a", prep->snapshot(), subject, Site::ChessCom),
+                                      findSubject("b", own->snapshot(), subject, Site::ChessCom),
+                                      findSubject("c", li->snapshot(), subject, Site::Lichess)},
+                                     subject, options, progress, cancel);
+    CHECK(dossier.games.size() == 6);
+    const auto there = dossierFigures(dossier, DossierParts::ChessCom);
+    CHECK(there.games == 5);
+    CHECK(there.speeds[static_cast<std::size_t>(Speed::Blitz)] == 3);
+    CHECK(there.speeds[static_cast<std::size_t>(Speed::Rapid)] == 1);
+    CHECK(there.speeds[static_cast<std::size_t>(Speed::Correspondence)] == 1);
+    CHECK(there.user.games == 2);  // the one both databases have, once
+    CHECK(there.user.won == 1);
+    CHECK(there.user.lost == 1);
+    CHECK(dossierFigures(dossier, DossierParts::Board).games == 0);
+    CHECK(dossierFigures(dossier, DossierParts::Online).games == 6);
+    // The rapid games alone: each site by its own rule.
+    const DossierWanted rapid{DossierParts::Online, speedBit(Speed::Rapid)};
+    CHECK(dossierFigures(dossier, rapid).games == 2);
+    CHECK(dossierFigures(dossier, {DossierParts::ChessCom, speedBit(Speed::Rapid)}).games == 1);
+    CHECK(dossier.at(keyAfter({}), true, rapid)->total.games == 2);
+    CHECK(dossier.at(keyAfter({}), true, DossierParts::Online)->total.games == 4);
+    CHECK_FALSE(dossier.at(keyAfter({}), false, rapid));
 }
 
 TEST_CASE("dossier: the table of names keeps the Lichess account linked to a player, and reads its first version") {
@@ -733,6 +797,15 @@ TEST_CASE("dossier: the table of names keeps the Lichess account linked to a pla
     REQUIRE(again.players().size() == 1);
     CHECK(again.players()[0].lichess == "duval_a");
     CHECK(again.players()[0].name == "Duval, Anne");
+    // A chess.com account beside it, a third version of the table; a table without one stays in the second.
+    const auto both = withPlayer(linked, {3}, "Duval, Anne", [](Player& p) { p.chesscom = "anne-d"; });
+    const auto kept = PlayerTable::fromBytes(both.bytes());
+    REQUIRE(kept.players().size() == 1);
+    CHECK(kept.players()[0].chesscom == "anne-d");
+    CHECK(kept.players()[0].lichess == "duval_a");
+    CHECK(kept.players()[0].spellings == std::vector<uint32_t>{3, 7, 9});
+    CHECK(both.bytes()[8] == 3);
+    CHECK(linked.bytes()[8] == 2);
     // A new player for spellings in none.
     const auto fresh = withPlayer(PlayerTable{}, {4}, "Kaya, Emre", [](Player& p) { p.lichess = "emre_k"; });
     REQUIRE(fresh.players().size() == 1);

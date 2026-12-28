@@ -420,6 +420,14 @@ void Storage::setChesscomNames(const std::vector<std::string>& names) const {
     save(root_ / "settings.json", settings);
 }
 
+std::string Storage::chesscomRatings() const { return setting(settings(), "chesscom_ratings", std::string()); }
+
+void Storage::setChesscomRatings(const std::string& name) const {
+    auto settings                = this->settings();
+    settings["chesscom_ratings"] = name;
+    save(root_ / "settings.json", settings);
+}
+
 std::string Storage::fidePhotos() const {
     const auto s = setting(settings(), "fide_photos", std::string("ask"));
     return s == "always" || s == "never" ? s : std::string("ask");

@@ -8,8 +8,9 @@
 // their games, their pawn structures at move 20 (named by the caller: the assistant's facts), their last games, and
 // the tree of their games from each side, which the Board page's Tree tab and the repertoires' coverage read.
 //
-// The games of their Lichess account, when it is known, are a part of their own (online), told apart from those of
-// the databases (over the board): each figure is of one part, or of both.
+// The games of their accounts, on Lichess and on chess.com (#236), when they are known, are parts of their own
+// (online), told apart from those of the databases (over the board): each figure is of one part, or of several, the
+// online games of the speeds wanted alone.
 
 #include <array>
 #include <atomic>
@@ -42,7 +43,11 @@ struct DossierSubject {
     int64_t fide = 0;     // their FIDE id, 0 when not known
     int born     = 0;     // their birth year, 0 when not known
     std::string lichess;  // their Lichess account, empty when none
+    std::string chesscom{};  // their chess.com account, empty when none
 };
+
+// Where games were played: over the board (the user's databases), or on a site (a database of one of its accounts).
+enum class Site : uint8_t { Board, Lichess, ChessCom };
 
 // A database the dossier reads, and the subject's name ids in it.
 struct DossierSource {
@@ -52,19 +57,24 @@ struct DossierSource {
     // A namesake's: the spellings of a player of the table with another FIDE id. Only their games that give the
     // subject's FIDE id are the subject's.
     std::vector<uint32_t> doubtful;
-    bool online = false;  // the games of their Lichess account
+    Site site = Site::Board;  // a site's: the games of their account there
 };
 
 // The subject's spellings in a snapshot: those of the table's player with their FIDE id, and of the players and names
 // written as their name is (letter case and accents aside); a player of that name with another FIDE id is a namesake
-// (doubtful). Online, the names that are their Lichess account (letter case aside).
+// (doubtful). On a site, the names that are their account there (letter case aside).
 [[nodiscard]] DossierSource findSubject(std::string database, std::shared_ptr<const Snapshot> snapshot,
-                                        const DossierSubject& subject, bool online = false);
+                                        const DossierSubject& subject, Site site = Site::Board);
 
 // ---------------------------------------------------------------------------------------------------------------------
 // The games
 
 enum class Speed : uint8_t { Unknown, Bullet, Blitz, Rapid, Classical, Correspondence };
+// Speeds together, a bit each.
+[[nodiscard]] constexpr uint8_t speedBit(Speed speed) noexcept {
+    return static_cast<uint8_t>(1u << static_cast<unsigned>(speed));
+}
+inline constexpr uint8_t EVERY_SPEED = 0x3F;
 
 // A time control's first period ("5400", "5400+30", "40/7200", "1/259200"): its seconds, its increment, the moves it is
 // for (0: the game); none for "?", "-" or what does not read.
@@ -75,17 +85,18 @@ struct TimePeriod {
 [[nodiscard]] std::optional<TimePeriod> firstTimePeriod(std::string_view time_control);
 
 // A game's speed from its time control ("5400+30", "40/7200:3600", "180+2", "1/259200", "-") and, without one, from its
-// event's words ("Blitz", "Rapid"). Online it is counted as Lichess counts it (the base and 40 increments: under 3
-// minutes bullet, under 8 blitz, under 25 rapid), over the board as FIDE does (the base and 60 increments: 10 minutes
-// at most blitz, under an hour rapid); a game of the board that says nothing is classical.
-[[nodiscard]] Speed gameSpeed(std::string_view time_control, std::string_view event, bool online);
+// event's words ("Blitz", "Rapid"). On a site it is counted as the site counts it, the base and 40 increments: under 3
+// minutes bullet, then on Lichess under 8 blitz and under 25 rapid, on chess.com under 10 blitz and rapid from there.
+// Over the board as FIDE does (the base and 60 increments: 10 minutes at most blitz, under an hour rapid); a game of
+// the board that says nothing is classical.
+[[nodiscard]] Speed gameSpeed(std::string_view time_control, std::string_view event, Site site);
 
 struct DossierGame {
     uint32_t source = 0;  // in the sources given
     GameId id       = 0;
     HeaderNumbers numbers;
     bool white        = true;  // the subject had White
-    bool online       = false;
+    Site site         = Site::Board;
     bool user         = false;  // against the user
     Speed speed       = Speed::Unknown;
     uint32_t opponent = 0;            // the opponent's name id
@@ -94,6 +105,7 @@ struct DossierGame {
     bool at_move_20   = false;        // it went on to its 40th ply
     std::array<uint64_t, 2> pawns{};  // White's and Black's pawns there
 
+    [[nodiscard]] bool online() const noexcept { return site != Site::Board; }
     [[nodiscard]] int ownElo() const noexcept { return white ? numbers.white_elo : numbers.black_elo; }
     [[nodiscard]] int opponentElo() const noexcept { return white ? numbers.black_elo : numbers.white_elo; }
     // The subject's points: 1 a win, 0.5 a draw, 0 a loss; none for a game without a result.
@@ -111,8 +123,14 @@ struct DossierScore {
     bool operator==(const DossierScore&) const = default;
 };
 
-// The parts of a dossier: the games of the databases (over the board), those of the Lichess account, or both.
-enum class DossierParts : uint8_t { Board = 1, Online = 2, Both = 3 };
+// The parts of a dossier: the games of the databases (over the board), those of an account, or several of them.
+enum class DossierParts : uint8_t { Board = 1, Lichess = 2, ChessCom = 4, Online = 6, All = 7 };
+// Parts, and the speeds wanted of their online games (speedBit()): every one when not said.
+struct DossierWanted {
+    DossierParts parts;
+    uint8_t speeds = EVERY_SPEED;
+    DossierWanted(DossierParts wanted, uint8_t of_speeds = EVERY_SPEED) : parts(wanted), speeds(of_speeds) {}
+};
 
 struct DossierOptions {
     const OpeningNames* openings = nullptr;  // none: no openings named
@@ -133,14 +151,15 @@ class Dossier {
     double seconds               = 0;
 
     // The moves their games played from a position (its Polyglot key) in their first tree plies, the subject with
-    // White or Black, of one part or both: as the opening tree tells them (the most played first, the games that end
+    // White or Black, of the parts wanted: as the opening tree tells them (the most played first, the games that end
     // there last); none when no game of theirs reaches it.
-    [[nodiscard]] std::optional<TreeAnswer> at(uint64_t key, bool white, DossierParts parts) const;
+    [[nodiscard]] std::optional<TreeAnswer> at(uint64_t key, bool white, DossierWanted wanted) const;
     // The same as the repertoires' coverage reads moves.
-    [[nodiscard]] MovesAt moves(bool white, DossierParts parts) const;
-    // Whether a game is of the parts.
-    [[nodiscard]] static bool of(const DossierGame& game, DossierParts parts) noexcept {
-        return (static_cast<int>(parts) & (game.online ? 2 : 1)) != 0;
+    [[nodiscard]] MovesAt moves(bool white, DossierWanted wanted) const;
+    // Whether a game is of the parts and speeds wanted.
+    [[nodiscard]] static bool of(const DossierGame& game, DossierWanted wanted) noexcept {
+        if (!(static_cast<unsigned>(wanted.parts) & (1u << static_cast<unsigned>(game.site)))) return false;
+        return !game.online() || (wanted.speeds & speedBit(game.speed)) != 0;
     }
 
     // A position each game reaches first, and the move it played from there: its tree, by key.
@@ -153,7 +172,8 @@ class Dossier {
 };
 
 // The subject's games in `sources` and what they tell, in the background on `options.threads` threads: every game of
-// each snapshot read for its players (the subject's spellings), then each of theirs replayed. `cancel` stops it within
+// each snapshot read for its players (the subject's spellings), then each of theirs replayed. An online game that
+// several sources have (their account's and the user's, who met) is counted once. `cancel` stops it within
 // a tenth of a second, the dossier then marked cancelled.
 [[nodiscard]] Dossier makeDossier(std::vector<DossierSource> sources, const DossierSubject& subject,
                                   const DossierOptions& options, DossierProgress& progress,
@@ -221,13 +241,13 @@ struct DossierFigures {
     std::vector<Source> sources;
 };
 
-// The figures of a part of the dossier (or of both); `structures` names the pawn structures (none: no structures).
-[[nodiscard]] DossierFigures dossierFigures(const Dossier& dossier, DossierParts parts,
+// The figures of parts of the dossier; `structures` names the pawn structures (none: no structures).
+[[nodiscard]] DossierFigures dossierFigures(const Dossier& dossier, DossierWanted wanted,
                                             const StructureNamer& structures = {});
 
 // The opening families of their games with a colour, after a first move (its code at the start; -1 any), the most
 // played first.
-[[nodiscard]] std::vector<DossierFamily> dossierFamilies(const Dossier& dossier, DossierParts parts, bool white,
+[[nodiscard]] std::vector<DossierFamily> dossierFamilies(const Dossier& dossier, DossierWanted wanted, bool white,
                                                          int first_move, const OpeningNames& openings);
 
 }  // namespace fcg::study

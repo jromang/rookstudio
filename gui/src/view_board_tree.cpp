@@ -949,7 +949,7 @@ void App::drawBoardTree() {
         counts += fmt::format("{}{},", tree_left_.count(s.entries()[i].folder) ? "-" : "", s.facts(i).games);
     if (dossier_source)
         counts =
-            fmt::format("dossier{}|{}|{}", static_cast<const void*>(dossier), dossier->games.size(), dossier_->lichess);
+            fmt::format("dossier{}|{}|{}", static_cast<const void*>(dossier), dossier->games.size(), dossier_->speeds);
     const auto of = fmt::format("{}|{}|{}", fen, tree_source_, book ? std::string() : counts);
     if (filter_source) filterTreeRows(fen);  // the list's tree, in the background (#172)
     if (!online && !filter_source && of != tree_rows_of_) {
@@ -971,9 +971,9 @@ void App::drawBoardTree() {
             std::optional<study::TreeAnswer> answer;
             std::map<int, std::string> shares;
             std::string unread;    // a tree that could not be read (#139): said on the summary's line
-            if (dossier_source) {  // their games alone, from their side: the board's and, ticked, Lichess's
-                answer = dossier->at(scan.key(), tree_source_ == dossier_at,
-                                     dossier_->lichess ? study::DossierParts::Both : study::DossierParts::Board);
+            if (dossier_source) {  // their games alone, from their side: the board's and those of the sites ticked
+                answer =
+                    dossier->at(scan.key(), tree_source_ == dossier_at, {study::DossierParts::All, dossier_->speeds});
             } else {
                 std::vector<DatabaseShelf::TreeSource> trees;
                 for (const auto& [name, i] : databases) {

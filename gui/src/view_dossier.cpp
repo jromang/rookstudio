@@ -142,7 +142,7 @@ std::string structureLabel(const study::DossierStructure& s) {
 // ---------------------------------------------------------------------------------------------------------------------
 // Opening it, and its job
 
-void App::openDossier(study::DossierSubject subject, bool lichess) {
+void App::openDossier(study::DossierSubject subject, bool lichess, bool chesscom) {
     if (dossier_ && dossier_->job.valid()) {
         *dossier_->cancel = true;
         dossier_->job.wait();  // stopped within a tenth of a second
@@ -153,10 +153,16 @@ void App::openDossier(study::DossierSubject subject, bool lichess) {
     DossierState d;
     d.subject = std::move(subject);
     d.over    = page_;
-    d.lichess = lichess && !d.subject.lichess.empty();
-    dossier_  = std::move(d);
+    d.lichess  = lichess && !d.subject.lichess.empty();
+    d.chesscom = chesscom && !d.subject.chesscom.empty();
+    d.asking   = d.subject.name.empty();
+    if (dossier_ && dossier_->online_job.valid()) dossier_->online_job.wait();  // a few thousandths of a second
+    dossier_ = std::move(d);
+    if (dossier_->asking) return;
     if (dossier_->lichess && (!prep_ || lower(prep_->opponent) != lower(dossier_->subject.lichess)))
         startPrep(dossier_->subject.lichess);
+    if (dossier_->chesscom && !chesscomPrepOf(dossier_->subject.chesscom))
+        startChesscomPrep(dossier_->subject.chesscom);
     startDossier();
 }
 
@@ -164,9 +170,10 @@ void App::openDossierOf(const study::Snapshot& snapshot, uint32_t name_id) {
     study::DossierSubject subject;
     subject.name = std::string(snapshot.shownName(name_id));
     if (const auto* p = snapshot.players()->of(name_id)) {
-        subject.fide    = p->fide;
-        subject.born    = p->born;
-        subject.lichess = p->lichess;
+        subject.fide     = p->fide;
+        subject.born     = p->born;
+        subject.lichess  = p->lichess;
+        subject.chesscom = p->chesscom;
     }
     openDossier(std::move(subject));
 }
@@ -180,26 +187,31 @@ void App::startDossier() {
         return;
     }
     DossierAsk ask;
-    ask.subject            = d.subject;
-    auto& s                = shelf();
-    const auto online_name = d.subject.lichess.empty() ? std::string() : lower("Lichess · " + d.subject.lichess);
+    ask.subject = d.subject;
+    auto& s     = shelf();
     d.folders.clear();
-    // The user's databases; those of Lichess players' games ("Lichess · name", their syncs) are online games: their
-    // account's is the Lichess source, ticked; the others' are left out (the same games again).
-    const std::string synced = lower("Lichess · ");
+    // The user's databases; those of an account's games on a site ("Lichess · name", "chess.com · name", their syncs)
+    // are online games: read apart, for the sites ticked.
+    const std::string lichess = lower("Lichess · "), chesscom = lower("chess.com · ");
     for (std::size_t i = 0; i < s.entries().size(); ++i) {
         const auto& e = s.entries()[i];
         if (e.source) continue;
-        if (!online_name.empty() && lower(e.name) == online_name) {
-            if (d.lichess)
-                if (auto db = s.open(i)) ask.online = DossierBase{e.name, e.folder, std::move(db)};
-            continue;
-        }
-        if (lower(e.name).rfind(synced, 0) == 0) continue;
-        if (auto db = s.open(i)) ask.bases.push_back(DossierBase{e.name, e.folder, std::move(db)});
+        const auto name = lower(e.name);
+        auto db         = s.open(i);
+        if (!db) continue;
+        DossierBase base{e.name, e.folder, std::move(db)};
+        if (name.starts_with(lichess))
+            ask.online.push_back({std::move(base), study::Site::Lichess});
+        else if (name.starts_with(chesscom))
+            ask.online.push_back({std::move(base), study::Site::ChessCom});
+        else
+            ask.bases.push_back(std::move(base));
     }
+    ask.lichess  = d.lichess;
+    ask.chesscom = d.chesscom;
+    ask.speeds   = d.speeds;
     for (const auto& b : ask.bases) d.folders.emplace_back(b.folder, b.name);
-    if (ask.online) d.folders.emplace_back(ask.online->folder, ask.online->name);
+    for (const auto& o : ask.online) d.folders.emplace_back(o.base.folder, o.base.name);
     auto& reps = repertoires();
     for (std::size_t i = 0; i < reps.entries().size(); ++i)
         ask.repertoires.emplace_back(reps.entries()[i].name, reps.map(i));
@@ -207,7 +219,7 @@ void App::startDossier() {
     ask.analyses      = storage_.root() / "analyses";
     ask.fide_list     = fideList();
     ask.keep_namesake = std::exchange(d.keep_namesake, std::nullopt);
-    ask.link_lichess  = std::exchange(d.link_lichess, std::string());
+    ask.link          = std::exchange(d.link, std::nullopt);
     ask.restore       = std::exchange(d.restore, {});
     d.cancel          = std::make_shared<std::atomic<bool>>(false);
     d.progress        = std::make_shared<study::DossierProgress>();
@@ -238,11 +250,15 @@ void App::pollDossier() {
         if (!report.tables_before.empty()) d.undo = report.tables_before;
         if (!report.error.empty()) d.said = trf("Not kept in the tables of names: {}", report.error);
         d.subject = report.subject;
+        // A site found by their name alone: ticked, its games already here; nothing asked of it.
+        d.lichess  = d.lichess || report.lichess;
+        d.chesscom = d.chesscom || report.chesscom;
         if (d.remake) {
             startDossier();
             return;
         }
         if (report.cancelled) return;
+        if (d.online_job.valid()) d.online_job.wait(), (void)d.online_job.get();  // the dossier before's
         if (!report.namesakes.empty() && d.namesake >= static_cast<int>(report.namesakes.size())) d.namesake = 0;
         d.listed.reset();
         d.report = std::move(report);
@@ -263,7 +279,27 @@ void App::pollDossier() {
             d.style_error = loggedStoreError(trf("Their style could not be made: {}.", storeErrorText(e)), e);
         }
     }
-    // The Lichess source: the dossier made again once their games came.
+    // Other speeds of their online games: what they say, made again.
+    if (isReady(d.online_job)) {
+        auto online = d.online_job.get();
+        if (d.report) d.report->online = std::move(online);
+    }
+    if (d.report && d.report->dossier && (d.report->lichess || d.report->chesscom) && !d.job.valid() &&
+        !d.online_job.valid() && d.report->online.speeds != d.speeds) {
+        DossierRepertoires reps;
+        auto& mine = repertoires();
+        for (std::size_t i = 0; i < mine.entries().size(); ++i) reps.emplace_back(mine.entries()[i].name, mine.map(i));
+        d.online_job =
+            std::async(std::launch::async, [dossier = d.report->dossier, reps = std::move(reps), speeds = d.speeds] {
+                return dossierOnline(*dossier, reps, speeds);
+            });
+    }
+    // The sites: the dossier made again once their games came.
+    if (const auto* p = d.chesscom ? chesscomPrepOf(d.subject.chesscom) : nullptr;
+        p && !p->job.valid() && d.chesscom_synced != p->synced) {
+        d.chesscom_synced = p->synced;
+        startDossier();
+    }
     if (d.lichess && prep_ && lower(prep_->opponent) == lower(d.subject.lichess) && !prep_->sync.valid() &&
         d.synced != prep_->synced) {
         d.synced = prep_->synced;
@@ -402,13 +438,14 @@ void App::drawDossier() {
 
     // Where it is, and the way back.
     const bool escape = !typing && !popup && ImGui::IsKeyPressed(ImGuiKey_Escape, false);
-    if (escape && d.lichess_typing) {
-        d.lichess_typing = false;
+    if (escape && d.typing) {
+        d.typing.reset();
     } else if (ui::iconButton("dossier_back", ui::Icon::Back,
-                              d.over == Page::Databases ? TR("Databases")
-                              : d.over == Page::Lichess ? "Lichess"
-                              : d.over == Page::Board   ? TR("Board")
-                                                        : TR("Back")) ||
+                              d.over == Page::Databases   ? TR("Databases")
+                              : d.over == Page::Lichess   ? "Lichess"
+                              : d.over == Page::Board     ? TR("Board")
+                              : d.over == Page::ChessHome ? TR("Home")
+                                                          : TR("Back")) ||
                escape) {
         d.shown = false;
         return;
@@ -449,6 +486,14 @@ void App::drawDossier() {
         ImGui::TextDisabled("%s", TR("Their dossier comes back at the end of the game."));
         ImGui::PopTextWrapPos();
         ui::endCard();
+        return;
+    }
+
+    // No one yet: whose, on chess.com (Ctrl+K).
+    if (d.asking) {
+        ImGui::Dummy(ImVec2(0, px(8)));
+        const ui::Card ask("dossier_ask");
+        drawChesscomPrepInput();
         return;
     }
 
@@ -566,76 +611,30 @@ void App::drawDossier() {
             ImGui::SetTooltip("%s", TR("Their games in your databases, all their spellings together (the tables of "
                                        "names): nothing leaves the machine."));
     }
-    ImGui::SameLine(0, px(6));
-    if (d.lichess_typing) {
-        if (d.lichess_focus) {
-            ImGui::SetKeyboardFocusHere();
-            d.lichess_focus = false;
-        }
-        ImGui::SetNextItemWidth(px(180));
-        const bool enter =
-            ImGui::InputTextWithHint("##dossier_lichess", TR("Their Lichess name"), d.lichess_name.data(),
-                                     d.lichess_name.size(), ImGuiInputTextFlags_EnterReturnsTrue);
-        const std::string name = d.lichess_name.data();
-        const bool valid = name.size() >= 2 && name.size() <= 30 && std::all_of(name.begin(), name.end(), [](char c) {
-                               return std::isalnum(static_cast<unsigned char>(c)) || c == '_' || c == '-';
-                           });
-        ImGui::SameLine();
-        ImGui::BeginDisabled(!valid);
-        if (ImGui::SmallButton(TR("Link")) || (enter && valid)) {
-            d.undo_subject    = d.subject;
-            d.lichess_typing  = false;
-            d.link_lichess    = name;
-            d.subject.lichess = name;
-            d.lichess         = true;
-            startPrep(name);
-            startDossier();
-        }
-        ImGui::EndDisabled();
-        ImGui::SameLine();
-        ImGui::TextDisabled("%s", TR("Enter · kept in the tables of names"));
-    } else if (d.subject.lichess.empty()) {
-        if (dashedChip("##dossier_add_lichess", TR("+ Lichess…"), false)) {
-            d.lichess_typing = true;
-            d.lichess_focus  = true;
-        }
-        if (ImGui::IsItemHovered())
-            ImGui::SetTooltip("%s", TR("Their Lichess account: its games of the last year beside those of your "
-                                       "databases, the link kept in the tables of names."));
-    } else {
-        std::string text;
-        const auto* p = prep_ && lower(prep_->opponent) == lower(d.subject.lichess) ? &*prep_ : nullptr;
-        if (!d.lichess) {
-            text = trf("Lichess · {}", d.subject.lichess);
-        } else if (p && p->sync.valid()) {
-            text = trf("Lichess · {} · {}", d.subject.lichess, TR("coming from Lichess…"));
-        } else if (p && p->error.failed()) {
-            // Offline: the games of the last sync, dated.
-            text = p->last_sync.empty() ? trf("Lichess · {} · never synced", d.subject.lichess)
-                                        : trf("Lichess · {} · synced on {}", d.subject.lichess, p->last_sync);
-        } else {
-            const auto n = r ? r->online.games : 0;
-            text         = trf("Lichess · {} · {}", d.subject.lichess,
-                               trn("{} game of the last year", "{} games of the last year", n, ui::exactCount(n)));
-        }
-        if (dashedChip("##dossier_lichess_chip", text, d.lichess)) {
-            d.lichess = !d.lichess;
-            if (d.lichess && (!prep_ || lower(prep_->opponent) != lower(d.subject.lichess)))
-                startPrep(d.subject.lichess);
-            startDossier();
-        }
-        if (ImGui::IsItemHovered())
-            ImGui::SetTooltip("%s", d.lichess ? TR("Asked of Lichess: their name with a year of blitz, rapid and "
-                                                   "classical games, and their public profile. A click takes the "
-                                                   "source out.")
-                                              : TR("A click asks Lichess for their games of the last year and their "
-                                                   "public profile: their name and those filters only."));
-    }
+    for (const auto site : {study::Site::Lichess, study::Site::ChessCom}) drawDossierSite(site);
     if (r && r->spellings >= 2) {
         ImGui::SameLine(0, px(10));
         ImGui::TextDisabled("%s", trn("{} spelling brought together (the tables of names)",
                                       "{} spellings brought together (the tables of names)", r->spellings, r->spellings)
                                       .c_str());
+    }
+    if (const auto* p = d.chesscom ? chesscomPrepOf(d.subject.chesscom) : nullptr; p && !p->job.valid()) {
+        ImGui::PushTextWrapPos();
+        if (p->error.failed()) {
+            auto said = chesscom::monthsSaid(p->error);
+            if (p->error.kind != NetFailure::Kind::NotFound && siteSentence(p->error, "chess.com").empty())
+                said = trf("The games could not be added: {}.", describe(p->error));
+            drawRepairNotice(
+                netNotice(p->error, said, retryState(Retry::ChesscomPrep, p->error.host),
+                          p->error.kind == NetFailure::Kind::NotFound ? Notice::Level::Warning : Notice::Level::Error),
+                "dossier_chesscom");
+        } else if (!p->refused.empty()) {
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::BAD), "%s",
+                               trf("The games could not be added: {}", p->refused).c_str());
+        } else if (p->cancelled) {
+            ImGui::TextDisabled("%s", TR("Cancelled: the games that came stay in the database."));
+        }
+        ImGui::PopTextWrapPos();
     }
     if (prep_ && d.lichess && lower(prep_->opponent) == lower(d.subject.lichess) && prep_->error.failed())
         drawRepairNotice(lichessNotice(prep_->error, lichess::describeAlone(prep_->error), lichessAccess(), {}),
@@ -668,6 +667,7 @@ void App::drawDossier() {
         d.restore = std::exchange(d.undo, {});
         d.subject = *std::exchange(d.undo_subject, std::nullopt);
         if (d.subject.lichess.empty()) d.lichess = false;
+        if (d.subject.chesscom.empty()) d.chesscom = false;
         d.said = TR("The tables of names are as they were.");
         startDossier();
     }
@@ -690,7 +690,7 @@ void App::drawDossier() {
                 .c_str());
         int low = 0, high = 0;
         for (const auto& g : r->dossier->games)
-            if (!g.online && g.ownElo() > 0) {
+            if (!g.online() && g.ownElo() > 0) {
                 low  = low ? std::min(low, g.ownElo()) : g.ownElo();
                 high = std::max(high, g.ownElo());
             }
@@ -738,9 +738,33 @@ void App::drawDossier() {
                                             ImGui::GetStyle().ChildRounding, 0, px(1.5f));
     }
 
-    const auto& b = r->board;
+    const auto& b     = r->board;
+    const bool online = d.lichess || d.chesscom;
+    const bool some   = std::any_of(r->online_speeds.begin(), r->online_speeds.end(), [](uint32_t n) { return n > 0; });
+    if (b.games == 0 && online && !some) {
+        // Their games on a site, the only ones: on their way, or none.
+        const auto* cc = d.chesscom ? chesscomPrepOf(d.subject.chesscom) : nullptr;
+        const bool li_job =
+            d.lichess && prep_ && lower(prep_->opponent) == lower(d.subject.lichess) && prep_->sync.valid();
+        ImGui::Dummy(ImVec2(0, px(6)));
+        if (cc && cc->job.valid()) {
+            const ui::Card coming("dossier_coming");
+            const int months = cc->progress->months, month = std::min(cc->progress->month.load(), months);
+            ImGui::TextUnformatted(months > 0 ? trf("Their games are coming: month {} of {}", month, months).c_str()
+                                              : TR("Asking chess.com…"));
+            ImGui::ProgressBar(months > 0 ? static_cast<float>(month) / static_cast<float>(months) : 0.0f,
+                               ImVec2(px(320), px(8)), "");
+            ImGui::TextDisabled("%s", TR("Cancel keeps the months that came."));
+        } else if (li_job) {
+            ImGui::TextDisabled("%s", TR("coming from Lichess…"));
+        } else if (!(cc && (cc->error.failed() || !cc->refused.empty() || d.chesscom_synced != cc->synced)) &&
+                   !d.job.valid()) {
+            ImGui::TextDisabled("%s", TR("No game of theirs in these sources."));
+        }
+        return;
+    }
     // None of theirs in the databases: where their games can come from.
-    if (b.games == 0) {
+    if (b.games == 0 && !online) {
         ImGui::Dummy(ImVec2(0, px(6)));
         ui::beginCard("dossier_none");
         ui::inlineIcon(ui::Icon::Search, ImGui::GetColorU32(ImGuiCol_Text));
@@ -756,17 +780,21 @@ void App::drawDossier() {
             db_sources_open_ = true;
             d.shown          = false;
         }
-        if (d.subject.lichess.empty()) {
+        for (const auto site : {study::Site::Lichess, study::Site::ChessCom}) {
+            const bool li = site == study::Site::Lichess;
+            if (!(li ? d.subject.lichess : d.subject.chesscom).empty()) continue;
             ImGui::SameLine();
-            if (ImGui::SmallButton(TR("+ Lichess… (their account)"))) {
-                d.lichess_typing = true;
-                d.lichess_focus  = true;
+            if (ImGui::SmallButton(li ? TR("+ Lichess… (their account)") : TR("+ chess.com… (their account)"))) {
+                d.typing       = site;
+                d.typing_focus = true;
+                d.typed.fill(0);
             }
         }
         ImGui::EndGroup();
         ui::endCard();
-        if (!d.lichess || r->online.games == 0) return;
-    } else if (b.games < 20) {
+        return;
+    }
+    if (b.games > 0 && b.games < 20) {
         ImGui::Dummy(ImVec2(0, px(2)));
         ui::inlineIcon(ui::Icon::Info, ui::MUTED);
         ImGui::SameLine();
@@ -774,21 +802,21 @@ void App::drawDossier() {
             trn("{} game: hints, not trends", "{} games: hints, not trends", b.games, ui::exactCount(b.games)).c_str());
     }
 
-    // The tabs (Ctrl+Page Down, Ctrl+Page Up, Alt+1 to Alt+6): "Their moves" (#175) before Lichess.
-    constexpr int LICHESS_TAB = 5;
-    const char* tabs[]        = {TR("Overview"),    TR("Openings"),    TR("Rating and structures"),
-                                 TR("Their style"), TR("Their moves"), "Lichess"};
-    const int count    = d.lichess ? LICHESS_TAB + 1 : LICHESS_TAB;
+    // The tabs (Ctrl+Page Down, Ctrl+Page Up, Alt+1 to Alt+6): "Their moves" (#175) before the sites'.
+    constexpr int ONLINE_TAB = 5;
+    const char* tabs[]       = {TR("Overview"),    TR("Openings"),    TR("Rating and structures"),
+                                TR("Their style"), TR("Their moves"), TR("Online")};
+    const int count          = online ? ONLINE_TAB + 1 : ONLINE_TAB;
     if (!typing && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_PageDown)) d.tab = (d.tab + 1) % count;
     if (!typing && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_PageUp)) d.tab = (d.tab + count - 1) % count;
     for (int k = 0; k < count && !typing; ++k)
         if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | static_cast<ImGuiKey>(ImGuiKey_1 + k))) d.tab = k;
-    if (b.games == 0) d.tab = LICHESS_TAB;  // only the online part has something
+    if (b.games == 0) d.tab = ONLINE_TAB;  // only the online part has something
     d.tab = std::clamp(d.tab, 0, count - 1);
     if (ImGui::BeginTabBar("##dossier_tabs")) {
         const int asked = d.tab_shown != d.tab ? d.tab : -1;
         for (int i = 0; i < count; ++i) {
-            if (b.games == 0 && i < LICHESS_TAB) continue;
+            if (b.games == 0 && i < ONLINE_TAB) continue;
             const bool open = ImGui::BeginTabItem(tabs[i], nullptr, asked == i ? ImGuiTabItemFlags_SetSelected : 0);
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("Alt+%d", i + 1);
             if (open) {
@@ -951,7 +979,7 @@ void App::drawDossierOverview() {
         int shown = 0;
         for (std::size_t i = 0; i < dossier.games.size() && shown < 8; ++i) {
             const auto& g = dossier.games[i];
-            if (g.online) continue;
+            if (g.online()) continue;
             ++shown;
             const auto& snap = *dossier.sources[g.source].snapshot;
             const auto row   = snap.row(g.id);
@@ -993,62 +1021,59 @@ void App::drawDossierOverview() {
     ImGui::PopTextWrapPos();
 }
 
-void App::drawDossierOpenings() {
-    auto& d           = *dossier_;
-    const auto& r     = *d.report;
-    const auto& b     = r.board;
+void App::drawDossierLines(const study::DossierFigures& figures, bool white, std::size_t most) {
     const auto& names = dossierOpenings();
-    const auto side   = [&](bool white) {
-        const auto& lines = white ? b.lines_white : b.lines_black;
-        const auto n      = white ? b.white.games : b.black.games;
-        ImGui::TextUnformatted(
-            white ? trn("With White · {} game", "With White · {} games", n, ui::exactCount(n)).c_str()
-                  : trn("With Black · {} game", "With Black · {} games", n, ui::exactCount(n)).c_str());
-        constexpr auto flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_SizingFixedFit;
-        if (ImGui::BeginTable(white ? "##lines_white" : "##lines_black", 5, flags)) {
-            ImGui::TableSetupColumn(TR("Line"), ImGuiTableColumnFlags_WidthStretch);
-            ImGui::TableSetupColumn(TR("Games"), ImGuiTableColumnFlags_WidthFixed, px(50));
-            ImGui::TableSetupColumn("+ = −", ImGuiTableColumnFlags_WidthFixed, px(64));
-            ImGui::TableSetupColumn(TR("Score"), ImGuiTableColumnFlags_WidthFixed, px(48));
-            ImGui::TableSetupColumn(TR("Last"), ImGuiTableColumnFlags_WidthFixed, px(44));
-            ImGui::TableHeadersRow();
-            for (std::size_t i = 0; i < lines.size() && i < 12; ++i) {
-                const auto& l = lines[i];
-                ImGui::TableNextRow();
-                ImGui::TableNextColumn();
-                ImGui::PushID(static_cast<int>(i));
-                const auto& moves = l.opening ? names[*l.opening].moves : std::vector<std::string>{};
-                const float h     = ImGui::GetTextLineHeightWithSpacing() * 2;
-                if (ImGui::Selectable("##line", false, ImGuiSelectableFlags_SpanAllColumns, ImVec2(0, h)) &&
-                    !moves.empty())
-                    openDossierLine(moves, white);
-                ImGui::PopID();
-                ImGui::SameLine(0, 0);
-                ImGui::BeginGroup();
-                cellText(fmt::format("{} {}", l.eco, l.opening ? names[*l.opening].name : std::string()));
-                cellText(movesText(moves), true);
-                ImGui::EndGroup();
-                ImGui::TableNextColumn();
-                ImGui::Text("%u", l.score.games);
-                ImGui::TableNextColumn();
-                ImGui::TextUnformatted(fmt::format("{} {} {}", l.score.won, l.score.drawn, l.score.lost).c_str());
-                ImGui::TableNextColumn();
-                if (l.score.decided() > 0) ImGui::Text("%d %%", percent(l.score.share()));
-                ImGui::TableNextColumn();
-                if (l.last) ImGui::TextDisabled("%u", l.last >> 9);
-            }
-            ImGui::EndTable();
+    const auto& lines = white ? figures.lines_white : figures.lines_black;
+    const auto n      = white ? figures.white.games : figures.black.games;
+    ImGui::TextUnformatted(white ? trn("With White · {} game", "With White · {} games", n, ui::exactCount(n)).c_str()
+                                 : trn("With Black · {} game", "With Black · {} games", n, ui::exactCount(n)).c_str());
+    constexpr auto flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_SizingFixedFit;
+    if (ImGui::BeginTable(white ? "##lines_white" : "##lines_black", 5, flags)) {
+        ImGui::TableSetupColumn(TR("Line"), ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn(TR("Games"), ImGuiTableColumnFlags_WidthFixed, px(50));
+        ImGui::TableSetupColumn("+ = −", ImGuiTableColumnFlags_WidthFixed, px(64));
+        ImGui::TableSetupColumn(TR("Score"), ImGuiTableColumnFlags_WidthFixed, px(48));
+        ImGui::TableSetupColumn(TR("Last"), ImGuiTableColumnFlags_WidthFixed, px(44));
+        ImGui::TableHeadersRow();
+        for (std::size_t i = 0; i < lines.size() && i < most; ++i) {
+            const auto& l = lines[i];
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn();
+            ImGui::PushID(static_cast<int>(i));
+            const auto& moves = l.opening ? names[*l.opening].moves : std::vector<std::string>{};
+            const float h     = ImGui::GetTextLineHeightWithSpacing() * 2;
+            if (ImGui::Selectable("##line", false, ImGuiSelectableFlags_SpanAllColumns, ImVec2(0, h)) && !moves.empty())
+                openDossierLine(moves, white);
+            ImGui::PopID();
+            ImGui::SameLine(0, 0);
+            ImGui::BeginGroup();
+            cellText(fmt::format("{} {}", l.eco, l.opening ? names[*l.opening].name : std::string()));
+            cellText(movesText(moves), true);
+            ImGui::EndGroup();
+            ImGui::TableNextColumn();
+            ImGui::Text("%u", l.score.games);
+            ImGui::TableNextColumn();
+            ImGui::TextUnformatted(fmt::format("{} {} {}", l.score.won, l.score.drawn, l.score.lost).c_str());
+            ImGui::TableNextColumn();
+            if (l.score.decided() > 0) ImGui::Text("%d %%", percent(l.score.share()));
+            ImGui::TableNextColumn();
+            if (l.last) ImGui::TextDisabled("%u", l.last >> 9);
         }
-        if (lines.size() > 12) {
-            const auto rest = lines.size() - 12;
-            ImGui::TextDisabled("%s", trn("{} more line", "{} more lines", rest, rest).c_str());
-        }
-    };
+        ImGui::EndTable();
+    }
+    if (lines.size() > most) {
+        const auto rest = lines.size() - most;
+        ImGui::TextDisabled("%s", trn("{} more line", "{} more lines", rest, rest).c_str());
+    }
+}
+
+void App::drawDossierOpenings() {
+    const auto& r = *dossier_->report;
     if (ImGui::BeginTable("##dossier_sides", 2, ImGuiTableFlags_SizingStretchSame)) {
         ImGui::TableNextColumn();
-        side(true);
+        drawDossierLines(r.board, true, 12);
         ImGui::TableNextColumn();
-        side(false);
+        drawDossierLines(r.board, false, 12);
         ImGui::EndTable();
     }
     ImGui::Dummy(ImVec2(0, px(6)));
@@ -1269,91 +1294,183 @@ void App::drawDossierRating() {
     }
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// Their games on the sites (Lichess, chess.com)
+
+void App::drawDossierSite(study::Site site) {
+    auto& d           = *dossier_;
+    const auto* r     = d.report ? &*d.report : nullptr;
+    const bool li     = site == study::Site::Lichess;
+    const char* named = li ? "Lichess" : "chess.com";
+    auto& account     = li ? d.subject.lichess : d.subject.chesscom;
+    bool& on          = li ? d.lichess : d.chesscom;
+    const ui::Id id(static_cast<int>(site));
+    ui::sameLineOrWrap(px(180), px(6));
+    if (d.typing == site) {
+        if (std::exchange(d.typing_focus, false)) ImGui::SetKeyboardFocusHere();
+        ImGui::SetNextItemWidth(px(180));
+        const bool enter =
+            ImGui::InputTextWithHint("##dossier_account", li ? TR("Their Lichess name") : TR("Their chess.com name"),
+                                     d.typed.data(), d.typed.size(), ImGuiInputTextFlags_EnterReturnsTrue);
+        const std::string typed = d.typed.data();
+        const bool valid = li ? typed.size() >= 2 && typed.size() <= 30 && chesscom::playerKey(typed) == lower(typed)
+                              : !chesscom::playerKey(typed).empty();
+        ImGui::SameLine();
+        ImGui::BeginDisabled(!valid);
+        if (ImGui::SmallButton(TR("Link")) || (enter && valid)) {
+            const auto name = li ? typed : chesscom::playerKey(typed);
+            d.undo_subject  = d.subject;
+            d.typing.reset();
+            d.link  = std::pair{site, name};
+            account = name;
+            on      = true;
+            li ? startPrep(name) : startChesscomPrep(name);
+            startDossier();
+        }
+        ImGui::EndDisabled();
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s", TR("Enter · kept in the tables of names"));
+        return;
+    }
+    if (account.empty()) {
+        if (dashedChip("##dossier_add", li ? TR("+ Lichess…") : TR("+ chess.com…"), false)) {
+            d.typing       = site;
+            d.typing_focus = true;
+            d.typed.fill(0);
+        }
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", li ? TR("Their Lichess account: its games of the last year beside those of your "
+                                            "databases, the link kept in the tables of names.")
+                                       : TR("Their chess.com account: its games of the last twelve months beside those "
+                                            "of your databases, the link kept in the tables of names."));
+        return;
+    }
+    // What is known of it: asked for, on its way, its failure; or its games already here alone.
+    const auto* p  = li && prep_ && lower(prep_->opponent) == lower(account) ? &*prep_ : nullptr;
+    const auto* cc = li ? nullptr : chesscomPrepOf(account);
+    const auto ask = [&] { li ? startPrep(account) : startChesscomPrep(account); };
+    const auto n   = r ? (li ? r->lichess_games : r->chesscom_games) : 0;
+    auto text      = fmt::format("{} · {}", named, account);
+    if (on) {
+        if (p && p->sync.valid())
+            text += " · " + std::string(TR("coming from Lichess…"));
+        else if (cc && cc->job.valid())
+            text +=
+                " · " + (cc->progress->months > 0
+                             ? trf("month {} of {}…", std::min(cc->progress->month.load(), cc->progress->months.load()),
+                                   cc->progress->months.load())
+                             : std::string(TR("Asking chess.com…")));
+        else if (p && p->error.failed())  // offline: the games of the last sync, dated
+            text = p->last_sync.empty() ? trf("Lichess · {} · never synced", account)
+                                        : trf("Lichess · {} · synced on {}", account, p->last_sync);
+        else
+            text += " · " + trn("{} game", "{} games", n, ui::exactCount(n));
+    }
+    if (dashedChip("##dossier_site", text, on)) {
+        on = !on;
+        if (on && !p && !cc) ask();
+        startDossier();
+    }
+    if (ImGui::IsItemHovered()) {
+        if (on && !p && !cc)
+            ImGui::SetTooltip("%s",
+                              TR("Their games among yours: nothing was asked of the site. A click takes the source "
+                                 "out."));
+        else if (li)
+            ImGui::SetTooltip("%s", on ? TR("Asked of Lichess: their name with a year of blitz, rapid and "
+                                            "classical games, and their public profile. A click takes the "
+                                            "source out.")
+                                       : TR("A click asks Lichess for their games of the last year and their "
+                                            "public profile: their name and those filters only."));
+        else
+            ImGui::SetTooltip("%s",
+                              on ? TR("Asked of chess.com: their name, their last twelve months without bullet "
+                                      "one at a time, their ratings. Your own games against them count too. A "
+                                      "click takes the source out.")
+                                 : TR("A click asks chess.com for their last twelve months without bullet, one at "
+                                      "a time, and their ratings: their name only."));
+    }
+    if (on && cc && cc->job.valid()) {
+        ImGui::SameLine();
+        if (ImGui::SmallButton(TR("Cancel"))) *cc->cancel = true;
+    } else if (on && !p && (!cc || cc->cancelled)) {  // found in the user's games: nothing asked of the site yet
+        ImGui::SameLine();
+        if (ImGui::SmallButton(TR("Their last months…"))) ask();
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s",
+                              li ? TR("A click asks Lichess for their games of the last year and their "
+                                      "public profile: their name and those filters only.")
+                                 : TR("A click asks chess.com for their last twelve months without bullet, one at "
+                                      "a time, and their ratings: their name only."));
+    }
+}
+
 void App::drawDossierOnline() {
+    using study::Speed;
     auto& d       = *dossier_;
     const auto& r = *d.report;
     const auto& b = r.board;
     const auto& o = r.online;
-    const auto* p = prep_ && lower(prep_->opponent) == lower(d.subject.lichess) ? &*prep_ : nullptr;
-    // What they play on the board and online, side by side.
-    constexpr auto flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingStretchProp;
-    if (ImGui::BeginTable("##dossier_compare", 3, flags)) {
-        ImGui::TableSetupColumn(TR("What they play"), ImGuiTableColumnFlags_WidthStretch, 1.2f);
-        ImGui::TableSetupColumn(TR("On the board (your databases)"), ImGuiTableColumnFlags_WidthStretch, 2.0f);
-        ImGui::TableSetupColumn(TR("Online (Lichess)"), ImGuiTableColumnFlags_WidthStretch, 2.4f);
-        ImGui::TableHeadersRow();
-        const auto first = [](const DossierPlay& play) {
-            return play.with_white.empty()
-                       ? std::string("–")
-                       : fmt::format("1.{} · {} %", play.with_white[0].san, percent(play.with_white[0].share));
-        };
-        ImGui::TableNextRow();
+    // The speeds, as each site counts its own: a click takes one out, or back.
+    static constexpr std::pair<Speed, const char*> SPEED_NAMES[] = {{Speed::Bullet, N_("Bullet")},
+                                                                    {Speed::Blitz, N_("Blitz")},
+                                                                    {Speed::Rapid, N_("Rapid")},
+                                                                    {Speed::Classical, N_("Classical")},
+                                                                    {Speed::Correspondence, N_("Correspondence")}};
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextDisabled("%s", TR("Time controls"));
+    bool any = false;
+    for (const auto& [speed, name] : SPEED_NAMES) {
+        const auto n = r.online_speeds[static_cast<std::size_t>(speed)];
+        if (n == 0) continue;
+        const auto bit = study::speedBit(speed);
+        const bool on  = (d.speeds & bit) != 0;
+        any            = any || on;
+        ImGui::SameLine(0, px(6));
+        if (dashedChip(fmt::format("##dossier_speed{}", static_cast<int>(speed)).c_str(),
+                       fmt::format("{} {}", TR(name), ui::exactCount(n)), on))
+            d.speeds = static_cast<uint8_t>(d.speeds ^ bit);
+    }
+    ImGui::SameLine(0, px(8));
+    ImGui::TextDisabled("%s", TR("as each site counts them"));
+    if (!any && r.online_speeds[0] == 0) {
+        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s", TR("Choose a time control at least."));
+        return;
+    }
+    // Their lines with each colour, the sites together: the first ones, more on a click.
+    const std::size_t most = d.more_lines ? 30 : 6;
+    if (ImGui::BeginTable("##dossier_online_sides", 2, ImGuiTableFlags_SizingStretchSame)) {
         ImGui::TableNextColumn();
-        ImGui::TextDisabled("%s", TR("With White"));
+        drawDossierLines(o.all, true, most);
         ImGui::TableNextColumn();
-        cellText(first(r.board_play));
-        ImGui::TableNextColumn();
-        cellText(first(r.online_play));
-        std::vector<std::string> moves;
-        for (const auto* play : {&r.board_play, &r.online_play})
-            for (const auto& a : play->with_black)
-                if (std::find(moves.begin(), moves.end(), a.san) == moves.end()) moves.push_back(a.san);
-        for (const auto& san : moves) {
-            const auto families = [&](const DossierPlay& play, std::size_t most) {
-                for (const auto& a : play.with_black) {
-                    if (a.san != san || a.games == 0) continue;
-                    std::vector<std::string> items;
-                    for (std::size_t i = 0; i < a.families.size() && i < most; ++i)
-                        items.push_back(trf(
-                            "{} · {} %", a.families[i].family,
-                            percent(static_cast<double>(a.families[i].score.games) / static_cast<double>(a.games))));
-                    return listed(items);
-                }
-                return std::string("–");
-            };
-            ImGui::TableNextRow();
-            ImGui::TableNextColumn();
-            ImGui::TextDisabled("%s", trf("Against 1.{}", san).c_str());
-            ImGui::TableNextColumn();
-            cellText(families(r.board_play, 1));
-            ImGui::TableNextColumn();
-            cellText(families(r.online_play, 2));
-        }
-        ImGui::TableNextRow();
-        ImGui::TableNextColumn();
-        ImGui::TextDisabled("%s", TR("Games"));
-        ImGui::TableNextColumn();
-        cellText(b.games == 0 ? std::string("–")
-                 : (b.first >> 9) == (b.last >> 9)
-                     ? trn("{} game, in {}", "{} games, in {}", b.games, ui::exactCount(b.games), b.first >> 9)
-                     : trn("{} game, from {} to {}", "{} games, from {} to {}", b.games, ui::exactCount(b.games),
-                           b.first >> 9, b.last >> 9));
-        ImGui::TableNextColumn();
-        {
-            using study::Speed;
-            std::vector<std::string> each;
-            const auto add = [&](Speed s, const char* format) {
-                if (const auto n = o.speeds[static_cast<std::size_t>(s)]; n > 0)
-                    each.push_back(fmt::format(fmt::runtime(format), ui::exactCount(n)));
-            };
-            add(Speed::Bullet, TR("bullet {}"));
-            add(Speed::Blitz, TR("blitz {}"));
-            add(Speed::Rapid, TR("rapid {}"));
-            add(Speed::Classical, TR("classical {}"));
-            add(Speed::Correspondence, TR("correspondence {}"));
-            cellText(each.empty() ? trn("{} game in a year", "{} games in a year", o.games, ui::exactCount(o.games))
-                                  : trn("{} game in a year ({})", "{} games in a year ({})", o.games,
-                                        ui::exactCount(o.games), listed(each)));
-        }
+        drawDossierLines(o.all, false, most);
         ImGui::EndTable();
     }
+    if (d.more_lines || o.all.lines_white.size() > most || o.all.lines_black.size() > most)
+        if (ImGui::SmallButton(d.more_lines ? TR("Fewer lines") : TR("More lines"))) d.more_lines = !d.more_lines;
+    {
+        const ui::TextWrap wrap;
+        ImGui::TextDisabled("%s", TR("A click on a line opens it on the Board page, the Tree tab on their games alone, "
+                                     "from their side."));
+    }
     ImGui::Dummy(ImVec2(0, px(4)));
-    // Their level online, between you two, the repertoires over both sources.
-    if (ImGui::BeginTable("##dossier_online_cards", 3, ImGuiTableFlags_SizingStretchSame)) {
-        ImGui::TableNextColumn();
-        std::string level, from = TR("their public profile");
+    // What they play on the board and on each site, side by side.
+    const auto* p  = d.lichess && prep_ && lower(prep_->opponent) == lower(d.subject.lichess) ? &*prep_ : nullptr;
+    const auto* cc = d.chesscom ? chesscomPrepOf(d.subject.chesscom) : nullptr;
+    struct Column {
+        const char* title;
+        const DossierPlay* play;
+        const study::DossierFigures* figures;
+        std::string level;
+        std::size_t families;
+    };
+    std::vector<Column> columns{{TR("On the board (your databases)"), &r.board_play, &b, {}, 1}};
+    const auto rated = [](std::string& level, const char* format, const std::string& rating) {
+        level += (level.empty() ? "" : " · ") + fmt::format(fmt::runtime(format), rating);
+    };
+    if (d.lichess) {
+        std::string level;
         if (p && p->profile) {
-            std::vector<std::string> each;
             for (const auto& sp : p->profile->speeds) {
                 // Each speed in the interface's language, a provisional rating with "?".
                 const char* format = sp.key == "bullet"      ? TR("bullet {}")
@@ -1362,28 +1479,104 @@ void App::drawDossierOnline() {
                                      : sp.key == "classical" ? TR("classical {}")
                                                              : nullptr;
                 if (format && sp.games > 0)
-                    each.push_back(
-                        fmt::format(fmt::runtime(format), fmt::format("{}{}", sp.rating, sp.provisional ? "?" : "")));
+                    rated(level, format, fmt::format("{}{}", sp.rating, sp.provisional ? "?" : ""));
             }
-            for (const auto& e : each) level += (level.empty() ? "" : " · ") + e;
         } else if (p && p->profile_error.failed()) {
-            from = lichess::describeAlone(p->profile_error);
+            level = lichess::describeAlone(p->profile_error);
         }
-        card("dossier_level", TR("Their level online"), level, from);
-        ImGui::TableNextColumn();
-        card("dossier_between", TR("Between you two"), trf("{} on the board, {} online", b.user.games, o.user.games),
-             TR("Settings › Your names, and your linked account"));
-        ImGui::TableNextColumn();
-        card("dossier_both", TR("Your repertoires against them"),
-             trn("{} gap", "{} gaps", r.gaps_both.size(), r.gaps_both.size()), TR("both sources together"));
+        columns.push_back({"Lichess", &o.lichess_play, &o.lichess, std::move(level), 2});
+    }
+    if (d.chesscom) {
+        std::string level;
+        if (cc && cc->stats) {
+            const char* formats[] = {TR("bullet {}"), TR("blitz {}"), TR("rapid {}"), TR("correspondence {}")};
+            for (std::size_t i = 0; i < cc->stats->speeds.size(); ++i)
+                if (const auto& s = cc->stats->speeds[i]) rated(level, formats[i], std::to_string(s->rating));
+        }
+        columns.push_back({"chess.com", &o.chesscom_play, &o.chesscom, std::move(level), 2});
+    }
+    constexpr auto flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingStretchProp;
+    if (ImGui::BeginTable("##dossier_compare", static_cast<int>(columns.size()) + 1, flags)) {
+        ImGui::TableSetupColumn(TR("What they play"), ImGuiTableColumnFlags_WidthStretch, 1.2f);
+        for (const auto& c : columns) ImGui::TableSetupColumn(c.title, ImGuiTableColumnFlags_WidthStretch, 2.2f);
+        ImGui::TableHeadersRow();
+        const auto row = [&](const std::string& title, const auto& text) {
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn();
+            ImGui::TextDisabled("%s", title.c_str());
+            for (const auto& c : columns) {
+                ImGui::TableNextColumn();
+                const auto said = text(c);
+                cellText(said.empty() ? std::string("–") : said);
+            }
+        };
+        row(TR("With White"), [](const Column& c) {
+            return c.play->with_white.empty()
+                       ? std::string()
+                       : fmt::format("1.{} · {} %", c.play->with_white[0].san, percent(c.play->with_white[0].share));
+        });
+        std::vector<std::string> moves;
+        for (const auto& c : columns)
+            for (const auto& a : c.play->with_black)
+                if (std::find(moves.begin(), moves.end(), a.san) == moves.end()) moves.push_back(a.san);
+        for (const auto& san : moves)
+            row(trf("Against 1.{}", san), [&](const Column& c) {
+                std::vector<std::string> items;
+                for (const auto& a : c.play->with_black) {
+                    if (a.san != san || a.games == 0) continue;
+                    for (std::size_t i = 0; i < a.families.size() && i < c.families; ++i)
+                        items.push_back(trf(
+                            "{} · {} %", a.families[i].family,
+                            percent(static_cast<double>(a.families[i].score.games) / static_cast<double>(a.games))));
+                }
+                return listed(items);
+            });
+        row(TR("Games"), [](const Column& c) {
+            const auto& f  = *c.figures;
+            const int from = static_cast<int>(f.first >> 9), to = static_cast<int>(f.last >> 9);
+            return f.games == 0 ? std::string()
+                   : from == to ? trn("{} game, in {}", "{} games, in {}", f.games, ui::exactCount(f.games), from)
+                                : trn("{} game, from {} to {}", "{} games, from {} to {}", f.games,
+                                      ui::exactCount(f.games), from, to);
+        });
+        row(TR("Their level"), [](const Column& c) { return c.level; });
         ImGui::EndTable();
     }
-    drawDossierGaps(r.gaps_both, TR("The lines they play three times or more, on the board and online, that your "
-                                    "repertoires leave without an answer."));
-    ImGui::PushTextWrapPos();
-    ImGui::TextDisabled("%s", TR("Asked of Lichess: their name with a year of blitz, rapid and classical games, and "
-                                 "their public profile. Nothing of yours."));
-    ImGui::PopTextWrapPos();
+    ImGui::Dummy(ImVec2(0, px(4)));
+    // Between the two of them, and the user's repertoires against all these games.
+    if (ImGui::BeginTable("##dossier_online_cards", 2, ImGuiTableFlags_SizingStretchSame)) {
+        ImGui::TableNextColumn();
+        {
+            const ui::Card between("dossier_between");
+            const ui::TextWrap wrap;
+            ImGui::TextDisabled("%s", TR("Between you two"));
+            const auto& u = o.all.user;
+            ImGui::TextUnformatted(
+                u.games == 0
+                    ? TR("No game between you online")
+                    : trn("{} game online: {}", "{} games online: {}", u.games, ui::exactCount(u.games),
+                          fmt::format("+{} ={} −{}", u.lost, u.drawn, u.won))  // the user's, not the opponent's
+                          .c_str());
+            ImGui::TextDisabled("%s", TR("Your games and theirs together, each once (Settings › Your names)."));
+            if (u.games > 0 && ImGui::SmallButton(TR("See them in the list ›"))) {
+                std::vector<uint32_t> games;
+                for (uint32_t i = 0; i < r.dossier->games.size(); ++i) {
+                    const auto& g = r.dossier->games[i];
+                    if (g.user && study::Dossier::of(g, {study::DossierParts::Online, o.speeds})) games.push_back(i);
+                }
+                dossierGamesInList(games, trf("your games against {}", d.subject.name));
+            }
+        }
+        ImGui::TableNextColumn();
+        drawDossierGaps(o.gaps, TR("The lines they play three times or more, on the board and online, that your "
+                                   "repertoires leave without an answer."));
+        ImGui::EndTable();
+    }
+    if (d.chesscom) {
+        const ui::TextWrap wrap;
+        ImGui::TextDisabled("%s", TR("Not during a game: RookStudio cannot see your games in progress on chess.com. "
+                                     "Keeping to its fair play rules is up to you."));
+    }
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -1454,7 +1647,7 @@ publish::Document dossierDocument(const DossierReport& r, const std::string& nam
         int shown     = 0;
         for (std::size_t i = 0; i < dossier.games.size() && shown < 12; ++i) {
             const auto& g = dossier.games[i];
-            if (g.online) continue;
+            if (g.online()) continue;
             ++shown;
             const auto& snap = *dossier.sources[g.source].snapshot;
             const auto row   = snap.row(g.id);

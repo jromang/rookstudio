@@ -489,13 +489,15 @@ there, goes into the dossier's own tree, a vector sorted by key for each colour:
 alone, and the moves the repertoires' coverage reads (`Dossier::moves`), with no database tree needed. What they say
 (`dossierFigures`): lines by ECO code, each named by the code's shortest line; results against stronger and weaker
 opponents (both Elo known); the mean of their Elo in each year, their classical games when the year has some; the
-structures their caller names (the GUI passes the assistant's formations), whose and with which colour. A Lichess
-account's database is a source of its own (`online`), each figure of one part or of both.
+structures their caller names (the GUI passes the assistant's formations), whose and with which colour. The databases
+of accounts on Lichess and on chess.com are sources of their own (`Site`, #236), theirs and the user's, who met them:
+each figure is of the parts wanted, and of the online games' speeds wanted (`DossierWanted`), each site's time controls
+counted by its own rule. An online game two of these databases have is counted once (`Snapshot::key`).
 
 The window's side (`gui/src/dossier.hpp`) finds who the player is (the tables' FIDE identity, else FIDE's rating list:
 one player of that name is theirs, several are a question, the nearest to their games' ratings first), writes a choice
-kept in the tables (`withPlayer`: a namesake chosen, a Lichess account linked, the table's second version keeping the
-account), reads the reviews the profile keeps for their games (each game's review key made from its codes, without its
+kept in the tables (`withPlayer`: a namesake chosen, an account linked: the table's second version keeps the Lichess
+one, its third, written only once there is one, the chess.com one), reads the reviews the profile keeps for their games (each game's review key made from its codes, without its
 PGN) and measures the user's repertoires against them, as #52 did.
 
 Measured on 2026-11-23 on the reference database (11.7 M games, 561 343 names), at the lowest priority beside other work

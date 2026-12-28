@@ -85,7 +85,9 @@ struct Reader {
 
 std::string PlayerTable::bytes() const {
     std::string out(TABLE_MAGIC);
-    put(out, uint32_t{2});
+    const bool chesscom =
+        std::any_of(players_.begin(), players_.end(), [](const auto& p) { return !p.chesscom.empty(); });
+    put(out, uint32_t{chesscom ? 3u : 2u});
     put(out, static_cast<uint32_t>(players_.size()));
     put(out, static_cast<uint64_t>(apart_.size()));
     for (const auto& [a, b] : apart_) {
@@ -102,7 +104,8 @@ std::string PlayerTable::bytes() const {
         putText(out, p.federation);
         putText(out, p.title);
         putText(out, p.list);
-        putText(out, p.lichess);  // from the second version
+        putText(out, p.lichess);                 // from the second version
+        if (chesscom) putText(out, p.chesscom);  // from the third
         put(out, static_cast<uint32_t>(p.spellings.size()));
         for (const auto id : p.spellings) put(out, id);
     }
@@ -114,7 +117,7 @@ PlayerTable PlayerTable::fromBytes(std::string_view bytes) {
         throw StoreError(StoreErrc::Damaged, "not a table of names");
     Reader r{bytes, TABLE_MAGIC.size()};
     const auto version = r.get<uint32_t>();
-    if (version > 2) throw StoreError(StoreErrc::NewerFormat, "a table of names of a newer program");
+    if (version > 3) throw StoreError(StoreErrc::NewerFormat, "a table of names of a newer program");
     const auto count = r.get<uint32_t>();
     const auto pairs = r.get<uint64_t>();
     if (pairs > bytes.size() / 16) throw StoreError(StoreErrc::Damaged, "damaged table of names");
@@ -139,6 +142,7 @@ PlayerTable PlayerTable::fromBytes(std::string_view bytes) {
         p.title      = r.text();
         p.list       = r.text();
         if (version >= 2) p.lichess = r.text();
+        if (version >= 3) p.chesscom = r.text();
         const auto n = r.get<uint32_t>();
         if (n > (bytes.size() - r.at) / 4) throw StoreError(StoreErrc::Damaged, "damaged table of names");
         p.spellings.reserve(n);

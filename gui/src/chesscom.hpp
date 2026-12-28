@@ -115,10 +115,18 @@ struct Followed {
     void restart(const Choice& wanted, std::string folder);
     // `month` is in the database: its ETag, and when its latest game ended (0: not known, it had not changed).
     void add(const std::string& month, const std::string& month_etag, int64_t last);
+    // What another look at the same player for the same games into the same database brought meanwhile.
+    void merge(const Followed& other);
     bool operator==(const Followed&) const = default;
 };
-[[nodiscard]] std::string toJson(const std::vector<Followed>& players);
-[[nodiscard]] std::vector<Followed> fromJson(std::string_view text);
+// The players followed, and the opponents whose last months were asked for before a game (#236): not followed, their
+// months kept alike.
+struct Players {
+    std::vector<Followed> followed, prepared;
+    bool operator==(const Players&) const = default;
+};
+[[nodiscard]] std::string toJson(const Players& players);
+[[nodiscard]] Players fromJson(std::string_view text);
 
 // The months to ask for: those not added yet, and the newest added again (its games may have grown since).
 [[nodiscard]] std::vector<std::string> monthsToAsk(const std::vector<std::string>& listed,

@@ -171,7 +171,8 @@ TEST_CASE("dossier: #52's report from their Lichess games, their player of the d
     ask.subject.name    = "Opponent_A";
     ask.subject.lichess = "opponent_a";
     ask.bases.push_back({"Club", board->folder(), board});
-    ask.online = DossierBase{"Lichess · opponent_a", lichess->folder(), lichess};
+    ask.online.push_back({{"Lichess · opponent_a", lichess->folder(), lichess}, study::Site::Lichess});
+    ask.lichess = true;
     ask.repertoires.emplace_back("White", repertoireOf("1. e4 e5 2. Nf3 *", chess::Color::WHITE));
     ask.repertoires.emplace_back("Black", repertoireOf("1. e4 c5 *", chess::Color::BLACK));
     ask.user_names = {"RS_ME"};
@@ -186,7 +187,7 @@ TEST_CASE("dossier: #52's report from their Lichess games, their player of the d
     CHECK(r.board.black.won == 2);
 
     // Online: their games and years, those against the user (the user won two, drew one, lost one).
-    const auto& o = r.online;
+    const auto& o = r.online.all;
     CHECK(o.games == 22);
     CHECK(o.first == study::packDate("2025.11.02"));
     CHECK(o.last == study::packDate("2026.10.12"));
@@ -195,38 +196,38 @@ TEST_CASE("dossier: #52's report from their Lichess games, their player of the d
     CHECK(o.user.drawn == 1);
     CHECK(o.user.lost == 2);
     // With White: 1. e4 in 6 of their 9 games, then 1. d4.
-    REQUIRE(r.online_play.with_white.size() == 2);
-    CHECK(r.online_play.with_white[0].san == "e4");
-    CHECK(r.online_play.with_white[0].games == 6);
-    CHECK(r.online_play.with_white[0].share == doctest::Approx(6.0 / 9));
-    CHECK(r.online_play.with_white[1].san == "d4");
+    REQUIRE(r.online.lichess_play.with_white.size() == 2);
+    CHECK(r.online.lichess_play.with_white[0].san == "e4");
+    CHECK(r.online.lichess_play.with_white[0].games == 6);
+    CHECK(r.online.lichess_play.with_white[0].share == doctest::Approx(6.0 / 9));
+    CHECK(r.online.lichess_play.with_white[1].san == "d4");
     // With Black: against 1. e4, the Sicilian in 8 of 10; against 1. d4, the Indian defences.
-    REQUIRE(r.online_play.with_black.size() == 2);
-    CHECK(r.online_play.with_black[0].san == "e4");
-    CHECK(r.online_play.with_black[0].games == 10);
-    REQUIRE_FALSE(r.online_play.with_black[0].families.empty());
-    CHECK(r.online_play.with_black[0].families[0].family == "Sicilian Defense");
-    CHECK(r.online_play.with_black[0].families[0].score.games == 8);
-    CHECK(r.online_play.with_black[1].san == "d4");
-    REQUIRE_FALSE(r.online_play.with_black[1].families.empty());
-    CHECK(r.online_play.with_black[1].families[0].family == "Indian Defense");
+    REQUIRE(r.online.lichess_play.with_black.size() == 2);
+    CHECK(r.online.lichess_play.with_black[0].san == "e4");
+    CHECK(r.online.lichess_play.with_black[0].games == 10);
+    REQUIRE_FALSE(r.online.lichess_play.with_black[0].families.empty());
+    CHECK(r.online.lichess_play.with_black[0].families[0].family == "Sicilian Defense");
+    CHECK(r.online.lichess_play.with_black[0].families[0].score.games == 8);
+    CHECK(r.online.lichess_play.with_black[1].san == "d4");
+    REQUIRE_FALSE(r.online.lichess_play.with_black[1].families.empty());
+    CHECK(r.online.lichess_play.with_black[1].families[0].family == "Indian Defense");
     // The gaps over both sources: 1... c5 against the White repertoire (8 games), 1. d4 against the Black one (3).
-    REQUIRE(r.gaps_both.size() >= 2);
-    CHECK(r.gaps_both[0].repertoire == "White");
-    CHECK(r.gaps_both[0].gap.move == "c5");
-    CHECK(r.gaps_both[0].gap.games == 8);
-    CHECK(r.gaps_both[1].repertoire == "Black");
-    CHECK(r.gaps_both[1].gap.move == "d4");
-    CHECK(r.gaps_both[1].gap.games == 3);
+    REQUIRE(r.online.gaps.size() >= 2);
+    CHECK(r.online.gaps[0].repertoire == "White");
+    CHECK(r.online.gaps[0].gap.move == "c5");
+    CHECK(r.online.gaps[0].gap.games == 8);
+    CHECK(r.online.gaps[1].repertoire == "Black");
+    CHECK(r.online.gaps[1].gap.move == "d4");
+    CHECK(r.online.gaps[1].gap.games == 3);
     // Over the board alone: her 1. d4 games are Black's.
     CHECK(r.gaps.empty());
 
     // Without the Lichess source: nothing online, the database of the account left out.
-    ask.online.reset();
+    ask.lichess      = false;
     const auto alone = made(ask);
-    CHECK(alone.online.games == 0);
+    CHECK(alone.online.all.games == 0);
     CHECK(alone.board.games == 5);
-    CHECK(alone.gaps_both.empty());
+    CHECK(alone.online.gaps.empty());
 
     // Someone else: nothing of theirs.
     DossierAsk nobody;
@@ -235,6 +236,74 @@ TEST_CASE("dossier: #52's report from their Lichess games, their player of the d
     const auto none = made(nobody);
     CHECK(none.board.games == 0);
     CHECK(none.board_play.with_white.empty());
+}
+
+TEST_CASE("dossier: a chess.com opponent, their games and those the user kept, by speed (#236)") {
+    std::vector<std::string> theirs, mine, club;
+    const auto blitz = [](std::string text) { return "[TimeControl \"180\"]\n" + text; };
+    const auto rapid = [](std::string text) { return "[TimeControl \"600\"]\n" + text; };
+    std::vector<std::string> some;
+    add(some, 4, "Someone", "rival-9", "1. e4 c5");
+    for (auto& g : some) theirs.push_back(blitz(g));
+    some.clear();
+    add(some, 3, "Another", "rival-9", "1. e4 e6");
+    for (auto& g : some) theirs.push_back(rapid(g));
+    some.clear();
+    add(some, 1, "me-1", "rival-9", "1. d4 Nf6", "1-0", "2024.03.01");
+    add(some, 2, "me-1", "Third", "1. d4 d5");
+    for (auto& g : some) mine.push_back(blitz(g));
+    add(club, 2, "Ito, Ken", "Moreau, Claire", "1. d4 Nf6 2. c4 e6");
+    auto prep  = databaseOf("fcg-dossier-cc-rival", theirs);
+    auto own   = databaseOf("fcg-dossier-cc-own", mine);
+    auto board = databaseOf("fcg-dossier-cc-club", club);
+
+    // Known by their name alone, as a click on it in the user's games gives it: an account of chess.com.
+    DossierAsk ask;
+    ask.subject.name = "rival-9";
+    ask.bases.push_back({"Club", board->folder(), board});
+    ask.online.push_back({{"chess.com · me-1", own->folder(), own}, study::Site::ChessCom});
+    ask.online.push_back({{"chess.com · rival-9", prep->folder(), prep}, study::Site::ChessCom});
+    ask.repertoires.emplace_back("White", repertoireOf("1. e4 e5 2. Nf3 *", chess::Color::WHITE));
+    ask.user_names = {UserName("me-1", true)};
+    const auto r   = made(ask);
+    REQUIRE(r.dossier);
+    CHECK(r.subject.chesscom == "rival-9");
+    CHECK(r.subject.lichess.empty());
+    CHECK(r.chesscom);
+    CHECK_FALSE(r.lichess);
+    CHECK(r.board.games == 0);  // online games are not the board's
+    CHECK(r.online.chesscom.games == 8);
+    CHECK(r.online.lichess.games == 0);
+    CHECK(r.online.all.user.games == 1);
+    CHECK(r.online.all.user.lost == 1);
+    CHECK(r.online_speeds[static_cast<std::size_t>(study::Speed::Blitz)] == 5);
+    CHECK(r.online_speeds[static_cast<std::size_t>(study::Speed::Rapid)] == 3);
+    REQUIRE(r.online.gaps.size() == 2);
+    CHECK(r.online.gaps[0].gap.move == "c5");
+    // Their rapid games alone, from the same dossier.
+    const auto slow = dossierOnline(*r.dossier, ask.repertoires, study::speedBit(study::Speed::Rapid));
+    CHECK(slow.all.games == 3);
+    REQUIRE(slow.gaps.size() == 1);
+    CHECK(slow.gaps[0].gap.move == "e6");
+    REQUIRE(slow.chesscom_play.with_black.size() == 1);
+    CHECK(slow.chesscom_play.with_black[0].families[0].family == "French Defense");
+
+    // A player of the club linked to that account: found by it, the link kept in the table of names.
+    DossierAsk link;
+    link.subject.name = "Moreau, Claire";
+    link.bases        = ask.bases;
+    link.online       = ask.online;
+    link.link         = std::pair{study::Site::ChessCom, std::string("Rival-9")};
+    link.chesscom     = true;
+    const auto linked = made(link);
+    CHECK(linked.board.games == 2);
+    CHECK(linked.online.chesscom.games == 8);
+    CHECK(linked.tables_before.size() == 1);
+    DossierAsk by_account       = ask;
+    by_account.subject          = {"rival-9"};
+    by_account.subject.chesscom = "rival-9";
+    by_account.chesscom         = true;
+    CHECK(made(by_account).subject.name == "Moreau, Claire");
 }
 
 TEST_CASE("dossier: the assistant's structures at move 20, counted apart; their games the user reviewed") {
@@ -388,7 +457,7 @@ TEST_CASE("dossier: a namesake of FIDE's list chosen and kept in the table of na
     DossierAsk link    = again;
     link.subject.fide  = 0;
     link.keep_namesake = first.namesakes[0];
-    link.link_lichess  = "paul_m";
+    link.link          = std::pair{study::Site::Lichess, std::string("paul_m")};
     const auto linked  = made(link);
     CHECK(linked.subject.lichess == "paul_m");
     REQUIRE(db->snapshot()->players()->players().size() == 1);

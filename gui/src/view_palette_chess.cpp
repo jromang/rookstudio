@@ -897,6 +897,11 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         go();
         prep_focus_ = true;
     });
+    // The same on chess.com (#236): the name typed in the dossier's place.
+    add(TR("Prepare a game against a chess.com player…"), "chess.com", [this] {
+        chesscom_prep_focus_ = true;
+        openDossier({});
+    });
     // A player's dossier (#90): the players whose names have the words typed, found in the background.
     lookForDossierNames(palette_query_);
     for (const auto& n : dossier_names_)

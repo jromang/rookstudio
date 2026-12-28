@@ -45,10 +45,12 @@ TEST_CASE("chess.com: the followed players the profile keeps") {
     players[0].looked           = 300;
     players[0].choice.speeds[0] = false;
     players[1].choice.variants  = false;
-    CHECK(chesscom::fromJson(chesscom::toJson(players)) == players);
-    CHECK(chesscom::fromJson("nonsense").empty());
+    const chesscom::Players both{players, {{.name = "rival", .database = "/data/Rival.fcgdb"}}};
+    CHECK(chesscom::fromJson(chesscom::toJson(both)) == both);
+    CHECK(chesscom::fromJson("nonsense") == chesscom::Players{});
     // Written before the games could be chosen (#239): every game, no ETag.
-    const auto old = chesscom::fromJson(R"({"players":[{"name":"p1","database":"/data/a","months":["2026/09"]}]})");
+    const auto old =
+        chesscom::fromJson(R"({"players":[{"name":"p1","database":"/data/a","months":["2026/09"]}]})").followed;
     REQUIRE(old.size() == 1);
     CHECK(old[0].choice == chesscom::Choice{});
     CHECK(old[0].months == std::set<std::string>{"2026/09"});

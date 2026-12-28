@@ -187,7 +187,17 @@ void Followed::add(const std::string& month, const std::string& month_etag, int6
     seen = std::max(seen, last);
 }
 
-std::string toJson(const std::vector<Followed>& players) {
+void Followed::merge(const Followed& other) {
+    if (!other.months.empty() && (months.empty() || *other.months.rbegin() >= *months.rbegin())) etag = other.etag;
+    months.insert(other.months.begin(), other.months.end());
+    if (!other.list_etag.empty()) list_etag = other.list_etag;
+    seen   = std::max(seen, other.seen);
+    looked = std::max(looked, other.looked);
+}
+
+namespace {
+
+nlohmann::json listOf(const std::vector<Followed>& players) {
     nlohmann::json list = nlohmann::json::array();
     for (const auto& p : players) {
         // What is left out, so that a file without them (written before #239) wants every game.
@@ -204,15 +214,14 @@ std::string toJson(const std::vector<Followed>& players) {
                         {"seen", p.seen},
                         {"looked", p.looked}});
     }
-    return nlohmann::json{{"players", list}}.dump(2);
+    return list;
 }
 
-std::vector<Followed> fromJson(std::string_view text) {
+std::vector<Followed> listFrom(const nlohmann::json& j, const char* name) {
     std::vector<Followed> out;
+    if (!j.is_object() || !j.contains(name) || !j[name].is_array()) return out;
     try {
-        const auto j = nlohmann::json::parse(text);
-        if (!j.contains("players") || !j["players"].is_array()) return {};
-        for (const auto& p : j["players"]) {
+        for (const auto& p : j[name]) {
             Followed f;
             f.name      = p.value("name", std::string());
             f.database  = p.value("database", std::string());
@@ -235,6 +244,17 @@ std::vector<Followed> fromJson(std::string_view text) {
         return {};
     }
     return out;
+}
+
+}  // namespace
+
+std::string toJson(const Players& players) {
+    return nlohmann::json{{"players", listOf(players.followed)}, {"prepared", listOf(players.prepared)}}.dump(2);
+}
+
+Players fromJson(std::string_view text) {
+    const auto j = nlohmann::json::parse(text, nullptr, false);
+    return {listFrom(j, "players"), listFrom(j, "prepared")};
 }
 
 std::vector<std::string> monthsToAsk(const std::vector<std::string>& listed, const std::set<std::string>& added) {

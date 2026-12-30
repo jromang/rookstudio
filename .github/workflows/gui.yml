@@ -477,11 +477,11 @@ jobs:
           UPDATE_KEY: ${{ secrets.UPDATE_KEY }}
         run: |
           [ -n "${UPDATE_KEY}" ] || { echo "The release environment has no UPDATE_KEY"; exit 1; }
+          trap 'rm -f "${RUNNER_TEMP}/update-key.pem"' EXIT
           (umask 077; printf '%s\n' "${UPDATE_KEY}" > "${RUNNER_TEMP}/update-key.pem")
           openssl pkeyutl -sign -rawin -inkey "${RUNNER_TEMP}/update-key.pem" -in dist/SHA256SUMS.txt \
             -out dist/SHA256SUMS.txt.sig
           public=$(openssl pkey -in "${RUNNER_TEMP}/update-key.pem" -pubout -outform DER | tail -c 32 | xxd -p -c 64)
-          rm -f "${RUNNER_TEMP}/update-key.pem"
           grep -q "\"${public}\"" gui/src/self_update.cpp || { echo "The program does not know this key"; exit 1; }
           [ "$(stat -c %s dist/SHA256SUMS.txt.sig)" = 64 ]
 

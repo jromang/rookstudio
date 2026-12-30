@@ -101,7 +101,7 @@ bool writable(const fs::path& folder) {
 #ifdef _WIN32
     // The attributes and access() do not tell the rights: a file made there, gone at once.
     const auto probe = folder / (std::string(WORK) + "-probe");
-    const HANDLE h   = CreateFileW(probe.c_str(), GENERIC_WRITE | DELETE, 0, nullptr, CREATE_ALWAYS,
+    const HANDLE h   = CreateFileW(probe.c_str(), GENERIC_WRITE | DELETE, 0, nullptr, CREATE_NEW,
                                    FILE_ATTRIBUTE_TEMPORARY | FILE_FLAG_DELETE_ON_CLOSE, nullptr);
     if (h == INVALID_HANDLE_VALUE) return false;
     CloseHandle(h);
@@ -217,14 +217,35 @@ bool exchange(const Place& place, std::string& error) {
         }
         before = *b;
         after  = *a;
+        // A release can introduce new files. A user may already have a different file of that name
+        // beside a portable installation. Do not take it over, even temporarily.
+        std::set<std::string> owned;
+        for (const auto& f : before) owned.insert(f.path);
+        for (const auto& f : after) {
+            if (!owned.contains(f.path) && fs::exists(coming / f.path, ec) &&
+                (fs::exists(place.folder / f.path, ec) || fs::is_symlink(place.folder / f.path, ec))) {
+                error = "a file of your own already exists: " + f.path;
+                return false;
+            }
+        }
     }
     if (place.bundle && isVersion(place.folder / place.program, coming / FILE_LIST)) {
         if (fs::exists(coming / place.program, ec)) return move(coming / place.program, aside / place.program, error);
         return true;
     }
     const auto x = exchangeOf(place, before, after);
+    std::map<std::string, std::string> hashes;
+    for (const auto& file : after) hashes[file.path] = file.sha256;
     for (const auto& f : x.in) {
-        if (fs::exists(coming / f, ec)) {
+        const bool staged = fs::exists(coming / f, ec);
+        // Installation may be much later than preparation. Also check files already moved if we
+        // are finishing an interrupted exchange.
+        const auto src = (staged ? coming : place.folder) / f;
+        if (!place.bundle && (fs::is_symlink(src, ec) || sha256File(src) != hashes.at(f))) {
+            error = f + " is missing or damaged";
+            return false;
+        }
+        if (staged) {
             if (!swapIn(place.folder / f, coming / f, aside / f, error)) return false;
         } else if (!fs::exists(place.folder / f, ec)) {
             error = f + " is missing from the new version";
@@ -264,8 +285,10 @@ void undo(const Place& place) {
             back.push_back(f.path);
         }
         if (const auto after = listIn(coming))
-            for (const auto& f : *after)  // new files, already in place
-                if (!had.count(f.path) && !fs::exists(coming / f.path, ec) && fs::exists(place.folder / f.path, ec))
+            for (const auto& f : *after)
+                // A missing staged file alone is no proof we put this file here.
+                if (!had.count(f.path) && !fs::exists(coming / f.path, ec) &&
+                    !fs::is_symlink(place.folder / f.path, ec) && sha256File(place.folder / f.path) == f.sha256)
                     (void)move(place.folder / f.path, coming / f.path, error);
         back.push_back(FILE_LIST);
     }
@@ -404,6 +427,7 @@ std::optional<std::vector<ListedFile>> parseFileList(std::string_view text) {
 }
 
 std::string archiveName(std::string_view version) {
+    if (version.empty() || !tour::plainFileName(version)) return {};
     const auto name = "rookstudio-v" + std::string(version);
 #if defined(_WIN32) && defined(__x86_64__)
     return name + "-windows-x86_64.zip";
@@ -485,7 +509,9 @@ Place placeOf(const fs::path& executable) {
 State stateOf(const Place& place) {
     State s;
     std::error_code ec;
-    if (place.folder.empty() || !fs::is_regular_file(place.work() / STATE, ec)) return s;
+    if (!place.ok() || place.folder.empty() || fs::is_symlink(place.work(), ec) ||
+        !fs::is_regular_file(place.work() / STATE, ec))
+        return s;
     try {
         const auto j = nlohmann::json::parse(readAll(place.work() / STATE));
         s.ready      = j.value("ready", std::string{});
@@ -519,6 +545,7 @@ Prepared prepare(const Place& place, const Release& release, DownloadProgress* p
         out.detail = std::move(detail);
         return out;
     };
+    if (!place.ok() || stateOf(place).installing) return fail(Fault::Disk, "cannot update here");
     const auto name  = archiveName(release.version);
     const auto asset = [&](std::string_view wanted) -> const Asset* {
         const auto it = std::find_if(release.assets.begin(), release.assets.end(),
@@ -532,6 +559,15 @@ Prepared prepare(const Place& place, const Release& release, DownloadProgress* p
         return fail(Fault::NoFile, "the release has no " + std::string(!archive ? name : !sums ? SUMS : SIGNATURE));
 
     std::error_code ec;
+    fs::create_directories(place.work(), ec);
+    if (ec || fs::is_symlink(place.work(), ec)) return fail(Fault::Disk, "cannot create the update folder");
+    // All windows of this installation share one staging directory.
+    std::optional<tour::FolderLock> lock;
+    try {
+        lock.emplace(place.work());
+    } catch (const std::exception& e) {
+        return fail(Fault::Disk, e.what());
+    }
     const auto downloads = place.work() / DOWNLOAD;
     // What is left of another version's download goes.
     if (fs::is_directory(downloads, ec)) {
@@ -567,6 +603,7 @@ Prepared prepare(const Place& place, const Release& release, DownloadProgress* p
             if (f.path == name) sha256 = f.sha256;
     if (sha256.empty()) return fail(Fault::NoFile, name + " is not in " + SUMS);
     if (sha256File(downloads / name) != sha256 && !get(*archive, progress, sha256)) return out;
+    if (cancel && cancel->load()) return fail(Fault::Cancelled, "cancelled");
     if (progress && archive->size > 0) progress->bytes = archive->size;
 
     // Unpacked aside, and named "new" once it is whole and checked.
@@ -579,6 +616,10 @@ Prepared prepare(const Place& place, const Release& release, DownloadProgress* p
         const bool disk = error.rfind("cannot write", 0) == 0;
         if (!disk) removeTree(downloads);
         return fail(disk ? Fault::Disk : Fault::Damaged, error);
+    }
+    if (cancel && cancel->load()) {
+        removeTree(part);
+        return fail(Fault::Cancelled, "cancelled");
     }
     auto s = stateOf(place);
     s.ready.clear();
@@ -594,6 +635,14 @@ Prepared prepare(const Place& place, const Release& release, DownloadProgress* p
 }
 
 void discard(const Place& place) {
+    std::error_code ec;
+    if (!place.ok() || !fs::is_directory(place.work(), ec) || fs::is_symlink(place.work(), ec)) return;
+    std::optional<tour::FolderLock> lock;
+    try {
+        lock.emplace(place.work());
+    } catch (const std::exception&) {
+        return;  // Another window is downloading.
+    }
     auto s = stateOf(place);
     if (s.installing) return;  // recover()'s
     removeTree(place.work() / DOWNLOAD);
@@ -603,7 +652,10 @@ void discard(const Place& place) {
         saveState(place, s);
         removeTree(place.work() / NEW);
     }
-    if (s.previous.empty() && s.installed.empty() && s.error.empty()) removeTree(place.work());
+    if (s.previous.empty() && s.installed.empty() && s.error.empty()) {
+        lock.reset();
+        removeTree(place.work());
+    }
 }
 
 Installed install(const Place& place, std::string_view current) {
@@ -697,12 +749,12 @@ InUse::~InUse() {
 }
 
 bool InUse::alone() {
-    if (!mutex_) return true;
+    if (!mutex_) return false;
     // The name lives as long as a process holds it: let go of, it is still there when another one does.
     CloseHandle(mutex_);
     SetLastError(ERROR_SUCCESS);
     mutex_ = CreateMutexW(nullptr, FALSE, name_.c_str());
-    return GetLastError() != ERROR_ALREADY_EXISTS;
+    return mutex_ && GetLastError() != ERROR_ALREADY_EXISTS;
 }
 
 #else
@@ -716,8 +768,8 @@ InUse::~InUse() {
 }
 
 bool InUse::alone() {
-    if (fd_ < 0) return true;
-    const bool alone = ::flock(fd_, LOCK_EX | LOCK_NB) == 0 || errno != EWOULDBLOCK;
+    if (fd_ < 0) return false;
+    const bool alone = ::flock(fd_, LOCK_EX | LOCK_NB) == 0;
     (void)::flock(fd_, LOCK_SH | LOCK_NB);
     return alone;
 }

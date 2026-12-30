@@ -331,7 +331,11 @@ update::Settings Storage::updateSettings() const {
     out.dismissed = setting(s, "new_version_dismissed", std::string{});
     if (s.contains("latest_release") && s["latest_release"].is_object()) {
         try {
-            out.latest = s["latest_release"].get<update::Release>();
+            auto release = s["latest_release"].get<update::Release>();
+            // Apply the same origin restrictions to cached data as to a fresh GitHub response.
+            if (!release.url.starts_with("https://github.com/jromang/rookstudio/")) release.url = update::RELEASES_PAGE;
+            std::erase_if(release.assets, [](const auto& a) { return !a.url.starts_with(update::DOWNLOADS); });
+            out.latest = std::move(release);
         } catch (const nlohmann::json::exception&) {
         }
     }

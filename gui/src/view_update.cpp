@@ -64,6 +64,7 @@ void say(const std::string& text, ImU32 tone = 0) {
 ProgramUpdate::~ProgramUpdate() {
     cancel = true;
     if (job.valid()) job.wait();
+    if (forget) update::discard(place);
 }
 
 void App::startUpdates() {
@@ -88,7 +89,7 @@ void App::startUpdateCheck(bool asked) {
 }
 
 void App::pollUpdateCheck() {
-    if (const auto answer = update_checker_.poll()) {
+    if (const auto answer = update_checker_.poll(); answer && (update_asked_ || updates_.mode != Mode::Never)) {
         // Silent unless asked for: the log tells what happened.
         updates_.checked = std::time(nullptr);
         if (answer->release) {
@@ -172,7 +173,11 @@ void App::prepareUpdate() {
     u.progress.bytes = 0;
     u.progress.size  = 0;
     u.job            = std::async(std::launch::async, [&u, place = u.place, release = *release] {
-        return update::prepare(place, release, &u.progress, &u.cancel);
+        try {
+            return update::prepare(place, release, &u.progress, &u.cancel);
+        } catch (const std::exception& e) {
+            return Prepared{Prepared::Fault::Disk, {}, e.what()};
+        }
     });
 }
 
@@ -239,16 +244,20 @@ UpdateAtQuit App::updateAtQuit() {
     // The version that is ready, even when a newer one is out since: that one comes after it.
     const auto& ready = program_update_->state.ready;
     out.install = !out.back && !ready.empty() && update::compareVersions(ready, FCG_VERSION) > 0 && !options_.scripted;
-    if (!quit_) out = {};
+    if (!quit_ || program_update_->forget) out = {};
     return out;
 }
 
 void App::setUpdateMode(Mode mode) {
+    if (mode == Mode::Tell && updates_.mode == Mode::Install) cancelUpdate();
+    if (mode == Mode::Install) program_update_->by_hand = false;
     updates_.mode   = mode;
     updates_.chosen = true;
     if (mode == Mode::Never) {
         cancelUpdate();
         updates_.latest.reset();
+        update_status_.clear();
+        update_asked_ = false;
     }
     storage_.setUpdateSettings(updates_);
     if (mode != Mode::Never && !options_.scripted) {
@@ -441,6 +450,7 @@ void App::drawUpdateNotice() {
                     ? trf("RookStudio {} is ready. It will be installed when you close the program.", u.state.ready)
                     : waits);
             if (waits.empty() && mainButton(TR("Restart now"))) restartForUpdate();
+            if (link(TR("Cancel##update"))) cancelUpdate();
             notes();
             break;
         }

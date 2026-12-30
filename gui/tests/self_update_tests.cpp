@@ -552,3 +552,49 @@ TEST_CASE("update: macOS's application exchanged whole, at any step") {
     CHECK(cuts >= 2);
 }
 #endif
+
+TEST_CASE("update: an introduced file cannot take over a user's file in portable mode") {
+    if (archiveName("2.0").empty()) return;
+    const ScratchDir dir("collision");
+    const auto original = with(version("1.0"), USERS);
+    put(dir, original);
+    const auto place = placeOf(dir / "rookstudio");
+    const Signer signer(1);
+    Releases server(published(version("2.0", {{"notes.txt", "release notes"}}), signer));
+    REQUIRE(prepare(place, server.release(), nullptr, nullptr, signer.keys()).ok());
+    SUBCASE("the new file is ready") {}
+    SUBCASE("the new file disappeared before installation") { REQUIRE(fs::remove(place.work() / "new" / "notes.txt")); }
+    CHECK_FALSE(install(place, "1.0").ok);
+    CHECK(filesOf(dir) == original);
+}
+
+TEST_CASE("update: a staged program damaged after verification is never installed") {
+    if (archiveName("2.0").empty()) return;
+    const ScratchDir dir("staged");
+    const auto original = with(version("1.0"), USERS);
+    put(dir, original);
+    const auto place = placeOf(dir / "rookstudio");
+    const Signer signer(1);
+    Releases server(published(version("2.0"), signer));
+    REQUIRE(prepare(place, server.release(), nullptr, nullptr, signer.keys()).ok());
+    write(place.work() / "new" / "rookstudio", "damaged");
+    CHECK_FALSE(install(place, "1.0").ok);
+    CHECK(filesOf(dir) == original);
+}
+
+#ifndef _WIN32
+TEST_CASE("update: a linked update folder is left alone") {
+    if (archiveName("2.0").empty()) return;
+    const ScratchDir dir("linked"), other("elsewhere");
+    put(dir, version("1.0"));
+    const auto place = placeOf(dir / "rookstudio");
+    REQUIRE(place.ok());
+    write(other / "download" / "mine", "keep");
+    fs::create_directory_symlink(other, place.work());
+    const Signer signer(1);
+    Releases server(published(version("2.0"), signer));
+    CHECK(prepare(place, server.release(), nullptr, nullptr, signer.keys()).fault == Prepared::Fault::Disk);
+    discard(place);
+    CHECK(read(other / "download" / "mine") == "keep");
+}
+#endif

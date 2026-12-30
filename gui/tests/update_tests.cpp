@@ -77,6 +77,7 @@ TEST_CASE("new version: GitHub's answer read") {
     CHECK_FALSE(parseRelease(R"({"tag_name": "0.6.0", "draft": true})").has_value());
     CHECK_FALSE(parseRelease(R"({"message": "API rate limit exceeded"})").has_value());
     CHECK_FALSE(parseRelease("<html>").has_value());
+    CHECK_FALSE(parseRelease(R"({"tag_name": "v1.2/../../x"})").has_value());
     CHECK_FALSE(parseRelease(R"({"tag_name": 6})").has_value());
 
     // Very long notes are cut, not inside a letter.
@@ -128,8 +129,9 @@ TEST_CASE("new version: what settings.json keeps") {
     s.checked   = 1'800'000'000;
     s.latest    = Release{"0.6.0",
                           "## Notes",
-                          "https://github.com/jromang/rookstudio/releases/tag/v0.6.0",
-                          {{"SHA256SUMS.txt", "https://example.org/x", 12}}};
+                          "https://example.org/release",
+                          {{"SHA256SUMS.txt", std::string(DOWNLOADS) + "v0.6.0/SHA256SUMS.txt", 12},
+                           {"bad.zip", "https://example.org/x", 12}}};
     s.dismissed = "0.5.10";
     storage.setUpdateSettings(s);
     const auto read = storage.updateSettings();
@@ -138,6 +140,8 @@ TEST_CASE("new version: what settings.json keeps") {
     REQUIRE(read.latest.has_value());
     REQUIRE(read.latest->assets.size() == 1);
     CHECK(read.latest->assets[0].size == 12);
+    CHECK(read.latest->assets[0].name == "SHA256SUMS.txt");
+    CHECK(read.latest->url == RELEASES_PAGE);
     CHECK(read.checked == 1'800'000'000);
     REQUIRE(read.latest.has_value());
     CHECK(read.latest->version == "0.6.0");

@@ -36,7 +36,8 @@ archive on their desktop. `FILES.txt`, in every archive, lists its files with th
 
 - a file whose SHA-256 is the same in both versions stays in place. From a preview to the next one that is nearly all of
   them on Linux; on Windows too since the linker no longer writes the date in the libraries (`--no-insert-timestamp`);
-- the others are exchanged one by one, the program last;
+- a new file cannot replace a user's file of the same name.
+  Each file to exchange is checked against its SHA-256 again at installation, the program last.
 - those the new version no longer lists are moved away: ggml loads every `ggml-cpu-*` library it finds, an old one too.
 
 On macOS the application is one unit, exchanged whole with its seal; the list in its `Contents/Resources` tells which
@@ -54,6 +55,8 @@ Everything is in `.rookstudio-update`, in the program's folder, so that a rename
 | `new/` | the version unpacked and checked, file by file against its `FILES.txt` |
 | `previous/` | the files replaced, for *Go back to…*, until the next update |
 | `state.json` | the version ready, the one kept, whether an install is under way, why the last one failed |
+
+Each instance of RookStudio locks the update folder while preparing or discarding a download.
 
 The install runs in the program itself, at the very end of `main()`, or before its window opens when a version was ready
 and the program had been stopped without closing. A program that runs can be renamed on every system, not overwritten on

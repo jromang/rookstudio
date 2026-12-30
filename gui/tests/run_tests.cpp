@@ -1396,24 +1396,24 @@ TEST_CASE("the engine watchdog wakes the read of an engine that ended on its own
     EngineWatchdog watchdog(0ms);  // it looks when asked
     CHECK(watchdog.look() == 0);
 
+    REQUIRE(engine.writeInput("go\n"));  // it ends
+    const auto pid = static_cast<int>(engine.pid());
+    REQUIRE(waitChildEnded(pid, 20s));
+    CHECK(childEnded(pid));
+    // The first look gives a game time to read the engine's last words.
+    CHECK(watchdog.look() == 0);
+    // Start the read here so fastchess's own idle check cannot race the wait for the engine to exit.
     std::promise<fastchess::engine::process::Result> read;
     auto ended = read.get_future();
     std::thread game([&] {
         std::vector<fastchess::engine::process::Line> lines;
         read.set_value(engine.readOutput(lines, "bestmove", 0ms));  // no time limit
     });
-    REQUIRE(engine.writeInput("go\n"));  // it ends
-    const auto pid = static_cast<int>(engine.pid());
-    REQUIRE(waitChildEnded(pid, 20s));
-    CHECK(childEnded(pid));
-    // Found ended, not woken yet: a read that sees the end of the output by itself has until the next look.
-    CHECK(watchdog.look() == 0);
-    CHECK(ended.wait_for(0ms) == std::future_status::timeout);
     // Found ended again: its read is woken.
     CHECK(watchdog.look() == 1);
     const bool woken = ended.wait_for(20s) == std::future_status::ready;
     CHECK(woken);
-    // Once, while it is listed; and not reaped: fastchess reaps it, when it next asks whether the engine runs.
+    // The watchdog wakes this engine only once. Fastchess keeps its exit status until terminate().
     CHECK(watchdog.look() == 0);
     CHECK(childEnded(pid));
     std::vector<fastchess::engine::process::Line> lines;
@@ -1423,8 +1423,9 @@ TEST_CASE("the engine watchdog wakes the read of an engine that ended on its own
     game.join();
     if (woken) CHECK(ended.get().code == fastchess::engine::process::Status::ERR);
     CHECK_FALSE(engine.alive());
-    CHECK_FALSE(childEnded(pid));  // reaped by fastchess
+    CHECK(childEnded(pid));
     engine.terminate();
+    CHECK_FALSE(childEnded(pid));  // reaped by fastchess
     running.forceKill();
     running.terminate();
     CHECK(watchdog.look() == 0);

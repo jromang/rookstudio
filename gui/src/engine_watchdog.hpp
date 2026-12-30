@@ -10,20 +10,16 @@ namespace fcg {
 
 // Ends the wait of a game whose engine ended on its own when the end of the engine's output does not come (#145).
 //
-// fastchess makes an engine's pipes close-on-exec only after it made them (pipe(), then fcntl()): an engine another
-// game starts between the two keeps their ends open, and the game's read of the engine, once that one ended, never
-// sees the end of its output. Under a time control the engine loses on time; in nodes or depth nothing ends the wait,
-// and the game and its slot stay stuck. stopEngineProcess() ends that wait for an engine the operator stops (#142);
-// this ends it for an engine that ends on its own (a crash).
+// A process left behind by a crashed engine may keep its output open. Fastchess checks for an exit after a
+// second without output. Also watch the process itself, even when its descendants keep writing.
 //
 // At each look it goes through the engines fastchess lists (fastchess::process_list, under its lock). An engine whose
 // process has ended (a child of ours not reaped yet), found so at the look before as well, has its game's read woken
 // through the descriptor fastchess keeps for each engine, as fastchess wakes them all on a Ctrl+C
 // (writeToOpenPipes()): the read returns, fastchess sees the engine disconnected, and the tournament's crash handling
 // applies ("Restart an engine that crashes", or the tournament's stop without it).
-// - Only an engine still listed, and once: fastchess takes an engine off the list before it reaps it
-//   (Process::terminate()). One it reaped while it is still listed (alive(), from the game's thread) is not a child
-//   of ours any more: its game saw it end, and its pid may be another process's.
+// - Only an engine still listed, and once. Process::alive() leaves the exit status for Process::terminate(),
+//   which takes an engine off the list before it reaps it.
 // - A look later: a read that sees the end of the output by itself (no other process keeps it open) first reads what
 //   the engine wrote before it ended (its last words on its error output), which a wake would cut short.
 // - Never reaped here (waitid's WNOWAIT): fastchess reaps its engines, and its own wait would fail on one reaped.

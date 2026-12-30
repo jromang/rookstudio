@@ -79,7 +79,11 @@ std::optional<Release> parseRelease(std::string_view json, std::string_view down
         const auto j = nlohmann::json::parse(json);
         if (!j.is_object() || j.value("draft", false) || j.value("prerelease", false)) return std::nullopt;
         const auto tag = j.value("tag_name", std::string{});
-        if (parse(tag).numbers.empty()) return std::nullopt;
+        if (tag.size() > 80 ||
+            tag.find_first_not_of("0123456789.-_abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ") !=
+                std::string::npos ||
+            parse(tag).numbers.empty())
+            return std::nullopt;
         Release r;
         r.version = tag.front() == 'v' || tag.front() == 'V' ? tag.substr(1) : tag;
         if (j.contains("body") && j["body"].is_string()) r.notes = j["body"].get<std::string>();

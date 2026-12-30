@@ -351,6 +351,8 @@ search, its moves and its graph](docs/screenshots/live.png)
   translation to UCI built in. A rebuilt program is noticed, with what its new build changed. *Popular engines…*
   downloads the strongest engines whose authors publish builds on GitHub, in the build the processor runs, checked
   against their hash, and follows their new versions.
+  *Quick test* plays ten games at 10+0.1 or 40 moves in 20 seconds, repeated. *Copy report* combines the results
+  with the engine checks.
 - Games: every finished game, filterable, with a replay board and the game graph, written to two PGN files (cutechess
   style, and `[%eval]` / `[%clk]` / `[%emt]`); a finished tournament's endgames checked against the tablebases (the wins
   let slip, the lost positions held, the draws adjudicated in a won position).
@@ -606,6 +608,8 @@ RookStudio comes in previews, each a step of the plan:
   Lichess's puzzles for each theme.
 - Preview 22: chess.com (your ratings, your games in progress under its fair play rules, an opponent's games for their
   dossier, new games in one click), and more tactical ideas recognised in the comments and the exercises.
+- Preview 23 adds a longer UCI check, a second time control for quick tests and a report you can share. It also
+  includes Fastchess fixes and extra checks when installing updates.
 
 Next, the Chess space's other batches of features, a preview every few batches: the assistant, then events,
 more electronic boards, voice input and the commentary read aloud. Alongside, what testers report; the

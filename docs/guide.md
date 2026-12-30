@@ -764,7 +764,7 @@ The **Engines** page is the engine library: the list on the left, the card of th
 
 **Add…** registers a UCI executable. The engine is started once to read its name, author and options. Options
 are edited in a table: modified values are highlighted, and only values that differ from the engine default are
-sent with `setoption` at the start of every game. `Threads` and `Hash` come first.
+sent with `setoption` once per engine process. `Threads` and `Hash` come first.
 
 - **Duplicate** makes a second entry for the same binary, with other options (a different `Hash`, a skill level,
   a different network file…). Entries are named after the UCI `id name` when first added and can be renamed.
@@ -773,6 +773,9 @@ sent with `setoption` at the start of every game. `Threads` and `Hash` come firs
   each clock, info lines with an integer score…), up to the first that fails. The result (✓ or the error) stays
   next to the engine with its date, and *UCI compliance report* lists the steps, with what the engine wrote after
   a failed one. An engine spoken to in xboard only gets the first part.
+- For UCI, the last step asks for a legal move after 150 full moves. The `!` symbol marks advice about versions, Hash
+  (256 MB), option defaults or bounds. Local checks also flag extra DLLs to supply with a Windows executable
+  and processes still running two seconds after `quit`. Advice never fails the check.
 - **Console…** talks to the engine, outside any tournament: it is started with the library's program, arguments
   and working directory, and a UCI engine gets `uci` and then the library's option values. Lines typed are sent as
   they are (Enter; Up and Down bring the earlier ones back), and the log shows every line with its time, those sent
@@ -782,12 +785,14 @@ sent with `setoption` at the start of every game. `Threads` and `Hash` come firs
   console shows in place of the engine's settings (*Settings* goes back to them, the console staying open); *Close*
   ends the engine. While a tournament runs, what the engine searches takes cores from its games: the console says
   so. Its engine is not one of the tournament's processes: the end of a tournament does not end it.
-- **Quick test** plays a short match against the engine itself or another one: 10 games at 10+0.1 from 5 positions
-  (one with an en passant capture), through the same code as a tournament, shown in its workspace while it plays.
-  The result stays next to the engine: its score, its losses on time, crashes and illegal moves, and the share of
-  its clock it used, which tells an engine that plays far too fast or too close to the flag. Its mate PVs are
-  checked (see *Check the mate PVs* in [PGN and misc](#pgn-and-misc)). Only the last quick test is kept, in `tests/`
-  in the profile (with the engine logs of its games that ended badly).
+- **Quick test** plays a short match against the engine itself or another one: 10 games from 5 positions (one
+  with an en passant capture), through the same code as a tournament, shown in its workspace while it plays.
+  The result stays next to the engine: its score, its losses on time, crashes and illegal moves, and time
+  used. Its mate PVs are checked (see *Check the mate PVs* in [PGN and misc](#pgn-and-misc)). Only the last
+  quick test is kept, in `tests/` in the profile (with the engine logs of its games that ended badly).
+- Choose 10+0.1 (percentage of time used) or 40 moves in 20 seconds, repeating (total seconds used). Against
+  itself, errors and time count for both copies and the score is the first copy’s. **Copy report** copies both
+  dated results and the check details. Review engine output for private paths before sharing.
 
 ### A large library
 

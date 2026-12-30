@@ -482,8 +482,8 @@ msgstr "1.e4; закрытый вариант испанской партии; �
 msgid "1.{} in {} % · score {} %"
 msgstr "1.{} в {} % · результат {} %"
 
-msgid "10 games at 10+0.1 from 5 positions, to see before a long tournament whether it loses on time, crashes, plays an illegal move or uses its clock badly."
-msgstr "10 партий с контролем 10+0.1 из 5 позиций, чтобы перед долгим турниром проверить, не проигрывает ли движок по времени, не вылетает ли, не делает ли нелегальных ходов и хорошо ли распоряжается временем."
+msgid "10 games from 5 positions, to see before a long tournament whether it loses on time, crashes, plays an illegal move or uses its clock badly."
+msgstr "10 партий из 5 позиций, чтобы перед долгим турниром проверить, не проигрывает ли движок по времени, не вылетает ли, не делает ли нелегальных ходов и хорошо ли распоряжается временем."
 
 msgid "10 minutes, 8 s a position, a narrow tree."
 msgstr "10 минут, 8 с на позицию, узкое дерево."
@@ -6199,6 +6199,9 @@ msgstr "Копировать ссылку"
 
 msgid "Copy or move… · C · D"
 msgstr "Копировать или переместить… · C · D"
+
+msgid "Copy report"
+msgstr "Копировать отчёт"
 
 msgid "Copy the PGN"
 msgstr "Копировать PGN"
@@ -18820,6 +18823,9 @@ msgstr[2] "Разобрать в фоне {} моих недавних парт�
 
 msgid "Review: the positions known at depth {} or more are taken as they are; the engine searches the others."
 msgstr "Разбор: позиции, известные на глубине {} и более, берутся как есть; остальные рассчитывает движок."
+
+msgid "Review: {}"
+msgstr "Проверить: {}"
 
 msgid "Reviewed, they give their exercises."
 msgstr "После разбора они дадут свои упражнения."
@@ -34820,6 +34826,9 @@ msgstr "{:+.2f}  (DrawElo {:.0f})"
 msgid "{:+} games ({} → {})"
 msgstr "партий: {:+} ({} → {})"
 
+msgid "{:.0f} % of its clock used"
+msgstr "использовано времени: {:.0f} %"
+
 msgid "{:.0f} % of the winning chances lost"
 msgstr "потеряно {:.0f} % шансов на выигрыш"
 
@@ -36497,8 +36506,8 @@ msgstr[0] "{} партия: выиграно {}, вничью {}, проигра
 msgstr[1] "{} партии: выиграно {}, вничью {}, проиграно {}."
 msgstr[2] "{} партий: выиграно {}, вничью {}, проиграно {}."
 
-msgid "{} games +{} ={} -{} · {} lost on time, {} crashes, {} illegal moves · {:.0f} % of its clock used"
-msgstr "партий: {} +{} ={} -{} · поражений по времени: {}, вылетов: {}, нелегальных ходов: {} · использовано времени: {:.0f} %"
+msgid "{} games +{} ={} -{} · {} lost on time, {} crashes, {} illegal moves"
+msgstr "партий: {} +{} ={} -{} · поражений по времени: {}, вылетов: {}, нелегальных ходов: {}"
 
 msgid "{} games at once, 1 thread each"
 msgstr "Одновременно партий: {}, по 1 потоку на каждую"

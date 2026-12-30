@@ -1,9 +1,13 @@
 #pragma once
 
 #include <chrono>
+#include <cstdint>
 #include <vector>
 
 namespace fcg {
+
+// For diagnostics only. A process that has exited but has not been reaped is finished.
+[[nodiscard]] bool processRunning(int64_t pid);
 
 #ifndef _WIN32
 

@@ -469,8 +469,8 @@ msgstr "1.e4; la Spagnola chiusa; la Siciliana aperta; la Tarrasch contro la Fra
 msgid "1.{} in {} % · score {} %"
 msgstr "1.{} nel {} % · punteggio {} %"
 
-msgid "10 games at 10+0.1 from 5 positions, to see before a long tournament whether it loses on time, crashes, plays an illegal move or uses its clock badly."
-msgstr "10 partite a 10+0.1 da 5 posizioni, per vedere prima di un lungo torneo se perde per tempo, va in crash, gioca una mossa illegale o gestisce male l'orologio."
+msgid "10 games from 5 positions, to see before a long tournament whether it loses on time, crashes, plays an illegal move or uses its clock badly."
+msgstr "10 partite da 5 posizioni, per vedere prima di un lungo torneo se perde per tempo, va in crash, gioca una mossa illegale o gestisce male l'orologio."
 
 msgid "10 minutes, 8 s a position, a narrow tree."
 msgstr "10 minuti, 8 s per posizione, un albero stretto."
@@ -6153,6 +6153,9 @@ msgstr "Copia il suo link"
 
 msgid "Copy or move… · C · D"
 msgstr "Copia o sposta… · C · D"
+
+msgid "Copy report"
+msgstr "Copia rapporto"
 
 msgid "Copy the PGN"
 msgstr "Copia il PGN"
@@ -18684,6 +18687,9 @@ msgstr[1] "Esamina in background {} mie partite recenti"
 
 msgid "Review: the positions known at depth {} or more are taken as they are; the engine searches the others."
 msgstr "Resoconto: le posizioni note a profondità {} o più vengono prese così come sono; il motore cerca le altre."
+
+msgid "Review: {}"
+msgstr "Da verificare: {}"
 
 msgid "Reviewed, they give their exercises."
 msgstr "Una volta esaminate, danno i loro esercizi."
@@ -34510,6 +34516,9 @@ msgstr "{:+.2f}  (DrawElo {:.0f})"
 msgid "{:+} games ({} → {})"
 msgstr "{:+} partite ({} → {})"
 
+msgid "{:.0f} % of its clock used"
+msgstr "{:.0f} % del suo orologio usato"
+
 msgid "{:.0f} % of the winning chances lost"
 msgstr "{:.0f} % delle probabilità di vittoria perse"
 
@@ -36002,8 +36011,8 @@ msgid_plural "{} games: {} won, {} drawn, {} lost."
 msgstr[0] "{} partita: {} vinte, {} patte, {} perse."
 msgstr[1] "{} partite: {} vinte, {} patte, {} perse."
 
-msgid "{} games +{} ={} -{} · {} lost on time, {} crashes, {} illegal moves · {:.0f} % of its clock used"
-msgstr "{} partite +{} ={} -{} · {} perse per tempo, {} crash, {} mosse illegali · {:.0f} % del suo orologio usato"
+msgid "{} games +{} ={} -{} · {} lost on time, {} crashes, {} illegal moves"
+msgstr "{} partite +{} ={} -{} · {} perse per tempo, {} crash, {} mosse illegali"
 
 msgid "{} games at once, 1 thread each"
 msgstr "{} partite alla volta, 1 thread ciascuna"

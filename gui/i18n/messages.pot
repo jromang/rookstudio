@@ -469,7 +469,7 @@ msgstr ""
 msgid "1.{} in {} % · score {} %"
 msgstr ""
 
-msgid "10 games at 10+0.1 from 5 positions, to see before a long tournament whether it loses on time, crashes, plays an illegal move or uses its clock badly."
+msgid "10 games from 5 positions, to see before a long tournament whether it loses on time, crashes, plays an illegal move or uses its clock badly."
 msgstr ""
 
 msgid "10 minutes, 8 s a position, a narrow tree."
@@ -6152,6 +6152,9 @@ msgid "Copy its link"
 msgstr ""
 
 msgid "Copy or move… · C · D"
+msgstr ""
+
+msgid "Copy report"
 msgstr ""
 
 msgid "Copy the PGN"
@@ -18683,6 +18686,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Review: the positions known at depth {} or more are taken as they are; the engine searches the others."
+msgstr ""
+
+msgid "Review: {}"
 msgstr ""
 
 msgid "Reviewed, they give their exercises."
@@ -34510,6 +34516,9 @@ msgstr ""
 msgid "{:+} games ({} → {})"
 msgstr ""
 
+msgid "{:.0f} % of its clock used"
+msgstr ""
+
 msgid "{:.0f} % of the winning chances lost"
 msgstr ""
 
@@ -36002,7 +36011,7 @@ msgid_plural "{} games: {} won, {} drawn, {} lost."
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "{} games +{} ={} -{} · {} lost on time, {} crashes, {} illegal moves · {:.0f} % of its clock used"
+msgid "{} games +{} ={} -{} · {} lost on time, {} crashes, {} illegal moves"
 msgstr ""
 
 msgid "{} games at once, 1 thread each"

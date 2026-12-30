@@ -1173,9 +1173,9 @@
             "type": "library",
             "bom-ref": "app:chess-library",
             "name": "chess-library",
-            "version": "0.9.12",
+            "version": "0.9.13",
             "description": "app/third_party/chess.hpp; the project tags no release.",
-            "purl": "pkg:github/disservin/chess-library@0.9.12",
+            "purl": "pkg:github/disservin/chess-library@0.9.13",
             "licenses": [
                 {
                     "license": {
